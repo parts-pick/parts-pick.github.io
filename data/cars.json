@@ -30744,14 +30744,15 @@
   {
    "id": "benz-cla-c178",
    "maker": "벤츠",
-   "name": "CLA (신형)",
+   "name": "CLA",
    "code": "C178",
    "years": "2026~",
    "alias": [
     "디 올뉴 CLA",
     "신형 CLA",
     "CLA 일렉트릭",
-    "CLA 하이브리드"
+    "CLA 하이브리드",
+    "CLA (신형)"
    ],
    "wiper": {
     "d": 600,
@@ -36265,14 +36266,15 @@
   {
    "id": "bmw-ix3-na5",
    "maker": "BMW",
-   "name": "iX3 (신형)",
+   "name": "iX3",
    "code": "NA5",
    "years": "2026~",
    "alias": [
     "뉴 iX3",
     "iX3 신형",
     "노이어클라쎄 iX3",
-    "iX3 50 xDrive"
+    "iX3 50 xDrive",
+    "iX3 (신형)"
    ],
    "wiper": {
     "d": null,
@@ -41443,14 +41445,15 @@
   {
    "id": "tesla-model3-highland",
    "maker": "테슬라",
-   "name": "모델 3 (하이랜드)",
-   "code": "Model 3 Highland",
+   "name": "모델 3",
+   "code": "Highland",
    "years": "2023~",
    "alias": [
     "하이랜드",
     "model 3 highland",
     "신형 모델3",
-    "모델3 하이랜드"
+    "모델3 하이랜드",
+    "모델 3 (하이랜드)"
    ],
    "wiper": {
     "d": 650,
@@ -41532,14 +41535,15 @@
   {
    "id": "tesla-modely-juniper",
    "maker": "테슬라",
-   "name": "모델 Y (주니퍼)",
-   "code": "Model Y Juniper",
+   "name": "모델 Y",
+   "code": "Juniper",
    "years": "2025~",
    "alias": [
     "주니퍼",
     "model y juniper",
     "신형 모델Y",
-    "모델Y 주니퍼"
+    "모델Y 주니퍼",
+    "모델 Y (주니퍼)"
    ],
    "wiper": {
     "d": 650,
@@ -45481,7 +45485,7 @@
   {
    "id": "lexus-es-xz20",
    "maker": "렉서스",
-   "name": "ES (신형)",
+   "name": "ES",
    "code": "XZ20",
    "years": "2026~",
    "alias": [
@@ -45489,7 +45493,8 @@
     "신형 ES",
     "ES300h",
     "ES350e",
-    "ES500e"
+    "ES500e",
+    "ES (신형)"
    ],
    "wiper": {
     "d": null,

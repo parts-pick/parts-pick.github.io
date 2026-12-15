@@ -4347,14 +4347,15 @@
   {
    "id": "benz-cla-c178",
    "maker": "벤츠",
-   "name": "CLA (신형)",
+   "name": "CLA",
    "code": "C178",
    "years": "2026~",
    "alias": [
     "디 올뉴 CLA",
     "신형 CLA",
     "CLA 일렉트릭",
-    "CLA 하이브리드"
+    "CLA 하이브리드",
+    "CLA (신형)"
    ],
    "wiper": {
     "d": 600,

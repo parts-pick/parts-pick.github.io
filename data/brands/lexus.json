@@ -1626,7 +1626,7 @@
   {
    "id": "lexus-es-xz20",
    "maker": "렉서스",
-   "name": "ES (신형)",
+   "name": "ES",
    "code": "XZ20",
    "years": "2026~",
    "alias": [
@@ -1634,7 +1634,8 @@
     "신형 ES",
     "ES300h",
     "ES350e",
-    "ES500e"
+    "ES500e",
+    "ES (신형)"
    ],
    "wiper": {
     "d": null,

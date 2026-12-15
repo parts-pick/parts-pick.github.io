@@ -519,14 +519,15 @@
   {
    "id": "tesla-model3-highland",
    "maker": "테슬라",
-   "name": "모델 3 (하이랜드)",
-   "code": "Model 3 Highland",
+   "name": "모델 3",
+   "code": "Highland",
    "years": "2023~",
    "alias": [
     "하이랜드",
     "model 3 highland",
     "신형 모델3",
-    "모델3 하이랜드"
+    "모델3 하이랜드",
+    "모델 3 (하이랜드)"
    ],
    "wiper": {
     "d": 650,
@@ -608,14 +609,15 @@
   {
    "id": "tesla-modely-juniper",
    "maker": "테슬라",
-   "name": "모델 Y (주니퍼)",
-   "code": "Model Y Juniper",
+   "name": "모델 Y",
+   "code": "Juniper",
    "years": "2025~",
    "alias": [
     "주니퍼",
     "model y juniper",
     "신형 모델Y",
-    "모델Y 주니퍼"
+    "모델Y 주니퍼",
+    "모델 Y (주니퍼)"
    ],
    "wiper": {
     "d": 650,

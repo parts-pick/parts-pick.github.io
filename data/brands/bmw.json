@@ -4901,14 +4901,15 @@
   {
    "id": "bmw-ix3-na5",
    "maker": "BMW",
-   "name": "iX3 (신형)",
+   "name": "iX3",
    "code": "NA5",
    "years": "2026~",
    "alias": [
     "뉴 iX3",
     "iX3 신형",
     "노이어클라쎄 iX3",
-    "iX3 50 xDrive"
+    "iX3 50 xDrive",
+    "iX3 (신형)"
    ],
    "wiper": {
     "d": null,
