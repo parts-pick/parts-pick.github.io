@@ -3029,15 +3029,15 @@
       },
       "air": {
        "no": null,
-       "am": null,
+       "am": "C 45 004",
        "price": null,
-       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+       "note": "MANN 2024-26 적용표 GLE/GLS (W167) 전 엔진 공통 — 오일필터는 엔진별(400d HU 6020 z · 450 HU 6028 z)"
       },
       "cabin": {
        "no": null,
-       "am": null,
+       "am": "CUK 26 032",
        "price": null,
-       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+       "note": "MANN 2024-26 적용표 GLE/GLS (W167) Alle Modelle"
       }
      },
      "battery": null,
@@ -3047,6 +3047,148 @@
       "285/45R21"
      ],
      "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-eqe-suv",
+   "maker": "벤츠",
+   "name": "EQE SUV",
+   "code": "X294",
+   "years": "2023~",
+   "alias": [
+    "EQE SUV",
+    "EQE SUV X294"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "조견표 미등재 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "350 4MATIC / 500 4MATIC",
+     "fuel": "전기",
+     "engine": "EV (90.6kWh)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "전기차 실내(에어컨) 필터 — 품번 확인 필요"
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 대신 감속기 오일·브레이크액 점검",
+     "tires": null,
+     "psi": null,
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "benz-eqs-suv",
+   "maker": "벤츠",
+   "name": "EQS SUV",
+   "code": "X296",
+   "years": "2023~",
+   "alias": [
+    "EQS SUV",
+    "EQS SUV X296"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "조견표 미등재 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "450 4MATIC / 580 4MATIC",
+     "fuel": "전기",
+     "engine": "EV (107.8kWh)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "전기차 실내(에어컨) 필터 — 품번 확인 필요"
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 대신 감속기 오일·브레이크액 점검",
+     "tires": null,
+     "psi": null,
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      }
+     }
     }
    ]
   }

@@ -866,7 +866,10 @@
        "price": null,
        "note": null
       },
-      "cabin": null
+      "cabin": {
+       "am": "CU 2620",
+       "note": "MANN 2024-26 적용표 Renault Koleos I(=QM5) Alle Modelle"
+      }
      },
      "battery": "DIN 68(56820)",
      "note": "에어크리너 1654630P00 · 에어컨 필터는 대리점 확인 필요 · 2014년형부터 4.2L",
@@ -899,7 +902,10 @@
        "price": null,
        "note": null
       },
-      "cabin": null
+      "cabin": {
+       "am": "CU 2620",
+       "note": "MANN 2024-26 적용표 Renault Koleos I(=QM5) Alle Modelle"
+      }
      },
      "battery": "DIN 80L",
      "note": null,

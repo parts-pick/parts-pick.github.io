@@ -3364,6 +3364,62 @@
      "psi": null
     }
    ]
+  },
+  {
+   "id": "bmw-x3-g45",
+   "maker": "BMW",
+   "name": "X3",
+   "code": "G45",
+   "years": "2024~",
+   "alias": [
+    "X3",
+    "G45",
+    "뉴 X3"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "조견표 미등재 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "20 xDrive / 30 xDrive",
+     "fuel": "가솔린",
+     "engine": "B48 2.0 터보 마일드 하이브리드",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "BMW LL-17 FE+ / LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "REALOEM·MANN 적용표 확인 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "확인 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "확인 필요"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
   }
  ]
 }

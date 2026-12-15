@@ -1877,7 +1877,10 @@
        "price": null,
        "note": null
       },
-      "air": null,
+      "air": {
+       "am": "C 38 011",
+       "note": "MANN 2024-26 적용표 AUDI Q7 (4M)"
+      },
       "cabin": {
        "no": "8W0 819 439 A",
        "am": "CUK 31 003",
@@ -1970,7 +1973,10 @@
        "price": null,
        "note": null
       },
-      "air": null,
+      "air": {
+       "am": "C 38 011",
+       "note": "MANN 2024-26 적용표 AUDI Q7/Q8 (4M)"
+      },
       "cabin": {
        "no": "8W0 819 439 A",
        "am": "CUK 31 003",

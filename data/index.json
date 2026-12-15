@@ -5,14 +5,14 @@
    "id": "hyundai",
    "name": "현대",
    "group": "국산",
-   "models": 51,
-   "trims": 120
+   "models": 52,
+   "trims": 121
   },
   {
    "id": "kia",
    "name": "기아",
    "group": "국산",
-   "models": 47,
+   "models": 48,
    "trims": 112
   },
   {
@@ -47,15 +47,15 @@
    "id": "benz",
    "name": "벤츠",
    "group": "수입",
-   "models": 36,
-   "trims": 58
+   "models": 38,
+   "trims": 60
   },
   {
    "id": "bmw",
    "name": "BMW",
    "group": "수입",
-   "models": 37,
-   "trims": 66
+   "models": 38,
+   "trims": 67
   },
   {
    "id": "audi",
@@ -75,15 +75,15 @@
    "id": "volvo",
    "name": "볼보",
    "group": "수입",
-   "models": 16,
-   "trims": 28
+   "models": 17,
+   "trims": 29
   },
   {
    "id": "lexus",
    "name": "렉서스",
    "group": "수입",
-   "models": 14,
-   "trims": 21
+   "models": 16,
+   "trims": 23
   },
   {
    "id": "toyota",
@@ -103,8 +103,8 @@
    "id": "porsche",
    "name": "포르쉐",
    "group": "수입",
-   "models": 9,
-   "trims": 11
+   "models": 10,
+   "trims": 12
   },
   {
    "id": "mini",
@@ -131,8 +131,8 @@
    "id": "landrover",
    "name": "랜드로버",
    "group": "수입",
-   "models": 10,
-   "trims": 14
+   "models": 12,
+   "trims": 17
   },
   {
    "id": "peugeot",
@@ -168,6 +168,13 @@
    "group": "수입",
    "models": 12,
    "trims": 12
+  },
+  {
+   "id": "byd",
+   "name": "BYD",
+   "group": "수입",
+   "models": 3,
+   "trims": 3
   }
  ]
 }

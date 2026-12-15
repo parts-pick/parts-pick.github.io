@@ -1167,7 +1167,10 @@
        "price": null,
        "note": null
       },
-      "cabin": null
+      "cabin": {
+       "am": "CU 2622",
+       "note": "MANN 2024-26 적용표 Chevrolet Captiva I(=캡티바 C100) Alle Modelle"
+      }
      },
      "battery": "DIN 80L",
      "note": "에어컨 필터 품번 대리점 확인 필요",
@@ -1199,7 +1202,10 @@
        "price": null,
        "note": null
       },
-      "cabin": null
+      "cabin": {
+       "am": "CU 2622",
+       "note": "MANN 2024-26 적용표 Chevrolet Captiva I(=캡티바 C100) Alle Modelle"
+      }
      },
      "battery": "DIN 70L",
      "note": null,
@@ -1425,8 +1431,14 @@
       "l": null
      },
      "parts": {
-      "oil": null,
-      "air": null,
+      "oil": {
+       "am": "W 712/75",
+       "note": "MANN 2024-26 적용표 Chevrolet Epica 2.0i (L88)"
+      },
+      "air": {
+       "am": "C 2743",
+       "note": "MANN 2024-26 적용표 Chevrolet Epica 2.0i (L88)"
+      },
       "cabin": {
        "no": "96296618",
        "am": null,

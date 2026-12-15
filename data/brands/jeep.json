@@ -238,7 +238,10 @@
        "price": null,
        "note": null
       },
-      "cabin": null
+      "cabin": {
+       "am": "CU 27 008",
+       "note": "MANN 2024-26 적용표 Grand Cherokee IV (WK/WK2) Alle Modelle"
+      }
      },
      "battery": null,
      "note": null,
@@ -270,7 +273,10 @@
        "price": null,
        "note": null
       },
-      "cabin": null
+      "cabin": {
+       "am": "CU 27 008",
+       "note": "MANN 2024-26 적용표 Grand Cherokee IV (WK/WK2) Alle Modelle"
+      }
      },
      "battery": null,
      "note": null,

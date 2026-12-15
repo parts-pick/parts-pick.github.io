@@ -445,9 +445,9 @@
       },
       "air": {
        "no": null,
-       "am": null,
+       "am": "C 26 042",
        "price": null,
-       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+       "note": "MANN 제품 적용차종에 Range Rover Sport II (L494) 명시"
       },
       "cabin": {
        "no": null,
@@ -726,9 +726,9 @@
       },
       "air": {
        "no": null,
-       "am": null,
+       "am": "C 26 042",
        "price": null,
-       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+       "note": "MANN 2024-26 적용표 Range Rover IV (L405) 계열"
       },
       "cabin": {
        "no": null,
@@ -743,6 +743,153 @@
       "255/55R20",
       "275/45R21"
      ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "lr-rangerover-l460",
+   "maker": "랜드로버",
+   "name": "레인지로버",
+   "code": "L460",
+   "years": "2022~",
+   "alias": [
+    "레인지로버",
+    "Range Rover",
+    "L460",
+    "뉴 레인지로버"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "조견표 미등재 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "P400 / P530 가솔린",
+     "fuel": "가솔린",
+     "engine": "3.0 I6 MHEV (AJ20-P6) · 4.4 V8 (N63)",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "STJLR.51.5122 / ILSAC GF-6",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "MANN 적용표 미등재 — 딜러 조회"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "딜러 조회"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "딜러 조회"
+      }
+     },
+     "battery": null,
+     "note": "2022년 4세대 완전변경 — 규격 미확인",
+     "tires": null,
+     "psi": null
+    },
+    {
+     "name": "D300 / D350 디젤",
+     "fuel": "디젤",
+     "engine": "3.0 I6 디젤 (AJ20-D6, Ingenium)",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "STJLR.03.5006 (ACEA C2)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "딜러 조회"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "딜러 조회"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "딜러 조회"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "lr-rrsport-l461",
+   "maker": "랜드로버",
+   "name": "레인지로버 스포츠",
+   "code": "L461",
+   "years": "2023~",
+   "alias": [
+    "레인지로버 스포츠",
+    "Range Rover Sport",
+    "L461"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "조견표 미등재 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "P400 / D300",
+     "fuel": "가솔린",
+     "engine": "3.0 I6 MHEV · 3.0 I6 디젤",
+     "oil": {
+      "visc": "0W-20 / 0W-30",
+      "spec": "STJLR.51.5122 (가솔린) · STJLR.03.5006 (디젤)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "딜러 조회"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "딜러 조회"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "딜러 조회"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
      "psi": null
     }
    ]

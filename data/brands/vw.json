@@ -1405,9 +1405,9 @@
       },
       "cabin": {
        "no": null,
-       "am": null,
+       "am": "CU 2545",
        "price": null,
-       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+       "note": "MANN 제품 적용차종에 VW Polo V (6R, 6C) 명시"
       }
      },
      "battery": null,
