@@ -1105,7 +1105,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <p class="subline">${ev?'고전압 배터리는 제조사 공식 제원 기준, <b>12V 보조배터리</b>는 실물 라벨·단자 방향 확인.':'ISG(오토 스탑) 사양은 <b>AGM</b> 필수 — 일반 배터리로 바꾸면 수명이 짧습니다.'}</p>
           ${ivBadge(IV.battery12v)}
           <p class="note">ⓘ <span>단자 방향(L/R)까지 같은 규격으로. 트렁크·뒷좌석 장착 차종은 실물 라벨 확인.</span></p>
-          ${t.battery?`<div class="cta"><a class="ghost-link" href="${coupang(t.battery+' 자동차 배터리')}" target="_blank" rel="noopener nofollow sponsored">${esc(t.battery)} 배터리 보기 →</a></div>`:''}
+          ${t.battery && !/kWh/.test(t.battery)?`<div class="cta"><a class="ghost-link" href="${coupang(t.battery+' 자동차 배터리')}" target="_blank" rel="noopener nofollow sponsored">${esc(t.battery)} 배터리 보기 →</a></div>`:''}
         </div>
       </article>`);
 
@@ -1179,7 +1179,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       oil: ev ? null : {q:(oil.visc||'0W-30')+' 엔진오일 4L', tag:(oil.visc||'엔진오일')},
       oilfilter: (P.oil && (P.oil.no||P.oil.am)) ? {q:(P.oil.no||P.oil.am)+' 오일필터', tag:(P.oil.am||P.oil.no)} : null,
       airfilter: (P.air && (P.air.no||P.air.am)) ? {q:(P.air.no||P.air.am)+' 에어크리너', tag:(P.air.am||P.air.no)} : null,
-      battery: t.battery ? {q:t.battery+' 자동차 배터리', tag:t.battery} : null,
+      battery: (t.battery && !/kWh/.test(t.battery)) ? {q:t.battery+' 자동차 배터리', tag:t.battery} : null,
       tire: (t.tires&&t.tires[0]) ? {q:t.tires[0]+' 타이어', tag:t.tires[0]} : null,
     };
     const order = ['cabin','wiper','oil','oilfilter','airfilter','battery','tire'];
