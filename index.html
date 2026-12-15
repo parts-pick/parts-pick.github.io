@@ -849,20 +849,24 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if(it && it.inspect_km && !usedInspect) s += ' · 점검 매 ' + KM(it.inspect_km);
     return s;
   }
-  /* 카드·행 안에 붙는 한 줄 배지 */
+  /* 카드·행 안에 붙는 한 줄 배지 — 제조사명을 앞에 붙여 짧게(예: 현대 공식 매뉴얼) */
+  function badgeOwner(){
+    const mk = curModel && curModel.maker ? String(curModel.maker).trim() : '';
+    return mk ? esc(mk) + ' 공식 매뉴얼' : '공식 매뉴얼';
+  }
   function ivBadge(it){
     if(!it) return '';
     const s = ivText(it);
     let note = String(it.note || '').trim();
     if(note && s && (note.indexOf(s) === 0 || s.indexOf(note) >= 0)) note = note.indexOf(s) === 0 ? note.slice(s.length).replace(/^[\s,·:\-]+/, '') : '';  // 본문과 겹치는 문구 제거
-    return `<div class="offi"><span class="tg">공식 매뉴얼</span><span class="tx">${esc(s)}${note?`<em>${esc(note)}</em>`:''}</span></div>`;
+    return `<div class="offi"><span class="tg">${badgeOwner()}</span><span class="tx">${esc(s)}${note?`<em>${esc(note)}</em>`:''}</span></div>`;
   }
   function ivTireBadge(it){
     if(!it) return '';
     const r = it.rotation || {}, p = it.pressure || {}, w = it.wearLimit || {};
     const bits = ['위치교환 ' + (ivWhen(r) || '주기 미지정')];
     if(w.mm) bits.push('마모 한계 ' + w.mm + 'mm');
-    return `<div class="offi"><span class="tg">공식 매뉴얼</span><span class="tx">${esc(bits.join(' · '))}${p.note?`<em>${esc(p.note)}</em>`:''}</span></div>`;
+    return `<div class="offi"><span class="tg">${badgeOwner()}</span><span class="tx">${esc(bits.join(' · '))}${p.note?`<em>${esc(p.note)}</em>`:''}</span></div>`;
   }
   /* 이 차종·트림의 프로파일 → items */
   function ivItems(m, t){

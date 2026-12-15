@@ -43,13 +43,13 @@
       "air": {
        "no": "28113-F2000",
        "am": null,
-       "price": null,
+       "price": 9460,
        "note": null
       },
       "cabin": {
        "no": "97133-F2200",
        "am": null,
-       "price": null,
+       "price": 31240,
        "note": null
       }
      },
@@ -101,13 +101,13 @@
       "air": {
        "no": "28113-F2000",
        "am": null,
-       "price": null,
+       "price": 9460,
        "note": null
       },
       "cabin": {
        "no": "97133-F2200",
        "am": null,
-       "price": null,
+       "price": 31240,
        "note": null
       }
      },
@@ -174,7 +174,7 @@
       "oil": {
        "no": "26350-2J000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
@@ -299,7 +299,7 @@
       "air": {
        "no": "28113-L5100",
        "am": null,
-       "price": null,
+       "price": 8910,
        "note": null
       },
       "cabin": {
@@ -372,7 +372,7 @@
       "oil": {
        "no": "26350-2S000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
@@ -429,7 +429,7 @@
       "oil": {
        "no": "26320-3N000",
        "am": null,
-       "price": null,
+       "price": 6050,
        "note": null
       },
       "air": {
@@ -493,7 +493,7 @@
       "air": {
        "no": "28113-L5100",
        "am": null,
-       "price": null,
+       "price": 8910,
        "note": null
       },
       "cabin": {
@@ -700,7 +700,7 @@
       "air": {
        "no": "28113-P0400",
        "am": null,
-       "price": null,
+       "price": 9680,
        "note": null
       },
       "cabin": {
@@ -776,7 +776,7 @@
       "oil": {
        "no": "26350-2S000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
@@ -904,7 +904,7 @@
       "air": {
        "no": "28113-L5100",
        "am": null,
-       "price": null,
+       "price": 8910,
        "note": null
       },
       "cabin": {
@@ -981,7 +981,7 @@
       "oil": {
        "no": "26320-3N000",
        "am": null,
-       "price": null,
+       "price": 6050,
        "note": null
       },
       "air": {
@@ -993,7 +993,7 @@
       "cabin": {
        "no": "97133-R0100",
        "am": null,
-       "price": null,
+       "price": 25960,
        "note": "후석 공조 필터 97133-R0500 별도"
       }
      },
@@ -1050,7 +1050,7 @@
       "cabin": {
        "no": "97133-R0100",
        "am": null,
-       "price": null,
+       "price": 25960,
        "note": "후석 공조 필터 97133-R0500 별도"
       }
      },
@@ -1105,13 +1105,13 @@
       "air": {
        "no": "28113-P0400",
        "am": null,
-       "price": null,
+       "price": 9680,
        "note": null
       },
       "cabin": {
        "no": "97133-R0100",
        "am": null,
-       "price": null,
+       "price": 25960,
        "note": "후석 공조 필터 97133-R0500 별도"
       }
      },
@@ -1178,19 +1178,19 @@
       "oil": {
        "no": "26300-02503",
        "am": null,
-       "price": null,
+       "price": 4840,
        "note": null
       },
       "air": {
        "no": "28113-G6000",
        "am": null,
-       "price": null,
+       "price": 11880,
        "note": null
       },
       "cabin": {
        "no": "97133-G6000",
        "am": null,
-       "price": null,
+       "price": 8360,
        "note": null
       }
      },
@@ -1257,19 +1257,19 @@
       "oil": {
        "no": "26300-02503",
        "am": null,
-       "price": null,
+       "price": 4840,
        "note": null
       },
       "air": {
        "no": "28113-1Y100",
        "am": null,
-       "price": null,
+       "price": 4950,
        "note": "2020년형 이후 28113-A3500"
       },
       "cabin": {
        "no": "97133-07010",
        "am": null,
-       "price": null,
+       "price": 7260,
        "note": "모닝(TA)·레이 공용"
       }
      },
@@ -1340,13 +1340,13 @@
       "air": {
        "no": "28113-Q5000",
        "am": null,
-       "price": null,
+       "price": 7810,
        "note": null
       },
       "cabin": {
        "no": "97133-D3100",
        "am": null,
-       "price": null,
+       "price": 31020,
        "note": "2025년형(SP3)부터 97133-N9000"
       }
      },
@@ -1466,7 +1466,7 @@
       "air": {
        "no": "28113-G2100",
        "am": null,
-       "price": null,
+       "price": 12100,
        "note": null
       },
       "cabin": {
@@ -1534,19 +1534,19 @@
       "oil": {
        "no": "26330-4A001",
        "am": null,
-       "price": null,
+       "price": 7590,
        "note": null
       },
       "air": {
        "no": "28113-4F000",
        "am": null,
-       "price": null,
+       "price": 19800,
        "note": null
       },
       "cabin": {
        "no": "97133-4F000",
        "am": null,
-       "price": null,
+       "price": 13750,
        "note": "포터2와 공용 · 초기형 97619-4E000"
       }
      },
@@ -2092,6 +2092,3754 @@
       "fuel": null,
       "note": null
      }
+    }
+   ]
+  },
+  {
+   "id": "morning-sa",
+   "maker": "기아",
+   "name": "모닝",
+   "code": "SA",
+   "years": "2004~2011",
+   "alias": [
+    "뉴모닝",
+    "모닝SA",
+    "SA",
+    "morning"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "엡실론 1.0 MPI",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-02503",
+       "am": null,
+       "price": 4840,
+       "note": null
+      },
+      "air": {
+       "no": "28113-07100",
+       "am": null,
+       "price": null,
+       "note": "뉴모닝SA(2009.07~) 28113-07900 · 2017년 이후 G6000"
+      },
+      "cabin": {
+       "no": "97133-07010",
+       "am": null,
+       "price": 7260,
+       "note": null
+      }
+     },
+     "battery": "GB40AL",
+     "note": "2011년 올 뉴 모닝(TA)으로 대체",
+     "tires": [
+      "155/70R13",
+      "165/60R14"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "morning-ta",
+   "maker": "기아",
+   "name": "모닝",
+   "code": "TA",
+   "years": "2011~2017",
+   "alias": [
+    "올 뉴 모닝",
+    "모닝TA",
+    "TA",
+    "morning ta"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "카파 1.0 MPI",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN/ILSAC GF-4 이상",
+      "l": 3.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-02503",
+       "am": null,
+       "price": 4840,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1Y100",
+       "am": null,
+       "price": 4950,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-07010",
+       "am": null,
+       "price": 7260,
+       "note": null
+      }
+     },
+     "battery": "GB40AL",
+     "note": null,
+     "tires": [
+      "155/70R13",
+      "165/60R14",
+      "175/50R15"
+     ],
+     "psi": "33 / 33"
+    },
+    {
+     "name": "1.0 LPG",
+     "fuel": "LPG",
+     "engine": "카파 1.0 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SN/ILSAC GF-4 이상",
+      "l": 3.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-02503",
+       "am": null,
+       "price": 4840,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1Y100",
+       "am": null,
+       "price": 4950,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-07010",
+       "am": null,
+       "price": 7260,
+       "note": null
+      }
+     },
+     "battery": "GB40AL",
+     "note": null,
+     "tires": [
+      "155/70R13",
+      "165/60R14"
+     ],
+     "psi": "33 / 33"
+    }
+   ]
+  },
+  {
+   "id": "ray-ev",
+   "maker": "기아",
+   "name": "레이 EV",
+   "code": "TAM EV",
+   "years": "2012~2018",
+   "alias": [
+    "레이EV",
+    "ray ev"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-07010",
+       "am": null,
+       "price": 7260,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검",
+     "tires": [
+      "165/60R14"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "k3-yd",
+   "maker": "기아",
+   "name": "K3",
+   "code": "YD",
+   "years": "2012~2018",
+   "alias": [
+    "K3YD",
+    "YD",
+    "K3 1세대",
+    "K3 쿱",
+    "K3 GT"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 350,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 GDi",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS 이상",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3X000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "215/45R17"
+     ],
+     "psi": "33 / 33"
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A5800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16"
+     ],
+     "psi": "33 / 33"
+    },
+    {
+     "name": "1.6 터보 (GT)",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "5W-30 / 5W-40",
+      "spec": "API SN PLUS",
+      "l": 4.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": 9460,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": "K3 GT(2018)는 에어크리너 28113-F2000",
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": "33 / 33"
+    }
+   ]
+  },
+  {
+   "id": "k5-tf",
+   "maker": "기아",
+   "name": "K5",
+   "code": "TF",
+   "years": "2010~2015",
+   "alias": [
+    "K5TF",
+    "TF",
+    "K5 1세대"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 MPI",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17",
+      "225/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 터보",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": "2013년 추가",
+     "tires": [
+      "215/55R17",
+      "225/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 LPG",
+     "fuel": "LPG",
+     "engine": "세타 II 2.0 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "k5-jf",
+   "maker": "기아",
+   "name": "K5",
+   "code": "JF",
+   "years": "2015~2019",
+   "alias": [
+    "K5JF",
+    "JF",
+    "올 뉴 K5",
+    "더 뉴 K5",
+    "K5 2세대"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "누 2.0 MPI",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": "에어컨 필터는 자료에 따라 97133-C5000 표기 — 차대번호 조회 권장",
+     "tires": [
+      "205/65R16",
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "1.6 터보",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 LPG",
+     "fuel": "LPG",
+     "engine": "누 2.0 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "1.7 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.7 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "누 2.0 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 60L",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "k7-vg",
+   "maker": "기아",
+   "name": "K7",
+   "code": "VG",
+   "years": "2009~2016",
+   "alias": [
+    "K7VG",
+    "VG",
+    "K7 1세대",
+    "더 뉴 K7"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.4 MPI",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "215/60R16",
+      "225/55R17",
+      "225/45R18"
+     ],
+     "psi": "34 / 34"
+    },
+    {
+     "name": "3.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.0 MPI",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": "34 / 34"
+    },
+    {
+     "name": "3.5 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.5 MPI",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": "34 / 34"
+    },
+    {
+     "name": "2.7 LPG",
+     "fuel": "LPG",
+     "engine": "뮤 2.7 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17"
+     ],
+     "psi": "34 / 34"
+    }
+   ]
+  },
+  {
+   "id": "k7-yg",
+   "maker": "기아",
+   "name": "K7",
+   "code": "YG",
+   "years": "2016~2021",
+   "alias": [
+    "K7YG",
+    "YG",
+    "올 뉴 K7",
+    "K7 프리미어",
+    "K7 2세대"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.4 GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.5 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.5 GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 5.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2S000",
+       "am": null,
+       "price": 5500,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": "2019년 K7 프리미어부터",
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "3.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.0 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CKB0",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F6200",
+       "am": null,
+       "price": 14960,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "3.3 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.3 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CKB0",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F6200",
+       "am": null,
+       "price": 14960,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "245/40R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "3.0 LPG",
+     "fuel": "LPG",
+     "engine": "람다 II 3.0 LPi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F6200",
+       "am": null,
+       "price": 14960,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F6300",
+       "am": null,
+       "price": 13640,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.4 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "세타 II 2.4 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 60L",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "k9-kh",
+   "maker": "기아",
+   "name": "K9",
+   "code": "KH",
+   "years": "2012~2018",
+   "alias": [
+    "K9KH",
+    "KH",
+    "K9 1세대",
+    "더 뉴 K9"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "3.3 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.3 GDi",
+     "oil": {
+      "visc": "5W-30 / 5W-40",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3C30A",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3M100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3T000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "3.8 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.8 GDi",
+     "oil": {
+      "visc": "5W-30 / 5W-40",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3C30A",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3M100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3T000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "245/45R19",
+      "245/40R20"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "5.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "타우 5.0 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 7.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3F500",
+       "am": null,
+       "price": 7480,
+       "note": null
+      },
+      "air": {
+       "no": "28127-B1000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3T000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": "에어크리너는 좌 28127-B1000 · 우 28128-B1000 2개",
+     "tires": [
+      "245/40R19",
+      "245/40R20"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "k9-rj",
+   "maker": "기아",
+   "name": "K9",
+   "code": "RJ",
+   "years": "2018~ (2021 부분변경 포함)",
+   "alias": [
+    "K9RJ",
+    "RJ",
+    "더 K9",
+    "K9 2세대",
+    "K9 2021"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "3.3 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.3 T-GDi",
+     "oil": {
+      "visc": "5W-30 / 5W-40",
+      "spec": "API SN PLUS/SP",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3LTA0",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28127-B1000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-J5000",
+       "am": null,
+       "price": null,
+       "note": "K9 RJ — 일반형 · 활성탄 97133-D2500 / 2021 부분변경 이후 97133-T6500"
+      }
+     },
+     "battery": "AGM95R",
+     "note": "에어크리너는 좌 28127-B1000 · 우 28128-B1000 2개",
+     "tires": [
+      "245/45R19",
+      "245/40R20"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "3.8 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.8 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CKB0",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-B1000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-J5000",
+       "am": null,
+       "price": null,
+       "note": "K9 RJ — 일반형 · 활성탄 97133-D2500 / 2021 부분변경 이후 97133-T6500"
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "245/45R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "5.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "타우 5.0 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 7.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3F500",
+       "am": null,
+       "price": 7480,
+       "note": null
+      },
+      "air": {
+       "no": "28127-B1000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-J5000",
+       "am": null,
+       "price": null,
+       "note": "K9 RJ — 일반형 · 활성탄 97133-D2500 / 2021 부분변경 이후 97133-T6500"
+      }
+     },
+     "battery": "AGM95R",
+     "note": "에어크리너는 좌 28127-B1000 · 우 28128-B1000 2개",
+     "tires": [
+      "245/40R20"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "sportage-sl",
+   "maker": "기아",
+   "name": "스포티지",
+   "code": "SL",
+   "years": "2010~2015",
+   "alias": [
+    "스포티지R",
+    "SL",
+    "스포티지 3세대",
+    "더 뉴 스포티지"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 MPI",
+     "oil": {
+      "visc": "10W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2S000",
+       "am": null,
+       "price": 7590,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "215/70R16",
+      "225/60R17",
+      "235/55R18"
+     ],
+     "psi": "33 / 33"
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 7.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2S000",
+       "am": null,
+       "price": 7590,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": "2013년 더 뉴 스포티지R부터 에어크리너 28113-3W500",
+     "tires": [
+      "215/70R16",
+      "225/60R17",
+      "235/55R18"
+     ],
+     "psi": "33 / 33"
+    },
+    {
+     "name": "1.7 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.7 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2S000",
+       "am": null,
+       "price": 7590,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "215/70R16",
+      "225/60R17"
+     ],
+     "psi": "33 / 33"
+    }
+   ]
+  },
+  {
+   "id": "sportage-ql",
+   "maker": "기아",
+   "name": "스포티지",
+   "code": "QL",
+   "years": "2015~2021",
+   "alias": [
+    "스포티지QL",
+    "QL",
+    "스포티지 4세대",
+    "스포티지 더 볼드"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3300",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "225/60R17",
+      "235/55R18",
+      "245/45R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "누 2.0 MPI",
+     "oil": {
+      "visc": "10W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3300",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "225/60R17",
+      "235/55R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/60R17",
+      "235/55R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "1.7 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.7 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "225/60R17"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2U000",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": "'스포티지 더 볼드'부터",
+     "tires": [
+      "225/60R17",
+      "235/55R18"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "sorento-r",
+   "maker": "기아",
+   "name": "쏘렌토",
+   "code": "R",
+   "years": "2009~2014",
+   "alias": [
+    "쏘렌토R",
+    "R",
+    "쏘렌토 2세대",
+    "뉴 쏘렌토R"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 6.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2W300",
+       "am": null,
+       "price": 8140,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2F010",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 6.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2W300",
+       "am": null,
+       "price": 8140,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2F010",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/65R17"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.4 MPI",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2W100",
+       "am": null,
+       "price": 8470,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2F010",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.4 LPG",
+     "fuel": "LPG",
+     "engine": "세타 II 2.4 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2W100",
+       "am": null,
+       "price": 8470,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2F010",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "235/65R17"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "sorento-um",
+   "maker": "기아",
+   "name": "쏘렌토",
+   "code": "UM",
+   "years": "2014~2020",
+   "alias": [
+    "쏘렌토UM",
+    "UM",
+    "올 뉴 쏘렌토",
+    "쏘렌토 더 마스터"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9200",
+       "am": null,
+       "price": 12540,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C5000",
+       "am": null,
+       "price": 10010,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9200",
+       "am": null,
+       "price": 12540,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C5000",
+       "am": null,
+       "price": 10010,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.0 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9100",
+       "am": null,
+       "price": 16170,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C5000",
+       "am": null,
+       "price": 10010,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.4 GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9100",
+       "am": null,
+       "price": 16170,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C5000",
+       "am": null,
+       "price": 10010,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "carnival-vq",
+   "maker": "기아",
+   "name": "카니발",
+   "code": "VQ",
+   "years": "2010~2014",
+   "alias": [
+    "그랜드 카니발",
+    "카니발R",
+    "VQ",
+    "카니발 2세대"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 6.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-4D000",
+       "am": null,
+       "price": null,
+       "note": "그랜드 카니발(디젤·3.5 가솔린·LPG) 공용"
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": "에어크리너는 그랜드 카니발 전용 — 대리점 확인 권장",
+     "tires": [
+      "225/70R16",
+      "235/60R17",
+      "235/55R18"
+     ],
+     "psi": "35 / 38"
+    },
+    {
+     "name": "3.5 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.5 MPI",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-4D000",
+       "am": null,
+       "price": null,
+       "note": "그랜드 카니발(디젤·3.5 가솔린·LPG) 공용"
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": "에어크리너는 그랜드 카니발 전용 — 대리점 확인 권장",
+     "tires": [
+      "235/60R17",
+      "235/55R18"
+     ],
+     "psi": "35 / 38"
+    },
+    {
+     "name": "2.7 LPG",
+     "fuel": "LPG",
+     "engine": "뮤 2.7 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-4D000",
+       "am": null,
+       "price": null,
+       "note": "그랜드 카니발(디젤·3.5 가솔린·LPG) 공용"
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/70R16",
+      "235/60R17"
+     ],
+     "psi": "35 / 38"
+    }
+   ]
+  },
+  {
+   "id": "carnival-yp",
+   "maker": "기아",
+   "name": "카니발",
+   "code": "YP",
+   "years": "2014~2020",
+   "alias": [
+    "올 뉴 카니발",
+    "카니발YP",
+    "YP",
+    "카니발 3세대"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9200",
+       "am": null,
+       "price": 12540,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-A9000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R17",
+      "235/55R18",
+      "235/45R19"
+     ],
+     "psi": "35 / 38"
+    },
+    {
+     "name": "3.3 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.3 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CKB0",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9100",
+       "am": null,
+       "price": 16170,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-A9000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R17",
+      "235/55R18"
+     ],
+     "psi": "35 / 38"
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9200",
+       "am": null,
+       "price": 12540,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-A9000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R17"
+     ],
+     "psi": "35 / 38"
+    }
+   ]
+  },
+  {
+   "id": "carens-un",
+   "maker": "기아",
+   "name": "카렌스",
+   "code": "UN",
+   "years": "2006~2013",
+   "alias": [
+    "뉴카렌스",
+    "카렌스 2세대",
+    "UN"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "D 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "ACEA C2/C3",
+      "l": 5.9
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2G000",
+       "am": null,
+       "price": 7370,
+       "note": "뉴카렌스 전용(카스테이션·11번가 적용차종)"
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": "에어크리너는 판매처 표기 — 대리점 확인 권장 · BCM 적용 사양 5.9L · 미적용 6.7L",
+     "tires": [
+      "195/65R15",
+      "205/60R16"
+     ],
+     "psi": null
+    },
+    {
+     "name": "2.0 LPG",
+     "fuel": "LPG",
+     "engine": "세타 2.0 LPi",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.9
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2G000",
+       "am": null,
+       "price": 7370,
+       "note": "뉴카렌스 전용(카스테이션·11번가 적용차종)"
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/60R16"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "carens-rp",
+   "maker": "기아",
+   "name": "카렌스",
+   "code": "RP",
+   "years": "2013~2019",
+   "alias": [
+    "올 뉴 카렌스",
+    "카렌스RP",
+    "RP",
+    "카렌스 3세대"
+   ],
+   "wiper": {
+    "d": 700,
+    "p": 700,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.7 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.7 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3Z100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": "34 / 34"
+    },
+    {
+     "name": "2.0 LPG",
+     "fuel": "LPG",
+     "engine": "누 2.0 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3Z100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": "34 / 34"
+    }
+   ]
+  },
+  {
+   "id": "soul-am",
+   "maker": "기아",
+   "name": "쏘울",
+   "code": "AM",
+   "years": "2009~2013",
+   "alias": [
+    "쏘울",
+    "AM",
+    "쏘울 1세대",
+    "soul"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 MPI",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1R100",
+       "am": null,
+       "price": 9130,
+       "note": "올 뉴 프라이드·엑센트·벨로스터와 공용"
+      },
+      "cabin": {
+       "no": "97133-2K000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "225/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U 1.6 VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1R100",
+       "am": null,
+       "price": 9130,
+       "note": "올 뉴 프라이드·엑센트·벨로스터와 공용"
+      },
+      "cabin": {
+       "no": "97133-2K000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "soul-ps",
+   "maker": "기아",
+   "name": "쏘울",
+   "code": "PS",
+   "years": "2013~2019",
+   "alias": [
+    "쏘울 2세대",
+    "PS",
+    "soul 2세대"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 GDi",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-B2000",
+       "am": null,
+       "price": null,
+       "note": "2013.08.16 이후 · 이전 28113-1R100"
+      },
+      "cabin": {
+       "no": "97133-2K000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "225/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-B2000",
+       "am": null,
+       "price": null,
+       "note": "2013.08.16 이후 · 이전 28113-1R100"
+      },
+      "cabin": {
+       "no": "97133-2K000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16"
+     ],
+     "psi": null
+    },
+    {
+     "name": "1.6 터보",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-B2000",
+       "am": null,
+       "price": null,
+       "note": "2013.08.16 이후 · 이전 28113-1R100"
+      },
+      "cabin": {
+       "no": "97133-2K000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "soul-sk3",
+   "maker": "기아",
+   "name": "쏘울",
+   "code": "SK3",
+   "years": "2019~2024",
+   "alias": [
+    "쏘울 부스터",
+    "SK3",
+    "쏘울 3세대"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 MPI",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": 9460,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "쏘울 부스터(2019~) 적용 표기"
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": "공임나라 부품표(쏘울 부스터 = 35505/F2000)",
+     "tires": [
+      "205/55R16",
+      "225/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "1.6 터보",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": 9460,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "쏘울 부스터(2019~) 적용 표기"
+      }
+     },
+     "battery": "AGM60",
+     "note": "공임나라 부품표(쏘울 부스터 = 35505/F2000)",
+     "tires": [
+      "205/55R16",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "soul-ev",
+   "maker": "기아",
+   "name": "쏘울 EV",
+   "code": "AM/PS EV",
+   "years": "2014~2019",
+   "alias": [
+    "쏘울EV",
+    "soul ev"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-2K000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검",
+     "tires": [
+      "205/55R16"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "niro-de",
+   "maker": "기아",
+   "name": "니로",
+   "code": "DE",
+   "years": "2016~2022",
+   "alias": [
+    "니로",
+    "DE",
+    "니로 1세대",
+    "niro"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "카파 1.6 GDi HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-G2100",
+       "am": null,
+       "price": 12100,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-G2000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "205/60R16",
+      "225/45R18"
+     ],
+     "psi": "36 / 36"
+    },
+    {
+     "name": "1.6 플러그인 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "카파 1.6 GDi PHEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-G2100",
+       "am": null,
+       "price": 12100,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-G2000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "205/60R16",
+      "225/45R18"
+     ],
+     "psi": "36 / 36"
+    }
+   ]
+  },
+  {
+   "id": "niro-ev",
+   "maker": "기아",
+   "name": "니로 EV",
+   "code": "DE EV",
+   "years": "2018~2022",
+   "alias": [
+    "니로EV",
+    "niro ev"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-G2000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검",
+     "tires": [
+      "205/60R16",
+      "225/45R18"
+     ],
+     "psi": "36 / 36"
+    }
+   ]
+  },
+  {
+   "id": "mohave-hm",
+   "maker": "기아",
+   "name": "모하비",
+   "code": "HM",
+   "years": "2008~2019",
+   "alias": [
+    "모하비",
+    "HM",
+    "mohave"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "3.0 디젤",
+     "fuel": "디젤",
+     "engine": "S 3.0 V6 e-VGT",
+     "oil": {
+      "visc": "5W-30 / 5W-40",
+      "spec": "ACEA C2/C3",
+      "l": 7.4
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "모하비 3.0 V6 디젤 오일필터 — 대리점 확인 필요"
+      },
+      "air": {
+       "no": "28113-2J000",
+       "am": null,
+       "price": 8910,
+       "note": "모하비 07·16·20(HM) 공용"
+      },
+      "cabin": {
+       "no": "97133-2F010",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": "에어크리너는 모하비 전용 — 대리점 확인 권장",
+     "tires": [
+      "265/60R18",
+      "265/50R20"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "4.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "타우 4.6 MPI",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 7.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3F500",
+       "am": null,
+       "price": 7480,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2J000",
+       "am": null,
+       "price": 8910,
+       "note": "모하비 07·16·20(HM) 공용"
+      },
+      "cabin": {
+       "no": "97133-2F010",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": "초기형(2008~2010) 한정",
+     "tires": [
+      "265/60R18"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "mohave-master",
+   "maker": "기아",
+   "name": "모하비",
+   "code": "HM PE",
+   "years": "2019~2024",
+   "alias": [
+    "모하비 더 마스터",
+    "더 마스터",
+    "mohave master"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "3.0 디젤",
+     "fuel": "디젤",
+     "engine": "S 3.0 V6 e-VGT",
+     "oil": {
+      "visc": "5W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 7.0
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "모하비 3.0 V6 디젤 오일필터 — 대리점 확인 필요"
+      },
+      "air": {
+       "no": "28113-2J000",
+       "am": null,
+       "price": 8910,
+       "note": "모하비 07·16·20(HM) 공용"
+      },
+      "cabin": {
+       "no": "97133-2F010",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": "2019년 부분변경 · 2024년 단종",
+     "tires": [
+      "265/60R18",
+      "265/50R20"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "stinger-ck",
+   "maker": "기아",
+   "name": "스팅어",
+   "code": "CK",
+   "years": "2017~2023",
+   "alias": [
+    "스팅어",
+    "CK",
+    "stinger"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-J5100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-J5000",
+       "am": null,
+       "price": null,
+       "note": "일반형 · 활성탄 97133-D2500"
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "225/40R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "3.3 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.3 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3LTA0",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28127-B1000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-J5000",
+       "am": null,
+       "price": null,
+       "note": "일반형 · 활성탄 97133-D2500"
+      }
+     },
+     "battery": "AGM80",
+     "note": "에어크리너는 좌 28113-J5300 · 우 28113-J5350 2개",
+     "tires": [
+      "225/40R19",
+      "255/35R19"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-J5200",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-J5000",
+       "am": null,
+       "price": null,
+       "note": "일반형 · 활성탄 97133-D2500"
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/45R18"
+     ],
+     "psi": "35 / 35"
+    },
+    {
+     "name": "2.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 5.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-3T000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-J5250",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-J5000",
+       "am": null,
+       "price": null,
+       "note": "일반형 · 활성탄 97133-D2500"
+      }
+     },
+     "battery": "AGM80",
+     "note": "2020년형부터",
+     "tires": [
+      "225/45R18",
+      "225/40R19"
+     ],
+     "psi": "35 / 35"
+    }
+   ]
+  },
+  {
+   "id": "stonic",
+   "maker": "기아",
+   "name": "스토닉",
+   "code": "YB",
+   "years": "2017~2020",
+   "alias": [
+    "스토닉",
+    "YB",
+    "stonic"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.4 MPI",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-02503",
+       "am": null,
+       "price": 4840,
+       "note": null
+      },
+      "air": {
+       "no": "28113-H8100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "스토닉 — 1호(97133-1R000) 호환 표기"
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/60R16",
+      "205/55R17"
+     ],
+     "psi": "33 / 33"
+    },
+    {
+     "name": "1.0 터보",
+     "fuel": "가솔린",
+     "engine": "카파 1.0 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-02503",
+       "am": null,
+       "price": 4840,
+       "note": null
+      },
+      "air": {
+       "no": "28113-H8100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "스토닉 — 1호(97133-1R000) 호환 표기"
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/60R16",
+      "205/55R17"
+     ],
+     "psi": "33 / 33"
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-H8100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "스토닉 — 1호(97133-1R000) 호환 표기"
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/60R16",
+      "205/55R17"
+     ],
+     "psi": "33 / 33"
+    }
+   ]
+  },
+  {
+   "id": "pride-ub",
+   "maker": "기아",
+   "name": "프라이드",
+   "code": "UB",
+   "years": "2011~2019",
+   "alias": [
+    "뉴프라이드",
+    "올 뉴 프라이드",
+    "UB",
+    "프라이드 2세대"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.4 MPI",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SN/ILSAC GF-4 이상",
+      "l": 3.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1R100",
+       "am": null,
+       "price": 9130,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 44L",
+     "note": "2015년 올 뉴 프라이드부터 와이퍼 650/400",
+     "tires": [
+      "185/65R15",
+      "195/55R16"
+     ],
+     "psi": null
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1R100",
+       "am": null,
+       "price": 9130,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 55L",
+     "note": null,
+     "tires": [
+      "185/65R15",
+      "195/55R16"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bongo3-ev",
+   "maker": "기아",
+   "name": "봉고3 EV",
+   "code": "PU EV",
+   "years": "2020~",
+   "alias": [
+    "봉고3EV",
+    "봉고 일렉트릭",
+    "bongo ev"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "976194E000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검",
+     "tires": [
+      "195R15C"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ev4",
+   "maker": "기아",
+   "name": "EV4",
+   "code": "SV",
+   "years": "2025~",
+   "alias": [
+    "EV4",
+    "이브이포",
+    "ev4"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-EZ100",
+       "am": null,
+       "price": null,
+       "note": "EV4 전용"
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "2025년 출시 전기 세단/해치백 — 캐빈필터·타이어 규격 대리점 확인 필요",
+     "tires": null,
+     "psi": null
     }
    ]
   }

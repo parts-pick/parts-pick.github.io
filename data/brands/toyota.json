@@ -196,6 +196,913 @@
      }
     }
    ]
+  },
+  {
+   "id": "toyota-camry-xv50",
+   "maker": "토요타",
+   "name": "캠리",
+   "code": "XV50",
+   "years": "2012~2017",
+   "alias": [
+    "캠리",
+    "Camry",
+    "XV50",
+    "2.5",
+    "캠리 하이브리드",
+    "toyota camry"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.5 가솔린",
+     "fuel": "가솔린",
+     "engine": "2AR-FE 2.5",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "API SP / ILSAC GF-6 (토요타 0W-20 권장)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "04152-31110",
+       "am": "HU 7019 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-0H030",
+       "am": "C 30 009",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-50060",
+       "am": "CUK 1919",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "225/45R18",
+      "235/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "2AR-FXE 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "04152-31110",
+       "am": "HU 7019 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-0H030",
+       "am": "C 30 009",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-50060",
+       "am": "CUK 1919",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "하이브리드 에어크리너는 2.5 가솔린과 동일 부품",
+     "tires": [
+      "215/55R17",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-rav4-xa40",
+   "maker": "토요타",
+   "name": "RAV4",
+   "code": "XA40",
+   "years": "2013~2018",
+   "alias": [
+    "RAV4",
+    "라브4",
+    "XA40",
+    "2.0",
+    "2.5 하이브리드",
+    "toyota rav4"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "P1-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 RAV4 [XA4 (IV)] 2012-12~"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "3ZR-FE 2.0",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "API SP / ILSAC GF-6 (토요타 0W-20 권장)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "04152-B1010",
+       "am": "HU 6006 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-21050",
+       "am": "C 24 005",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-50060",
+       "am": "CUK 1919",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/65R17",
+      "235/55R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "2AR-FXE 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "04152-31110",
+       "am": "HU 7019 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-37021",
+       "am": "C 22 009",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-50060",
+       "am": "CUK 1919",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/65R17",
+      "235/55R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-rav4-xa50",
+   "maker": "토요타",
+   "name": "RAV4",
+   "code": "XA50",
+   "years": "2019~2025",
+   "alias": [
+    "RAV4",
+    "라브4",
+    "XA50",
+    "2.0",
+    "2.5 하이브리드",
+    "toyota rav4"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "P1-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 RAV4 [XA4 (IV)] 2012-12~"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "M20A-FKS 2.0",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "API SP / ILSAC GF-6 (토요타 0W-20 권장)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "90915-10009",
+       "am": "W 6031",
+       "price": null,
+       "note": null
+      },
+      "air": null,
+      "cabin": {
+       "no": "87139-0K090",
+       "am": "CUK 22 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/65R17",
+      "235/55R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "90915-10009",
+       "am": "W 6031",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-F0030",
+       "am": "C 27 063",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-0K090",
+       "am": "CUK 22 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/65R17",
+      "235/55R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-highlander-xu70",
+   "maker": "토요타",
+   "name": "하이랜더",
+   "code": "XU70",
+   "years": "2023~",
+   "alias": [
+    "하이랜더",
+    "Highlander",
+    "XU70",
+    "2.5 하이브리드"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "90915-10009",
+       "am": "W 6031",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-F0030",
+       "am": "C 27 063",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-0K090",
+       "am": "CUK 22 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/65R18",
+      "235/55R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-sienna-xl30",
+   "maker": "토요타",
+   "name": "시에나",
+   "code": "XL30",
+   "years": "2011~2020",
+   "alias": [
+    "시에나",
+    "Sienna",
+    "XL30",
+    "3.5",
+    "toyota sienna"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "3.5 V6 가솔린",
+     "fuel": "가솔린",
+     "engine": "2GR-FE 3.5",
+     "oil": {
+      "visc": [
+       "0W-20 / 5W-30",
+       "API SP / ILSAC GF-6"
+      ],
+      "spec": null,
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "04152-31110",
+       "am": "HU 7019 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-31131",
+       "am": "C 22 039",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-50060",
+       "am": "CUK 1919",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/60R17",
+      "235/55R18",
+      "235/50R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-alphard-ah30",
+   "maker": "토요타",
+   "name": "알파드",
+   "code": "AH30",
+   "years": "2015~2023",
+   "alias": [
+    "알파드",
+    "Alphard",
+    "AH30",
+    "2.5 하이브리드",
+    "toyota alphard"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "2AR-FXE 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "MANN 적용표에 엔진별 행이 없어 품번은 딜러 조회 필요(캐빈필터만 확인)",
+     "tires": [
+      "225/60R17",
+      "235/50R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-alphard-ah40",
+   "maker": "토요타",
+   "name": "알파드",
+   "code": "AH40",
+   "years": "2023~",
+   "alias": [
+    "알파드",
+    "Alphard",
+    "AH40",
+    "2.5 하이브리드",
+    "toyota alphard"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "90915-10009",
+       "am": "W 6031",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-F0030",
+       "am": "C 27 063",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-0K090",
+       "am": "CUK 22 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/60R18",
+      "225/55R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-prius-xw30",
+   "maker": "토요타",
+   "name": "프리우스",
+   "code": "XW30",
+   "years": "2009~2015",
+   "alias": [
+    "프리우스",
+    "Prius",
+    "XW30",
+    "3세대",
+    "toyota prius"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "1.8 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "2ZR-FXE 1.8 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "04152-B1010",
+       "am": "HU 6006 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-37021",
+       "am": "C 22 009",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-50060",
+       "am": "CUK 1919",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "215/45R17"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-prius-xw50",
+   "maker": "토요타",
+   "name": "프리우스",
+   "code": "XW50",
+   "years": "2016~2022",
+   "alias": [
+    "프리우스",
+    "Prius",
+    "XW50",
+    "4세대",
+    "프리우스 프라임",
+    "toyota prius"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 650,
+    "r": null,
+    "arm": "P1-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 PRIUS ALPHA [ZVW40 (III)] 2011-09~"
+   },
+   "trims": [
+    {
+     "name": "1.8 하이브리드 / PHEV",
+     "fuel": "하이브리드",
+     "engine": "2ZR-FXE 1.8 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "W 68/3",
+       "price": null,
+       "note": "카트리지형은 HU 6006 z (제조사 사양에 따름)"
+      },
+      "air": {
+       "no": null,
+       "am": "C 17 008",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-0K090",
+       "am": "CUK 22 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "215/45R17"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-avalon-xx50",
+   "maker": "토요타",
+   "name": "아발론",
+   "code": "XX50",
+   "years": "2019~2022",
+   "alias": [
+    "아발론",
+    "Avalon",
+    "XX50",
+    "2.5 하이브리드"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-crown-s235",
+   "maker": "토요타",
+   "name": "크라운",
+   "code": "S235",
+   "years": "2023~",
+   "alias": [
+    "크라운",
+    "Crown",
+    "S235",
+    "2.5 하이브리드"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "225/45R21",
+      "235/45R21"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-86-zn6",
+   "maker": "토요타",
+   "name": "86",
+   "code": "ZN6",
+   "years": "2012~2020",
+   "alias": [
+    "86",
+    "GT86",
+    "ZN6",
+    "toyota 86"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 500,
+    "r": null,
+    "arm": "P1-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 86 [86] 2012-03~"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "FA20 2.0",
+     "oil": {
+      "visc": [
+       "0W-20 / 5W-30",
+       "API SP / ILSAC GF-6"
+      ],
+      "spec": null,
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "90915-YZZS2",
+       "am": "W 6019",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-22020",
+       "am": "C 2620",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "08975-K9000",
+       "am": "CUK 1827",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "215/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-sienna-xl40",
+   "maker": "토요타",
+   "name": "시에나",
+   "code": "XL40",
+   "years": "2021~",
+   "alias": [
+    "시에나",
+    "Sienna",
+    "XL40",
+    "2.5 하이브리드",
+    "toyota sienna"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS 2.5 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "235/60R18",
+      "235/50R20"
+     ],
+     "psi": null
+    }
+   ]
   }
  ]
 }

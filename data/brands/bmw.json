@@ -357,6 +357,3013 @@
      }
     }
    ]
+  },
+  {
+   "id": "bmw-1-f20",
+   "maker": "BMW",
+   "name": "1시리즈",
+   "code": "F20",
+   "years": "2012~2019",
+   "alias": [
+    "1시리즈",
+    "F20",
+    "118i",
+    "120i",
+    "118d",
+    "120d",
+    "bmw 1"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 450,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 1-SERIES [F20] 2011-12~"
+   },
+   "trims": [
+    {
+     "name": "118i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N13B16 1.6T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 635 557",
+       "am": "HU 7003 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 630 911",
+       "am": "C 24 025",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/50R17",
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "118d / 120d 디젤",
+     "fuel": "디젤",
+     "engine": "N47D20 / B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 511 668",
+       "am": "C 24 024",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "205/50R17",
+      "225/45R17"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-1-f40",
+   "maker": "BMW",
+   "name": "1시리즈",
+   "code": "F40",
+   "years": "2019~2024",
+   "alias": [
+    "1시리즈",
+    "F40",
+    "118i",
+    "120i",
+    "118d",
+    "bmw 1"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "118i / 120i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B38A15 / B48A20 1.5·2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6012 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 619 267",
+       "am": "C 22 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 835 405",
+       "am": "CUK 23 015-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "118d / 120d 디젤",
+     "fuel": "디젤",
+     "engine": "B47C20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6012 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 619 267",
+       "am": "C 22 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 835 405",
+       "am": "CUK 23 015-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-2-f22",
+   "maker": "BMW",
+   "name": "2시리즈",
+   "code": "F22",
+   "years": "2014~2021",
+   "alias": [
+    "2시리즈",
+    "F22",
+    "220i",
+    "220d",
+    "230i",
+    "bmw 2"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 450,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 2-SERIES [F22] 2013-10~"
+   },
+   "trims": [
+    {
+     "name": "220i / 230i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N20B20 / B48B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 605 164",
+       "am": "C 27 045",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "220d 디젤",
+     "fuel": "디젤",
+     "engine": "B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 511 668",
+       "am": "C 24 024",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-2-f45",
+   "maker": "BMW",
+   "name": "2시리즈 액티브 투어러",
+   "code": "F45",
+   "years": "2015~2021",
+   "alias": [
+    "2시리즈 액티브투어러",
+    "F45",
+    "218i",
+    "220i",
+    "218d",
+    "bmw 2 AT"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": null,
+    "arm": "TL-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 2-SERIES ACTIVE TOURER [F45] 2014-09~"
+   },
+   "trims": [
+    {
+     "name": "218i / 220i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B38A15 / B48A20 1.5·2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6012 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 619 267",
+       "am": "C 22 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 835 405",
+       "am": "CUK 23 015-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null
+    },
+    {
+     "name": "225xe 플러그인 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "B38A15 + 모터",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6015 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 619 267",
+       "am": "C 22 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 835 405",
+       "am": "CUK 23 015-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-2-u06",
+   "maker": "BMW",
+   "name": "2시리즈 액티브 투어러",
+   "code": "U06",
+   "years": "2022~",
+   "alias": [
+    "2시리즈 액티브투어러",
+    "U06",
+    "220i",
+    "218d"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "220i 마일드 하이브리드",
+     "fuel": "가솔린",
+     "engine": "B38A15P 1.5T MHEV",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6015 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 9 468 656",
+       "am": "C 27 127",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": "CUK 24 021",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/55R17",
+      "225/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "218d / 223d 디젤",
+     "fuel": "디젤",
+     "engine": "B47C20B 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6015 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 9 468 656",
+       "am": "C 27 127",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": "CUK 24 021",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "205/55R17",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-2-g42",
+   "maker": "BMW",
+   "name": "2시리즈 쿠페",
+   "code": "G42",
+   "years": "2022~",
+   "alias": [
+    "2시리즈 쿠페",
+    "G42",
+    "220i",
+    "230i",
+    "M240i"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "220i / 230i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B48B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-580-428",
+       "am": "C 28 054",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-9-382-886",
+       "am": "CUK 30 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "255/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-3-f30",
+   "maker": "BMW",
+   "name": "3시리즈",
+   "code": "F30",
+   "years": "2012~2019",
+   "alias": [
+    "3시리즈",
+    "F30",
+    "320i",
+    "320d",
+    "328i",
+    "330i",
+    "330e",
+    "bmw 3"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 475,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 3-SERIES [F30] 2012-03~"
+   },
+   "trims": [
+    {
+     "name": "320i / 328i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N20B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 630 911",
+       "am": "C 24 025",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18",
+      "225/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "330i / 330e (B48)",
+     "fuel": "가솔린",
+     "engine": "B48B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 605 164",
+       "am": "C 27 045",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "225/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "320d 디젤",
+     "fuel": "디젤",
+     "engine": "N47D20 / B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 511 668",
+       "am": "C 24 024",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-4-f32",
+   "maker": "BMW",
+   "name": "4시리즈",
+   "code": "F32",
+   "years": "2014~2020",
+   "alias": [
+    "4시리즈",
+    "F32",
+    "420i",
+    "420d",
+    "428i",
+    "430i",
+    "bmw 4"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 475,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 4-SERIES [F32] 2013-07~"
+   },
+   "trims": [
+    {
+     "name": "420i / 428i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N20B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 630 911",
+       "am": "C 24 025",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "430i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B48B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 605 164",
+       "am": "C 27 045",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "225/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "420d 디젤",
+     "fuel": "디젤",
+     "engine": "N47D20 / B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 511 668",
+       "am": "C 24 024",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-4-f36",
+   "maker": "BMW",
+   "name": "4시리즈 그란쿠페",
+   "code": "F36",
+   "years": "2015~2020",
+   "alias": [
+    "4시리즈 그란쿠페",
+    "F36",
+    "420i",
+    "420d",
+    "bmw 4 GC"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "420i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B48B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 605 164",
+       "am": "C 27 045",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "420d 디젤",
+     "fuel": "디젤",
+     "engine": "B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 511 668",
+       "am": "C 24 024",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 821 995",
+       "am": "CUK 25 001",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-4-g22",
+   "maker": "BMW",
+   "name": "4시리즈",
+   "code": "G22",
+   "years": "2021~",
+   "alias": [
+    "4시리즈",
+    "G22",
+    "420i",
+    "430i",
+    "M440i"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "420i / 430i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B48B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-580-428",
+       "am": "C 28 054",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-9-382-886",
+       "am": "CUK 30 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "255/35R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-4-g26",
+   "maker": "BMW",
+   "name": "i4",
+   "code": "G26",
+   "years": "2022~",
+   "alias": [
+    "i4",
+    "G26",
+    "eDrive40",
+    "M50",
+    "bmw i4"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "eDrive40 / M50 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "64-11-9-382-886",
+       "am": "CUK 30 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "225/45R18",
+      "255/40R18",
+      "255/35R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-5-f10",
+   "maker": "BMW",
+   "name": "5시리즈",
+   "code": "F10",
+   "years": "2010~2016",
+   "alias": [
+    "5시리즈",
+    "F10",
+    "520d",
+    "520i",
+    "528i",
+    "530d",
+    "bmw 5"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "TL-4",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 5-SERIES [F10] 2010-03~2016-10"
+   },
+   "trims": [
+    {
+     "name": "520d 디젤",
+     "fuel": "디젤",
+     "engine": "N47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 8 507 683",
+       "am": "HU 6004 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 800 151",
+       "am": "C 51 001",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 163 329",
+       "am": "CUK 2533-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": "2014년 이후 B47 엔진은 오일필터 HU 6014/1 z",
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "520i / 528i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N20B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 582 908",
+       "am": "C 27 125",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 163 329",
+       "am": "CUK 2533-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-6-f12",
+   "maker": "BMW",
+   "name": "6시리즈",
+   "code": "F12",
+   "years": "2011~2018",
+   "alias": [
+    "6시리즈",
+    "F12",
+    "F13",
+    "640i",
+    "640d",
+    "bmw 6"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "TL-4",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 6-SERIES [F12] 2011-03~"
+   },
+   "trims": [
+    {
+     "name": "640i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N55B30 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 571 355",
+       "am": "C 28 125",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 163 329",
+       "am": "CUK 2533-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "640d 디젤",
+     "fuel": "디젤",
+     "engine": "N57D30 3.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 8 507 683",
+       "am": "HU 6004 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 510 239",
+       "am": "C 37 009",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 163 329",
+       "am": "CUK 2533-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-6-g32",
+   "maker": "BMW",
+   "name": "6시리즈 GT",
+   "code": "G32",
+   "years": "2017~2023",
+   "alias": [
+    "6시리즈 GT",
+    "G32",
+    "630i",
+    "620d",
+    "640i GT"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": null,
+    "arm": "TL-4",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 올뉴6 GT [G32] 2018~"
+   },
+   "trims": [
+    {
+     "name": "630i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B48B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-577-171",
+       "am": "C 28 038",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "620d 디젤",
+     "fuel": "디젤",
+     "engine": "B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-577-171",
+       "am": "C 28 038",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-7-f01",
+   "maker": "BMW",
+   "name": "7시리즈",
+   "code": "F01",
+   "years": "2009~2015",
+   "alias": [
+    "7시리즈",
+    "F01",
+    "730d",
+    "740i",
+    "750i",
+    "bmw 7"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": null,
+    "arm": "TL-4",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 7-SERIES [F01] 2008-06~2015-12"
+   },
+   "trims": [
+    {
+     "name": "730d 디젤",
+     "fuel": "디젤",
+     "engine": "N57D30 3.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 8 507 683",
+       "am": "HU 6004 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 510 239",
+       "am": "C 37 009",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 163 329",
+       "am": "CUK 2533-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "245/50R18",
+      "245/45R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "740i / 750i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N55B30 3.0T · N63B44 4.4T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 571 355",
+       "am": "C 28 125",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 163 329",
+       "am": "CUK 2533-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/50R18",
+      "245/45R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-7-g11",
+   "maker": "BMW",
+   "name": "7시리즈",
+   "code": "G11",
+   "years": "2016~2022",
+   "alias": [
+    "7시리즈",
+    "G11",
+    "730d",
+    "740i",
+    "750i",
+    "bmw 7"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": null,
+    "arm": "TL-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 7-SERIES [G11] 2015-10~"
+   },
+   "trims": [
+    {
+     "name": "730d / 740d 디젤",
+     "fuel": "디젤",
+     "engine": "B57D30 3.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-691-835",
+       "am": "C 28 037",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "245/50R18",
+      "245/45R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "740i / 745e 가솔린",
+     "fuel": "가솔린",
+     "engine": "B58B30 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-691-835",
+       "am": "C 28 037",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/50R18",
+      "245/45R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-7-g70",
+   "maker": "BMW",
+   "name": "7시리즈",
+   "code": "G70",
+   "years": "2023~",
+   "alias": [
+    "7시리즈",
+    "G70",
+    "735i",
+    "740i",
+    "750e",
+    "i7"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "735i / 740i 마일드 하이브리드",
+     "fuel": "가솔린",
+     "engine": "B58B30 3.0T MHEV",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 z",
+       "price": null,
+       "note": null
+      },
+      "air": null,
+      "cabin": {
+       "no": "64-11-5-A54-7D4",
+       "am": "CUK 38 004",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "245/50R19",
+      "285/40R20"
+     ],
+     "psi": null
+    },
+    {
+     "name": "750e 플러그인 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "B58B30 + 모터",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 z",
+       "price": null,
+       "note": null
+      },
+      "air": null,
+      "cabin": {
+       "no": "64-11-5-A54-7D4",
+       "am": "CUK 38 004",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/50R19",
+      "285/40R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-8-g15",
+   "maker": "BMW",
+   "name": "8시리즈",
+   "code": "G15",
+   "years": "2019~",
+   "alias": [
+    "8시리즈",
+    "G14",
+    "G15",
+    "G16",
+    "840i",
+    "M850i"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "840i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B58B30 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-691-835",
+       "am": "C 28 037",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/40R19",
+      "275/35R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "840d 디젤",
+     "fuel": "디젤",
+     "engine": "B57D30 3.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-691-835",
+       "am": "C 28 037",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "245/40R19",
+      "275/35R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x1-e84",
+   "maker": "BMW",
+   "name": "X1",
+   "code": "E84",
+   "years": "2010~2015",
+   "alias": [
+    "X1",
+    "E84",
+    "sDrive20d",
+    "xDrive20i",
+    "bmw x1"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 X1 [E84] 2009-03~2015-03"
+   },
+   "trims": [
+    {
+     "name": "20d 디젤",
+     "fuel": "디젤",
+     "engine": "N47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 721/5 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 797 465",
+       "am": "C 30 135",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 31 9 313 519",
+       "am": "CUK 8430",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "20i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N20B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 8002 x KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 582 908",
+       "am": "C 27 125",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 31 9 313 519",
+       "am": "CUK 8430",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x1-f48",
+   "maker": "BMW",
+   "name": "X1",
+   "code": "F48",
+   "years": "2016~2022",
+   "alias": [
+    "X1",
+    "F48",
+    "sDrive18i",
+    "sDrive20i",
+    "xDrive20d",
+    "bmw x1"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "18i / 20i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B38A15 / B48A20 1.5·2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6015 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 619 267",
+       "am": "C 22 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 835 405",
+       "am": "CUK 23 015-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "225/50R18",
+      "225/45R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "18d / 20d 디젤",
+     "fuel": "디젤",
+     "engine": "B47C20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6015 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 619 267",
+       "am": "C 22 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 835 405",
+       "am": "CUK 23 015-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "225/50R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x2-f39",
+   "maker": "BMW",
+   "name": "X2",
+   "code": "F39",
+   "years": "2018~2023",
+   "alias": [
+    "X2",
+    "F39",
+    "sDrive18i",
+    "sDrive20i",
+    "bmw x2"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "18i / 20i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B38A15 / B48A20 1.5·2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6015 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 619 267",
+       "am": "C 22 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 835 405",
+       "am": "CUK 23 015-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/50R18",
+      "225/45R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "18d / 20d 디젤",
+     "fuel": "디젤",
+     "engine": "B47C20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6012 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 619 267",
+       "am": "C 22 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 6 835 405",
+       "am": "CUK 23 015-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/50R18",
+      "225/45R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x3-f25",
+   "maker": "BMW",
+   "name": "X3",
+   "code": "F25",
+   "years": "2011~2017",
+   "alias": [
+    "X3",
+    "F25",
+    "xDrive20d",
+    "xDrive20i",
+    "xDrive30d",
+    "bmw x3"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 X3 [F25] 2010-09~2017-08"
+   },
+   "trims": [
+    {
+     "name": "20d 디젤",
+     "fuel": "디젤",
+     "engine": "N47D20 / B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 8 507 683",
+       "am": "HU 6004 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 811 026",
+       "am": "C 36 014",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 31 2 284 828",
+       "am": "CUK 19 004",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "225/60R17",
+      "245/50R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "20i / 28i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N20B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 601 868",
+       "am": "C 30 013",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 31 2 284 828",
+       "am": "CUK 19 004",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/60R17",
+      "245/50R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x4-f26",
+   "maker": "BMW",
+   "name": "X4",
+   "code": "F26",
+   "years": "2014~2018",
+   "alias": [
+    "X4",
+    "F26",
+    "xDrive20d",
+    "xDrive28i",
+    "bmw x4"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 X4 [F26] 2014-04~"
+   },
+   "trims": [
+    {
+     "name": "20d 디젤",
+     "fuel": "디젤",
+     "engine": "B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 570 043",
+       "am": "C 34 120",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 31 2 284 828",
+       "am": "CUK 19 004",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "225/60R17",
+      "245/50R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "20i / 28i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N20B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 601 868",
+       "am": "C 30 013",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 31 2 284 828",
+       "am": "CUK 19 004",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/60R17",
+      "245/50R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x4-g02",
+   "maker": "BMW",
+   "name": "X4",
+   "code": "G02",
+   "years": "2018~",
+   "alias": [
+    "X4",
+    "G02",
+    "xDrive20d",
+    "xDrive30i",
+    "bmw x4"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 X4 [F26] 2014-04~"
+   },
+   "trims": [
+    {
+     "name": "20d 디젤",
+     "fuel": "디젤",
+     "engine": "B47D20 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-577-171",
+       "am": "C 28 038",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-9-382-886",
+       "am": "CUK 30 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "225/60R18",
+      "245/50R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "20i / 30i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B48B20 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-577-171",
+       "am": "C 28 038",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-9-382-886",
+       "am": "CUK 30 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/60R18",
+      "245/50R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x5-e70",
+   "maker": "BMW",
+   "name": "X5",
+   "code": "E70",
+   "years": "2010~2013",
+   "alias": [
+    "X5",
+    "E70",
+    "xDrive30d",
+    "xDrive35i",
+    "bmw x5"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 X5 [E70] 2007-02~2012-12"
+   },
+   "trims": [
+    {
+     "name": "30d 디젤",
+     "fuel": "디젤",
+     "engine": "N57D30 3.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 720/3 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 811 026",
+       "am": "C 36 014",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 248 294",
+       "am": "CUK 2941-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "255/55R18",
+      "255/50R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "35i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N55B30 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 571 355",
+       "am": "C 28 125",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 248 294",
+       "am": "CUK 2941-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/55R18",
+      "255/50R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x6-e71",
+   "maker": "BMW",
+   "name": "X6",
+   "code": "E71",
+   "years": "2010~2014",
+   "alias": [
+    "X6",
+    "E71",
+    "xDrive30d",
+    "xDrive35i",
+    "bmw x6"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 X6 [E71] 2008-05~2012-10"
+   },
+   "trims": [
+    {
+     "name": "30d 디젤",
+     "fuel": "디젤",
+     "engine": "N57D30 3.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 720/3 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 811 026",
+       "am": "C 36 014",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 248 294",
+       "am": "CUK 2941-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "255/50R19",
+      "275/40R20"
+     ],
+     "psi": null
+    },
+    {
+     "name": "35i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N55B30 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 571 355",
+       "am": "C 28 125",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 248 294",
+       "am": "CUK 2941-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/50R19",
+      "275/40R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x6-f16",
+   "maker": "BMW",
+   "name": "X6",
+   "code": "F16",
+   "years": "2015~2019",
+   "alias": [
+    "X6",
+    "F16",
+    "xDrive30d",
+    "xDrive35i",
+    "bmw x6"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "P1-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 X6 [F16] 2014-08~"
+   },
+   "trims": [
+    {
+     "name": "30d 디젤",
+     "fuel": "디젤",
+     "engine": "N57D30 3.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 8 507 683",
+       "am": "HU 6004 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 510 239",
+       "am": "C 37 009",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 248 294",
+       "am": "CUK 2941-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "255/50R19",
+      "275/40R20"
+     ],
+     "psi": null
+    },
+    {
+     "name": "35i 가솔린",
+     "fuel": "가솔린",
+     "engine": "N55B30 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11 42 7 566 327",
+       "am": "HU 816 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 7 571 355",
+       "am": "C 28 125",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64 11 9 248 294",
+       "am": "CUK 2941-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/50R19",
+      "275/40R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x7-g07",
+   "maker": "BMW",
+   "name": "X7",
+   "code": "G07",
+   "years": "2019~",
+   "alias": [
+    "X7",
+    "G07",
+    "xDrive30d",
+    "xDrive40i",
+    "bmw x7"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "30d 디젤",
+     "fuel": "디젤",
+     "engine": "B57D30 3.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-691-835",
+       "am": "C 28 037",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "275/50R20",
+      "285/45R21"
+     ],
+     "psi": null
+    },
+    {
+     "name": "40i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B58B30 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-691-835",
+       "am": "C 28 037",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "275/50R20",
+      "285/45R21"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-i3-i01",
+   "maker": "BMW",
+   "name": "i3",
+   "code": "I01",
+   "years": "2014~2022",
+   "alias": [
+    "i3",
+    "I01",
+    "bmw i3",
+    "i3 REx"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "i3 / i3s 전기 (REx 포함)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "64 31 9 297 750",
+       "am": "CUK 23 005-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음. REx는 발전기 엔진 오일 별도",
+     "tires": [
+      "155/70R19",
+      "175/60R19",
+      "155/60R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-ix-i20",
+   "maker": "BMW",
+   "name": "iX",
+   "code": "I20",
+   "years": "2022~",
+   "alias": [
+    "iX",
+    "I20",
+    "xDrive40",
+    "xDrive50",
+    "bmw ix"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "xDrive40 / 50 / M60 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "64 11 9 891 558",
+       "am": "CUK 33 006",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "255/50R20",
+      "275/40R22"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-ix3-g08",
+   "maker": "BMW",
+   "name": "iX3",
+   "code": "G08",
+   "years": "2021~",
+   "alias": [
+    "iX3",
+    "G08",
+    "bmw ix3"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "iX3 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "64-11-9-382-886",
+       "am": "CUK 30 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "245/50R19",
+      "245/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x1-u11",
+   "maker": "BMW",
+   "name": "X1",
+   "code": "U11",
+   "years": "2022~",
+   "alias": [
+    "X1",
+    "U11",
+    "sDrive18i",
+    "sDrive20i",
+    "xDrive23i",
+    "bmw x1"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "18i / 20i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B38A15P 1.5T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-17FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6015 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 8 472 005",
+       "am": "C 27 126",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": "CUK 24 021",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/55R18",
+      "245/45R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "18d / 23d 디젤",
+     "fuel": "디젤",
+     "engine": "B47C20B 2.0D",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6015 z KIT",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13 71 9 468 656",
+       "am": "C 27 127",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": "CUK 24 021",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/55R18",
+      "245/45R19"
+     ],
+     "psi": null
+    }
+   ]
   }
  ]
 }

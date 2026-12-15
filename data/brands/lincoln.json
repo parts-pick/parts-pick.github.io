@@ -57,6 +57,361 @@
      "psi": null
     }
    ]
+  },
+  {
+   "id": "lincoln-mkc",
+   "maker": "링컨",
+   "name": "MKC",
+   "code": "1세대",
+   "years": "2015~2018",
+   "alias": [
+    "MKC",
+    "링컨 MKC",
+    "lincoln mkc"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.0 EcoBoost 가솔린",
+     "fuel": "가솔린",
+     "engine": "2.0T",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "235/50R18",
+      "245/45R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "lincoln-mkx",
+   "maker": "링컨",
+   "name": "MKX",
+   "code": "1세대",
+   "years": "2016~2018",
+   "alias": [
+    "MKX",
+    "링컨 MKX",
+    "lincoln mkx"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.7 EcoBoost / 3.5",
+     "fuel": "가솔린",
+     "engine": "2.7T · 3.5 V6",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "245/60R18",
+      "245/50R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "lincoln-continental",
+   "maker": "링컨",
+   "name": "컨티넨탈",
+   "code": "1세대",
+   "years": "2017~2020",
+   "alias": [
+    "컨티넨탈",
+    "Continental",
+    "lincoln continental"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "3.0 V6 트윈터보",
+     "fuel": "가솔린",
+     "engine": "3.0 TT V6",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "245/45R19",
+      "255/40R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "lincoln-nautilus-2",
+   "maker": "링컨",
+   "name": "노틸러스",
+   "code": "2세대",
+   "years": "2024~",
+   "alias": [
+    "노틸러스",
+    "Nautilus",
+    "2세대",
+    "lincoln nautilus"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.0 터보 / 2.7 터보",
+     "fuel": "가솔린",
+     "engine": "2.0T · 2.7T",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "245/50R20",
+      "255/45R21"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "lincoln-aviator",
+   "maker": "링컨",
+   "name": "에비에이터",
+   "code": "1세대",
+   "years": "2020~",
+   "alias": [
+    "에비에이터",
+    "Aviator",
+    "lincoln aviator"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "3.0 V6 트윈터보 / PHEV",
+     "fuel": "가솔린",
+     "engine": "3.0 TT V6",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "255/55R19",
+      "275/45R21"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "lincoln-corsair",
+   "maker": "링컨",
+   "name": "코세어",
+   "code": "1세대",
+   "years": "2020~",
+   "alias": [
+    "코세어",
+    "Corsair",
+    "lincoln corsair"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.0 / 2.3 터보",
+     "fuel": "가솔린",
+     "engine": "2.0T · 2.3T",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "225/60R18",
+      "245/45R20"
+     ],
+     "psi": null
+    }
+   ]
   }
  ]
 }

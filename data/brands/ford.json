@@ -111,6 +111,786 @@
      "psi": null
     }
    ]
+  },
+  {
+   "id": "ford-explorer-u502",
+   "maker": "포드",
+   "name": "익스플로러",
+   "code": "U502",
+   "years": "2011~2019",
+   "alias": [
+    "익스플로러",
+    "Explorer",
+    "U502",
+    "2.3 에코부스트",
+    "ford explorer"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 EXPLORER [U502 (V)] 2010-10~2016-12"
+   },
+   "trims": [
+    {
+     "name": "2.3 EcoBoost / 3.5 V6",
+     "fuel": "가솔린",
+     "engine": "2.3T · 3.5 V6",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요(캐빈필터만 확인)",
+     "tires": [
+      "245/60R18",
+      "255/50R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-mustang-s197",
+   "maker": "포드",
+   "name": "머스탱",
+   "code": "S197",
+   "years": "2010~2014",
+   "alias": [
+    "머스탱",
+    "Mustang",
+    "S197",
+    "3.7",
+    "5.0 GT",
+    "ford mustang"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 500,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 MUSTANG [(V)] 2009-10~2014-12"
+   },
+   "trims": [
+    {
+     "name": "3.7 V6 / 5.0 GT",
+     "fuel": "가솔린",
+     "engine": "3.7 · 5.0 V8",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "235/50R18",
+      "255/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-mustang-s650",
+   "maker": "포드",
+   "name": "머스탱",
+   "code": "S650",
+   "years": "2024~",
+   "alias": [
+    "머스탱",
+    "Mustang",
+    "S650",
+    "2.3 에코부스트",
+    "5.0 GT",
+    "ford mustang"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.3 EcoBoost / 5.0 GT",
+     "fuel": "가솔린",
+     "engine": "2.3T · 5.0 V8",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "255/40R19",
+      "275/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-kuga-1",
+   "maker": "포드",
+   "name": "쿠가",
+   "code": "1세대",
+   "years": "2010~2012",
+   "alias": [
+    "쿠가",
+    "Kuga",
+    "1세대",
+    "2.0 TDCi",
+    "ford kuga"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.0 TDCi 디젤",
+     "fuel": "디젤",
+     "engine": "TXDA 2.0D",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C913-D / ACEA C2",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "1S7G-6744-AC",
+       "am": "HU 711/51 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": "C 16 134/2",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "3M5J-19G244-AA",
+       "am": "CUK 2559",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/55R17",
+      "235/45R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-kuga-2",
+   "maker": "포드",
+   "name": "쿠가",
+   "code": "2세대",
+   "years": "2013~2019",
+   "alias": [
+    "쿠가",
+    "Kuga",
+    "2세대",
+    "1.5 에코부스트",
+    "2.0 TDCi",
+    "ford kuga"
+   ],
+   "wiper": {
+    "d": 700,
+    "p": 700,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 KUGA [DM2 (II)] 2013-09~"
+   },
+   "trims": [
+    {
+     "name": "1.5 / 1.6 EcoBoost 가솔린",
+     "fuel": "가솔린",
+     "engine": "BNMA · Sigma 1.5·1.6T",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "7S7G 6714 A1A",
+       "am": "W 7008",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": "C 16 134/2",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "AV6N 19G244 AA",
+       "am": "CUK 25 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/55R17",
+      "235/45R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "2.0 TDCi 디젤",
+     "fuel": "디젤",
+     "engine": "UFMA 2.0D",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C913-D / ACEA C2",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "DS7Q6714AA",
+       "am": "W 7043",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": "C 16 134/2",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "AV6N 19G244 AA",
+       "am": "CUK 25 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/55R17",
+      "235/45R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-focus-4",
+   "maker": "포드",
+   "name": "포커스",
+   "code": "4세대",
+   "years": "2019~2023",
+   "alias": [
+    "포커스",
+    "Focus",
+    "4세대",
+    "2.0 ST",
+    "ford focus"
+   ],
+   "wiper": {
+    "d": 700,
+    "p": 700,
+    "r": null,
+    "arm": "TL-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 FOCUS [DY (III)] 2011-04~"
+   },
+   "trims": [
+    {
+     "name": "2.0 ST EcoBlue 디젤",
+     "fuel": "디젤",
+     "engine": "BCDA 2.0D",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C913-D / ACEA C2",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "HG9Q-6714-AA",
+       "am": "W 7054",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "JX61-9601-AA",
+       "am": "C 27 031",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "JX6A-18D483-CB",
+       "am": "CUK 28 009",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/35R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-mondeo-4",
+   "maker": "포드",
+   "name": "몬데오",
+   "code": "4세대",
+   "years": "2010~2015",
+   "alias": [
+    "몬데오",
+    "Mondeo",
+    "4세대",
+    "2.0 TDCi",
+    "ford mondeo"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": 475,
+    "arm": "TL-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 MONDEO [BA7 (III)] 2007-06~2014-12"
+   },
+   "trims": [
+    {
+     "name": "1.6 / 2.0 EcoBoost 가솔린",
+     "fuel": "가솔린",
+     "engine": "JTBA · TNBA",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "1S7E-6714-BA",
+       "am": "W 7015",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "6G91-9601-AD",
+       "am": "C 30 161",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "3M5J-19G244-AA",
+       "am": "CUK 2559",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "215/55R16",
+      "235/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "1.6 / 1.8 TDCi 디젤",
+     "fuel": "디젤",
+     "engine": "T1BA · FFBA",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C913-D / ACEA C2",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 716/2 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "6G91-9601-AD",
+       "am": "C 30 161",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "3M5J-19G244-AA",
+       "am": "CUK 2559",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "215/55R16",
+      "235/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-ranger-t6",
+   "maker": "포드",
+   "name": "레인저",
+   "code": "T6",
+   "years": "2012~2022",
+   "alias": [
+    "레인저",
+    "Ranger",
+    "T6",
+    "2.2 TDCi",
+    "2.0 EcoBlue",
+    "ford ranger"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.2 TDCi 디젤",
+     "fuel": "디젤",
+     "engine": "GBVAJQW 2.2D",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C913-D / ACEA C2",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "JU2J-6744-AA",
+       "am": "HU 7002 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "AB39-9601-AB",
+       "am": "C 22 024",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "AB3919N619AA",
+       "am": "CU 24 006",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/70R16",
+      "265/60R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "2.0 EcoBlue 디젤",
+     "fuel": "디젤",
+     "engine": "T20DD0J 2.0D",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C913-D / ACEA C2",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "JU2J-6744-AA",
+       "am": "HU 7002 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": "C 30 039",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "AB3919N619AA",
+       "am": "CU 24 006",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/70R16",
+      "265/60R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-ranger-next",
+   "maker": "포드",
+   "name": "레인저",
+   "code": "T6.2",
+   "years": "2023~",
+   "alias": [
+    "레인저",
+    "Ranger",
+    "T6.2",
+    "2.0 EcoBlue",
+    "ford ranger"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.0 EcoBlue 디젤",
+     "fuel": "디젤",
+     "engine": "YN2X · P02X 2.0D",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C913-D / ACEA C2",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "JU2J-6744-AA",
+       "am": "HU 7002 z",
+       "price": null,
+       "note": null
+      },
+      "air": null,
+      "cabin": {
+       "no": "JX6A-18D483-CB",
+       "am": "CUK 28 009",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/65R18",
+      "255/55R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-mache",
+   "maker": "포드",
+   "name": "머스탱 Mach-E",
+   "code": "GE1",
+   "years": "2022~",
+   "alias": [
+    "Mach-E",
+    "머스탱 마하-E",
+    "GE1",
+    "ford mache"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "Select / Premium 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "JX6A-18D483-CB",
+       "am": "CUK 28 009",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "225/60R18",
+      "245/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-f150",
+   "maker": "포드",
+   "name": "F-150",
+   "code": "P702",
+   "years": "2021~",
+   "alias": [
+    "F-150",
+    "F150",
+    "픽업",
+    "ford f150"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "2.7 / 3.5 EcoBoost",
+     "fuel": "가솔린",
+     "engine": "2.7T · 3.5T V6",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "FORD WSS-M2C946-A / API SP",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요",
+     "tires": [
+      "275/60R20",
+      "285/45R22"
+     ],
+     "psi": null
+    }
+   ]
   }
  ]
 }

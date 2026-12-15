@@ -114,7 +114,7 @@
       "air": {
        "no": "28113-BY100",
        "am": null,
-       "price": null,
+       "price": 12430,
        "note": null
       },
       "cabin": {
@@ -257,13 +257,13 @@
       "air": {
        "no": "28113-F2000",
        "am": null,
-       "price": null,
+       "price": 9460,
        "note": null
       },
       "cabin": {
        "no": "97133-F2200",
        "am": null,
-       "price": null,
+       "price": 31240,
        "note": "활성탄 · 일반형 97133-F2100"
       }
      },
@@ -309,19 +309,19 @@
       "oil": {
        "no": "26320-2A501",
        "am": null,
-       "price": null,
+       "price": 6050,
        "note": null
       },
       "air": {
        "no": "28113-F2000",
        "am": null,
-       "price": null,
+       "price": 9460,
        "note": null
       },
       "cabin": {
        "no": "97133-F2200",
        "am": null,
-       "price": null,
+       "price": 31240,
        "note": null
       }
      },
@@ -391,7 +391,7 @@
       "oil": {
        "no": "26350-2J000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
@@ -505,7 +505,7 @@
       "oil": {
        "no": "26350-2J000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
@@ -567,7 +567,7 @@
       "air": {
        "no": "28113-L5100",
        "am": null,
-       "price": null,
+       "price": 8910,
        "note": null
       },
       "cabin": {
@@ -640,7 +640,7 @@
       "oil": {
        "no": "26350-2S000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
@@ -701,7 +701,7 @@
       "oil": {
        "no": "26320-3N000",
        "am": null,
-       "price": null,
+       "price": 6050,
        "note": null
       },
       "air": {
@@ -767,7 +767,7 @@
       "air": {
        "no": "28113-L5100",
        "am": null,
-       "price": null,
+       "price": 8910,
        "note": null
       },
       "cabin": {
@@ -849,13 +849,13 @@
       "air": {
        "no": "28113-C1100",
        "am": null,
-       "price": null,
+       "price": 11660,
        "note": null
       },
       "cabin": {
        "no": "97133-C5000",
        "am": null,
-       "price": null,
+       "price": 10010,
        "note": null
       }
      },
@@ -886,19 +886,19 @@
       "oil": {
        "no": "26320-3CKB0",
        "am": null,
-       "price": null,
+       "price": 6380,
        "note": null
       },
       "air": {
        "no": "28113-F6200",
        "am": null,
-       "price": null,
+       "price": 14960,
        "note": null
       },
       "cabin": {
        "no": "97133-C5000",
        "am": null,
-       "price": null,
+       "price": 10010,
        "note": null
       }
      },
@@ -942,19 +942,19 @@
       "oil": {
        "no": "26320-2F100",
        "am": null,
-       "price": null,
+       "price": 6710,
        "note": null
       },
       "air": {
        "no": "28113-F6300",
        "am": null,
-       "price": null,
+       "price": 13640,
        "note": null
       },
       "cabin": {
        "no": "97133-C5000",
        "am": null,
-       "price": null,
+       "price": 10010,
        "note": null
       }
      },
@@ -1138,7 +1138,7 @@
       "air": {
        "no": "28113-P0400",
        "am": null,
-       "price": null,
+       "price": 9680,
        "note": null
       },
       "cabin": {
@@ -1215,7 +1215,7 @@
       "oil": {
        "no": "26350-2S000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
@@ -1333,7 +1333,7 @@
       "air": {
        "no": "28113-L5100",
        "am": null,
-       "price": null,
+       "price": 8910,
        "note": null
       },
       "cabin": {
@@ -1390,7 +1390,7 @@
       "oil": {
        "no": "26350-2S000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
@@ -1453,7 +1453,7 @@
       "air": {
        "no": "28113-P0400",
        "am": null,
-       "price": null,
+       "price": 9680,
        "note": null
       },
       "cabin": {
@@ -1529,19 +1529,19 @@
       "oil": {
        "no": "26320-3CKB0",
        "am": null,
-       "price": null,
+       "price": 6380,
        "note": null
       },
       "air": {
        "no": "28113-A9100",
        "am": null,
-       "price": null,
+       "price": 16170,
        "note": null
       },
       "cabin": {
        "no": "97133-S8100",
        "am": null,
-       "price": null,
+       "price": 26950,
        "note": null
       }
      },
@@ -1585,19 +1585,19 @@
       "oil": {
        "no": "26320-2F100",
        "am": null,
-       "price": null,
+       "price": 6710,
        "note": null
       },
       "air": {
        "no": "28113-A9200",
        "am": null,
-       "price": null,
+       "price": 12540,
        "note": null
       },
       "cabin": {
        "no": "97133-S8100",
        "am": null,
-       "price": null,
+       "price": 26950,
        "note": null
       }
      },
@@ -1666,7 +1666,7 @@
       "oil": {
        "no": "26300-02503",
        "am": null,
-       "price": null,
+       "price": 4840,
        "note": null
       },
       "air": {
@@ -1678,7 +1678,7 @@
       "cabin": {
        "no": "97133-O6000",
        "am": null,
-       "price": null,
+       "price": 8800,
        "note": null
       }
      },
@@ -1722,7 +1722,7 @@
       "oil": {
        "no": "26300-02503",
        "am": null,
-       "price": null,
+       "price": 4840,
        "note": null
       },
       "air": {
@@ -1734,7 +1734,7 @@
       "cabin": {
        "no": "97133-O6200",
        "am": null,
-       "price": null,
+       "price": 17050,
        "note": null
       }
      },
@@ -1806,7 +1806,7 @@
       "air": {
        "no": "28113-F2000",
        "am": null,
-       "price": null,
+       "price": 9460,
        "note": null
       },
       "cabin": {
@@ -1861,13 +1861,13 @@
       "oil": {
        "no": "26350-2J000",
        "am": null,
-       "price": null,
+       "price": 5500,
        "note": null
       },
       "air": {
        "no": "28113-F2000",
        "am": null,
-       "price": null,
+       "price": 9460,
        "note": null
       },
       "cabin": {
@@ -1923,7 +1923,7 @@
       "air": {
        "no": "28113-CM100",
        "am": null,
-       "price": null,
+       "price": 10780,
        "note": null
       },
       "cabin": {
@@ -1999,7 +1999,7 @@
       "oil": {
        "no": "26320-2F100",
        "am": null,
-       "price": null,
+       "price": 6710,
        "note": null
       },
       "air": {
@@ -2058,7 +2058,7 @@
       "oil": {
        "no": "26320-3N000",
        "am": null,
-       "price": null,
+       "price": 6050,
        "note": null
       },
       "air": {
@@ -2193,19 +2193,19 @@
       "oil": {
        "no": "26330-4A001",
        "am": null,
-       "price": null,
+       "price": 7590,
        "note": null
       },
       "air": {
        "no": "28113-4F000",
        "am": null,
-       "price": null,
+       "price": 19800,
        "note": null
       },
       "cabin": {
        "no": "97133-4F010",
        "am": null,
-       "price": null,
+       "price": 12980,
        "note": "2016년 8월 이후 97133-4F200"
       }
      },
@@ -2878,6 +2878,4056 @@
       },
       "note": "모터 냉각수 19.51~20.46L (구동방식·히트펌프·항속형 사양별)"
      }
+    }
+   ]
+  },
+  {
+   "id": "avante-hd",
+   "maker": "현대",
+   "name": "아반떼",
+   "code": "HD",
+   "years": "2006~2010",
+   "alias": [
+    "아반떼HD",
+    "HD",
+    "아반떼 4세대",
+    "avante hd"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 CVVT",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SL/ILSAC GF-3 이상",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2H000",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": "2010년식까지 판매(4세대). 2010년 8월 아반떼MD로 대체",
+     "tires": [
+      "185/65R15",
+      "195/65R15",
+      "205/50R16"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U 1.6 VGT",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A002",
+       "am": null,
+       "price": 4950,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2H000",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": "2008.02.19 이전 생산은 오일필터 26320-2A501",
+     "tires": [
+      "195/65R15",
+      "205/50R16"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "avante-md",
+   "maker": "현대",
+   "name": "아반떼",
+   "code": "MD",
+   "years": "2010~2015",
+   "alias": [
+    "아반떼MD",
+    "MD",
+    "더 뉴 아반떼",
+    "아반떼 5세대",
+    "아반떼 쿠페",
+    "avante md"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 350,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 MPI",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3X000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": "아반떼 쿠페(MD)도 동일 규격",
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "215/45R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 GDi",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 GDi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3X000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "215/45R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 LPG",
+     "fuel": "LPG",
+     "engine": "감마 1.6 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3X000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A5800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "avante-n",
+   "maker": "현대",
+   "name": "아반떼 N",
+   "code": "CN7 N",
+   "years": "2021~",
+   "alias": [
+    "아반떼N",
+    "CN7N",
+    "avante n"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi (N)",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-IB000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-L1100",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": "N 전용 에어크리너 · 순정 플러그 18852-09070",
+     "tires": [
+      "225/40R18",
+      "235/35R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "veloster-fs",
+   "maker": "현대",
+   "name": "벨로스터",
+   "code": "FS",
+   "years": "2011~2018",
+   "alias": [
+    "벨로스터",
+    "FS",
+    "veloster"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 GDi",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 GDi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1R100",
+       "am": null,
+       "price": 9130,
+       "note": "올 뉴 프라이드·쏘울·엑센트와 공용 표기"
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": "에어크리너는 벨로스터 전용 — 대리점 확인 권장",
+     "tires": [
+      "205/55R16",
+      "215/45R17",
+      "225/40R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 터보",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1R100",
+       "am": null,
+       "price": 9130,
+       "note": "올 뉴 프라이드·쏘울·엑센트와 공용 표기"
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "215/45R17",
+      "225/40R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "veloster-n",
+   "maker": "현대",
+   "name": "벨로스터 N",
+   "code": "JS N",
+   "years": "2018~2020",
+   "alias": [
+    "벨로스터N",
+    "JS N",
+    "veloster n"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi (N)",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-S0100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-1R000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "225/40R18",
+      "235/35R19"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "i30-fd",
+   "maker": "현대",
+   "name": "i30",
+   "code": "FD",
+   "years": "2007~2011",
+   "alias": [
+    "i30",
+    "FD",
+    "아이서티"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 CVVT",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2H000",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2L000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "185/65R15",
+      "195/65R15",
+      "205/55R16"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U 1.6 VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2H000",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2L000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "185/65R15",
+      "195/65R15"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "i30-gd",
+   "maker": "현대",
+   "name": "i30",
+   "code": "GD",
+   "years": "2012~2016",
+   "alias": [
+    "i30GD",
+    "GD",
+    "i30 2세대"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 350,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 GDi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 3.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3X000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A500",
+       "am": null,
+       "price": 5500,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A5800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2H001",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "i30-pd",
+   "maker": "현대",
+   "name": "i30",
+   "code": "PD",
+   "years": "2016~2020",
+   "alias": [
+    "i30PD",
+    "PD",
+    "i30 3세대",
+    "i30 N"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.4 MPI",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": 9460,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-F2100",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A500",
+       "am": null,
+       "price": 5500,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": 9460,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-F2100",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "i40-vf",
+   "maker": "현대",
+   "name": "i40",
+   "code": "VF",
+   "years": "2011~2019",
+   "alias": [
+    "i40",
+    "VF",
+    "아이포티"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "누 2.0 GDi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3Z100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "205/60R16",
+      "215/50R17",
+      "225/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.7 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.7 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3Z100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "205/60R16",
+      "215/50R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "aslan-ag",
+   "maker": "현대",
+   "name": "아슬란",
+   "code": "AG",
+   "years": "2014~2017",
+   "alias": [
+    "아슬란",
+    "AG",
+    "aslan"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "3.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.0 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2P100",
+       "am": null,
+       "price": 9240,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "3.0 LPG",
+     "fuel": "LPG",
+     "engine": "람다 II 3.0 LPi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 6.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2P100",
+       "am": null,
+       "price": 9240,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "equus-vi",
+   "maker": "현대",
+   "name": "에쿠스",
+   "code": "VI",
+   "years": "2009~2015",
+   "alias": [
+    "에쿠스",
+    "에쿠스VI",
+    "VI",
+    "equus"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "3.8 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.8 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CKB0",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3M100",
+       "am": null,
+       "price": null,
+       "note": "에쿠스VI 3.8 — 메인 필터"
+      },
+      "cabin": {
+       "no": "97133-3M000",
+       "am": null,
+       "price": null,
+       "note": "에쿠스VI · 활성탄 97133-D2500 · 후면 971143B200 별도"
+      }
+     },
+     "battery": "AGM95R",
+     "note": "에어크리너는 좌·우 2개 구성 — 대리점 확인 권장",
+     "tires": [
+      "245/50R18",
+      "245/45R19"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "5.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "타우 5.0 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 7.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3F500",
+       "am": null,
+       "price": 7480,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3M100",
+       "am": null,
+       "price": null,
+       "note": "5.0은 메인 28113-3M100 + 서브 28113-3M500 2개 구성"
+      },
+      "cabin": {
+       "no": "97133-3M000",
+       "am": null,
+       "price": null,
+       "note": "에쿠스VI · 활성탄 97133-D2500 · 후면 971143B200 별도"
+      }
+     },
+     "battery": "AGM95R",
+     "note": "에어크리너는 좌·우 2개 구성 — 대리점 확인 권장",
+     "tires": [
+      "245/45R19",
+      "245/40R20"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sonata-yf",
+   "maker": "현대",
+   "name": "쏘나타",
+   "code": "YF",
+   "years": "2009~2014",
+   "alias": [
+    "쏘나타YF",
+    "YF",
+    "쏘나타 6세대",
+    "sonata yf"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "누 2.0 MPI",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17",
+      "225/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.4 MPI",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "225/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 터보",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "225/40R19"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 LPG",
+     "fuel": "LPG",
+     "engine": "누 2.0 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "누 2.0 HEV",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S800",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 60L",
+     "note": "12V 보조배터리 기준",
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sonata-lf",
+   "maker": "현대",
+   "name": "쏘나타",
+   "code": "LF",
+   "years": "2014~2019",
+   "alias": [
+    "쏘나타LF",
+    "LF",
+    "쏘나타 뉴라이즈",
+    "쏘나타 7세대",
+    "sonata lf"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "누 2.0 MPI",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": "에어컨 필터는 자료에 따라 97133-C5000 표기 — 차대번호 조회 권장",
+     "tires": [
+      "205/65R16",
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 터보",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1500",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 터보",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1500",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.7 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.7 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 LPG",
+     "fuel": "LPG",
+     "engine": "누 2.0 LPi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "누 2.0 HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-C1100",
+       "am": null,
+       "price": 11660,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-C1000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 60L",
+     "note": "12V 보조배터리 기준",
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grandeur-tg",
+   "maker": "현대",
+   "name": "그랜저",
+   "code": "TG",
+   "years": "2005~2011",
+   "alias": [
+    "그랜저TG",
+    "TG",
+    "더 럭셔리 그랜저",
+    "그랜저 4세대",
+    "grandeur tg"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 2.4 MPI",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3K010",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2G000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": "2011년 1월까지 판매",
+     "tires": [
+      "215/60R16",
+      "225/55R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.7 가솔린",
+     "fuel": "가솔린",
+     "engine": "뮤 2.7 MPI",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.5
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3L000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2G000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "225/55R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "3.3 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 3.3 MPI",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3C250",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3K200",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2G000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 72(57219)",
+     "note": "오일필터 3.3은 26320-3C250 · 3C100 · 3C30A 중 적용분 확인",
+     "tires": [
+      "225/55R17",
+      "235/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.4 LPG",
+     "fuel": "LPG",
+     "engine": "세타 2.4 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3K010",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2G000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "215/60R16",
+      "225/55R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "grandeur-hg",
+   "maker": "현대",
+   "name": "그랜저",
+   "code": "HG",
+   "years": "2011~2016",
+   "alias": [
+    "그랜저HG",
+    "HG",
+    "그랜저 5세대",
+    "grandeur hg"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.4 GDi",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3S100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": "2014.05.26 이후 생산 에어크리너 28113-3V400",
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "3.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.0 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2P100",
+       "am": null,
+       "price": 9240,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "3.3 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.3 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2P100",
+       "am": null,
+       "price": 9240,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "3.0 LPG",
+     "fuel": "LPG",
+     "engine": "람다 II 3.0 LPi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2P100",
+       "am": null,
+       "price": 9240,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3V500",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tucson-ix",
+   "maker": "현대",
+   "name": "투싼",
+   "code": "ix",
+   "years": "2009~2015",
+   "alias": [
+    "투싼ix",
+    "ix",
+    "투싼 ix",
+    "ix35",
+    "tucson ix"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 MPI",
+     "oil": {
+      "visc": "5W-20 / 5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2S000",
+       "am": null,
+       "price": 7590,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "215/70R16",
+      "225/60R17",
+      "225/55R18"
+     ],
+     "psi": "33 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "ACEA C2/C3",
+      "l": 7.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2S000",
+       "am": null,
+       "price": 7590,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "215/70R16",
+      "225/60R17",
+      "225/55R18"
+     ],
+     "psi": "33 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 디젤 (1.7)",
+     "fuel": "디젤",
+     "engine": "U2 1.7 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2S000",
+       "am": null,
+       "price": 7590,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": "2010년 추가된 1.7 디젤",
+     "tires": [
+      "215/70R16",
+      "225/60R17"
+     ],
+     "psi": "33 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 수소전기 (FCEV)",
+     "fuel": "전기",
+     "engine": "수소연료전지 (ix35 Fuel Cell)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-2E210",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 (수소연료전지 스택)",
+     "note": "ix35 수소전기차(2013~2018) — 엔진오일·에어크리너 없음",
+     "tires": [
+      "225/60R17"
+     ],
+     "psi": "33 / 33"
+    }
+   ]
+  },
+  {
+   "id": "tucson-tl",
+   "maker": "현대",
+   "name": "투싼",
+   "code": "TL",
+   "years": "2015~2020",
+   "alias": [
+    "투싼TL",
+    "TL",
+    "올 뉴 투싼",
+    "투싼 3세대",
+    "tucson tl"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3300",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "215/65R16",
+      "225/60R17",
+      "245/45R19"
+     ],
+     "psi": "33 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "ACEA C2/C3",
+      "l": 7.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "225/60R17",
+      "245/45R19"
+     ],
+     "psi": "33 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.7 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.7 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "215/65R16",
+      "225/60R17"
+     ],
+     "psi": "33 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2U000",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-D3100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": "2018년 추가",
+     "tires": [
+      "215/65R16",
+      "225/60R17"
+     ],
+     "psi": "33 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "santafe-cm",
+   "maker": "현대",
+   "name": "싼타페",
+   "code": "CM",
+   "years": "2005~2012",
+   "alias": [
+    "싼타페CM",
+    "CM",
+    "뉴 싼타페",
+    "싼타페 2세대",
+    "santafe cm"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "D 2.2 e-VGT",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 6.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2P300",
+       "am": null,
+       "price": 8580,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2G000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 90R",
+     "note": "2009.06.26 이전 생산은 오일필터 26310-27420 · 에어크리너 28113-2B000",
+     "tires": [
+      "235/70R16",
+      "235/65R17",
+      "235/60R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "D 2.0 e-VGT",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 6.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2P300",
+       "am": null,
+       "price": 8580,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2G000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 90R",
+     "note": "2009.06.26 이전 생산은 26310-27420 / 28113-2B000",
+     "tires": [
+      "235/70R16",
+      "235/65R17"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.7 가솔린",
+     "fuel": "가솔린",
+     "engine": "뮤 2.7 MPI",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2B000",
+       "am": null,
+       "price": 9130,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-2G000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 68(56820)",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "santafe-dm",
+   "maker": "현대",
+   "name": "싼타페",
+   "code": "DM",
+   "years": "2012~2018",
+   "alias": [
+    "싼타페DM",
+    "DM",
+    "싼타페 더 프라임",
+    "싼타페 3세대",
+    "santafe dm"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 350,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2W300",
+       "am": null,
+       "price": 8140,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2W300",
+       "am": null,
+       "price": 8140,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.4 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.4 GDi",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9100",
+       "am": null,
+       "price": 16170,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-A9100",
+       "am": null,
+       "price": 16170,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "veracruz-en",
+   "maker": "현대",
+   "name": "베라크루즈",
+   "code": "EN",
+   "years": "2006~2015",
+   "alias": [
+    "베라크루즈",
+    "EN",
+    "veracruz"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "3.8 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.8 MPI",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3C250",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3J100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "에어컨 필터 품번 대리점 확인 필요"
+      }
+     },
+     "battery": "AGM95R",
+     "note": "2015년까지 판매",
+     "tires": [
+      "245/65R17",
+      "245/60R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "3.0 디젤",
+     "fuel": "디젤",
+     "engine": "S 3.0 e-VGT",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "ACEA C2/C3",
+      "l": 7.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3A100",
+       "am": null,
+       "price": 5170,
+       "note": null
+      },
+      "air": {
+       "no": "28113-3J000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "에어컨 필터 품번 대리점 확인 필요"
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "245/65R17",
+      "245/60R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "maxcruz-nc",
+   "maker": "현대",
+   "name": "맥스크루즈",
+   "code": "NC",
+   "years": "2013~2019",
+   "alias": [
+    "맥스크루즈",
+    "NC",
+    "maxcruz"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 350,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "R 2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2F100",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2W300",
+       "am": null,
+       "price": 8140,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "3.3 가솔린",
+     "fuel": "가솔린",
+     "engine": "람다 II 3.3 GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.7
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3CAA0",
+       "am": null,
+       "price": 6710,
+       "note": null
+      },
+      "air": {
+       "no": "28113-2W100",
+       "am": null,
+       "price": 8470,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-3SAA0",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kona-os",
+   "maker": "현대",
+   "name": "코나",
+   "code": "OS",
+   "years": "2017~2023",
+   "alias": [
+    "코나",
+    "OS",
+    "kona"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마 1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": 9460,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "코나(OS) — 셀토스·스포티지QL·쏘울 부스터와 공용 · 1호(97133-1R000) 호환 표기"
+      }
+     },
+     "battery": "AGM60",
+     "note": "에어컨 필터는 2017~2020년형 97133-F2100 표기(고성능 97133-N9000 별도 확인)",
+     "tires": [
+      "205/60R16",
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "누 2.0 앳킨슨",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2J000",
+       "am": null,
+       "price": 5500,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": 9460,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "코나(OS) — 셀토스·스포티지QL·쏘울 부스터와 공용 · 1호(97133-1R000) 호환 표기"
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "205/60R16",
+      "215/55R17"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 디젤",
+     "fuel": "디젤",
+     "engine": "U2 1.6 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2A501",
+       "am": null,
+       "price": 6050,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": 9460,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "코나(OS) — 셀토스·스포티지QL·쏘울 부스터와 공용 · 1호(97133-1R000) 호환 표기"
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "205/60R16",
+      "215/55R17"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kona-n",
+   "maker": "현대",
+   "name": "코나 N",
+   "code": "OS N",
+   "years": "2021~2023",
+   "alias": [
+    "코나N",
+    "OS N",
+    "kona n"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "세타 II 2.0 T-GDi (N)",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-S0100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3000",
+       "am": null,
+       "price": null,
+       "note": "코나(OS) 플랫폼 공용"
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "235/40R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kona-ev",
+   "maker": "현대",
+   "name": "코나 일렉트릭",
+   "code": "OS EV",
+   "years": "2018~2023",
+   "alias": [
+    "코나EV",
+    "코나 일렉트릭",
+    "kona electric"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-F2200",
+       "am": null,
+       "price": 31240,
+       "note": "코나 일렉트릭 전용 고성능 활성탄"
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검 · 2021년 부분변경 후 배터리 용량 상향",
+     "tires": [
+      "215/55R17",
+      "215/50R18"
+     ],
+     "psi": "36 / 36"
+    }
+   ]
+  },
+  {
+   "id": "ioniq-ae",
+   "maker": "현대",
+   "name": "아이오닉",
+   "code": "AE",
+   "years": "2016~2019",
+   "alias": [
+    "아이오닉",
+    "AE",
+    "ioniq"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "카파 1.6 GDi HEV",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-G2700",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "아이오닉 전용 에어컨 필터 — 대리점 확인 필요"
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": "36 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "1.6 플러그인 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "카파 1.6 GDi PHEV",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-G2700",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "아이오닉 전용 에어컨 필터 — 대리점 확인 필요"
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": "36 / 33",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "아이오닉 전기 전용 에어컨 필터 — 대리점 확인 필요"
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검",
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": "36 / 33"
+    }
+   ]
+  },
+  {
+   "id": "nexo-fe",
+   "maker": "현대",
+   "name": "넥쏘",
+   "code": "FE",
+   "years": "2018~2024",
+   "alias": [
+    "넥쏘",
+    "FE",
+    "nexo",
+    "수소차"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "수소전기 (FCEV)",
+     "fuel": "전기",
+     "engine": "수소연료전지",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-G8000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "수소전기차 — 엔진오일·엔진 에어크리너 없음(공기 공급은 연료전지 스택 필터 별도)",
+     "tires": [
+      "225/60R17",
+      "245/45R19"
+     ],
+     "psi": "37 / 37"
+    }
+   ]
+  },
+  {
+   "id": "nexo-nh2",
+   "maker": "현대",
+   "name": "넥쏘",
+   "code": "NH2",
+   "years": "2025~",
+   "alias": [
+    "넥쏘 신형",
+    "NH2",
+    "nexo 2세대"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "수소전기 (FCEV)",
+     "fuel": "전기",
+     "engine": "수소연료전지",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-M5100",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "2025년 2세대 출시 — 수소전기차",
+     "tires": null,
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "starex-tq",
+   "maker": "현대",
+   "name": "스타렉스",
+   "code": "TQ",
+   "years": "2007~2021",
+   "alias": [
+    "그랜드 스타렉스",
+    "스타렉스",
+    "TQ",
+    "starex"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.5 디젤",
+     "fuel": "디젤",
+     "engine": "A2 2.5 CRDi",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "ACEA C2/C3",
+      "l": 7.4
+     },
+     "parts": {
+      "oil": {
+       "no": "26330-4A001",
+       "am": null,
+       "price": 7590,
+       "note": null
+      },
+      "air": {
+       "no": "28113-4H000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "976174H000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 100R",
+     "note": "11인승/9인승·밴 공통 · 2021년 스타리아로 대체",
+     "tires": [
+      "215/70R16",
+      "215/60R17"
+     ],
+     "psi": "38 / 45",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    },
+    {
+     "name": "2.4 LPG",
+     "fuel": "LPG",
+     "engine": "세타 2.4 LPi",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API SM/ILSAC GF-4 이상",
+      "l": 5.1
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-4H000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "976174H000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 90R",
+     "note": null,
+     "tires": [
+      "215/70R16",
+      "215/60R17"
+     ],
+     "psi": "38 / 45",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "solati",
+   "maker": "현대",
+   "name": "쏠라티",
+   "code": "EU",
+   "years": "2015~2020",
+   "alias": [
+    "쏠라티",
+    "EU",
+    "solati"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 600,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.5 디젤",
+     "fuel": "디젤",
+     "engine": "A2 2.5 CRDi",
+     "oil": {
+      "visc": "0W-30 / 5W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "26330-4A001",
+       "am": null,
+       "price": 7590,
+       "note": null
+      },
+      "air": {
+       "no": "28130-59000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "쏠라티 전용 에어컨 필터 — 대리점 확인 필요"
+      }
+     },
+     "battery": "DIN 100R",
+     "note": "에어컨 필터는 판매처 표기 — 대리점 확인 권장",
+     "tires": [
+      "215/75R16"
+     ],
+     "psi": "45 / 50",
+     "extra": {
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "porter2-ev",
+   "maker": "현대",
+   "name": "포터2 일렉트릭",
+   "code": "HR EV",
+   "years": "2019~",
+   "alias": [
+    "포터2EV",
+    "포터 일렉트릭",
+    "porter2 electric"
+   ],
+   "wiper": {
+    "d": 500,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-4F200",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검",
+     "tires": [
+      "195R15C"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "casper-ev",
+   "maker": "현대",
+   "name": "캐스퍼 일렉트릭",
+   "code": "AX1 EV",
+   "years": "2024~",
+   "alias": [
+    "캐스퍼EV",
+    "캐스퍼 일렉트릭",
+    "casper electric"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-O6000",
+       "am": null,
+       "price": 8800,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검",
+     "tires": [
+      "185/65R15",
+      "205/45R17"
+     ],
+     "psi": "33 / 33"
+    }
+   ]
+  },
+  {
+   "id": "ioniq5-n",
+   "maker": "현대",
+   "name": "아이오닉 5 N",
+   "code": "NE1 N",
+   "years": "2023~",
+   "alias": [
+    "아이오닉5N",
+    "NE1 N",
+    "ioniq 5 n"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "EV (전기)",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-AO100",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "리튬이온 고전압 + 12V 보조",
+     "note": "감속기 오일·브레이크액 점검",
+     "tires": [
+      "255/40R21"
+     ],
+     "psi": "36 / 36"
     }
    ]
   }

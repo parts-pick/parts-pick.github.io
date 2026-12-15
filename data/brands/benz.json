@@ -354,6 +354,2701 @@
      }
     }
    ]
+  },
+  {
+   "id": "benz-a-w176",
+   "maker": "벤츠",
+   "name": "A클래스",
+   "code": "W176",
+   "years": "2013~2018",
+   "alias": [
+    "A클래스",
+    "W176",
+    "A180",
+    "A200",
+    "A250",
+    "A200d",
+    "benz a"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 475,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 A180 [W176] 2012-06~2015-07"
+   },
+   "trims": [
+    {
+     "name": "A200 / A250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M270 1.6·2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 270 094 00 04",
+       "am": "C 27 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "246 830 00 18",
+       "am": "CUK 26 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "A200 CDI / A220 d 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 1.8·2.1D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "651 180 00 09",
+       "am": "HU 7010 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 651 094 02 04",
+       "am": "C 22 020",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "246 830 00 18",
+       "am": "CUK 26 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-a-w177",
+   "maker": "벤츠",
+   "name": "A클래스",
+   "code": "W177",
+   "years": "2019~2022",
+   "alias": [
+    "A클래스",
+    "W177",
+    "A200",
+    "A250",
+    "A35 AMG",
+    "benz a"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "A200 / A250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M282 1.3T · M260 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 10 002 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "282 094 00 04",
+       "am": "C 26 017",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-b-w246",
+   "maker": "벤츠",
+   "name": "B클래스",
+   "code": "W246",
+   "years": "2012~2018",
+   "alias": [
+    "B클래스",
+    "W246",
+    "B180",
+    "B200",
+    "B200d"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "B180 / B200 가솔린",
+     "fuel": "가솔린",
+     "engine": "M270 1.6·2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 270 094 00 04",
+       "am": "C 27 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "246 830 00 18",
+       "am": "CUK 26 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-b-w247",
+   "maker": "벤츠",
+   "name": "B클래스",
+   "code": "W247",
+   "years": "2019~2020",
+   "alias": [
+    "B클래스",
+    "W247",
+    "B200",
+    "B220d",
+    "B180d"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "B200 가솔린",
+     "fuel": "가솔린",
+     "engine": "M282 1.3T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 10 002 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "282 094 00 04",
+       "am": "C 26 017",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null
+    },
+    {
+     "name": "B180d / B220d 디젤",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654 094 02 04",
+       "am": "C 30 030",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-cla-c117",
+   "maker": "벤츠",
+   "name": "CLA",
+   "code": "C117",
+   "years": "2013~2019",
+   "alias": [
+    "CLA",
+    "C117",
+    "CLA200",
+    "CLA250",
+    "CLA220d",
+    "CLA45"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 475,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 CLA [C117] 2013-01~2015-07"
+   },
+   "trims": [
+    {
+     "name": "CLA200 / CLA250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M270 1.6·2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 270 094 00 04",
+       "am": "C 27 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "246 830 00 18",
+       "am": "CUK 26 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "CLA220 CDI 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 2.1D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "651 180 00 09",
+       "am": "HU 7010 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 651 094 02 04",
+       "am": "C 22 020",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "246 830 00 18",
+       "am": "CUK 26 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "225/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-cla-c118",
+   "maker": "벤츠",
+   "name": "CLA",
+   "code": "C118",
+   "years": "2019~",
+   "alias": [
+    "CLA",
+    "C118",
+    "CLA200",
+    "CLA250",
+    "CLA220d",
+    "CLA45"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "CLA200 / CLA250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M282 1.3T · M260 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 260 094 03 00",
+       "am": "C 28 034",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "225/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "CLA200d / CLA220d 디젤",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654 094 02 04",
+       "am": "C 30 030",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "225/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-c-w204",
+   "maker": "벤츠",
+   "name": "C클래스",
+   "code": "W204",
+   "years": "2009~2014",
+   "alias": [
+    "C클래스",
+    "W204",
+    "C200",
+    "C220d",
+    "C250",
+    "C300",
+    "C63",
+    "benz c"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 600,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 C200 [W204] 2007-01~2013-06"
+   },
+   "trims": [
+    {
+     "name": "C200 / C250 CGI 가솔린",
+     "fuel": "가솔린",
+     "engine": "M271 1.8T · M274 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "271 180 03 09",
+       "am": "HU 514 y",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "271 094 03 04",
+       "am": "C 3210",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "204 830 00 18",
+       "am": "CUK 29 005",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "245/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "C220 CDI / C250 CDI 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 2.1D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "651 180 00 09",
+       "am": "HU 7010 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "651 094 00 04",
+       "am": "C 35 003",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "204 830 00 18",
+       "am": "CUK 29 005",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "245/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "C300 / C350 가솔린",
+     "fuel": "가솔린",
+     "engine": "M272 3.0·3.5",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 718/5 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": "C 3698/3-2",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "204 830 00 18",
+       "am": "CUK 29 005",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "245/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-c-w205",
+   "maker": "벤츠",
+   "name": "C클래스",
+   "code": "W205",
+   "years": "2014~2021",
+   "alias": [
+    "C클래스",
+    "W205",
+    "C200",
+    "C220d",
+    "C250",
+    "C300",
+    "C43",
+    "benz c"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "C200 / C250 / C300 가솔린",
+     "fuel": "가솔린",
+     "engine": "M274 2.0T · M264 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "274-094-01-04",
+       "am": "C 28 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18",
+      "245/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "C200d / C220d 디젤",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654 184 00 25",
+       "am": "HU 6020 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "225/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-e-w212",
+   "maker": "벤츠",
+   "name": "E클래스",
+   "code": "W212",
+   "years": "2010~2016",
+   "alias": [
+    "E클래스",
+    "W212",
+    "E200",
+    "E250",
+    "E300",
+    "E220d",
+    "benz e"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 600,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 E200 [W212] 2009-01~2014-06"
+   },
+   "trims": [
+    {
+     "name": "E200 / E250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M274 2.0T · M271 1.8T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 274 094 00 04",
+       "am": "C 14 006",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "212 830 00 18",
+       "am": "CUK 29 005",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/45R17",
+      "245/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "E300 / E350 가솔린",
+     "fuel": "가솔린",
+     "engine": "M276 3.5",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "276 184 00 25",
+       "am": "HU 7025 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 276 094 00 04",
+       "am": "C 43 139",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "212 830 00 18",
+       "am": "CUK 29 005",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/45R17",
+      "245/40R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "E200 CDI / E220 CDI / E250 CDI 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 2.1D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "651 180 00 09",
+       "am": "HU 7010 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "651 094 00 04",
+       "am": "C 35 003",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "212 830 00 18",
+       "am": "CUK 29 005",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "245/45R17",
+      "245/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-s-w221",
+   "maker": "벤츠",
+   "name": "S클래스",
+   "code": "W221",
+   "years": "2010~2013",
+   "alias": [
+    "S클래스",
+    "W221",
+    "S350",
+    "S400",
+    "S500",
+    "benz s"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 650,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 S320 [W221] 2005-09~2013-12"
+   },
+   "trims": [
+    {
+     "name": "S350 / S400 하이브리드 가솔린",
+     "fuel": "가솔린",
+     "engine": "M272 3.5 · M276 3.5",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 718/5 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": "C 3698/3-2",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "221 830 03 18",
+       "am": "CUK 2722-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/45R18",
+      "255/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "S350 CDI 디젤",
+     "fuel": "디젤",
+     "engine": "OM642 3.0D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "642 180 00 09",
+       "am": "HU 821 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "642 094 03 04",
+       "am": "C 25 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "221 830 03 18",
+       "am": "CUK 2722-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "255/45R18",
+      "255/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-s-w222",
+   "maker": "벤츠",
+   "name": "S클래스",
+   "code": "W222",
+   "years": "2014~2020",
+   "alias": [
+    "S클래스",
+    "W222",
+    "S350d",
+    "S400",
+    "S450",
+    "S500",
+    "benz s"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "S400 / S450 / S500 가솔린",
+     "fuel": "가솔린",
+     "engine": "M276 3.0T · M256 3.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "222 830 04 18",
+       "am": "CUK 27 021-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/45R19",
+      "275/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "S350 d 디젤",
+     "fuel": "디젤",
+     "engine": "OM642 3.0D · OM656 2.9D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "642 180 00 09",
+       "am": "HU 821 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "642 094 19 04",
+       "am": "C 29 035-2",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "222 830 04 18",
+       "am": "CUK 27 021-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "245/45R19",
+      "275/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-cls-c218",
+   "maker": "벤츠",
+   "name": "CLS",
+   "code": "C218",
+   "years": "2011~2018",
+   "alias": [
+    "CLS",
+    "C218",
+    "CLS250",
+    "CLS350",
+    "CLS400",
+    "benz cls"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 600,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 CLS-CLASS [C218] 2011-01~2014-08"
+   },
+   "trims": [
+    {
+     "name": "CLS350 / CLS400 가솔린",
+     "fuel": "가솔린",
+     "engine": "M276 3.5·3.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "276 184 00 25",
+       "am": "HU 7025 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 276 094 00 04",
+       "am": "C 43 139",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "204 830 00 18",
+       "am": "CUK 29 005",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/40R18",
+      "285/35R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "CLS250 CDI 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 2.1D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "651 180 00 09",
+       "am": "HU 7010 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "651 094 00 04",
+       "am": "C 35 003",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "204 830 00 18",
+       "am": "CUK 29 005",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "255/40R18",
+      "285/35R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-cls-c257",
+   "maker": "벤츠",
+   "name": "CLS",
+   "code": "C257",
+   "years": "2018~2023",
+   "alias": [
+    "CLS",
+    "C257",
+    "CLS300",
+    "CLS350",
+    "CLS400d",
+    "benz cls"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "CLS300 / CLS350 가솔린",
+     "fuel": "가솔린",
+     "engine": "M264 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "264 094 01 00",
+       "am": "C 36 016",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/40R19",
+      "275/35R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "CLS220d / CLS400d 디젤",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D · OM656 2.9D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6020 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "245/40R19",
+      "275/35R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-gla-x156",
+   "maker": "벤츠",
+   "name": "GLA",
+   "code": "X156",
+   "years": "2014~2019",
+   "alias": [
+    "GLA",
+    "X156",
+    "GLA200",
+    "GLA250",
+    "GLA220d"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 475,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 GLA [X156] 2013-12~2015-05"
+   },
+   "trims": [
+    {
+     "name": "GLA200 / GLA250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M270 1.6·2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 270 094 00 04",
+       "am": "C 27 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "246 830 00 18",
+       "am": "CUK 26 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "235/45R18",
+      "235/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "GLA200d / GLA220d 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 2.1D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "651 180 00 09",
+       "am": "HU 7010 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 651 094 02 04",
+       "am": "C 22 020",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "246 830 00 18",
+       "am": "CUK 26 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-gla-h247",
+   "maker": "벤츠",
+   "name": "GLA",
+   "code": "H247",
+   "years": "2020~",
+   "alias": [
+    "GLA",
+    "H247",
+    "GLA200",
+    "GLA250",
+    "GLA220d"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "GLA200 / GLA250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M282 1.3T · M260 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 260 094 03 00",
+       "am": "C 28 034",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/55R18",
+      "235/50R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "GLA200d / GLA220d 디젤",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654 094 02 04",
+       "am": "C 30 030",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "235/55R18",
+      "235/50R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-glb-x247",
+   "maker": "벤츠",
+   "name": "GLB",
+   "code": "X247",
+   "years": "2020~",
+   "alias": [
+    "GLB",
+    "X247",
+    "GLB200",
+    "GLB250",
+    "GLB220d"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "GLB200 / GLB250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M282 1.3T · M260 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 260 094 03 00",
+       "am": "C 28 034",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/55R18",
+      "235/50R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "GLB200d / GLB220d 디젤",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654 094 02 04",
+       "am": "C 30 030",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "235/55R18",
+      "235/50R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-glc-x254",
+   "maker": "벤츠",
+   "name": "GLC",
+   "code": "X254",
+   "years": "2023~",
+   "alias": [
+    "GLC",
+    "X254",
+    "GLC200",
+    "GLC300",
+    "GLC220d"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "GLC200 / GLC300 마일드 하이브리드",
+     "fuel": "가솔린",
+     "engine": "M254 2.0T MHEV",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "254-184-06-00",
+       "am": "HU 6033 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "254-094-02-00",
+       "am": "C 34 002",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "235/55R19",
+      "255/45R20"
+     ],
+     "psi": null
+    },
+    {
+     "name": "GLC220d 마일드 하이브리드",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D MHEV",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654 184 00 25",
+       "am": "HU 6020 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "235/55R19",
+      "255/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-ml-w166",
+   "maker": "벤츠",
+   "name": "M클래스",
+   "code": "W166",
+   "years": "2012~2015",
+   "alias": [
+    "M클래스",
+    "ML",
+    "W166",
+    "ML250",
+    "ML350"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 550,
+    "r": null,
+    "arm": "TL-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 ML250 [W166] 2011-06~"
+   },
+   "trims": [
+    {
+     "name": "ML250 CDI 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 2.1D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "651 180 00 09",
+       "am": "HU 7010 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "651 094 01 04",
+       "am": "C 35 005",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 166 830 01 18",
+       "am": "CUK 26 028-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "255/55R18",
+      "265/45R20"
+     ],
+     "psi": null
+    },
+    {
+     "name": "ML350 / ML400 가솔린",
+     "fuel": "가솔린",
+     "engine": "M276 3.5·3.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "276 184 00 25",
+       "am": "HU 7025 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 276 094 00 04",
+       "am": "C 43 139",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 166 830 01 18",
+       "am": "CUK 26 028-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/55R18",
+      "265/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-gle-w166",
+   "maker": "벤츠",
+   "name": "GLE",
+   "code": "W166",
+   "years": "2015~2019",
+   "alias": [
+    "GLE",
+    "W166",
+    "GLE250d",
+    "GLE350d",
+    "GLE400"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 600,
+    "r": null,
+    "arm": "TL-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 GLE [W166] 2015-05~"
+   },
+   "trims": [
+    {
+     "name": "GLE250d 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 2.1D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "651 180 00 09",
+       "am": "HU 7010 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "651 094 01 04",
+       "am": "C 35 005",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 166 830 01 18",
+       "am": "CUK 26 028-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "255/55R18",
+      "265/45R20"
+     ],
+     "psi": null
+    },
+    {
+     "name": "GLE350d / GLE400",
+     "fuel": "가솔린",
+     "engine": "OM642 3.0D · M276 3.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "276 184 00 25",
+       "am": "HU 7025 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 276 094 05 04",
+       "am": "C 21 020",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 166 830 01 18",
+       "am": "CUK 26 028-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/55R18",
+      "265/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-gle-v167",
+   "maker": "벤츠",
+   "name": "GLE",
+   "code": "V167",
+   "years": "2019~",
+   "alias": [
+    "GLE",
+    "V167",
+    "GLE300d",
+    "GLE400d",
+    "GLE450"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 600,
+    "r": null,
+    "arm": "TL-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 GLE [W166] 2015-05~"
+   },
+   "trims": [
+    {
+     "name": "GLE300d / GLE400d 디젤",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D · OM656 2.9D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6020 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 167 835 04 00",
+       "am": "CUK 26 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 92Ah",
+     "note": null,
+     "tires": [
+      "255/50R20",
+      "275/45R21"
+     ],
+     "psi": null
+    },
+    {
+     "name": "GLE450 마일드 하이브리드",
+     "fuel": "가솔린",
+     "engine": "M256 3.0T MHEV",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 167 835 04 00",
+       "am": "CUK 26 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "255/50R20",
+      "275/45R21"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-gls-x166",
+   "maker": "벤츠",
+   "name": "GLS",
+   "code": "X166",
+   "years": "2013~2019",
+   "alias": [
+    "GLS",
+    "GL",
+    "X166",
+    "GL400",
+    "GLS400"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 650,
+    "r": null,
+    "arm": "PH-2",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 S400 [W221] 2005-09~2013-12"
+   },
+   "trims": [
+    {
+     "name": "GL400 / GLS400 가솔린",
+     "fuel": "가솔린",
+     "engine": "M276 3.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "276 184 00 25",
+       "am": "HU 7025 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "A 276 094 05 04",
+       "am": "C 21 020",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 166 830 01 18",
+       "am": "CUK 26 028-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "265/45R20",
+      "295/40R21",
+      "295/35R22"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-g-w463",
+   "maker": "벤츠",
+   "name": "G클래스",
+   "code": "W463",
+   "years": "2010~2018",
+   "alias": [
+    "G클래스",
+    "W463",
+    "G350d",
+    "G400d",
+    "G63",
+    "benz g"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "G350 CDI / G350 d 디젤",
+     "fuel": "디젤",
+     "engine": "OM642 3.0D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "642 180 00 09",
+       "am": "HU 821 x",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "642 094 19 04",
+       "am": "C 29 035-2",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "A 463 830 00 18",
+       "am": "CUK 2545",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "265/60R18",
+      "275/55R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-g-w463-2018",
+   "maker": "벤츠",
+   "name": "G클래스",
+   "code": "W463A",
+   "years": "2018~",
+   "alias": [
+    "G클래스",
+    "W463A",
+    "G350d",
+    "G400d",
+    "G63",
+    "benz g"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "G350d / G400d 디젤",
+     "fuel": "디젤",
+     "engine": "OM656 2.9D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": "HU 6020 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 92Ah",
+     "note": null,
+     "tires": [
+      "265/60R18",
+      "275/55R19",
+      "295/40R22"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-v-w447",
+   "maker": "벤츠",
+   "name": "V클래스",
+   "code": "W447",
+   "years": "2015~",
+   "alias": [
+    "V클래스",
+    "W447",
+    "V250",
+    "V220d",
+    "V300d"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "V250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M274 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": "C 42 002",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "447 830 51 06",
+       "am": "CUK 30 012",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/45R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "V220d / V250d 디젤",
+     "fuel": "디젤",
+     "engine": "OM651 2.1D · OM654 2.0D",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": "PU11001zKIT",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "447 830 51 06",
+       "am": "CUK 30 012",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/45R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-eqc-n293",
+   "maker": "벤츠",
+   "name": "EQC",
+   "code": "N293",
+   "years": "2019~2023",
+   "alias": [
+    "EQC",
+    "N293",
+    "benz eqc"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "EQC 400 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "235/55R19",
+      "255/50R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-eqa-h243",
+   "maker": "벤츠",
+   "name": "EQA",
+   "code": "H243",
+   "years": "2021~",
+   "alias": [
+    "EQA",
+    "H243",
+    "EQA250"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "EQA 250 / 250+ 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "235/55R18",
+      "235/50R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-eqb-x243",
+   "maker": "벤츠",
+   "name": "EQB",
+   "code": "X243",
+   "years": "2021~",
+   "alias": [
+    "EQB",
+    "X243",
+    "EQB300",
+    "EQB350"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "EQB 300 / 350 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "A 247 830 08 00",
+       "am": "CUK 28 013",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "235/55R18",
+      "235/50R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-eqe-v295",
+   "maker": "벤츠",
+   "name": "EQE",
+   "code": "V295",
+   "years": "2022~",
+   "alias": [
+    "EQE",
+    "V295",
+    "EQE350"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "EQE 300 / 350 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "223-835-00-00",
+       "am": "CUK 25 034-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "245/45R19",
+      "275/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-eqs-v297",
+   "maker": "벤츠",
+   "name": "EQS",
+   "code": "V297",
+   "years": "2021~",
+   "alias": [
+    "EQS",
+    "V297",
+    "EQS450",
+    "EQS580"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "EQS 450 / 580 전기",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "223-835-00-00",
+       "am": "CUK 25 034-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "전기차 — 엔진오일 필터·에어크리너 없음, 캐빈필터만 교환",
+     "tires": [
+      "255/45R19",
+      "275/40R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-slc-r172",
+   "maker": "벤츠",
+   "name": "SLC",
+   "code": "R172",
+   "years": "2016~2020",
+   "alias": [
+    "SLC",
+    "SLK",
+    "R172",
+    "SLC200",
+    "SLC300"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 550,
+    "r": null,
+    "arm": "PT-3",
+    "src": "wiper",
+    "note": "미쉐린와이퍼 조견표 SLK200 [R172] 2011-02~"
+   },
+   "trims": [
+    {
+     "name": "SLC200 / SLC300 가솔린",
+     "fuel": "가솔린",
+     "engine": "M274 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-40",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 711/6 z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "274-094-01-04",
+       "am": "C 28 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "172 835 00 47",
+       "am": "CUK 3621",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "225/45R17",
+      "245/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-gls-x167",
+   "maker": "벤츠",
+   "name": "GLS",
+   "code": "X167",
+   "years": "2020~",
+   "alias": [
+    "GLS",
+    "X167",
+    "GLS400d",
+    "GLS450",
+    "benz gls"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+   },
+   "trims": [
+    {
+     "name": "GLS400d / GLS450",
+     "fuel": "가솔린",
+     "engine": "OM656 2.9D · M256 3.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "적용표 미확인 — 딜러·부품몰 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "적용표 미확인 — 딜러 조회 필요(캐빈필터만 확인)",
+     "tires": [
+      "275/50R20",
+      "285/45R21"
+     ],
+     "psi": null
+    }
+   ]
   }
  ]
 }
