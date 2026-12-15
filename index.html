@@ -44,12 +44,15 @@ a{color:inherit;text-decoration:none}
 /* ── header ───────────────────────────── */
 header.top{background:var(--navy);color:#fff}
 .top-in{display:flex;align-items:center;gap:10px;padding:12px 16px 12px;max-width:1180px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{display:flex;align-items:center;gap:9px;min-width:0;padding:4px 6px;margin:-4px -6px;border-radius:12px;cursor:pointer;transition:background .14s}
+.logo:hover{background:rgba(255,255,255,.07)}
+.logo:active{background:rgba(255,255,255,.12)}
+.logo:focus-visible{outline:2px solid #ffb37a;outline-offset:2px}
 .logo .mark{
   width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
   background:linear-gradient(145deg,#ff9d57,#f97316);box-shadow:0 6px 14px rgba(249,115,22,.32)
 }
-.logo .mark svg{width:20px;height:20px;display:block}
+.logo .mark svg{width:24px;height:24px;display:block}
 .logo h1{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .logo p{margin:1px 0 0;font-size:11px;color:#a9bcd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-stat{margin-left:auto;flex:0 0 auto;width:max-content;display:flex;align-items:baseline;gap:0;font-size:11.5px;color:#a9bcd6;font-weight:700;white-space:nowrap;text-align:right}
@@ -287,6 +290,29 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .ghost-link{flex:1;text-align:center;border:1px solid #dbe3ee;background:#fff;border-radius:10px;padding:8px;font-size:12px;font-weight:700;color:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .ghost-link:active{background:#f4f8ff}
 
+/* ── 엔진오일 교환 3종 세트 ───────────────── */
+.oilset{margin-top:11px;border:1px solid #e2e9f3;border-radius:12px;background:linear-gradient(180deg,#f9fbfe,#f3f7fc);padding:10px 11px 11px}
+.oilset .sh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.oilset .sh .tg{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--navy);border-radius:5px;padding:2px 6px}
+.oilset .sh b{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.oilset .sh .cnt{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+.oilset .slist{margin:8px 0 0;display:grid;gap:5px}
+.oilset .srow{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.oilset .srow .k{flex:0 0 74px;font-size:11px;font-weight:700;color:var(--sub);line-height:1.55;letter-spacing:-.01em;white-space:nowrap}
+.oilset .srow .v{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.55}
+.oilset .srow .v > b{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.oilset .srow .v .dot{color:#cbd5e1;font-weight:700}
+.oilset .srow .v .sp{flex:0 0 auto;font-size:10.5px;font-weight:500;color:var(--sub);letter-spacing:0}
+.oilset .srow .v em{flex:1 0 100%;font-style:normal;font-size:10.5px;font-weight:500;color:var(--sub);line-height:1.4}
+.oilset .srow code{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);letter-spacing:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.oilset .srow .pill{padding:1px 6px;font-size:10.5px}
+.oilset .sbtn{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px;background:var(--navy);color:#fff;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;box-shadow:0 5px 12px rgba(15,37,68,.16);transition:transform .08s,background .14s}
+.oilset .sbtn:active{transform:translateY(1px);background:#0b1e38}
+.oilset.imp .sh .tg{background:#881337}
+.oilset.imp .sbtn{background:#881337;box-shadow:0 5px 12px rgba(136,19,55,.18)}
+.oilset.imp .sbtn:active{background:#6f0f2c}
+.oilset .snote{margin:7px 0 0;font-size:10.5px;color:var(--sub);line-height:1.45;letter-spacing:-.005em}
+
 /* ── 한 번에 복사 ─────────────────────────── */
 .copyall{margin:11px 0 0;background:#0f2544;border-radius:14px;padding:12px 13px;display:flex;align-items:center;gap:10px;color:#fff;box-shadow:var(--shadow)}
 .copyall .tx{min-width:0}
@@ -478,15 +504,21 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 
 <header class="top">
   <div class="top-in">
-    <div class="logo">
+    <a class="logo" id="logoBtn" href="./" aria-label="파츠픽 — 첫 화면으로">
       <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 14.5h17l-1.4-4.2-2.3-2.8H7.2L4.9 10.3z" fill="#fff"/><circle cx="7.5" cy="16.4" r="1.7" fill="#fff"/><circle cx="16.5" cy="16.4" r="1.7" fill="#fff"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 11.1 12 2.6l10 8.5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4.8 9.4V21a1.1 1.1 0 0 0 1.1 1.1h12.2a1.1 1.1 0 0 0 1.1-1.1V9.4" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M6.9 19.2v-2c0-.42.28-.78.69-.88l1.45-.36 1.68-2.05c.26-.32.65-.5 1.07-.5h1.22c.42 0 .81.18 1.07.5l1.68 2.05 1.45.36c.41.1.69.46.69.88v2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9.2" cy="19.8" r="1" stroke="#fff" stroke-width="1.45"/>
+          <circle cx="15.2" cy="19.8" r="1" stroke="#fff" stroke-width="1.45"/>
+        </svg>
       </span>
       <div>
         <h1>파츠픽</h1>
         <p>차종별 소모품·순정 품번</p>
       </div>
-    </div>
+    </a>
     <div class="top-stat"><b id="topCount">496</b><span>세대</span></div>
   </div>
 </header>
@@ -698,7 +730,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 /* ── 조회수 집계 (Abacus) — 다른 사이트에도 같은 구조로 넣는다 ─────────────
    집계 키: total / day-YYYY-MM-DD / uv-YYYY-MM-DD / uv-total
    탭·기능: domestic-tab · import-tab · brand-click · model-click ·
-            detail-view · coupang-click · search-use  (각각 -total, -YYYY-MM-DD 동시 전송)
+            detail-view · coupang-click · oil-set-click · copy-click · search-use · home-logo  (각각 -total, -YYYY-MM-DD 동시 전송)
    로컬(localhost·127.0.0.1·file:)과 봇 UA, ?notrack 에서는 보내지 않는다. */
 (function () {
   var noop = function () {};
@@ -733,6 +765,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       else if (t.closest('#brandGrid .bbtn')) window.trackCar('brand-click');
       else if (t.closest('#familyGrid .fbtn') || t.closest('#modelGrid .mbtn') ||
                t.closest('#genChips .gchip') || t.closest('#quickRow .qchip')) window.trackCar('model-click');
+      else if (t.closest('a.sbtn')) { window.trackCar('coupang-click'); window.trackCar('oil-set-click'); }
       else if (t.closest('a.ghost-link') || t.closest('a.prod')) window.trackCar('coupang-click');
       else if (t.closest('#copyAllBtn') || t.closest('.copy')) window.trackCar('copy-click');
     });
@@ -995,6 +1028,46 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   }
   function inch(mm){ return mm ? Math.round(mm/25.4) + '인치' : ''; }
 
+  /* ── 엔진오일 교환 3종 세트 (엔진오일 + 오일필터 + 에어크리너) ─────────
+     엔진오일 카드 하단에 붙는다. 전기차(BEV·FCEV)는 엔진오일 자체가 없어 표시하지 않고,
+     세 구성이 모두 확인되지 않은 트림도 빈 세트를 띄우지 않는다. */
+  function oilSetHTML(m, t, imp, ev){
+    if(ev) return '';
+    const oil = t.oil || {}, P = t.parts || {};
+    const of = P.oil && !P.oil.na ? P.oil : {}, ac = P.air && !P.air.na ? P.air : {};
+    const visc = String(oil.visc || '').trim();
+    const liters = oil.l || null;
+    const spec = /확인\s*필요/.test(String(oil.spec||'')) ? '' : String(oil.spec || '').trim();
+    const ofNo = String(of.no || '').trim(), ofAm = String(of.am || '').trim();
+    const acNo = String(ac.no || '').trim(), acAm = String(ac.am || '').trim();
+    if(!visc && !liters && !ofNo && !ofAm && !acNo && !acAm) return '';
+
+    const part = (no, am, label) => {
+      if(!no && !am) return '<span class="pill na">확인 필요</span>';
+      const main = no || am;
+      return `<code>${esc(main)}</code><button class="copy" data-no="${esc(main)}">복사</button>`
+        + (!no && am ? `<span class="sp">${label}</span>` : '')
+        + (no && am ? `<span class="sp">${label} ${esc(am)}</span>` : '');
+    };
+    const oilCell = (visc || liters)
+      ? `${visc?`<b>${esc(visc)}</b>`:`<span class="pill na">점도 확인 필요</span>`}${liters?`<span class="dot">·</span><b>${liters}L</b>`:''}${spec?`<span class="sp">${esc(spec)}</span>`:''}`
+      : '<span class="pill na">점도·용량 확인 필요</span>';
+
+    /* 쿠팡 검색어 — 차종 + 점도 + 3종이 한 번에 걸리는 말로 */
+    const q = [m.name, visc, '엔진오일 오일필터 에어크리너 세트'].filter(Boolean).join(' ').replace(/\s+/g,' ').trim();
+
+    return `<div class="oilset${imp?' imp':''}">
+      <div class="sh"><span class="tg">SET</span><b>엔진오일 교환 3종 세트</b><span class="cnt">오일 + 오일필터 + 에어크리너</span></div>
+      <div class="slist">
+        <div class="srow"><span class="k">🛢️ 엔진오일</span><span class="v">${oilCell}</span></div>
+        <div class="srow"><span class="k">🧰 오일필터</span><span class="v">${part(ofNo, ofAm, '만필터')}</span></div>
+        <div class="srow"><span class="k">🌬️ 에어크리너</span><span class="v">${part(acNo, acAm, '만필터')}</span></div>
+      </div>
+      <a class="sbtn" href="${coupang(q)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">쿠팡에서 3종 세트 보기 →</a>
+      <p class="snote">세트 상품이 안 보이면 아래 카드의 품번으로 따로 담아도 같은 구성입니다.</p>
+    </div>`;
+  }
+
   /* ── 공식 취급설명서 교환 주기(intervals.json) ─────────────────
      models[브랜드][차종].trims[트림] → profiles[키].items
      데이터가 없으면(null·수입 미확인) 수치를 지어내지 않고 '매뉴얼 확인 필요'로 둔다. */
@@ -1118,7 +1191,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <p class="subline">암 타입 <b>${esc(w.arm||'확인 필요')}</b></p>
           ${ivBadge(IV.wiperBlade)}
           ${w.note?`<p class="note">ⓘ <span>${esc(w.note)}</span></p>`:''}
-          <div class="cta"><a class="ghost-link" href="${coupang((m.name+' '+[w.d,w.p].filter(x=>x!=null).join('mm ')+'mm 와이퍼').replace(/\s+/g,' ').trim())}" target="_blank" rel="noopener nofollow sponsored">이 규격 와이퍼 보기 →</a></div>
+          <div class="cta"><a class="ghost-link" href="${coupang((m.name+' '+[w.d,w.p].filter(x=>x!=null).join('mm ')+'mm 와이퍼').replace(/\s+/g,' ').trim())}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">이 규격 와이퍼 보기 →</a></div>
         </div>
       </article>`);
 
@@ -1135,7 +1208,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
                ${oil.l ? `<p class="subline">${oil.l<=4 ? `1L들이로 사면 <b>${Math.ceil(oil.l)}통</b>` : `4L 1통 + 1L <b>${Math.ceil(oil.l-4)}통</b>`}</p>` : '<p class="subline">주입량은 취급설명서 확인 필요</p>'}`}
           ${ivBadge(IV.engineOil)}
           <p class="note">ⓘ <span>${ev?'전기차는 감속기 오일·브레이크액만 점검합니다. 규격·물량은 제조사 정비 안내를 확인하세요.':(imp?'수입차는 규격(VW 508 00 · MB 229.5 · BMW LL-04 등)을 먼저 맞추세요.':'오일 필터를 함께 갈면 위 용량이 기준입니다. 넣은 뒤 오일 게이지로 F선을 맞추세요.')}</span></p>
-          ${ev?'':`<div class="cta"><a class="ghost-link" href="${coupang((oil.visc||'0W-30')+' 엔진오일 4L')}" target="_blank" rel="noopener nofollow sponsored">${esc(oil.visc||'엔진오일')} 오일 보기 →</a></div>`}
+          ${ev?'':`<div class="cta"><a class="ghost-link" href="${coupang((oil.visc||'0W-30')+' 엔진오일 4L')}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(oil.visc||'엔진오일')} 오일 보기 →</a></div>`}
+          ${oilSetHTML(m, t, imp, ev)}
         </div>
       </article>`);
 
@@ -1157,7 +1231,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
             ${ivBadge(IV[f.iv])}
             ${p && p.note?`<p class="note">ⓘ <span>${esc(p.note)}</span></p>`:''}
             <p class="note">ⓘ <span>${f.hint}</span></p>
-            ${(p && (p.no||p.am))?`<div class="cta"><a class="ghost-link" href="${coupang(f.q(p))}" target="_blank" rel="noopener nofollow sponsored">이 품번으로 쿠팡 보기 →</a></div>`:''}
+            ${(p && (p.no||p.am))?`<div class="cta"><a class="ghost-link" href="${coupang(f.q(p))}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">이 품번으로 쿠팡 보기 →</a></div>`:''}
           </div>
         </article>`);
     });
@@ -1170,7 +1244,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <p class="subline">${ev?'고전압 배터리는 제조사 공식 제원 기준, <b>12V 보조배터리</b>는 실물 라벨·단자 방향 확인.':'ISG(오토 스탑) 사양은 <b>AGM</b> 필수 — 일반 배터리로 바꾸면 수명이 짧습니다.'}</p>
           ${ivBadge(IV.battery12v)}
           <p class="note">ⓘ <span>단자 방향(L/R)까지 같은 규격으로. 트렁크·뒷좌석 장착 차종은 실물 라벨 확인.</span></p>
-          ${t.battery && !/kWh/.test(t.battery)?`<div class="cta"><a class="ghost-link" href="${coupang(t.battery+' 자동차 배터리')}" target="_blank" rel="noopener nofollow sponsored">${esc(t.battery)} 배터리 보기 →</a></div>`:''}
+          ${t.battery && !/kWh/.test(t.battery)?`<div class="cta"><a class="ghost-link" href="${coupang(t.battery+' 자동차 배터리')}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(t.battery)} 배터리 보기 →</a></div>`:''}
         </div>
       </article>`);
 
@@ -1184,7 +1258,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <p class="subline">권장 공기압 <b>${esc(t.psi||'확인 필요')}</b>${t.psi?' psi':''}</p>
           ${ivTireBadge(IV.tire)}
           <p class="note">ⓘ <span>휠 인치별로 사이즈가 다릅니다. 지금 타이어 옆면 숫자와 운전석 B필러 라벨이 기준.</span></p>
-          ${tires?`<div class="cta"><a class="ghost-link" href="${coupang(tires[0]+' 타이어')}" target="_blank" rel="noopener nofollow sponsored">${esc(tires[0])} 타이어 보기 →</a></div>`:''}
+          ${tires?`<div class="cta"><a class="ghost-link" href="${coupang(tires[0]+' 타이어')}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(tires[0])} 타이어 보기 →</a></div>`:''}
         </div>
       </article>`);
 
@@ -1251,7 +1325,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     return order.filter(k=>picks[k]).map(k=>{
       const p = D.products.find(x=>x.key===k); if(!p) return '';
       const pk = picks[k];
-      return `<a class="prod" href="${coupang(pk.q)}" target="_blank" rel="noopener nofollow sponsored">
+      return `<a class="prod" href="${coupang(pk.q)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">
         <span class="ph"><img src="${p.img}" alt="${esc(p.cat)} 상품 이미지" loading="lazy"><span class="tag">${esc(pk.tag)}</span></span>
         <span class="meta">
           <span class="nm">${esc(p.name)}</span>
@@ -1299,6 +1373,22 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   q.addEventListener('keydown', e=>{ if(e.key==='Enter'){ if(window.trackCar) window.trackCar('search-use'); const first = $('#modelGrid .mbtn'); if(first) first.click(); } });
   $('#qClr').onclick = ()=>{ q.value=''; query=''; $('#searchBox').classList.remove('has'); renderList(); q.focus(); };
   $('#backBtn').onclick = ()=>closeModel(true);
+  /* 로고(왼쪽 위) — 어느 화면에서든 누르면 첫 화면으로 초기화 */
+  function goHome(){
+    query = ''; group = null; brand = null; family = null; curTrim = 0;
+    q.value = ''; $('#searchBox').classList.remove('has');
+    curModel = null;
+    $('#detailSec').hidden = true; $('#listSec').hidden = false;
+    history.replaceState(null, '', '#');
+    renderList();
+    window.scrollTo({top:0, behavior:'smooth'});
+    if(window.trackCar) window.trackCar('home-logo');
+  }
+  const logoBtn = $('#logoBtn');
+  if(logoBtn){
+    logoBtn.addEventListener('click', e=>{ e.preventDefault(); goHome(); });
+    logoBtn.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } });
+  }
   $('#crumbBrand').onclick = ()=>{ brand = null; family = null; renderList(); };
   $('#infoBtn').onclick = ()=>{ closeModel(false); const d = $$('.foot details')[1]; d.open = true; d.scrollIntoView({behavior:'smooth',block:'center'}); };
 
