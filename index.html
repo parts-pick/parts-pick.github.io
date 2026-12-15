@@ -507,11 +507,13 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     <a class="logo" id="logoBtn" href="./" aria-label="파츠픽 — 첫 화면으로">
       <span class="mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M2 11.1 12 2.6l10 8.5" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M4.8 9.4V21a1.1 1.1 0 0 0 1.1 1.1h12.2a1.1 1.1 0 0 0 1.1-1.1V9.4" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M6.9 19.2v-2c0-.42.28-.78.69-.88l1.45-.36 1.68-2.05c.26-.32.65-.5 1.07-.5h1.22c.42 0 .81.18 1.07.5l1.68 2.05 1.45.36c.41.1.69.46.69.88v2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="9.2" cy="19.8" r="1" stroke="#fff" stroke-width="1.45"/>
-          <circle cx="15.2" cy="19.8" r="1" stroke="#fff" stroke-width="1.45"/>
+          <defs><mask id="ppGarage"><rect width="24" height="24" fill="#000"/>
+            <path d="M4.9 21.5v-3.3c0-.52.34-.97.84-1.1l2.25-.56 2.4-2.7c.33-.37.81-.58 1.31-.58h1.4c.5 0 .98.21 1.31.58l2.4 2.7 2.25.56c.5.13.84.58.84 1.1v3.3z" fill="#fff"/>
+            <g fill="#000"><rect x="9.6" y="15.7" width="4.8" height="1.8" rx=".5"/><circle cx="8.4" cy="21.4" r="1.35"/><circle cx="15.6" cy="21.4" r="1.35"/></g>
+          </mask></defs>
+          <path d="M1.9 10.3 12 1.6l10.1 8.7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5.1 8.7v5.1M18.9 8.7v5.1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <rect width="24" height="24" fill="#fff" mask="url(#ppGarage)"/>
         </svg>
       </span>
       <div>
@@ -731,13 +733,14 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
    집계 키: total / day-YYYY-MM-DD / uv-YYYY-MM-DD / uv-total
    탭·기능: domestic-tab · import-tab · brand-click · model-click ·
             detail-view · coupang-click · oil-set-click · copy-click · search-use · home-logo  (각각 -total, -YYYY-MM-DD 동시 전송)
-   로컬(localhost·127.0.0.1·file:)과 봇 UA, ?notrack 에서는 보내지 않는다. */
+   로컬(localhost·127.0.0.1·file:)·봇 UA·자동화(navigator.webdriver)·?notrack=1·?test=1 에서는 보내지 않는다. */
 (function () {
   var noop = function () {};
   try {
     var host = location.hostname;
     var local = !host || host === 'localhost' || host === '127.0.0.1' ||
-                location.protocol === 'file:' || location.search.indexOf('notrack') >= 0;
+                location.protocol === 'file:' || navigator.webdriver ||
+                /[?&](notrack|test)=1/.test(location.search) || location.search.indexOf('notrack') >= 0;
     var bot = /bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|headless/i.test(navigator.userAgent || '');
     if (local || bot) { window.trackCar = noop; return; }
     var ns = host || 'parts-pick.github.io';
@@ -745,6 +748,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     var ping = function (key) { fetch(base + key, { cache: 'no-store' }).catch(noop); };
     window.trackCar = function (ev) {
+      /* 내 브라우저 검증(자동화·notrack=1·test=1)은 조회수에 넣지 않는다 */
+      if (navigator.webdriver || /[?&](notrack|test)=1/.test(location.search)) return;
       try { ping(ev + '-total'); ping(ev + '-' + kst); } catch (_) {}
     };
     ping('total');
