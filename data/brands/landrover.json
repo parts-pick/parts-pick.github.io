@@ -1,0 +1,116 @@
+{
+ "id": "landrover",
+ "name": "랜드로버",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "lr-discovery-sport",
+   "maker": "랜드로버",
+   "name": "디스커버리 스포츠",
+   "code": "L550",
+   "years": "2015~",
+   "alias": [
+    "디스커버리 스포츠",
+    "Discovery Sport"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "2.0 디젤 / 가솔린",
+     "fuel": "디젤",
+     "engine": "Ingenium 2.0",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "STJLR.03.5006",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "LR073669",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "LR071942",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "LR056138",
+       "am": null,
+       "price": null,
+       "note": "2020년 이후(VIN LH000001~) LR115835"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "lr-evoque",
+   "maker": "랜드로버",
+   "name": "레인지로버 이보크",
+   "code": "L551",
+   "years": "2019~",
+   "alias": [
+    "이보크",
+    "Evoque"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린 / 디젤",
+     "fuel": "가솔린",
+     "engine": "Ingenium 2.0",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "STJLR.03.5006",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "LR073669",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "LR071942",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "LR115835",
+       "am": null,
+       "price": null,
+       "note": "VIN LH072382 이후"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
+  }
+ ]
+}

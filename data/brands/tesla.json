@@ -1,0 +1,164 @@
+{
+ "id": "tesla",
+ "name": "테슬라",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "tesla-model3",
+   "maker": "테슬라",
+   "name": "모델 3",
+   "code": "Model 3",
+   "years": "2019~ (하이랜드 포함)",
+   "alias": [
+    "모델3",
+    "model 3",
+    "테슬라 모델3",
+    "하이랜드"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": null,
+    "arm": "잠금 탭(테슬라 전용)",
+    "src": "tesla",
+    "note": "보쉬 에어로트윈 A102S (650/475mm)"
+   },
+   "trims": [
+    {
+     "name": "스탠다드 / 롱레인지 / 퍼포먼스",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "1107681-00-A",
+       "am": "FP 25 015",
+       "price": null,
+       "note": "실내 필터 2장 1세트 · 보쉬 0 986 628 583"
+      }
+     },
+     "battery": "저전압 리튬이온(16V) · 초기형 납산",
+     "note": "전기차 — 엔진오일 대신 감속기 오일·브레이크액 점검",
+     "tires": [
+      "235/45R18",
+      "235/40R19",
+      "235/35R20",
+      "275/30R20"
+     ],
+     "psi": null,
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tesla-modely",
+   "maker": "테슬라",
+   "name": "모델 Y",
+   "code": "Model Y",
+   "years": "2021~ (주니퍼 포함)",
+   "alias": [
+    "모델Y",
+    "model y",
+    "테슬라 모델Y",
+    "주니퍼"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "잠금 탭(테슬라 전용)",
+    "src": "tesla",
+    "note": "보쉬 에어로트윈 A621S (650/500mm)"
+   },
+   "trims": [
+    {
+     "name": "롱레인지 / 퍼포먼스",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "1107681-00-A",
+       "am": "FP 25 015",
+       "price": null,
+       "note": "2장 1세트 · HEPA(바이오웨폰) 사양은 1896189-00-A 별도"
+      }
+     },
+     "battery": "저전압 리튬이온(16V)",
+     "note": "전기차 — 엔진오일 없음. HEPA 필터는 3년 주기",
+     "tires": [
+      "255/45R19",
+      "255/40R20",
+      "255/35R21",
+      "275/35R21"
+     ],
+     "psi": null,
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "id": "mini",
+ "name": "MINI",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "mini-cooper",
+   "maker": "MINI",
+   "name": "쿠퍼",
+   "code": "F56",
+   "years": "2014~2023",
+   "alias": [
+    "미니",
+    "MINI",
+    "쿠퍼",
+    "Cooper"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "쿠퍼 / 쿠퍼 S",
+     "fuel": "가솔린",
+     "engine": "B38 / B48",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "BMW LL-01 / LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11428570590",
+       "am": null,
+       "price": null,
+       "note": "2018 LCI 이후 11428593186"
+      },
+      "air": {
+       "no": "13-71-8-513-944",
+       "am": null,
+       "price": null,
+       "note": "구품번 13-71-7-619-267"
+      },
+      "cabin": {
+       "no": "64316835405",
+       "am": null,
+       "price": null,
+       "note": "2016.02 이전 64116823725"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "175/65R15",
+      "195/55R16",
+      "205/45R17"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "mini-countryman",
+   "maker": "MINI",
+   "name": "컨트리맨",
+   "code": "F60",
+   "years": "2017~",
+   "alias": [
+    "컨트리맨",
+    "Countryman"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "쿠퍼 / 쿠퍼 S ALL4",
+     "fuel": "가솔린",
+     "engine": "B38 / B48",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11428570590",
+       "am": null,
+       "price": null,
+       "note": "LCI 이후 11428593186"
+      },
+      "air": {
+       "no": "13-71-8-513-944",
+       "am": null,
+       "price": null,
+       "note": "F60 2017~ 공용"
+      },
+      "cabin": {
+       "no": "64316835405",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
+  }
+ ]
+}

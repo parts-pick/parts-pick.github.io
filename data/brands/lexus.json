@@ -1,0 +1,67 @@
+{
+ "id": "lexus",
+ "name": "렉서스",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "lexus-es300h",
+   "maker": "렉서스",
+   "name": "ES300h",
+   "code": "XZ10",
+   "years": "2018~",
+   "alias": [
+    "ES300h",
+    "ES",
+    "렉서스 ES",
+    "lexus es"
+   ],
+   "wiper": {
+    "d": 660,
+    "p": 455,
+    "r": null,
+    "arm": "렉서스 전용",
+    "src": "mycar"
+   },
+   "trims": [
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP · ILSAC GF-6",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "04152-31090",
+       "am": "HU 7012 Z",
+       "price": null,
+       "note": "보쉬 0986AF0009"
+      },
+      "air": {
+       "no": "17801-25020",
+       "am": "C 27 063",
+       "price": null,
+       "note": "캠리 XV70·RAV4 공용"
+      },
+      "cabin": {
+       "no": "87139-58010",
+       "am": "CUK 22 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 60Ah",
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  }
+ ]
+}

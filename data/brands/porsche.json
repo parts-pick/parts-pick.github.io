@@ -1,0 +1,117 @@
+{
+ "id": "porsche",
+ "name": "포르쉐",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "porsche-cayenne",
+   "maker": "포르쉐",
+   "name": "카이엔",
+   "code": "9YA",
+   "years": "2018~",
+   "alias": [
+    "카이엔",
+    "Cayenne"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "3.0 V6 / E-하이브리드",
+     "fuel": "가솔린",
+     "engine": "DCB / E-Hybrid",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "Porsche A40 / C20",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "9A719840500",
+       "am": null,
+       "price": null,
+       "note": "3.0 V6 · 오일필터 카트리지+O링 세트"
+      },
+      "air": {
+       "no": "PAB133843A",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "PAB81943900",
+       "am": null,
+       "price": null,
+       "note": "활성탄"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "porsche-911",
+   "maker": "포르쉐",
+   "name": "911",
+   "code": "992",
+   "years": "2019~",
+   "alias": [
+    "911",
+    "992",
+    "카레라"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "카레라 / 카레라 S",
+     "fuel": "가솔린",
+     "engine": "3.0 트윈터보",
+     "oil": {
+      "visc": "0W-40",
+      "spec": "Porsche A40",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "0PB115466",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "992129620",
+       "am": null,
+       "price": null,
+       "note": "좌·우 2개 필요"
+      },
+      "cabin": {
+       "no": "992819429",
+       "am": null,
+       "price": null,
+       "note": "블로워 하우징용 9P1819631 별도"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
+  }
+ ]
+}

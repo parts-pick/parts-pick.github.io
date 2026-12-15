@@ -1,0 +1,640 @@
+{
+ "id": "genesis",
+ "name": "제네시스",
+ "group": "국산",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "g80-rg3",
+   "maker": "제네시스",
+   "name": "G80",
+   "code": "RG3",
+   "years": "2020~",
+   "alias": [
+    "G80",
+    "RG3",
+    "제네시스 G80"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": "없음",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 6.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2T000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-T1210",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-T6500",
+       "am": null,
+       "price": null,
+       "note": "전방 기준 · 사양에 따라 97133-AR000"
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "trans": {
+       "spec": "GS ATF SP-IV-RR (제네시스·현대 순정 ATF SP-IV-RR)",
+       "l": 9.2
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 9.6
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 LV (SAE J1704)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "3.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G3.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 7.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3N000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-T1310",
+       "am": null,
+       "price": null,
+       "note": "좌·우 2개 필요"
+      },
+      "cabin": {
+       "no": "97133-T6500",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "245/45R19",
+      "245/40R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "trans": {
+       "spec": "GS ATF SP-IV-RR (제네시스·현대 순정 ATF SP-IV-RR)",
+       "l": 9.2
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 11.0
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 LV (SAE J1704)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "스마트스트림 D2.2",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2R000",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-T1610",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-T6500",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "245/45R18"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      },
+      "fuel": {
+       "spec": "디젤 연료필터 카트리지",
+       "note": "정기점검표: 매 20,000km 점검 · 매 60,000km 교체"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gv70-jk1",
+   "maker": "제네시스",
+   "name": "GV70",
+   "code": "JK1",
+   "years": "2020~",
+   "alias": [
+    "GV70",
+    "JK1",
+    "제네시스 GV70"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": "275mm",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 6.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2T000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-AR100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-AR000",
+       "am": null,
+       "price": 41470,
+       "note": "엔진룸 필터 97133-T6700 별도"
+      }
+     },
+     "battery": "AGM80R",
+     "note": null,
+     "tires": [
+      "235/55R19",
+      "255/40R21"
+     ],
+     "psi": "33 / 36",
+     "extra": {
+      "trans": {
+       "spec": "GS ATF SP-IV-RR (제네시스·현대 순정 ATF SP-IV-RR)",
+       "l": 9.2
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.6
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 LV (SAE J1704)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "수냉식 인터쿨러 냉각수 1.48L 별도",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨·댐퍼 풀리·아이들러·텐셔너)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "3.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G3.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 7.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3N000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-AR310",
+       "am": null,
+       "price": null,
+       "note": "2개 필요"
+      },
+      "cabin": {
+       "no": "97133-AR000",
+       "am": null,
+       "price": 41470,
+       "note": null
+      }
+     },
+     "battery": "AGM80R",
+     "note": null,
+     "tires": [
+      "255/40R21"
+     ],
+     "psi": "33 / 36",
+     "extra": {
+      "trans": {
+       "spec": "GS ATF SP-IV-RR (제네시스·현대 순정 ATF SP-IV-RR)",
+       "l": 9.2
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 9.7
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 LV (SAE J1704)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "수냉식 인터쿨러 냉각수 1.48L 별도",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨·댐퍼 풀리·아이들러·텐셔너)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "스마트스트림 D2.2",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2R000",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-AR400",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-AR000",
+       "am": null,
+       "price": 41470,
+       "note": null
+      }
+     },
+     "battery": "AGM80R",
+     "note": null,
+     "tires": [
+      "235/55R19"
+     ],
+     "psi": "33 / 36",
+     "extra": {
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨·댐퍼 풀리·아이들러·텐셔너)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      },
+      "fuel": {
+       "spec": "디젤 연료필터 카트리지",
+       "note": "정기점검표: 매 20,000km 점검 · 매 60,000km 교체"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gv80-jx1",
+   "maker": "제네시스",
+   "name": "GV80",
+   "code": "JX1",
+   "years": "2020~",
+   "alias": [
+    "GV80",
+    "JX1",
+    "제네시스 GV80"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": "325mm",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 6.2
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2T000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-T6210",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-AR000",
+       "am": null,
+       "price": 41470,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "255/55R19",
+      "265/50R20"
+     ],
+     "psi": "33 / 36",
+     "extra": {
+      "trans": {
+       "spec": "GS ATF SP-IV-RR (제네시스·현대 순정 ATF SP-IV-RR)",
+       "l": 9.2
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 10.1
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 LV (SAE J1704)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "냉각수 5인승 10.1L · 6·7인승 14.5L (수냉식 인터쿨러 3.59L 별도)",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨·댐퍼 풀리·아이들러·텐셔너)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "3.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G3.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 7.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3N000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-T6310",
+       "am": null,
+       "price": null,
+       "note": "2개 필요"
+      },
+      "cabin": {
+       "no": "97133-AR000",
+       "am": null,
+       "price": 41470,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "265/50R20",
+      "285/45R22"
+     ],
+     "psi": "33 / 36",
+     "extra": {
+      "trans": {
+       "spec": "GS ATF SP-IV-RR (제네시스·현대 순정 ATF SP-IV-RR)",
+       "l": 9.2
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 11.0
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 LV (SAE J1704)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "냉각수 5인승 11.0L · 6·7인승 15.5L (수냉식 인터쿨러 3.9L 별도)",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨·댐퍼 풀리·아이들러·텐셔너)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "3.0 디젤",
+     "fuel": "디젤",
+     "engine": "D3.0",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3V000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-T6710",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-AR000",
+       "am": null,
+       "price": 41470,
+       "note": null
+      }
+     },
+     "battery": "AGM95R",
+     "note": null,
+     "tires": [
+      "255/55R19"
+     ],
+     "psi": "33 / 36",
+     "extra": {
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨·댐퍼 풀리·아이들러·텐셔너)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      },
+      "fuel": {
+       "spec": "디젤 연료필터 카트리지",
+       "note": "정기점검표: 매 20,000km 점검 · 매 60,000km 교체"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gv60-jw1",
+   "maker": "제네시스",
+   "name": "GV60",
+   "code": "JW1",
+   "years": "2021~ (마그마 포함)",
+   "alias": [
+    "GV60",
+    "GV60 JW1",
+    "JW1",
+    "GV60 마그마"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "shop"
+   },
+   "trims": [
+    {
+     "name": "스탠다드 / 퍼포먼스 (EV)",
+     "fuel": "전기",
+     "engine": "전동모터",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 (전기차)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-CU000",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "235/55R19",
+      "255/45R20",
+      "255/40R21",
+      "275/35R21"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "감속기 오일 — HK ATF 6S SP4M-1",
+       "l": "3.4~3.5"
+      },
+      "coolant": {
+       "spec": "모터·고전압배터리 냉각수 — 인산염계 에틸렌글리콜 부동액 + 물 혼합액"
+      },
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "note": "감속기 2WD 후륜 3.4~3.5L(AWD 전륜 3.2~3.3L)"
+     }
+    }
+   ]
+  }
+ ]
+}

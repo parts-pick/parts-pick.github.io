@@ -1,0 +1,362 @@
+{
+ "id": "bmw",
+ "name": "BMW",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "bmw-5-g30",
+   "maker": "BMW",
+   "name": "5시리즈",
+   "code": "G30",
+   "years": "2017~2023",
+   "alias": [
+    "5시리즈",
+    "G30",
+    "520i",
+    "530i",
+    "520d",
+    "bmw 5"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": null,
+    "arm": "BMW 전용(핀치탭)",
+    "src": "ws",
+    "note": "26인치 + 19인치 (2016년형까지는 18인치)"
+   },
+   "trims": [
+    {
+     "name": "520i / 530i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B48 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-691-835",
+       "am": "C 28 037",
+       "price": null,
+       "note": "습한 기후용 C 28 038"
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "520d / 530d 디젤",
+     "fuel": "디젤",
+     "engine": "B47/B57",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-577-171",
+       "am": "C 28 038",
+       "price": null,
+       "note": "한랭지 사양은 13-71-8-691-835 / C 28 037"
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 90Ah",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-3-g20",
+   "maker": "BMW",
+   "name": "3시리즈",
+   "code": "G20",
+   "years": "2019~",
+   "alias": [
+    "3시리즈",
+    "G20",
+    "320i",
+    "330i",
+    "320d"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 475,
+    "r": null,
+    "arm": "BMW 전용(핀치탭)",
+    "src": "ws",
+    "note": "24인치 + 19인치"
+   },
+   "trims": [
+    {
+     "name": "320i / 330i 가솔린",
+     "fuel": "가솔린",
+     "engine": "B48 2.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-01 / LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-580-428",
+       "am": "C 28 054",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-9-382-886",
+       "am": "CUK 30 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/45R18",
+      "255/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x3-g01",
+   "maker": "BMW",
+   "name": "X3",
+   "code": "G01",
+   "years": "2018~2024",
+   "alias": [
+    "X3",
+    "G01",
+    "xDrive20d",
+    "xDrive30i"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "BMW 전용",
+    "src": "ws",
+    "note": "26인치 + 20인치"
+   },
+   "trims": [
+    {
+     "name": "xDrive20d / 30i",
+     "fuel": "디젤",
+     "engine": "B47D20 / B48 2.0",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-8-577-171",
+       "am": "C 28 038",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-9-382-886",
+       "am": "CUK 30 007",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/60R18",
+      "245/50R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-x5-g05",
+   "maker": "BMW",
+   "name": "X5",
+   "code": "G05",
+   "years": "2019~",
+   "alias": [
+    "X5",
+    "G05",
+    "xDrive30d",
+    "xDrive40i"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "BMW 전용",
+    "src": "ws",
+    "note": "26인치 + 20인치"
+   },
+   "trims": [
+    {
+     "name": "xDrive30d / 40i",
+     "fuel": "디젤",
+     "engine": "B57 3.0D / B58 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "BMW LL-04",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-7-826-799",
+       "am": "HU 6022 Z",
+       "price": null,
+       "note": "이전 번호 11-42-8-583-898"
+      },
+      "air": {
+       "no": "13-71-8-691-835",
+       "am": "C 28 037",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-6-996-208",
+       "am": "CUK 23 014-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 105Ah",
+     "note": null,
+     "tires": [
+      "265/50R19",
+      "275/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "bmw-5-g60",
+   "maker": "BMW",
+   "name": "5시리즈",
+   "code": "G60",
+   "years": "2023~",
+   "alias": [
+    "5시리즈",
+    "G60",
+    "뉴5시리즈",
+    "i5",
+    "5 series"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "차종 조견표 미등재 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "520i / 523d (G60)",
+     "fuel": "가솔린",
+     "engine": "B48 2.0 터보 · B47 2.0 디젤",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "BMW LL-04 · LL-17 FE+",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "11-42-8-575-211",
+       "am": "HU 6014/1 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "13-71-5-A1B-C47",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "64-11-5-A54-7D4",
+       "am": "CUK 38 004",
+       "price": null,
+       "note": "4존 공조 사양은 64-11-5-A54-7D8(나노파티클)"
+      }
+     },
+     "battery": null,
+     "note": "타이어·배터리 규격 미확인 — 차대번호 확인",
+     "tires": null,
+     "psi": null,
+     "extra": {
+      "spark": null,
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "spec": "DOT-4",
+       "no": null,
+       "l": null,
+       "note": "BMW 순정 브레이크액 DOT-4"
+      },
+      "trans": null,
+      "coolant": null,
+      "belt": null,
+      "fuel": null,
+      "note": "OEM 품번은 REALOEM G60 카탈로그, 애프터마켓은 MANN 공식 카탈로그"
+     }
+    }
+   ]
+  }
+ ]
+}

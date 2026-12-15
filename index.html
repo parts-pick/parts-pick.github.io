@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>파츠픽 — 차종별 와이퍼·엔진오일·순정부품 품번</title>
+<meta name="description" content="아반떼 CN7, 쏘렌토 MQ4, K5 DL3… 차종과 엔진만 고르면 와이퍼 길이, 엔진오일 점도·용량, 에어컨필터·오일필터·에어크리너 현대모비스 순정 품번, 배터리, 타이어 공기압까지 바로 나옵니다.">
+<meta name="theme-color" content="#0f2544">
+<meta property="og:title" content="파츠픽 — 차종별 소모품·순정부품 규격">
+<meta property="og:description" content="차종·엔진 고르면 와이퍼·엔진오일·순정 품번·배터리·타이어 공기압이 0초에. 순정 품번은 복사해서 모비스 대리점·쿠팡에서 바로.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2544'/%3E%3Cpath d='M14 40h36l-3-9-5-6H22l-5 6z' fill='%23ff8a3d'/%3E%3Ccircle cx='23' cy='44' r='4' fill='%23fff'/%3E%3Ccircle cx='41' cy='44' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0f1724; --ink2:#334155; --sub:#64748b; --mute:#94a3b8;
+  --line:#e3e8ef; --line2:#eef2f7; --bg:#f4f6f9; --card:#fff;
+  --navy:#0f2544; --navy2:#16345e; --blue:#2563eb; --blue-soft:#e8f0fe;
+  --orange:#f97316; --orange-soft:#fff1e6; --green:#0f9d76; --green-soft:#e6f7f1;
+  --violet:#6d5efc; --violet-soft:#eeecff;
+  --radius:16px; --radius-sm:11px;
+  --shadow:0 1px 2px rgba(15,37,68,.05), 0 10px 26px rgba(15,37,68,.06);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.45; letter-spacing:-.012em;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* ── header ───────────────────────────── */
+header.top{background:var(--navy);color:#fff}
+.top-in{display:flex;align-items:center;gap:10px;padding:12px 16px 12px;max-width:1180px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;min-width:0}
+.logo .mark{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(145deg,#ff9d57,#f97316);box-shadow:0 6px 14px rgba(249,115,22,.32)
+}
+.logo .mark svg{width:20px;height:20px;display:block}
+.logo h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.logo p{margin:1px 0 0;font-size:11px;color:#a9bcd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-stat{margin-left:auto;flex:0 0 auto;width:max-content;display:flex;align-items:baseline;gap:3px;font-size:11.5px;color:#a9bcd6;font-weight:700;white-space:nowrap;text-align:right}
+.top-stat span{white-space:nowrap}
+.top-stat b{font-size:14px;color:#fff;font-weight:800;letter-spacing:-.02em;margin-left:1px}
+
+/* ── 검색 + 제조사 ───────────────────────── */
+.searchbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.searchbar .in{max-width:1180px;margin:0 auto;padding:9px 14px 8px}
+.search{display:flex;align-items:center;gap:8px;background:#f1f4f8;border:1px solid var(--line);border-radius:12px;padding:0 11px;height:44px}
+.search:focus-within{background:#fff;border-color:#bcd0f5;box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+.search svg{flex:0 0 auto;color:var(--sub)}
+.search input{border:0;outline:0;background:transparent;width:100%;min-width:0;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.search input::-webkit-search-decoration,
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-results-button,
+.search input::-webkit-search-results-decoration{-webkit-appearance:none;display:none}
+.search input::placeholder{color:var(--mute);font-weight:500}
+.search .clr{border:0;background:#dde3ec;color:#475569;width:22px;height:22px;border-radius:50%;font-size:13px;line-height:1;display:none;place-items:center;cursor:pointer;flex:0 0 auto}
+.search.has .clr{display:grid}
+
+main{padding:12px 0 28px}
+section{max-width:1180px;margin:0 auto;padding:0 14px}
+
+/* ── 첫 화면: 국산/수입 두 갈래 → 브랜드 → 차종 → 연식 ── */
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.gbtn{
+  position:relative;min-width:0;text-align:left;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);border-radius:16px;
+  padding:14px 13px 13px;display:flex;flex-direction:column;
+  box-shadow:var(--shadow);transition:border-color .14s,box-shadow .14s,transform .08s
+}
+.gbtn:active{transform:scale(.99)}
+.gbtn .flag{display:block;width:27px;height:15px;line-height:0}
+.gbtn .flag svg{width:100%;height:100%;display:block}
+.gbtn .nm{margin-top:6px;font-size:17px;font-weight:800;letter-spacing:-.045em;white-space:nowrap}
+.gbtn .ct{margin-top:2px;font-size:11px;font-weight:700;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gbtn .cv{
+  position:absolute;right:11px;top:12px;width:19px;height:19px;border-radius:50%;
+  display:grid;place-items:center;background:#f1f4f8;color:var(--sub);
+  font-size:11px;font-weight:800;line-height:1;transition:transform .18s,background .18s,color .18s
+}
+.gbtn[aria-expanded="true"]{border-color:var(--navy);box-shadow:0 0 0 2px rgba(15,37,68,.09),var(--shadow)}
+.gbtn[aria-expanded="true"] .cv{transform:rotate(180deg);background:var(--navy);color:#fff}
+
+/* 국산(미드나잇 네이비·실버블루) / 수입(딥 크림슨·그라파이트) — 고급 세단 vs 스포츠카 무드 */
+.gbtn[data-g="국산"]{background:#f4f7fb;border-color:#cbd8e6}
+.gbtn[data-g="국산"] .nm{color:#122c4f}
+.gbtn[data-g="국산"] .flag{color:#1e3a5f}
+.gbtn[data-g="국산"] .cv{background:#e7eef7;color:#1e3a5f}
+.gbtn[data-g="국산"][aria-expanded="true"]{background:#eef3f9;border-color:#1e3a5f;box-shadow:0 0 0 2px rgba(30,58,95,.10),var(--shadow)}
+.gbtn[data-g="국산"][aria-expanded="true"] .cv{background:#0f2544;color:#fff}
+.gbtn[data-g="수입"]{background:#fdf5f5;border-color:#ebd2d6}
+.gbtn[data-g="수입"] .nm{color:#7a1b2e}
+.gbtn[data-g="수입"] .flag{color:#881337}
+.gbtn[data-g="수입"] .cv{background:#f7e4e7;color:#881337}
+.gbtn[data-g="수입"][aria-expanded="true"]{background:#fbeeef;border-color:#881337;box-shadow:0 0 0 2px rgba(136,19,55,.10),var(--shadow)}
+.gbtn[data-g="수입"][aria-expanded="true"] .cv{background:#881337;color:#fff}
+
+/* 브랜드 그리드 */
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.bbtn{
+  min-width:0;border:1px solid var(--line);background:#f8fafc;border-radius:11px;padding:9px 7px;
+  display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:800;
+  letter-spacing:-.035em;color:var(--ink2);cursor:pointer;transition:.12s
+}
+.bbtn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bbtn b{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
+.bbtn:active{background:#eef2f7}
+.bbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(15,37,68,.18)}
+.bbtn[aria-pressed="true"] b{color:#b9cbe5}
+#brandPanel[data-g="국산"] .bbtn[aria-pressed="true"]{background:#0f2544;border-color:#0f2544;box-shadow:0 4px 12px rgba(15,37,68,.20)}
+#brandPanel[data-g="국산"] .bbtn[aria-pressed="true"] b{color:#bfcee2}
+#brandPanel[data-g="수입"] .bbtn[aria-pressed="true"]{background:#881337;border-color:#881337;box-shadow:0 4px 12px rgba(136,19,55,.20)}
+#brandPanel[data-g="수입"] .bbtn[aria-pressed="true"] b{color:#eec6d1}
+
+/* 대표 차종명(세대 묶음) 그리드 — 차 이름만, 누르면 그 자리에서 연식이 펼쳐짐 */
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fbtn{
+  min-width:0;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:13px 10px 13px 11px;
+  display:flex;align-items:center;gap:6px;text-align:left;cursor:pointer;
+  box-shadow:0 1px 2px rgba(15,37,68,.03);transition:border-color .12s,background .12s,transform .08s
+}
+.fbtn:active{transform:scale(.985);background:#f8fafc}
+.fbtn .nm{min-width:0;font-size:14.5px;font-weight:800;letter-spacing:-.045em;line-height:1.2;word-break:keep-all}
+.fbtn .cv{margin-left:auto;flex:0 0 auto;color:var(--mute);font-size:10.5px;line-height:1;transition:transform .16s,color .12s}
+.fbtn[aria-expanded="true"]{grid-column:1/-1;border-color:#c9d3e0;background:#f8fafc;box-shadow:0 1px 2px rgba(15,37,68,.05)}
+.fbtn[aria-expanded="true"] .cv{transform:rotate(180deg);color:var(--ink2)}
+
+/* 차 이름을 누르면 그 아래로 펼쳐지는 연식·세대 목록 */
+.genrow{grid-column:1/-1;margin:-2px 0 3px;padding:9px;border:1px solid #dde4ec;border-radius:13px;background:#fbfcfe}
+.genrow .lg{margin:0 1px 7px;font-size:10.5px;font-weight:800;color:var(--mute);letter-spacing:.01em}
+.gens{display:grid;grid-template-columns:1fr;gap:7px}
+.gen{
+  display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);
+  border-radius:12px;padding:12px 13px;cursor:pointer;box-shadow:0 1px 2px rgba(15,37,68,.03)
+}
+.gen:active{background:#f1f4f8}
+.gen .cd{flex:0 0 auto;font-family:var(--mono);font-size:12.5px;font-weight:800;color:#334155;background:#f1f4f8;border:1px solid #e3e8ef;border-radius:6px;padding:2px 7px}
+.gen .yr{min-width:0;font-size:13px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gen .tr{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--mute)}
+.gen .arw{margin-left:auto;flex:0 0 auto;color:var(--mute);font-size:15px;font-weight:700}
+
+/* 한 단계 위로 · 상세 연식 전환 칩 */
+.crumb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:800;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.crumb:active{background:#f1f4f8}
+.genchips{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 9px;padding:1px 0 2px}
+.genchips::-webkit-scrollbar{display:none}
+.genchips .lab{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:-.01em}
+.gchip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;display:inline-flex;align-items:baseline;gap:5px;cursor:pointer;white-space:nowrap;color:var(--ink2)}
+.gchip b{font-family:var(--mono);font-size:12px;font-weight:800;color:#334155;background:#f1f4f8;border-radius:5px;padding:1px 5px}
+.gchip span{font-size:10.5px;font-weight:700;color:var(--mute)}
+.gchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+.gchip[aria-pressed="true"] b{color:#ffb37a}
+.gchip[aria-pressed="true"] span{color:#b9cbe5}
+
+.quick{margin:18px 0 0}
+.quick .lab{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--sub);font-weight:700;margin:0 2px 7px}
+.quick .row{display:flex;gap:6px;flex-wrap:wrap}
+.qchip{
+  flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;
+  font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:5px
+}
+.qchip span{font-size:10.5px;color:var(--mute);font-weight:800;font-family:var(--mono)}
+.qchip:active{background:#f1f4f8}
+
+/* ── 차종 그리드 ─────────────────────────── */
+.sec-h{display:flex;align-items:baseline;gap:8px;margin:16px 2px 9px}
+.sec-h h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.03em}
+.sec-h .cnt{font-size:11.5px;color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums}
+.sec-h .right{margin-left:auto;font-size:11.5px;color:var(--sub);font-weight:600}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mbtn{
+  min-width:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:13px;
+  padding:9px 9px 8px;cursor:pointer;display:flex;flex-direction:column;gap:1px;box-shadow:0 1px 2px rgba(15,37,68,.03);
+  transition:border-color .12s, box-shadow .12s, transform .08s
+}
+.mbtn:active{transform:scale(.985)}
+.mbtn .mk{font-size:10px;font-weight:800;color:var(--mute);letter-spacing:.01em}
+.mbtn .nm{font-size:14px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbtn .cd{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:#334155;background:#f1f4f8;border:1px solid #e3e8ef;border-radius:5px;padding:1px 5px;align-self:flex-start;margin-top:2px;letter-spacing:0}
+.mbtn .yr{font-size:10.5px;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbtn.hit{border-color:#bcd0f5;box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+.empty{padding:26px 12px;text-align:center;color:var(--sub);font-size:13px;background:#fff;border:1px dashed var(--line);border-radius:14px}
+.empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+
+/* ── 상세 ───────────────────────────────── */
+.backbar{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.back{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.info{border:0;background:transparent;color:var(--sub);font-size:12px;font-weight:700;cursor:pointer;margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+
+.mhead{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:13px 14px 12px;margin-bottom:10px;position:relative;overflow:hidden}
+.mhead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--orange),#ffb37a)}
+.mhead .row1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mhead .mk{font-size:11px;font-weight:800;color:var(--navy);background:#eef3fa;border-radius:6px;padding:2px 7px}
+.mhead .yr{font-size:11.5px;color:var(--sub);font-weight:600}
+.mhead h2{margin:5px 0 0;font-size:21px;font-weight:800;letter-spacing:-.045em;line-height:1.2}
+.mhead h2 span{font-family:var(--mono);font-size:13px;color:var(--orange);background:var(--orange-soft);border-radius:7px;padding:2px 7px;margin-left:5px;vertical-align:2px;letter-spacing:0}
+.mhead .hint{margin:7px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
+
+.trims{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;margin-bottom:8px}
+.trims::-webkit-scrollbar{display:none}
+.trim{
+  flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;
+  font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px
+}
+.trim .f{font-size:10.5px;font-weight:800;color:var(--mute)}
+.trim[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.22)}
+.trim[aria-pressed="true"] .f{color:#cfe0ff}
+
+/* ── 카드 ───────────────────────────────── */
+.cards{display:grid;grid-template-columns:1fr;gap:9px}
+.card{background:var(--card);border-radius:15px;box-shadow:var(--shadow);padding:12px 13px 11px;border:1px solid rgba(15,37,68,.04)}
+.card .top{display:flex;align-items:center;gap:8px}
+.card .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;background:var(--blue-soft);font-size:15px}
+.card.wipe .ic{background:var(--violet-soft)}
+.card.oil .ic{background:var(--orange-soft)}
+.card.filt .ic{background:var(--green-soft)}
+.card.batt .ic{background:#fdeaea}
+.card.tire .ic{background:#eef3fa}
+.card h4{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.03em}
+.card .diff{margin-left:auto;font-size:10.5px;font-weight:800;color:#7a5b00;background:#fff7e0;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.card .diff.hard{color:#8a4b00;background:#ffeede}
+.card .diff.easy{color:#0b6b52;background:#e6f7f1}
+.card .body{margin-top:9px}
+.big{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.big b{font-size:24px;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.big .u{font-size:12.5px;font-weight:700;color:var(--sub)}
+.big .sep{color:#cbd5e1;font-weight:700}
+.subline{margin:4px 0 0;font-size:12px;color:var(--sub);line-height:1.45}
+.subline b{color:var(--ink2);font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:#f1f4f8;color:var(--ink2)}
+.pill.blue{background:var(--blue-soft);color:#1d4ed8}
+.pill.orange{background:var(--orange-soft);color:#b45309}
+.pill.warn{background:#fff7e0;color:#8a6a00}
+.pill.na{background:#f6f7f9;color:#8a94a3}
+.tires{display:flex;flex-wrap:wrap;gap:5px;line-height:1.2}
+.tires .pill{font-family:var(--mono);font-size:12px;padding:4px 7px}
+
+.part{margin-top:9px;display:flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid var(--line2);border-radius:10px;padding:8px 9px}
+.part .lab{font-size:10.5px;font-weight:800;color:var(--mute);letter-spacing:0;flex:0 0 auto}
+.part code{font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:.01em;color:var(--ink);white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-width:0;flex:1 1 auto}
+.part .price{margin-left:auto;font-size:11px;font-weight:800;color:var(--sub);white-space:nowrap}
+/* 추가 소모품(점화플러그·브레이크·오일류) */
+.xlist{margin-top:6px;border-top:1px solid var(--line2)}
+.xrow{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.xrow:last-child{border-bottom:0}
+.xrow .lab{flex:0 0 92px;font-size:11.5px;font-weight:800;color:var(--ink2);line-height:1.5;letter-spacing:-.01em}
+.xrow .val{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.xrow code{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);white-space:normal;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.xrow .sp{font-size:11.5px;font-weight:700;color:var(--sub)}
+.xrow .nt{flex:1 0 100%;font-size:11px;color:var(--sub);line-height:1.4}
+.copy{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.copy:active{background:#eef2f7}
+.copy.done{background:var(--green-soft);border-color:#b9e6d7;color:#0b6b52}
+
+/* ── 공식 취급설명서 교환 주기 ───────────────── */
+.offi{margin-top:8px;display:flex;align-items:flex-start;gap:6px;background:#f7f9fc;border:1px solid #e6ecf4;border-radius:9px;padding:7px 9px}
+.xrow .offi{flex:1 0 100%;margin-top:3px}
+.offi .tg{flex:0 0 auto;margin-top:1px;font-size:9.5px;font-weight:800;letter-spacing:0;color:#475569;background:#e7edf5;border-radius:5px;padding:2px 5px;white-space:nowrap}
+.offi .tx{min-width:0;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.42;letter-spacing:-.01em}
+.offi .tx em{display:block;font-style:normal;font-weight:500;font-size:11px;color:var(--sub);margin-top:2px;line-height:1.4}
+.ivsrc{margin:0 0 9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 1px 2px rgba(15,37,68,.03)}
+.ivsrc .h{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+.ivsrc .h .tg{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:0;color:#475569;background:#e7edf5;border-radius:5px;padding:2px 5px}
+.ivsrc .doc{margin:6px 0 0;font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.ivsrc .doc span{font-weight:700;color:var(--sub);font-size:11px}
+.ivsrc p{margin:4px 0 0;font-size:11px;color:var(--sub);line-height:1.5}
+.ivsrc p b{color:var(--ink2);font-weight:800}
+.ivsrc a{color:var(--ink2);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.ivsrc.miss{border-color:#f0e3c8;background:#fffdf7}
+.note{margin:8px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45;display:flex;gap:5px}
+.note b{color:var(--ink2)}
+.card .cta{margin-top:9px;display:flex;align-items:center;gap:7px}
+.ghost-link{flex:1;text-align:center;border:1px solid #dbe3ee;background:#fff;border-radius:10px;padding:8px;font-size:12px;font-weight:800;color:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.ghost-link:active{background:#f4f8ff}
+
+/* ── 한 번에 복사 ─────────────────────────── */
+.copyall{margin:11px 0 0;background:#0f2544;border-radius:14px;padding:12px 13px;display:flex;align-items:center;gap:10px;color:#fff;box-shadow:var(--shadow)}
+.copyall .tx{min-width:0}
+.copyall b{display:block;font-size:13px;font-weight:800;letter-spacing:-.03em}
+.copyall span{display:block;font-size:11.5px;color:#b7c8de;margin-top:2px;line-height:1.4}
+.copyall button{margin-left:auto;flex:0 0 auto;border:0;background:linear-gradient(145deg,#ff9d57,#f97316);color:#fff;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+
+/* ── 쿠팡 상품 ───────────────────────────── */
+.shop{margin-top:16px}
+.shop .h{display:flex;align-items:baseline;gap:7px;margin:0 2px 8px}
+.shop .h h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.03em}
+.shop .h span{margin-left:auto;font-size:11px;color:var(--mute);font-weight:700}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.prod{background:#fff;border-radius:13px;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(15,37,68,.04)}
+.prod .ph{position:relative;aspect-ratio:1/1;background:#f4f6f9}
+.prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .ph .tag{position:absolute;left:6px;top:6px;font-size:10px;font-weight:800;color:#fff;background:rgba(15,37,68,.78);border-radius:5px;padding:2px 6px;letter-spacing:0}
+.prod .meta{padding:8px 9px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.prod .nm{font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod .ds{font-size:10.5px;color:var(--sub);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prod .pr{display:flex;align-items:baseline;gap:4px;margin-top:3px}
+.prod .pr b{font-size:12.5px;font-weight:800;color:#c2410c;letter-spacing:-.02em}
+.prod .pr i{font-style:normal;font-size:10px;color:var(--mute);font-weight:700}
+.prod .go{margin-top:6px;text-align:center;border-radius:8px;background:#fff5ee;border:1px solid #ffd9bd;color:#c2410c;font-size:11.5px;font-weight:800;padding:6px 4px}
+
+.disclosure{margin:14px 2px 0;font-size:11.5px;color:var(--sub);line-height:1.55;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.disclosure b{color:var(--ink2)}
+
+/* ── 출처/안내 ───────────────────────────── */
+.foot{margin-top:16px;padding:0 14px 30px;max-width:1180px;margin-left:auto;margin-right:auto}
+.foot details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.foot summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--ink2);list-style:none;display:flex;align-items:center;gap:6px}
+.foot summary::-webkit-details-marker{display:none}
+.foot summary::before{content:"＋";color:var(--blue);font-weight:800}
+.foot details[open] summary::before{content:"−"}
+.foot ul{margin:8px 0 0;padding-left:16px;font-size:11.5px;color:var(--sub);line-height:1.6}
+.foot li{margin-bottom:3px}
+.foot .copy-note{font-size:11px;color:var(--mute);text-align:center;margin-top:12px;line-height:1.6}
+
+
+/* 부품 2줄(OEM + 애프터마켓) */
+.part + .part{margin-top:5px}
+.part.am{background:#fbfdff;border-color:#e6eefb}
+.part.am .lab{color:#356fb8}
+.card .badge-ev{font-size:11px;font-weight:800;color:#0b6b52;background:#e6f7f1;border-radius:6px;padding:3px 7px}
+
+/* ── toast ───────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:rgba(15,37,68,.95);color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:200;box-shadow:0 10px 26px rgba(15,37,68,.25);max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 데스크톱 ─────────────────────────────── */
+@media (min-width:720px){
+  .models{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .fgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .gens{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .picker{max-width:720px;gap:12px}
+  .gbtn{padding:17px 17px 15px}
+  .gbtn .nm{font-size:19px}
+  .gbtn .flag{width:30px;height:17px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .top-in{padding:14px 18px}
+  section{padding:0 18px}
+  .foot{padding:0 18px 40px}
+  .searchbar .in{padding:10px 18px 9px}
+}
+@media (min-width:1024px){
+  .models{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .fgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .gens{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .picker{max-width:760px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mhead h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="logo">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 14.5h17l-1.4-4.2-2.3-2.8H7.2L4.9 10.3z" fill="#fff"/><circle cx="7.5" cy="16.4" r="1.7" fill="#fff"/><circle cx="16.5" cy="16.4" r="1.7" fill="#fff"/></svg>
+      </span>
+      <div>
+        <h1>파츠픽</h1>
+        <p>차종별 소모품·순정 품번</p>
+      </div>
+    </div>
+    <div class="top-stat"><b id="topCount">27</b><span>개 차종</span></div>
+  </div>
+</header>
+
+<div class="searchbar">
+  <div class="in">
+    <div class="search" id="searchBox">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="차종·코드 검색 — 아반떼, CN7, MQ4, 5시리즈" aria-label="차종 검색">
+      <button class="clr" id="qClr" aria-label="검색어 지우기">✕</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- 목록 -->
+  <section id="listSec">
+    <div class="picker" id="picker">
+      <button class="gbtn" data-g="국산" aria-expanded="false" aria-controls="brandPanel">
+        <span class="flag" aria-hidden="true">
+          <!-- 세단 실루엣(국산차) -->
+          <svg viewBox="0 0 44 24" fill="none">
+            <path fill="currentColor" d="M4.6 19.4v-4.2c0-1.3.9-2.4 2.1-2.7l5.6-1.4 4.4-4.3c.9-.9 2.1-1.4 3.4-1.4h6.4c1.3 0 2.5.5 3.4 1.4l3.9 4.1 4.6 1.1c1.2.3 2.1 1.4 2.1 2.7v4.7h-4.2a4.2 4.2 0 0 0-8.4 0h-10.6a4.2 4.2 0 0 0-8.4 0z"/>
+            <circle cx="12.2" cy="19.4" r="2.7" fill="currentColor"/>
+            <circle cx="31.6" cy="19.4" r="2.7" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="nm">국산차</span>
+        <span class="ct">6개 브랜드 · 34차종</span>
+        <span class="cv" aria-hidden="true">▾</span>
+      </button>
+      <button class="gbtn" data-g="수입" aria-expanded="false" aria-controls="brandPanel">
+        <span class="flag" aria-hidden="true">
+          <!-- 스포츠카 실루엣(수입차) -->
+          <svg viewBox="0 0 44 24" fill="none">
+            <path fill="currentColor" d="M2.9 19.6v-1.4c0-1.6 1.1-3 2.7-3.4l5.5-1.4 6.2-5.3c1.2-1 2.7-1.6 4.3-1.6h2c1.9 0 3.7.8 4.9 2.2l3 3.4 6.6 1.3c1.7.3 2.9 1.8 2.9 3.5v2.7h-3.6a4.2 4.2 0 0 0-8.4 0H17.4a4.2 4.2 0 0 0-8.4 0z"/>
+            <circle cx="13.2" cy="19.6" r="2.7" fill="currentColor"/>
+            <circle cx="31.6" cy="19.6" r="2.7" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="nm">수입차</span>
+        <span class="ct">18개 브랜드 · 35차종</span>
+        <span class="cv" aria-hidden="true">▾</span>
+      </button>
+    </div>
+
+    <div id="brandPanel" hidden>
+      <div class="sec-h"><h3 id="brandTitle">국산 브랜드</h3><span class="cnt" id="brandCount"></span></div>
+      <div class="bgrid" id="brandGrid"></div>
+    </div>
+
+    <div id="familyWrap" hidden>
+      <div class="sec-h">
+        <button class="crumb" id="crumbBrand">‹ 국산차</button>
+        <h3 id="familyTitle">현대</h3><span class="cnt" id="familyCount"></span>
+      </div>
+      <div class="fgrid" id="familyGrid"></div>
+    </div>
+
+    <div id="modelsWrap" hidden>
+      <div class="sec-h"><h3 id="modelsTitle">검색 결과</h3><span class="cnt" id="modelCount"></span><span class="right" id="modelsHint"></span></div>
+      <div class="models" id="modelGrid"></div>
+    </div>
+    <div class="empty" id="noResult" hidden><b>검색 결과가 없습니다</b>차종명이나 코드(CN7·MQ4 등)로 다시 검색해 보세요.</div>
+
+    <div class="quick" id="quickWrap">
+      <div class="lab">많이 찾는 차종</div>
+      <div class="row" id="quickRow"></div>
+    </div>
+  </section>
+
+  <!-- 상세 -->
+  <section id="detailSec" hidden>
+    <div class="backbar">
+      <button class="back" id="backBtn">‹ 차종 고르기</button>
+      <button class="info" id="infoBtn">품번 확인 안내</button>
+    </div>
+    <div class="genchips" id="genChips" hidden></div>
+
+    <div class="mhead">
+      <div class="row1"><span class="mk" id="dMaker">현대</span><span class="yr" id="dYears">2020~</span></div>
+      <h2 id="dName">아반떼 <span id="dCode">CN7</span></h2>
+      <p class="hint" id="dHint"></p>
+    </div>
+
+    <div class="trims" id="trimRow" role="tablist"></div>
+    <div id="ivSource" hidden></div>
+    <div class="cards" id="cardGrid"></div>
+
+    <div class="copyall">
+      <div class="tx">
+        <b>이 트림 품번 한 번에 복사</b>
+        <span>모비스 대리점·부품몰에 전화할 때 그대로 읽어주세요. 차대번호(VIN) 확인은 필수.</span>
+      </div>
+      <button id="copyAllBtn">전체 복사</button>
+    </div>
+
+    <div class="shop">
+      <div class="h"><h3>규격 맞는 쿠팡 상품</h3><span>사진·가격은 쿠팡에서 확인</span></div>
+      <div class="pgrid" id="prodGrid"></div>
+    </div>
+
+    <div class="disclosure" id="disclosure"></div>
+  </section>
+
+  <div class="foot">
+    <details>
+      <summary>데이터 출처와 확인 방법</summary>
+      <ul>
+        <li><b>순정 품번</b> — 현대모비스 A/S부품 간단검색에서 품번·공식 명칭을 확인하고, 부품 대리점 몰(헬로우카·현기몰·BD파츠·마가네)의 적용차종 표기와 교차 확인했습니다.</li>
+        <li><b>엔진오일 점도·용량</b> — 현대·기아 취급설명서의 ‘권장 윤활유 및 용량’과 다나와 자동차 주입량 표를 대조했습니다.</li>
+        <li><b>와이퍼 길이</b> — 와이퍼 제조사(KBWS) 차량 조견표 기준. 자료마다 25~50mm 차이가 나는 차종은 카드에 따로 적었습니다.</li>
+        <li><b>배터리</b> — 한국아트라스BX AGM 적용차종표와 배터리 규격 조견표 기준(ISG 사양 포함).</li>
+        <li><b>타이어·공기압</b> — 제조사 제원표·타이어 판매사 순정 규격표 기준. 공기압은 운전석 B필러 라벨이 최종 기준입니다.</li>
+        <li><b>수입차 OEM 품번</b> — MANN-FILTER 공식 카탈로그의 적용 차종·엔진코드 표와 OE 번호를 기준으로, 각 사 부품 카탈로그(RealOEM·PartSouq 등)와 판매사 적용표를 교차 확인했습니다. 같은 이름이라도 엔진·연식별로 갈리는 차종은 카드 비고에 다른 번호를 함께 적었습니다.</li>
+        <li><b>추가 소모품</b> — 점화플러그는 엔진 코드별 적용표(현대모비스·북미 기아 부품 카탈로그), 브레이크 패드는 모비스 대리점 몰의 차종·연식 표기로 확인했습니다. 변속기·냉각수·구동벨트는 차종별 공개 자료가 적어 <b>확인 필요</b>로 두었습니다.</li>
+        <li><b>전기차</b> — 엔진오일 필터·에어크리너·점화플러그·연료필터가 없어 <b>‘해당 없음’</b>으로 표시합니다.</li>
+        <li>확인되지 않은 값은 추측해서 채우지 않고 <b>‘확인 필요’</b>로 비워 뒀습니다.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>품번·규격을 믿어도 되나요?</summary>
+      <ul>
+        <li>같은 차명이라도 <b>연식·엔진·트림·부분변경</b>에 따라 품번이 달라집니다. 카드에 적힌 연식 범위를 먼저 확인하세요.</li>
+        <li>가장 확실한 방법은 <b>지금 달린 부품에 적힌 품번</b>을 직접 보거나, 차대번호(VIN)로 모비스 대리점에 조회하는 것입니다.</li>
+        <li>와이퍼는 길이뿐 아니라 <b>암 연결 방식</b>(U훅·푸시버튼·사이드핀)이 맞아야 합니다.</li>
+        <li>엔진오일은 점도보다 <b>규격(API SP·ILSAC GF-6·ACEA C2/C3 등)</b>이 우선입니다.</li>
+      </ul>
+    </details>
+    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-15 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다.</p>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/cars.js"></script>
+<script>
+/* ── 공식 취급설명서 교환 주기(data/intervals.json) ─────────────────
+   없거나 불러오지 못해도 페이지는 지금처럼 그대로 동작한다(주기 안내만 생긴다). */
+(function () {
+  window.CAR_INTERVALS = null;
+  try{
+    fetch('data/intervals.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.profiles || !j.models) return;
+        window.CAR_INTERVALS = j;
+        document.dispatchEvent(new Event('intervals-ready'));
+      })
+      .catch(function () {});
+  }catch (_){}
+})();
+</script>
+<script>
+/* ── 조회수 집계 (Abacus) — 다른 사이트에도 같은 구조로 넣는다 ─────────────
+   집계 키: total / day-YYYY-MM-DD / uv-YYYY-MM-DD / uv-total
+   탭·기능: domestic-tab · import-tab · brand-click · model-click ·
+            detail-view · coupang-click · search-use  (각각 -total, -YYYY-MM-DD 동시 전송)
+   로컬(localhost·127.0.0.1·file:)과 봇 UA, ?notrack 에서는 보내지 않는다. */
+(function () {
+  var noop = function () {};
+  try {
+    var host = location.hostname;
+    var local = !host || host === 'localhost' || host === '127.0.0.1' ||
+                location.protocol === 'file:' || location.search.indexOf('notrack') >= 0;
+    var bot = /bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|headless/i.test(navigator.userAgent || '');
+    if (local || bot) { window.trackCar = noop; return; }
+    var ns = host || 'parts-pick.github.io';
+    var base = 'https://abacus.jasoncameron.dev/hit/' + ns + '/';
+    var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    var ping = function (key) { fetch(base + key, { cache: 'no-store' }).catch(noop); };
+    window.trackCar = function (ev) {
+      try { ping(ev + '-total'); ping(ev + '-' + kst); } catch (_) {}
+    };
+    ping('total');
+    ping('day-' + kst);
+    if (localStorage.getItem('partspick_uv_date') !== kst) {
+      localStorage.setItem('partspick_uv_date', kst);
+      ping('uv-' + kst);
+    }
+    if (!localStorage.getItem('partspick_uv_ever')) {
+      localStorage.setItem('partspick_uv_ever', '1');
+      ping('uv-total');
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#picker .gbtn[data-g="국산"]')) window.trackCar('domestic-tab');
+      else if (t.closest('#picker .gbtn[data-g="수입"]')) window.trackCar('import-tab');
+      else if (t.closest('#brandGrid .bbtn')) window.trackCar('brand-click');
+      else if (t.closest('#familyGrid .fbtn') || t.closest('#modelGrid .mbtn') ||
+               t.closest('#genChips .gchip') || t.closest('#quickRow .qchip')) window.trackCar('model-click');
+      else if (t.closest('a.ghost-link') || t.closest('a.prod')) window.trackCar('coupang-click');
+      else if (t.closest('#copyAllBtn') || t.closest('.copy')) window.trackCar('copy-click');
+    });
+  } catch (_) { window.trackCar = noop; }
+})();
+</script>
+<script>
+(function(){
+  const D = window.CARPARTS;
+  if(!D){ document.body.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했습니다.</p>'; return; }
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const QUICK = [
+    { n:'아반떼',  c:'CN7' },
+    { n:'쏘렌토',  c:'MQ4' },
+    { n:'카니발',  c:'KA4' },
+    { n:'5시리즈', c:'G30', lab:'BMW 5' },
+  ];
+
+  let group = null, brand = null, family = null, query = '', curModel = null, curTrim = 0, savedY = 0;
+
+  const countFor = id => new Set(D.models.filter(m => m.maker === id).map(m => m.name)).size; // 세대는 한 차종으로
+  const shortYears = m => String(m.years||'').split('(')[0].trim() || '연식 확인';
+  const yearOf = m => parseInt(m.years) || 0;
+
+  /* 같은 차종명 = 한 차종으로 묶고, 세대(연식)는 최신순 */
+  const FAMILIES = (() => {
+    const map = new Map();
+    D.models.forEach(m => {
+      const k = m.maker + '|' + m.name;
+      if(!map.has(k)) map.set(k, { maker:m.maker, name:m.name, gens:[] });
+      map.get(k).gens.push(m);
+    });
+    return [...map.values()].map(f => { f.gens.sort((a,b)=>yearOf(b)-yearOf(a)); return f; });
+  })();
+  const famsOf = maker => FAMILIES.filter(f => f.maker === maker);
+  const sibsOf = m => { const f = FAMILIES.find(x=>x.maker===m.maker && x.name===m.name); return f ? f.gens : [m]; };
+  const scrollUnderBar = el => {
+    if(!el || el.hidden) return;
+    const bar = $('.searchbar');
+    const off = (bar ? bar.offsetHeight : 0) + 10;
+    const y = el.getBoundingClientRect().top + window.scrollY - off;
+    window.scrollTo({top: Math.max(0, y), behavior:'smooth'});
+  };
+  const groupStats = g => {
+    const bs = D.brands.filter(b => b.group === g);
+    return { b: bs.length, m: bs.reduce((n,b)=>n+countFor(b.name), 0) };
+  };
+
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('on'), 1700);
+  }
+  async function copyText(txt, label){
+    try{
+      if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(txt); }
+      else {
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      toast(label || '복사했습니다'); return true;
+    }catch(e){ toast('복사가 막혀 있습니다 — 길게 눌러 선택하세요'); return false; }
+  }
+  function match(m, q){
+    if(!q) return true;
+    const s = (m.maker + ' ' + m.name + ' ' + m.code + ' ' + m.years + ' ' + (m.alias||[]).join(' ')).toLowerCase();
+    return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => s.includes(w));
+  }
+  const coupang = q => 'https://www.coupang.com/np/search?q=' + encodeURIComponent(q);
+  const won = n => n ? n.toLocaleString('ko-KR') + '원' : '';
+
+  /* ── 첫 화면 렌더: 국산/수입 → 브랜드 → 차종 → 연식 ── */
+  const mbtnHTML = m => `
+      <button class="mbtn" data-id="${esc(m.id)}">
+        <span class="mk">${esc(m.maker)}</span>
+        <span class="nm">${esc(m.name)}</span>
+        <span class="cd">${esc(m.code)}</span>
+        <span class="yr">${esc(m.years)}</span>
+      </button>`;
+
+  function renderPicker(){
+    $$('#picker .gbtn').forEach(btn=>{
+      const s = groupStats(btn.dataset.g);
+      btn.setAttribute('aria-expanded', String(group===btn.dataset.g));
+      btn.querySelector('.ct').textContent = `${s.b}개 브랜드 · ${s.m}차종`;
+    });
+  }
+  function renderQuick(){
+    $('#quickRow').innerHTML = QUICK.map(q=>{
+      const m = D.models.find(x=>x.name===q.n && x.code===q.c) || D.models.find(x=>x.name===q.n);
+      return m ? `<button class="qchip" data-id="${esc(m.id)}">${esc(q.lab||m.name)}<span>${esc(m.code)}</span></button>` : '';
+    }).join('');
+    $$('#quickRow .qchip').forEach(b=>b.onclick=()=>{
+      const m = D.models.find(x=>x.id===b.dataset.id);
+      if(m) openModel(m, false, null);
+    });
+  }
+
+  function renderList(){
+    const searching = !!query;
+    const res = searching ? D.models.filter(m=>match(m, query)) : [];
+
+    renderPicker();
+    $('#picker').hidden = searching;
+    $('#quickWrap').hidden = searching || !!group;
+    $('#brandPanel').hidden = searching || !group;
+    $('#familyWrap').hidden = searching || !brand;
+    $('#modelsWrap').hidden = !searching;
+    $('#noResult').hidden = !searching || res.length > 0;
+
+    if(searching){
+      $('#modelsTitle').textContent = '검색 결과';
+      $('#modelCount').textContent = res.length + '개';
+      $('#modelsHint').textContent = '“' + query + '”';
+      $('#modelGrid').innerHTML = res.map(mbtnHTML).join('');
+      $$('#modelGrid .mbtn').forEach(b=>b.onclick=()=>{
+        const m = D.models.find(x=>x.id===b.dataset.id);
+        if(m) openModel(m, false, null);
+      });
+      return;
+    }
+
+    if(group){
+      const bs = D.brands.filter(b=>b.group===group);
+      $('#brandTitle').textContent = group + ' 브랜드';
+      $('#brandPanel').setAttribute('data-g', group);
+      $('#brandCount').textContent = bs.length + '개';
+      $('#brandGrid').innerHTML = bs.map(b=>`
+        <button class="bbtn" data-b="${esc(b.name)}" aria-pressed="${brand===b.name}">
+          <span class="nm">${esc(b.name)}</span><b>${countFor(b.name)}</b>
+        </button>`).join('');
+      $$('#brandGrid .bbtn').forEach(el=>el.onclick=()=>{
+        brand = (brand===el.dataset.b) ? null : el.dataset.b;
+        family = null; renderList();
+        if(brand) scrollUnderBar($('#familyWrap'));
+      });
+    }
+
+    if(brand){
+      const list = famsOf(brand);
+      $('#crumbBrand').textContent = '‹ ' + (group==='수입' ? '수입차' : '국산차');
+      $('#familyTitle').textContent = brand;
+      $('#familyCount').textContent = list.length + '차종';
+      $('#familyGrid').innerHTML = list.map(f=>{
+        const open = (family === f.name && f.gens.length > 1);
+        return `<button class="fbtn" data-n="${esc(f.name)}" aria-expanded="${open}">
+          <span class="nm">${esc(f.name)}</span>
+          ${f.gens.length > 1 ? `<span class="cv" aria-hidden="true">▾</span>` : ''}
+        </button>` + (open ? genRowHTML(f) : '');
+      }).join('');
+      $$('#familyGrid .fbtn').forEach(el=>el.onclick=()=>{
+        const f = list.find(x=>x.name===el.dataset.n); if(!f) return;
+        if(f.gens.length === 1){ family = f.name; openModel(f.gens[0], false, f.name); return; }
+        family = (family === f.name) ? null : f.name;
+        renderList();
+        const row = $('#familyGrid .genrow');
+        if(row) scrollUnderBar(row);
+      });
+      $$('#familyGrid .gen').forEach(el=>el.onclick=()=>{
+        const m = D.models.find(x=>x.id===el.dataset.id);
+        if(m) openModel(m, false, family);
+      });
+    }
+  }
+
+  /* 차 이름 아래로 펼쳐지는 연식·세대 목록 (최신순) */
+  function genRowHTML(f){
+    return `<div class="genrow" data-for="${esc(f.name)}">
+      <div class="lg">연식·세대 ${f.gens.length}개 — 최신순</div>
+      <div class="gens">${f.gens.map(m=>`
+        <button class="gen" data-id="${esc(m.id)}">
+          <span class="cd">${esc(m.code)}</span>
+          <span class="yr">${esc(shortYears(m))}</span>
+          <span class="tr">${(m.trims||[]).length}트림</span>
+          <span class="arw" aria-hidden="true">›</span>
+        </button>`).join('')}</div>
+    </div>`;
+  }
+
+  /* ── 상세 ── */
+  function openModel(m, keepTrim, fam){
+    if(!curModel) savedY = window.scrollY || 0;
+    if(fam) family = fam;
+    curModel = m;
+    if(window.trackCar) window.trackCar('detail-view');
+    curTrim = keepTrim ? Math.min(curTrim, m.trims.length-1) : 0;
+    history.replaceState(null,'','#'+m.id);
+    $('#listSec').hidden = true; $('#detailSec').hidden = false;
+    window.scrollTo({top:0,behavior:'instant'});
+    renderDetail();
+  }
+  function closeModel(restore){
+    curModel = null;
+    history.replaceState(null,'','#');
+    $('#detailSec').hidden = true; $('#listSec').hidden = false;
+    renderList();
+    window.scrollTo({top: restore===false ? 0 : savedY, behavior:'instant'});
+  }
+  const FUEL_ICON = { '가솔린':'⛽','디젤':'🛢️','LPG':'💧','하이브리드':'🔌','전기':'⚡' };
+  const isImport = m => (D.brands.find(b=>b.name===m.maker)||{}).group === '수입';
+
+  function renderGenChips(m){
+    const row = $('#genChips'), sibs = sibsOf(m);
+    if(sibs.length < 2){ row.hidden = true; row.innerHTML = ''; return; }
+    row.hidden = false;
+    row.innerHTML = '<span class="lab">연식</span>' + sibs.map(s=>`
+      <button class="gchip" data-id="${esc(s.id)}" aria-pressed="${s.id===m.id}">
+        <b>${esc(s.code)}</b><span>${esc(shortYears(s))}</span>
+      </button>`).join('');
+    $$('#genChips .gchip').forEach(b=>b.onclick=()=>{
+      const x = D.models.find(y=>y.id===b.dataset.id);
+      if(x && x.id !== curModel.id) openModel(x, true);
+    });
+  }
+
+  function renderDetail(){
+    const m = curModel, t = m.trims[curTrim], imp = isImport(m);
+    const up = query ? '검색 결과' : (family ? family : (brand ? brand : '차종 고르기'));
+    $('#backBtn').textContent = '‹ ' + up;
+    renderGenChips(m);
+    $('#dMaker').textContent = m.maker;
+    $('#dYears').textContent = m.years;
+    $('#dName').innerHTML = esc(m.name) + ' <span>' + esc(m.code) + '</span>';
+    $('#dHint').innerHTML = imp
+      ? `수입차는 <b>OEM 품번</b>과 <b>만필터(MANN) 표준 품번</b>을 함께 표기합니다. 연식·엔진에 따라 달라지니 차대번호(VIN)로 확인하세요.`
+      : `엔진·트림을 고르면 규격과 <b>현대모비스 순정 품번</b>이 바뀝니다. ${m.trims.length>1?'아래 칩에서 연료를 확인하세요.':''}`;
+
+    $('#trimRow').innerHTML = m.trims.map((tr,i)=>`
+      <button class="trim" data-i="${i}" aria-pressed="${i===curTrim}">
+        ${FUEL_ICON[tr.fuel]||'•'} ${esc(tr.name)}
+      </button>`).join('');
+    $$('#trimRow .trim').forEach(b=>b.onclick=()=>{ curTrim=+b.dataset.i; renderDetail(); });
+
+    $('#cardGrid').innerHTML = cards(m, t, imp);
+    const ivs = ivSourceHTML(m, t);
+    $('#ivSource').innerHTML = ivs;
+    $('#ivSource').hidden = !ivs;
+    $$('#cardGrid .copy').forEach(b=>b.onclick=()=>copyText(b.dataset.no, b.dataset.no + ' 복사 완료'));
+    $('#copyAllBtn').onclick = ()=>copyText(bulkText(m,t), '이 트림 품번 전체를 복사했습니다');
+    $('#prodGrid').innerHTML = products(m,t);
+    $('#disclosure').innerHTML = `<b>쿠팡 파트너스 고지</b> — ${esc(D.disclosure)}`;
+  }
+
+  function partBlock(p, kind, imp){
+    if(p && p.na) return `<span class="pill na">해당 없음</span>`;
+    if(!p || (!p.no && !p.am)) return `<span class="pill na">확인 필요</span>`;
+    const lab = kind;
+    let h = '';
+    if(p.no) h += `<div class="part"><span class="lab">${lab}</span><code>${esc(p.no)}</code>
+        <button class="copy" data-no="${esc(p.no)}">복사</button></div>`;
+    if(p.am) h += `<div class="part am"><span class="lab">만필터</span><code>${esc(p.am)}</code>
+        <button class="copy" data-no="${esc(p.am)}">복사</button></div>`;
+    if(p.price) h += `<p class="subline">모비스 기준가 <b>${won(p.price)}</b> (부가세 포함)</p>`;
+    return h;
+  }
+  function inch(mm){ return mm ? Math.round(mm/25.4) + '인치' : ''; }
+
+  /* ── 공식 취급설명서 교환 주기(intervals.json) ─────────────────
+     models[브랜드][차종].trims[트림] → profiles[키].items
+     데이터가 없으면(null·수입 미확인) 수치를 지어내지 않고 '매뉴얼 확인 필요'로 둔다. */
+  const KM = n => Number(n).toLocaleString('ko-KR') + 'km';
+  function ivWhen(it){
+    const b = [];
+    if(it.km) b.push(KM(it.km));
+    if(it.months) b.push(Number(it.months).toLocaleString('ko-KR') + '개월');
+    return b.length ? '매 ' + b.join(' 또는 ') : '';
+  }
+  function ivText(it){
+    const a = String((it && it.action) || '').trim();
+    let w = ivWhen(it || {}), usedInspect = false;
+    if(!w && it && it.inspect_km && /점검/.test(a)){ w = '매 ' + KM(it.inspect_km); usedInspect = true; }
+    let s;
+    if(/무점검|무교환/.test(a)) s = '정기 교환 없음';
+    else if(a === '해당 없음') s = '부품 없음';
+    else if(a === '점검') s = w ? w + ' 점검' : '점검(주기 미지정)';
+    else if(a === '점검 후 필요 시 교환') s = w ? w + ' 점검·필요 시 교환' : '주기 미지정 · 필요 시 교환';
+    else if(a === '교체') s = w ? w + ' 교체' : '교체(주기 미지정)';
+    else if(a === '위치 교환') s = w ? w + ' 위치교환' : '주기 미지정';
+    else s = w ? w + ' ' + a : a;
+    if(it && it.inspect_km && !usedInspect) s += ' · 점검 매 ' + KM(it.inspect_km);
+    return s;
+  }
+  /* 카드·행 안에 붙는 한 줄 배지 */
+  function ivBadge(it){
+    if(!it) return '';
+    const s = ivText(it);
+    let note = String(it.note || '').trim();
+    if(note && s && (note.indexOf(s) === 0 || s.indexOf(note) >= 0)) note = note.indexOf(s) === 0 ? note.slice(s.length).replace(/^[\s,·:\-]+/, '') : '';  // 본문과 겹치는 문구 제거
+    return `<div class="offi"><span class="tg">공식 매뉴얼</span><span class="tx">${esc(s)}${note?`<em>${esc(note)}</em>`:''}</span></div>`;
+  }
+  function ivTireBadge(it){
+    if(!it) return '';
+    const r = it.rotation || {}, p = it.pressure || {}, w = it.wearLimit || {};
+    const bits = ['위치교환 ' + (ivWhen(r) || '주기 미지정')];
+    if(w.mm) bits.push('마모 한계 ' + w.mm + 'mm');
+    return `<div class="offi"><span class="tg">공식 매뉴얼</span><span class="tx">${esc(bits.join(' · '))}${p.note?`<em>${esc(p.note)}</em>`:''}</span></div>`;
+  }
+  /* 이 차종·트림의 프로파일 → items */
+  function ivItems(m, t){
+    const I = window.CAR_INTERVALS; if(!I || !I.models) return null;
+    const bid = (D.brands.find(b=>b.name===m.maker)||{}).id;
+    const mm = (I.models[bid] || {})[m.id]; if(!mm || !mm.trims) return null;
+    const key = mm.trims[t.name];
+    const prof = key ? I.profiles[key] : null;
+    return prof ? (prof.items || {}) : null;
+  }
+  /* 소모품 영역 맨 위에 붙는 "공식 매뉴얼 기준" 출처 줄 */
+  function ivSourceHTML(m, t){
+    const I = window.CAR_INTERVALS; if(!I || !I.models) return '';
+    const bid = (D.brands.find(b=>b.name===m.maker)||{}).id;
+    const mm = (I.models[bid] || {})[m.id];
+    const srcOf = id => (id && I.sources && I.sources[id]) ? I.sources[id] : null;
+    if(!mm){
+      const u = (I.unverified || []).find(x => x.brand === bid);
+      return `<div class="ivsrc miss">
+        <div class="h"><span class="tg">미확인</span>공식 매뉴얼 교환 주기 — 매뉴얼 확인 필요</div>
+        <p>${esc((u && u.reason) || '이 브랜드의 국내 공식 취급설명서 정기점검표를 확인하지 못했습니다.')}</p>
+        <p>수치를 지어내지 않았습니다. 공식 원문이 확인되는 차종부터 하나씩 채웁니다.</p>
+      </div>`;
+    }
+    const prof = (() => {
+      const key = (mm.trims || {})[t.name];
+      return key ? I.profiles[key] : null;
+    })();
+    const s = srcOf(prof ? prof.src : mm.src);
+    const doc = s ? `${esc(s.doc)}${(s.year && String(s.doc).indexOf(String(s.year)) < 0) ? ` <span>· ${s.year}년형</span>` : ''}` : '';
+    const where = s ? [s.section, s.pages].filter(Boolean).map(esc).join(' ') : '';
+    if(prof){
+      const sameModel = s ? ((s.model && s.model === mm.name) || (s.code && s.code === mm.code)) : true;
+      return `<div class="ivsrc">
+        <div class="h"><span class="tg">출처</span>아래 주기는 <b>공식 취급설명서</b> 원문 기준</div>
+        ${doc?`<p class="doc">${doc}</p>`:''}
+        ${where?`<p>${where}</p>`:''}
+        <p>공식 정비 주기표의 <b>‘통상 조건’</b>만 옮겼습니다. 가혹 조건·영업용(택시·경찰·상용) 기준이나 흔한 <b>‘5,000km·10,000km’ 일괄 수치가 아닙니다.</b></p>
+        ${s && !sameModel?`<p>※ ${s.model && (String(s.model).indexOf(mm.name) === 0 || String(mm.name).indexOf(s.model) === 0) ? '같은 차종의 다른 엔진(파워트레인) 매뉴얼' : '같은 엔진 계열 차종의 매뉴얼'} 값을 준용했습니다.</p>`:''}
+        ${s && s.url?`<p><a href="${esc(s.url)}" target="_blank" rel="noopener">취급설명서 원문 보기 →</a></p>`:''}
+      </div>`;
+    }
+    const u = (I.unverified || []).find(x => x.brand === bid);
+    const reason = mm.note || (u && u.reason) || (mm.status === '미확인' ? '공식 취급설명서 원문을 확인하지 못했습니다.' : '이 트림의 정기점검표를 공식 취급설명서에서 확인하지 못했습니다.');
+    const live = Object.keys(mm.trims || {}).some(k => mm.trims[k]);
+    return `<div class="ivsrc miss">
+      <div class="h"><span class="tg">미확인</span>공식 매뉴얼 교환 주기 — 매뉴얼 확인 필요</div>
+      ${doc?`<p class="doc">${doc}</p>`:''}
+      <p>${esc(reason)}</p>
+      <p>${esc('“' + t.name + '” 트림은 수치를 지어내지 않고 비워 둡니다.')}${live?' 다른 트림의 매뉴얼 값은 아래 카드에 표시됩니다.':''}</p>
+    </div>`;
+  }
+
+  function cards(m, t, imp){
+    const w = m.wiper, out = [], P = t.parts || {}, oil = t.oil || {};
+    const IV = ivItems(m, t) || {};
+    const lab = imp ? 'OEM' : '순정';
+
+    out.push(`
+      <article class="card wipe">
+        <div class="top"><span class="ic">🌧️</span><h4>와이퍼 블레이드</h4><span class="diff easy">⭐ 1분 셀프</span></div>
+        <div class="body">
+          ${w.d==null ? '<span class="pill na">길이 확인 필요</span>'
+            : `<div class="big"><b>${w.d}</b><span class="u">mm</span><span class="sep">/</span><b>${w.p}</b><span class="u">mm</span></div>`}
+          <p class="subline">운전석 ${w.d?w.d+'mm ('+inch(w.d)+')':'—'} · 조수석 ${w.p?w.p+'mm ('+inch(w.p)+')':'—'}${w.r?' · 리어 '+esc(w.r):''}</p>
+          <p class="subline">암 타입 <b>${esc(w.arm||'확인 필요')}</b></p>
+          ${ivBadge(IV.wiperBlade)}
+          ${w.note?`<p class="note">ⓘ <span>${esc(w.note)}</span></p>`:''}
+          <div class="cta"><a class="ghost-link" href="${coupang((m.name+' '+(w.d||'')+'mm '+(w.p||'')+'mm 와이퍼').trim())}" target="_blank" rel="noopener nofollow sponsored">이 규격 와이퍼 보기 →</a></div>
+        </div>
+      </article>`);
+
+    const ev = !oil.visc && /엔진오일 없음/.test(oil.spec||'');
+    out.push(`
+      <article class="card oil">
+        <div class="top"><span class="ic">🛢️</span><h4>엔진오일</h4>
+          <span class="diff hard">${ev?'⚡ 전기차':'⭐⭐⭐ 공임나라 추천'}</span></div>
+        <div class="body">
+          ${ev
+            ? `<div class="big"><span class="badge-ev">엔진오일 없음</span></div><p class="subline">감속기 오일·브레이크액만 점검합니다.</p>`
+            : `<div class="big">${oil.visc?`<b>${esc(oil.visc)}</b>`:'<span class="pill na">점도 확인 필요</span>'}${oil.l?`<span class="sep">·</span><b>${oil.l}L</b>`:''}</div>
+               <p class="subline">규격 <b>${esc(oil.spec||'확인 필요')}</b></p>
+               ${oil.l ? `<p class="subline">${oil.l<=4 ? `1L들이로 사면 <b>${Math.ceil(oil.l)}통</b>` : `4L 1통 + 1L <b>${Math.ceil(oil.l-4)}통</b>`}</p>` : '<p class="subline">주입량은 취급설명서 확인 필요</p>'}`}
+          ${ivBadge(IV.engineOil)}
+          <p class="note">ⓘ <span>${imp?'수입차는 규격(VW 508 00 · MB 229.5 · BMW LL-04 등)을 먼저 맞추세요.':'오일 필터를 함께 갈면 위 용량이 기준입니다. 넣은 뒤 오일 게이지로 F선을 맞추세요.'}</span></p>
+          ${ev?'':`<div class="cta"><a class="ghost-link" href="${coupang((oil.visc||'0W-30')+' 엔진오일 4L')}" target="_blank" rel="noopener nofollow sponsored">${esc(oil.visc||'엔진오일')} 오일 보기 →</a></div>`}
+        </div>
+      </article>`);
+
+    const FILTERS = [
+      {k:'cabin', label:'에어컨 필터', ic:'❄️', diff:'⭐ 1분 셀프', cls:'easy', iv:'cabinFilter',
+       q:p=>(p.no||p.am)+' 에어컨필터', hint:'글러브박스 안 — 손으로 빼서 끼우면 끝'},
+      {k:'oil', label:'엔진오일 필터', ic:'🧰', diff:'⭐⭐⭐ 공임', cls:'hard', iv:'oilFilter',
+       q:p=>(p.no||p.am)+' 오일필터', hint:'오일 교환할 때 같이. 셀프면 리프트 필요'},
+      {k:'air', label:'에어크리너(흡기)', ic:'🌬️', diff:'⭐⭐ 5분 셀프', cls:'', iv:'airCleaner',
+       q:p=>(p.no||p.am)+' 에어크리너', hint:'보닛 열고 클립만 풀면 교체 끝'},
+    ];
+    FILTERS.forEach(f=>{
+      const p = P[f.k];
+      out.push(`
+        <article class="card filt">
+          <div class="top"><span class="ic">${f.ic}</span><h4>${f.label}</h4><span class="diff ${f.cls}">${f.diff}</span></div>
+          <div class="body">
+            ${partBlock(p, imp?'OEM 품번':'순정 품번', imp)}
+            ${ivBadge(IV[f.iv])}
+            ${p && p.note?`<p class="note">ⓘ <span>${esc(p.note)}</span></p>`:''}
+            <p class="note">ⓘ <span>${f.hint}</span></p>
+            ${(p && (p.no||p.am))?`<div class="cta"><a class="ghost-link" href="${coupang(f.q(p))}" target="_blank" rel="noopener nofollow sponsored">이 품번으로 쿠팡 보기 →</a></div>`:''}
+          </div>
+        </article>`);
+    });
+
+    out.push(`
+      <article class="card batt">
+        <div class="top"><span class="ic">🔋</span><h4>배터리</h4><span class="diff hard">⭐⭐⭐ 업체 교체</span></div>
+        <div class="body">
+          <div class="big">${t.battery?`<b>${esc(t.battery)}</b>`:'<span class="pill na">확인 필요</span>'}</div>
+          <p class="subline">ISG(오토 스탑) 사양은 <b>AGM</b> 필수 — 일반 배터리로 바꾸면 수명이 짧습니다.</p>
+          ${ivBadge(IV.battery12v)}
+          <p class="note">ⓘ <span>단자 방향(L/R)까지 같은 규격으로. 트렁크·뒷좌석 장착 차종은 실물 라벨 확인.</span></p>
+          ${t.battery?`<div class="cta"><a class="ghost-link" href="${coupang(t.battery+' 자동차 배터리')}" target="_blank" rel="noopener nofollow sponsored">${esc(t.battery)} 배터리 보기 →</a></div>`:''}
+        </div>
+      </article>`);
+
+    const tires = (t.tires && t.tires.length) ? t.tires : null;
+    out.push(`
+      <article class="card tire">
+        <div class="top"><span class="ic">🛞</span><h4>타이어 · 공기압</h4><span class="diff">⭐⭐ 10분 점검</span></div>
+        <div class="body">
+          ${tires?`<div class="tires">${tires.map(s=>`<span class="pill blue">${esc(s)}</span>`).join('')}</div>`
+                 :'<span class="pill na">확인 필요</span>'}
+          <p class="subline">권장 공기압 <b>${esc(t.psi||'확인 필요')}</b>${t.psi?' psi':''}</p>
+          ${ivTireBadge(IV.tire)}
+          <p class="note">ⓘ <span>휠 인치별로 사이즈가 다릅니다. 지금 타이어 옆면 숫자와 운전석 B필러 라벨이 기준.</span></p>
+          ${tires?`<div class="cta"><a class="ghost-link" href="${coupang(tires[0]+' 타이어')}" target="_blank" rel="noopener nofollow sponsored">${esc(tires[0])} 타이어 보기 →</a></div>`:''}
+        </div>
+      </article>`);
+
+    if(t.note) out.push(`<p class="note" style="grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px">ⓘ <span>${esc(t.note)}</span></p>`);
+    out.push(extraCard(m, t, imp));
+    return out.join('');
+  }
+
+  /* ── 추가 소모품: 점화플러그·브레이크·오일류 (확인된 칸만 값, 나머지는 확인 필요) ── */
+  function xItem(item){
+    if(!item) return '<span class="pill na">확인 필요</span>';
+    if(item.na) return `<span class="pill na">해당 없음</span>${item.note?`<span class="nt">${esc(item.note)}</span>`:''}`;
+    const bits = [];
+    // 품번·규격은 종류와 상관없이 모두 복사 버튼을 붙인다
+    if(item.no) bits.push(`<code>${esc(item.no)}</code><button class="copy" data-no="${esc(item.no)}">복사</button>`);
+    if(item.am) bits.push(`<span class="sp">만필터</span><code>${esc(item.am)}</code><button class="copy" data-no="${esc(item.am)}">복사</button>`);
+    if(item.spec) bits.push(`<span class="sp">${esc(item.spec)}</span><button class="copy" data-no="${esc(item.spec)}">복사</button>`);
+    if(item.l) bits.push(`<span class="sp">${item.l}L</span>`);
+    if(!bits.length) return '<span class="pill na">확인 필요</span>';
+    if(item.note) bits.push(`<span class="nt">${esc(item.note)}</span>`);
+    return bits.join('');
+  }
+  function extraCard(m, t, imp){
+    const X = t.extra || {}, ev = /전기/.test(t.fuel||''), diesel = /디젤/.test(t.fuel||'');
+    const IV = ivItems(m, t) || {};
+    const spark = ev ? {na:true, note:'전기차 — 점화장치 없음'} : diesel ? {na:true, note:'디젤 — 점화플러그 없음'} : X.spark;
+    const fuel = ev ? {na:true, note:'전기차 — 연료필터 없음'} : diesel ? X.fuel
+      : (/LPG/.test(t.fuel||'') ? {na:true, note:'LPG — 필터가 탱크 일체형이라 순정 품번이 따로 없습니다(공식 주기는 점검 항목)'}
+                              : {na:true, note:'가솔린 — 연료필터는 탱크 일체형(정밀 필터 별도)'});
+    const rows = [
+      ['점화플러그', xItem(spark) + ivBadge(IV.sparkPlug)],
+      ['브레이크 패드 앞', xItem(X.pad_f) + ivBadge(IV.brakePad)],
+      ['브레이크 패드 뒤', xItem(X.pad_r) + ivBadge(IV.brakePad)],
+      ['브레이크액', xItem(X.fluid) + ivBadge(IV.brakeFluid)],
+      ['변속기·감속기 오일', xItem(X.trans) + ivBadge(IV.transOil)],
+      ['냉각수·부동액', xItem(X.coolant) + ivBadge(IV.coolant)],
+      ['구동벨트', xItem(X.belt) + ivBadge(IV.driveBelt)],
+      ['연료필터', xItem(fuel) + ivBadge(IV.fuelFilter)],
+    ];
+    return `
+      <article class="card extra" style="grid-column:1/-1">
+        <div class="top"><span class="ic" style="background:#eef3fa">🧾</span><h4>추가 소모품</h4>
+          <span class="diff">${imp?'OEM':'순정'} 품번·규격</span></div>
+        <div class="body">
+          <div class="xlist">${rows.map(([k,v])=>`<div class="xrow"><span class="lab">${k}</span><span class="val">${v}</span></div>`).join('')}</div>
+          <p class="note">ⓘ <span>${esc(X.note || '점화플러그·브레이크·오일류는 엔진·연식별로 갈립니다. 확인 필요 칸은 모비스 대리점에 차대번호로 조회하세요.')}</span></p>
+        </div>
+      </article>`;
+  }
+
+  function products(m, t){
+    const P = t.parts || {}, w = m.wiper, oil = t.oil || {};
+    const ev = !oil.visc && /엔진오일 없음/.test(oil.spec||'');
+    const picks = {
+      cabin: (P.cabin && (P.cabin.no||P.cabin.am)) ? {q:(P.cabin.am||P.cabin.no)+' 에어컨필터', tag:(P.cabin.am||P.cabin.no)} : null,
+      wiper: w.d ? {q:m.name+' '+w.d+'mm '+w.p+'mm 와이퍼', tag:w.d+'/'+w.p+'mm'} : null,
+      oil: ev ? null : {q:(oil.visc||'0W-30')+' 엔진오일 4L', tag:(oil.visc||'엔진오일')},
+      oilfilter: (P.oil && (P.oil.no||P.oil.am)) ? {q:(P.oil.no||P.oil.am)+' 오일필터', tag:(P.oil.am||P.oil.no)} : null,
+      airfilter: (P.air && (P.air.no||P.air.am)) ? {q:(P.air.no||P.air.am)+' 에어크리너', tag:(P.air.am||P.air.no)} : null,
+      battery: t.battery ? {q:t.battery+' 자동차 배터리', tag:t.battery} : null,
+      tire: (t.tires&&t.tires[0]) ? {q:t.tires[0]+' 타이어', tag:t.tires[0]} : null,
+    };
+    const order = ['cabin','wiper','oil','oilfilter','airfilter','battery','tire'];
+    return order.filter(k=>picks[k]).map(k=>{
+      const p = D.products.find(x=>x.key===k); if(!p) return '';
+      const pk = picks[k];
+      return `<a class="prod" href="${coupang(pk.q)}" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ph"><img src="${p.img}" alt="${esc(p.cat)} 상품 이미지" loading="lazy"><span class="tag">${esc(pk.tag)}</span></span>
+        <span class="meta">
+          <span class="nm">${esc(p.name)}</span>
+          <span class="ds">${esc(p.desc)}</span>
+          <span class="pr"><b>${esc(p.hint)}</b><i>참고 시세</i></span>
+          <span class="go">쿠팡에서 보기 →</span>
+        </span>
+      </a>`;
+    }).join('');
+  }
+
+  function bulkText(m, t){
+    const P = t.parts||{}, w = m.wiper, o = t.oil||{}, L = [];
+    L.push(`[${m.maker} ${m.name} ${m.code} · ${t.name}]`);
+    const line = (k, name) => {
+      const p = P[k]; if(!p) return;
+      const vals = [p.no, p.am].filter(Boolean).join(' / ');
+      if(vals) L.push(`${name} ${vals}`);
+    };
+    line('oil','오일필터'); line('air','에어크리너'); line('cabin','에어컨필터');
+    if(w.d) L.push(`와이퍼 ${w.d}mm / ${w.p}mm${w.r?' / 리어 '+w.r:''} (${w.arm})`);
+    if(o.visc || o.l) L.push(`엔진오일 ${[o.visc,o.spec,o.l?o.l+'L':''].filter(Boolean).join(' ')}`);
+    if(t.battery) L.push(`배터리 ${t.battery}`);
+    if(t.tires&&t.tires.length) L.push(`타이어 ${t.tires.join(' / ')}${t.psi?' · 공기압 '+t.psi:''}`);
+    const X = t.extra || {};
+    const xl = (k, name) => { const p = X[k]; if(!p) return; const v = [p.no, p.am].filter(Boolean).join(' / '); if(v) L.push(`${name} ${v}`); };
+    if(X.spark && X.spark.no) L.push(`점화플러그 ${X.spark.no}`);
+    xl('pad_f','브레이크패드 앞'); xl('pad_r','브레이크패드 뒤');
+    if(X.fluid && X.fluid.spec) L.push(`브레이크액 ${X.fluid.spec}`);
+    if(X.trans && X.trans.spec) L.push(`변속기오일 ${X.trans.spec}${X.trans.l?' '+X.trans.l+'L':''}`);
+    if(X.coolant && X.coolant.spec) L.push(`냉각수 ${X.coolant.spec}${X.coolant.l?' '+X.coolant.l+'L':''}`);
+    xl('belt','구동벨트'); xl('fuel','연료필터');
+    return L.join('\n');
+  }
+
+  /* ── 이벤트 ── */
+  const q = $('#q');
+  let searchT;
+  q.addEventListener('input', ()=>{
+    query = q.value.trim(); $('#searchBox').classList.toggle('has', !!query);
+    if(curModel) closeModel(false); else renderList();
+    clearTimeout(searchT);
+    if(query.length >= 2) searchT = setTimeout(()=>{ if(window.trackCar) window.trackCar('search-use'); }, 900);
+  });
+  q.addEventListener('keydown', e=>{ if(e.key==='Enter'){ if(window.trackCar) window.trackCar('search-use'); const first = $('#modelGrid .mbtn'); if(first) first.click(); } });
+  $('#qClr').onclick = ()=>{ q.value=''; query=''; $('#searchBox').classList.remove('has'); renderList(); q.focus(); };
+  $('#backBtn').onclick = ()=>closeModel(true);
+  $('#crumbBrand').onclick = ()=>{ brand = null; family = null; renderList(); };
+  $('#infoBtn').onclick = ()=>{ closeModel(false); const d = $$('.foot details')[1]; d.open = true; d.scrollIntoView({behavior:'smooth',block:'center'}); };
+
+  /* ── 첫 화면: 국산 / 수입 버튼 (누르면 브랜드가 아래로 펼쳐짐) ── */
+  $$('#picker .gbtn').forEach(btn=>btn.onclick=()=>{
+    const g = btn.dataset.g;
+    group = (group === g) ? null : g;
+    brand = null; family = null;
+    renderList();
+  });
+
+  /* ── 시작 ── */
+  renderQuick(); renderList();
+  $('#topCount').textContent = D.models.length;
+  function syncHash(){
+    const id = location.hash.slice(1);
+    const m = id ? D.models.find(x=>x.id===id) : null;
+    if(m){ if(!curModel || curModel.id!==m.id) openModel(m); }
+    else if(curModel){ closeModel(); }
+  }
+  window.addEventListener('hashchange', syncHash);
+  document.addEventListener('intervals-ready', function(){ if(curModel) renderDetail(); });
+  syncHash();
+})();
+</script>
+</body>
+</html>

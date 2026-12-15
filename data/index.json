@@ -1,0 +1,173 @@
+{
+ "updated": "2026-12-15",
+ "brands": [
+  {
+   "id": "hyundai",
+   "name": "현대",
+   "group": "국산",
+   "models": 19,
+   "trims": 43
+  },
+  {
+   "id": "kia",
+   "name": "기아",
+   "group": "국산",
+   "models": 16,
+   "trims": 29
+  },
+  {
+   "id": "genesis",
+   "name": "제네시스",
+   "group": "국산",
+   "models": 4,
+   "trims": 10
+  },
+  {
+   "id": "kgm",
+   "name": "KGM",
+   "group": "국산",
+   "models": 5,
+   "trims": 5
+  },
+  {
+   "id": "renault",
+   "name": "르노코리아",
+   "group": "국산",
+   "models": 3,
+   "trims": 5
+  },
+  {
+   "id": "chevrolet",
+   "name": "쉐보레",
+   "group": "국산",
+   "models": 3,
+   "trims": 3
+  },
+  {
+   "id": "benz",
+   "name": "벤츠",
+   "group": "수입",
+   "models": 5,
+   "trims": 6
+  },
+  {
+   "id": "bmw",
+   "name": "BMW",
+   "group": "수입",
+   "models": 5,
+   "trims": 6
+  },
+  {
+   "id": "audi",
+   "name": "아우디",
+   "group": "수입",
+   "models": 3,
+   "trims": 4
+  },
+  {
+   "id": "tesla",
+   "name": "테슬라",
+   "group": "수입",
+   "models": 2,
+   "trims": 2
+  },
+  {
+   "id": "volvo",
+   "name": "볼보",
+   "group": "수입",
+   "models": 3,
+   "trims": 3
+  },
+  {
+   "id": "lexus",
+   "name": "렉서스",
+   "group": "수입",
+   "models": 1,
+   "trims": 1
+  },
+  {
+   "id": "toyota",
+   "name": "토요타",
+   "group": "수입",
+   "models": 3,
+   "trims": 3
+  },
+  {
+   "id": "vw",
+   "name": "폭스바겐",
+   "group": "수입",
+   "models": 2,
+   "trims": 2
+  },
+  {
+   "id": "porsche",
+   "name": "포르쉐",
+   "group": "수입",
+   "models": 2,
+   "trims": 2
+  },
+  {
+   "id": "mini",
+   "name": "MINI",
+   "group": "수입",
+   "models": 2,
+   "trims": 2
+  },
+  {
+   "id": "polestar",
+   "name": "폴스타",
+   "group": "수입",
+   "models": 1,
+   "trims": 1
+  },
+  {
+   "id": "jeep",
+   "name": "지프",
+   "group": "수입",
+   "models": 1,
+   "trims": 1
+  },
+  {
+   "id": "landrover",
+   "name": "랜드로버",
+   "group": "수입",
+   "models": 2,
+   "trims": 2
+  },
+  {
+   "id": "peugeot",
+   "name": "푸조",
+   "group": "수입",
+   "models": 2,
+   "trims": 2
+  },
+  {
+   "id": "honda",
+   "name": "혼다",
+   "group": "수입",
+   "models": 1,
+   "trims": 1
+  },
+  {
+   "id": "ford",
+   "name": "포드",
+   "group": "수입",
+   "models": 2,
+   "trims": 2
+  },
+  {
+   "id": "lincoln",
+   "name": "링컨",
+   "group": "수입",
+   "models": 1,
+   "trims": 1
+  },
+  {
+   "id": "cadillac",
+   "name": "캐딜락",
+   "group": "수입",
+   "models": 1,
+   "trims": 1
+  }
+ ]
+}

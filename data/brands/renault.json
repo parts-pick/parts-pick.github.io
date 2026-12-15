@@ -1,0 +1,289 @@
+{
+ "id": "renault",
+ "name": "르노코리아",
+ "group": "국산",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "renault-qm6",
+   "maker": "르노코리아",
+   "name": "QM6",
+   "code": "HZG",
+   "years": "2016~",
+   "alias": [
+    "QM6",
+    "르노 QM6",
+    "QM6 LPe"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "mycar"
+   },
+   "trims": [
+    {
+     "name": "2.0 GDe / LPe",
+     "fuel": "가솔린",
+     "engine": "M5R 2.0",
+     "oil": {
+      "visc": null,
+      "spec": "확인 필요",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "152085758R",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "165467035R",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "272774072R",
+       "am": "CUK 25003",
+       "price": null,
+       "note": "대체 품번 272772519R · SM6와 공용"
+      }
+     },
+     "battery": "DIN GB56219",
+     "note": null,
+     "tires": [
+      "225/65R17",
+      "225/60R18",
+      "225/55R19"
+     ],
+     "psi": null,
+     "extra": {
+      "trans": {
+       "spec": "CVT(엑스트로닉) 오일 — 르노코리아 순정 NS-3"
+      },
+      "coolant": {
+       "spec": "르노코리아 순정 롱라이프 쿨런트 + 물 혼합액",
+       "l": 8.5
+      },
+      "fluid": {
+       "spec": "DOT4+ (저점도형 · 르노코리아 순정)",
+       "l": 1.0,
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "냉각수는 2.0 가솔린 8.5L · LPG 7.0L"
+     }
+    },
+    {
+     "name": "2.0 dCi 디젤",
+     "fuel": "디젤",
+     "engine": "M9R 2.0D",
+     "oil": {
+      "visc": null,
+      "spec": "확인 필요",
+      "l": 7.4
+     },
+     "parts": {
+      "oil": {
+       "no": "15209198R",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "165467FV0A",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "272774072R",
+       "am": "CUK 25003",
+       "price": null,
+       "note": "대체 품번 272772519R · SM6와 공용"
+      }
+     },
+     "battery": "DIN GB56219",
+     "note": null,
+     "tires": [
+      "225/65R17",
+      "225/60R18",
+      "225/55R19"
+     ],
+     "psi": null,
+     "extra": {
+      "trans": {
+       "spec": "변속기 오일 — 르노코리아 순정 NS-3 (7단 DCT 사양은 DW5, 차대번호 확인)"
+      },
+      "coolant": {
+       "spec": "르노코리아 순정 롱라이프 쿨런트 + 물 혼합액",
+       "l": 7.6
+      },
+      "fluid": {
+       "spec": "DOT4+ (저점도형 · 르노코리아 순정)",
+       "l": 1.0,
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "renault-sm6",
+   "maker": "르노코리아",
+   "name": "SM6",
+   "code": "LFD",
+   "years": "2016~",
+   "alias": [
+    "SM6",
+    "르노 SM6"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "mycar"
+   },
+   "trims": [
+    {
+     "name": "TCe 1.6 터보",
+     "fuel": "가솔린",
+     "engine": "M5Mt 1.6T",
+     "oil": {
+      "visc": null,
+      "spec": "확인 필요",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "152085758R",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "165465882R",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "272774072R",
+       "am": "CUK 25003",
+       "price": null,
+       "note": "QM6와 공용"
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "225/55R17",
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "grand-koleos-ar1",
+   "maker": "르노코리아",
+   "name": "그랑 콜레오스",
+   "code": "AR1",
+   "years": "2024~",
+   "alias": [
+    "그랑콜레오스",
+    "그랑 콜레오스",
+    "AR1",
+    "grand koleos"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 425,
+    "r": null,
+    "arm": null,
+    "src": "shop"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린 터보",
+     "fuel": "가솔린",
+     "engine": "2.0 GDi 터보",
+     "oil": {
+      "visc": null,
+      "spec": null,
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "르노코리아 순정 품번 — 대리점(1588-3000) 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "르노코리아 순정 품번 — 대리점 조회 필요"
+      },
+      "cabin": {
+       "no": "272773016R",
+       "am": null,
+       "price": null,
+       "note": "르노 순정 활성탄 필터"
+      }
+     },
+     "battery": "EFB70L",
+     "note": "19인치 235/55R19 기준(오토뷰 시험 규격·공기압 33psi) · 18인치 사양은 제원표 확인 필요",
+     "tires": [
+      "235/55R19"
+     ],
+     "psi": "33 / 33",
+     "extra": null
+    },
+    {
+     "name": "1.5 E-Tech 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "1.5 E-Tech HEV",
+     "oil": {
+      "visc": null,
+      "spec": null,
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "르노코리아 순정 품번 — 대리점 조회 필요"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "르노코리아 순정 품번 — 대리점 조회 필요"
+      },
+      "cabin": {
+       "no": "272773016R",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "EFB70L",
+     "note": "19인치 기준 · 하이브리드 전용 규격은 르노코리아 제원표 확인 필요",
+     "tires": [
+      "235/55R19"
+     ],
+     "psi": "33 / 33",
+     "extra": null
+    }
+   ]
+  }
+ ]
+}

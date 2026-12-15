@@ -1,0 +1,2099 @@
+{
+ "id": "kia",
+ "name": "기아",
+ "group": "국산",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "k3-bd",
+   "maker": "기아",
+   "name": "K3",
+   "code": "BD",
+   "years": "2018~2024",
+   "alias": [
+    "K3",
+    "올뉴K3",
+    "K3BD",
+    "BD"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": "없음",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마Ⅱ 1.6 GDi",
+     "oil": {
+      "visc": "0W-20 / 5W-20",
+      "spec": "API SN PLUS 이상",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-F2200",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "195/65R15",
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": "33 / 33 · 35 (225/40R18)",
+     "extra": {
+      "trans": {
+       "spec": "MICHANG CVTF SP-CVT1 (현대·기아 순정 CVTF SP-CVT1)",
+       "l": 6.7
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 6.6
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.7~0.8",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "1.6 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마Ⅱ 1.6 T-GDi",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "API SN PLUS 이상",
+      "l": 4.0
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-F2000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-F2200",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "DIN 62(56219)",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": "33 / 33 · 35 (225/40R18)",
+     "extra": {
+      "trans": {
+       "spec": "HK D DCTF TGO-10 PLUS (SK) · SPIRAX S6 GHDE 70W DCTF PLUS (쉘) · 순정 DCTF 70W SYNTHETIC PLUS",
+       "l": "1.9~2.0"
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 6.9
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.7~0.8",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "k5-dl3",
+   "maker": "기아",
+   "name": "K5",
+   "code": "DL3",
+   "years": "2019~",
+   "alias": [
+    "K5",
+    "K5DL3",
+    "DL3",
+    "3세대 K5"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": "없음",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.0",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2J000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L1000",
+       "am": null,
+       "price": 8910,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-L1100",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.7
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 7.9
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.414",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "1.6 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L1000",
+       "am": null,
+       "price": 8910,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-L1100",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "spark": {
+       "no": "18875-08085",
+       "note": "감마-II 1.6 T-GDi ×4개"
+      },
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.5
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.0
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.414",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "2.0 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "스마트스트림 G2.0 HEV",
+     "oil": {
+      "visc": "0W-16",
+      "spec": "ILSAC GF-6",
+      "l": 4.3
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L5100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-L1100",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "DIN 72(57219)",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R17"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.0
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 7.9
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "엔진 냉각수 7.9L + 전기(동력)장치 냉각수 2.2L",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "k8-gl3",
+   "maker": "기아",
+   "name": "K8",
+   "code": "GL3",
+   "years": "2021~",
+   "alias": [
+    "K8",
+    "K8GL3",
+    "GL3"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": "없음",
+    "arm": "U훅(J훅)",
+    "src": "kbws",
+    "note": "서비스 모드 필요"
+   },
+   "trims": [
+    {
+     "name": "2.5 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.5 GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 5.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2S000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L1000",
+       "am": null,
+       "price": 8910,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-CU000",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18",
+      "245/40R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.5
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.8
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "3.5 가솔린 / LPG",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G3.5 GDi·LPi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 6.1
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3N000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L1000",
+       "am": null,
+       "price": 8910,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-CU000",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "245/45R18",
+      "245/40R19",
+      "245/40R20"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 7.0
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 9.0
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "LPG(L3.5) 냉각수 8.6L",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "1.6 터보 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "스마트스트림 G1.6 T-GDi HEV",
+     "oil": {
+      "visc": "0W-16",
+      "spec": "ILSAC GF-6",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L5100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-CU000",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "spark": {
+       "no": "18875-08085",
+       "note": "감마-II 1.6 HEV ×4개"
+      },
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.0
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 7.8
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "엔진 냉각수 7.8L + 전기(동력)장치 냉각수 1.2L",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sportage-nq5",
+   "maker": "기아",
+   "name": "스포티지",
+   "code": "NQ5",
+   "years": "2021~",
+   "alias": [
+    "스포티지",
+    "NQ5",
+    "더 올 뉴 스포티지",
+    "sportage"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": "300mm",
+    "arm": "U훅(J훅)",
+    "src": "kbws",
+    "note": "조수석 450mm 표기 자료도 있음 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "1.6 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-N9000",
+       "am": null,
+       "price": 10890,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-N9000",
+       "am": null,
+       "price": 28160,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "235/65R17",
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "spark": {
+       "no": "18875-08085",
+       "note": "감마-II 1.6 T-GDi ×4개"
+      },
+      "trans": {
+       "spec": "HK D DCTF TGO-10 PLUS (SK) · SPIRAX S6 GHDE 70W DCTF PLUS (쉘) · 순정 DCTF 70W SYNTHETIC PLUS",
+       "l": "1.6~1.7"
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 7.5
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.41",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "2.0 디젤",
+     "fuel": "디젤",
+     "engine": "스마트스트림 D2.0 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2R000",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-N9000",
+       "am": null,
+       "price": 10890,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-N9000",
+       "am": null,
+       "price": 28160,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 7.1
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.7
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.41",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      },
+      "fuel": {
+       "spec": "디젤 연료필터 카트리지",
+       "note": "정기점검표: 매 20,000km 점검 · 매 60,000km 교체"
+      }
+     }
+    },
+    {
+     "name": "1.6 터보 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "스마트스트림 G1.6 T-GDi HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-P0400",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-N9000",
+       "am": null,
+       "price": 28160,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "235/60R18"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "spark": {
+       "no": "18875-08085",
+       "note": "감마-II 1.6 HEV ×4개"
+      },
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.0
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.1
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "엔진 냉각수 8.1L + 전기(동력)장치 냉각수 1.7L",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorento-mq4",
+   "maker": "기아",
+   "name": "쏘렌토",
+   "code": "MQ4",
+   "years": "2020~",
+   "alias": [
+    "쏘렌토",
+    "MQ4",
+    "4세대 쏘렌토",
+    "sorento"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": "300mm",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP",
+      "l": 5.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2S000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L1000",
+       "am": null,
+       "price": 8910,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-L1100",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM70",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19",
+      "255/45R20"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "pad_f": {
+       "no": "58101-P2A00",
+       "note": "싼타페 TM과 공용"
+      },
+      "pad_r": {
+       "no": "58302-P2A30",
+       "note": "후기형 58302-P2A31"
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "기아 순정 젖은형 DCT 오일(WET DCTF 75W)",
+       "l": "3.3~3.4",
+       "note": "제어유 2.45~2.5L 별도"
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.1
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "스마트스트림 D2.2 e-VGT",
+     "oil": {
+      "visc": "5W-30 (ACEA C2/C3/C5)",
+      "spec": "ACEA C2·C3 또는 C5",
+      "l": 5.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2R000",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L1000",
+       "am": null,
+       "price": 8910,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-L1100",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.5
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      },
+      "fuel": {
+       "spec": "디젤 연료필터 카트리지",
+       "note": "정기점검표: 매 20,000km 점검 · 매 60,000km 교체"
+      }
+     }
+    },
+    {
+     "name": "1.6 터보 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "스마트스트림 G1.6 T-GDi HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L5100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-L1100",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "35 / 35",
+     "extra": {
+      "spark": {
+       "no": "18875-08085",
+       "note": "감마-II 1.6 (북미 카탈로그 2021~26 쏘렌토 적용) ×4개"
+      },
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.0
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 7.9
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "엔진 냉각수 7.9L + 전기(동력)장치 냉각수 1.9L",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "carnival-ka4",
+   "maker": "기아",
+   "name": "카니발",
+   "code": "KA4",
+   "years": "2020~",
+   "alias": [
+    "카니발",
+    "KA4",
+    "4세대 카니발",
+    "carnival"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": "히든형",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "3.5 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G3.5 GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 6.1
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-3N000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L1000",
+       "am": null,
+       "price": 8910,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-R0100",
+       "am": null,
+       "price": null,
+       "note": "후석 공조 필터 97133-R0500 별도"
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 7.0
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.6
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.685",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 가솔린 최초 90,000km/72개월·디젤 최초 80,000km/48개월 점검"
+      }
+     }
+    },
+    {
+     "name": "2.2 디젤",
+     "fuel": "디젤",
+     "engine": "스마트스트림 D2.2 e-VGT",
+     "oil": {
+      "visc": "0W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 5.6
+     },
+     "parts": {
+      "oil": {
+       "no": "26320-2R000",
+       "am": null,
+       "price": 6380,
+       "note": null
+      },
+      "air": {
+       "no": "28113-L1000",
+       "am": null,
+       "price": 8910,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-R0100",
+       "am": null,
+       "price": null,
+       "note": "후석 공조 필터 97133-R0500 별도"
+      }
+     },
+     "battery": "AGM80",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 7.1
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 8.5
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.685",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 가솔린 최초 90,000km/72개월·디젤 최초 80,000km/48개월 점검"
+      },
+      "fuel": {
+       "spec": "디젤 연료필터 카트리지",
+       "note": "정기점검표: 매 20,000km 점검 · 매 60,000km 교체"
+      }
+     }
+    },
+    {
+     "name": "1.6 터보 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "스마트스트림 G1.6 T-GDi HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": "28113-P0400",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-R0100",
+       "am": null,
+       "price": null,
+       "note": "후석 공조 필터 97133-R0500 별도"
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.0
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 11.4
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "엔진 냉각수 11.4L + 전기(동력)장치 냉각수 1.8L",
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 가솔린 최초 90,000km/72개월·디젤 최초 80,000km/48개월 점검"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "morning-ja",
+   "maker": "기아",
+   "name": "모닝",
+   "code": "JA",
+   "years": "2017~",
+   "alias": [
+    "모닝",
+    "JA",
+    "올뉴모닝",
+    "morning"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 350,
+    "r": "확인 필요",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "카파 1.0 MPI",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP",
+      "l": 3.1
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-02503",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-G6000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-G6000",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "GB40AL",
+     "note": null,
+     "tires": [
+      "175/65R14",
+      "185/55R15",
+      "195/45R16"
+     ],
+     "psi": "33 / 33",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG ATF SP-III (현대·기아 순정 ATF SP-III)",
+       "l": 5.7
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 5.2
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.4~0.44",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ray",
+   "maker": "기아",
+   "name": "레이",
+   "code": "TAM",
+   "years": "2011~",
+   "alias": [
+    "레이",
+    "TAM",
+    "ray"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 400,
+    "r": "확인 필요",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.0 가솔린",
+     "fuel": "가솔린",
+     "engine": "카파 1.0 MPI",
+     "oil": {
+      "visc": "5W-20",
+      "spec": "API 최신 등급",
+      "l": 2.9
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-02503",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-1Y100",
+       "am": null,
+       "price": null,
+       "note": "2020년형 이후 28113-A3500"
+      },
+      "cabin": {
+       "no": "97133-07010",
+       "am": null,
+       "price": null,
+       "note": "모닝(TA)·레이 공용"
+      }
+     },
+     "battery": "GB50L",
+     "note": null,
+     "tires": [
+      "165/60R14",
+      "175/50R15"
+     ],
+     "psi": "38 / 33",
+     "extra": {
+      "trans": {
+       "spec": "SK·MICHANG ATF SP-III (현대·기아 순정 ATF SP-III)",
+       "l": 5.7
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 5.1
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "seltos-sp2",
+   "maker": "기아",
+   "name": "셀토스",
+   "code": "SP2",
+   "years": "2019~",
+   "alias": [
+    "셀토스",
+    "SP2",
+    "seltos"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 450,
+    "r": "325mm",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "감마Ⅱ 1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-Q5000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-D3100",
+       "am": null,
+       "price": null,
+       "note": "2025년형(SP3)부터 97133-N9000"
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R18",
+      "235/45R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "spark": {
+       "no": "18875-08085",
+       "note": "감마-II 1.6 (북미 카탈로그 2024~26 셀토스 적용) ×4개"
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1)",
+       "l": 6.5
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 7.0
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    },
+    {
+     "name": "1.6 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "스마트스트림 G1.6 HEV",
+     "oil": {
+      "visc": "0W-16",
+      "spec": "ILSAC GF-6",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26350-2M000",
+       "am": null,
+       "price": 5940,
+       "note": null
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "셀토스 HEV 전용 에어크리너 품번 미확인 — 대리점 조회 필요"
+      },
+      "cabin": {
+       "no": "97133-N9000",
+       "am": null,
+       "price": 28160,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R18"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "niro-sg2",
+   "maker": "기아",
+   "name": "니로",
+   "code": "SG2",
+   "years": "2022~",
+   "alias": [
+    "니로",
+    "SG2",
+    "디 올 뉴 니로",
+    "niro"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": "확인 필요",
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "1.6 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "스마트스트림 G1.6 HEV",
+     "oil": {
+      "visc": "0W-16",
+      "spec": "ILSAC GF-6",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": "26300-35505",
+       "am": null,
+       "price": 4070,
+       "note": null
+      },
+      "air": {
+       "no": "28113-G2100",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-N9000",
+       "am": null,
+       "price": 28160,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "205/60R16",
+      "225/45R18"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "trans": {
+       "spec": "HK D DCTF TGO-10 PLUS (SK) · SPIRAX S6 GHDE 70W DCTF PLUS (쉘) · 순정 DCTF 70W SYNTHETIC PLUS",
+       "l": "1.6~1.7"
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 6.7
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "엔진 냉각수 6.7L + 전기(동력)장치 냉각수 1.8L"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bongo3",
+   "maker": "기아",
+   "name": "봉고3",
+   "code": "PU",
+   "years": "2004~",
+   "alias": [
+    "봉고",
+    "봉고3",
+    "bongo"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 450,
+    "r": null,
+    "arm": "U훅(J훅)",
+    "src": "kbws"
+   },
+   "trims": [
+    {
+     "name": "2.5 디젤",
+     "fuel": "디젤",
+     "engine": "A2 2.5 CRDi",
+     "oil": {
+      "visc": "0W-30 / 5W-30 (ACEA C2/C3)",
+      "spec": "ACEA C2/C3",
+      "l": 6.4
+     },
+     "parts": {
+      "oil": {
+       "no": "26330-4A001",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "28113-4F000",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "97133-4F000",
+       "am": null,
+       "price": null,
+       "note": "포터2와 공용 · 초기형 97619-4E000"
+      }
+     },
+     "battery": "90R",
+     "note": null,
+     "tires": [
+      "195R15C"
+     ],
+     "psi": null,
+     "extra": {
+      "trans": {
+       "spec": "수동 SAE 75W/85 API GL-4 2.2~2.3L (PTO 장착 2.6~2.7L) · 자동 APOLLOIL ATF RED-1K",
+       "l": "2.2~2.3"
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 3.7
+      },
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "l": "0.35",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "note": "냉각수는 엔진 용량(라디에이터·히터 제외)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "seltos-sp3",
+   "maker": "기아",
+   "name": "셀토스",
+   "code": "SP3",
+   "years": "2026~",
+   "alias": [
+    "셀토스",
+    "셀토스SP3",
+    "SP3",
+    "디 올 뉴 셀토스",
+    "seltos"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "3세대(2026년 1월 판매) — 와이퍼 조견표 미등재"
+   },
+   "trims": [
+    {
+     "name": "1.6 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G1.6 T-GDi",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 4.8
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "2026-12 부품몰 미등재 — 대리점 VIN 조회"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "2026-12 부품몰 미등재 — 대리점 VIN 조회"
+      },
+      "cabin": {
+       "no": "97133-N9000",
+       "am": null,
+       "price": 28160,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R18",
+      "235/45R19"
+     ],
+     "psi": "36 / 36 (16″) · 33 / 33 (18·19″)",
+     "extra": {
+      "spark": {
+       "no": "18875-08085",
+       "note": "감마-II 1.6 T-GDi ×4개"
+      },
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "HK D DCTF TGO-10 PLUS (SK) · SPIRAX S6 GHDE 70W DCTF PLUS (쉘) · 순정 DCTF 70W SYNTHETIC PLUS",
+       "l": 7.57
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 6.9
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      },
+      "fuel": null,
+      "note": "기아 SP3 취급설명서(2026) 타이어·공기압 표 기준"
+     }
+    },
+    {
+     "name": "1.6 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "스마트스트림 G1.6 GDi HEV",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 3.8
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "2026-12 부품몰 미등재 — 대리점 VIN 조회"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "2026-12 부품몰 미등재 — 대리점 VIN 조회"
+      },
+      "cabin": {
+       "no": "97133-N9000",
+       "am": null,
+       "price": 28160,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": [
+      "205/65R16",
+      "215/55R18",
+      "235/45R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "spark": {
+       "no": "18875-08085",
+       "note": "감마-II 1.6 HEV ×4개"
+      },
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "HK D DCTF TGO-10 PLUS (SK) · SPIRAX S6 GHDE 70W DCTF PLUS (쉘) · 순정 DCTF 70W SYNTHETIC PLUS",
+       "l": "1.6"
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 6.66
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      },
+      "fuel": null,
+      "note": "엔진 냉각수 6.66L + 전기(동력)장치 냉각수 1.95L"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev3-sv1",
+   "maker": "기아",
+   "name": "EV3",
+   "code": "SV1",
+   "years": "2024~",
+   "alias": [
+    "EV3",
+    "이브이쓰리",
+    "SV1",
+    "EV3 GT-Line"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": null,
+    "src": "shop"
+   },
+   "trims": [
+    {
+     "name": "스탠다드 / 롱레인지 (EV)",
+     "fuel": "전기",
+     "engine": "전동모터",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 (전기차)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-EV000",
+       "am": null,
+       "price": 13200,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "215/60R17",
+      "215/50R19"
+     ],
+     "psi": "36 / 36",
+     "extra": {
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "감속기 오일 — ExxonMobil MOBIL EV COOL DRIVE 013 (전륜)",
+       "l": "0.65"
+      },
+      "coolant": {
+       "spec": "모터·고전압배터리 냉각수 — 인산염계 에틸렌글리콜 부동액 + 물 혼합액",
+       "l": 17.31
+      },
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "note": "냉각수는 항속형 기준"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev6-cv1",
+   "maker": "기아",
+   "name": "EV6",
+   "code": "CV1",
+   "years": "2021~ (더 뉴 포함)",
+   "alias": [
+    "EV6",
+    "이브이식스",
+    "CV",
+    "CV1",
+    "EV6 GT"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": null,
+    "src": "shop"
+   },
+   "trims": [
+    {
+     "name": "롱레인지 / GT (EV)",
+     "fuel": "전기",
+     "engine": "전동모터",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 (전기차)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-N9000",
+       "am": null,
+       "price": 28160,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": null,
+     "tires": [
+      "235/55R19",
+      "255/45R20",
+      "255/40R21"
+     ],
+     "psi": "34 / 39 · 36 (255/45R20)",
+     "extra": {
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1) (감속기 오일)",
+       "l": "3.4~3.5"
+      },
+      "coolant": {
+       "spec": "모터·고전압배터리 냉각수 — 인산염계 에틸렌글리콜 부동액 + 물 혼합액",
+       "l": 17.7
+      },
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "note": "2WD 후륜 3.4~3.5L(4WD 전륜 3.2~3.3L) · 냉각수 기본형 2WD 17.7L(4WD 17.8L, 항속형 19.4L)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev9-mv1",
+   "maker": "기아",
+   "name": "EV9",
+   "code": "MV1",
+   "years": "2023~ (GT 포함)",
+   "alias": [
+    "EV9",
+    "이브이나인",
+    "MV1",
+    "EV9 GT"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 450,
+    "r": null,
+    "arm": null,
+    "src": "shop"
+   },
+   "trims": [
+    {
+     "name": "롱레인지 / GT (EV)",
+     "fuel": "전기",
+     "engine": "전동모터",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 (전기차)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "97133-CU000",
+       "am": null,
+       "price": 37510,
+       "note": null
+      }
+     },
+     "battery": "AGM60",
+     "note": "GT 21인치 4인 이상 탑승 시 앞 41 / 뒤 42psi",
+     "tires": [
+      "255/60R19",
+      "275/50R20",
+      "285/45R21"
+     ],
+     "psi": "38 / 38",
+     "extra": {
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "SK·MICHANG·S-OIL ATF SP4M-1 (현대·기아 순정 ATF SP4M-1) (감속기 오일)",
+       "l": "4.1~4.2"
+      },
+      "coolant": {
+       "spec": "모터·고전압배터리 냉각수 — 인산염계 에틸렌글리콜 부동액 + 물 혼합액",
+       "l": 20.5
+      },
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "note": "냉각수 2WD 20.5L / AWD 20.9L"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tasman-tk1",
+   "maker": "기아",
+   "name": "타스만",
+   "code": "TK1",
+   "years": "2025~",
+   "alias": [
+    "타스만",
+    "타스만TK1",
+    "TK1",
+    "tasman"
+   ],
+   "wiper": {
+    "d": 550,
+    "p": 550,
+    "r": null,
+    "arm": null,
+    "src": "shop",
+    "note": "운전석·조수석 동일 550mm · 순정 에어로 타입"
+   },
+   "trims": [
+    {
+     "name": "2.5 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "스마트스트림 G2.5 T-GDi",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "API SN PLUS/SP · ILSAC GF-6",
+      "l": 6.1
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "2026-12 부품몰 미등재 — 대리점 VIN 조회"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "2026-12 부품몰 미등재 — 대리점 VIN 조회"
+      },
+      "cabin": {
+       "no": "97133-DV000",
+       "am": null,
+       "price": 26950,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "국내는 2.5 가솔린 단일 · 12V는 AGM 정품 지정(규격 확인 필요)",
+     "tires": [
+      "265/65R17",
+      "265/60R18",
+      "265/70R17"
+     ],
+     "psi": "33 / 33 · 36 / 36",
+     "extra": {
+      "spark": {
+       "no": "18875-09085",
+       "note": "2.5 T-GDi ×4개"
+      },
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "no": "01100-00130",
+       "spec": "DOT-4 (SAE J1704 DOT-4 LV / ISO4925 CLASS-6 / FMVSS 116 DOT-4)",
+       "note": "순정 브레이크액 DOT-4 LV 1L(현대모비스 01100-00130)"
+      },
+      "trans": {
+       "spec": "기아 순정 젖은형 DCT 오일(WET DCTF 75W)",
+       "l": "3.3~3.4",
+       "note": "제어유 2.45~2.5L 별도"
+      },
+      "coolant": {
+       "spec": "인산염계 에틸렌글리콜 부동액 + 물 혼합액 (알루미늄 라디에이터용)",
+       "l": 15.0
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "정기점검표: 최초 90,000km/72개월 점검, 이후 매 30,000km/24개월"
+      },
+      "fuel": null,
+      "note": null
+     }
+    }
+   ]
+  }
+ ]
+}

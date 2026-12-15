@@ -1,0 +1,126 @@
+{
+ "id": "vw",
+ "name": "폭스바겐",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "vw-tiguan-ad1",
+   "maker": "폭스바겐",
+   "name": "티구안",
+   "code": "AD1",
+   "years": "2017~",
+   "alias": [
+    "티구안",
+    "AD1",
+    "2세대 티구안",
+    "tiguan"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": "확인 필요",
+    "arm": "VW 전용",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "2.0 TSI / 2.0 TDI",
+     "fuel": "가솔린",
+     "engine": "EA888 2.0T · EA288 2.0D",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "VW 508 00 / 507 00",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "06K-115-562",
+       "am": "HU 6013 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "5Q0-129-620-B",
+       "am": "C 30 005",
+       "price": null,
+       "note": "교차 5Q0-129-620-D · 한랭지 C 30 004"
+      },
+      "cabin": {
+       "no": "5Q0-819-644",
+       "am": "CUK 26009",
+       "price": null,
+       "note": "OE 5Q0 819 653 / JZW 819 653 G"
+      }
+     },
+     "battery": "AGM 70Ah",
+     "note": null,
+     "tires": [
+      "215/65R17",
+      "235/55R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "vw-golf-mk8",
+   "maker": "폭스바겐",
+   "name": "골프",
+   "code": "Mk8",
+   "years": "2020~",
+   "alias": [
+    "골프",
+    "Golf",
+    "8세대 골프",
+    "Mk8"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": "확인 필요",
+    "arm": "VW 전용",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "1.4 TSI / 2.0 TDI",
+     "fuel": "가솔린",
+     "engine": "EA211 1.4T · EA288 2.0D",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "VW 508 00 / 507 00",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "06K-115-562",
+       "am": "HU 6013 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "5Q0-129-620-B",
+       "am": "C 30 005",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "5Q0-819-644",
+       "am": "CUK 26009",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 70Ah",
+     "note": null,
+     "tires": [
+      "205/55R16",
+      "225/45R17"
+     ],
+     "psi": null
+    }
+   ]
+  }
+ ]
+}

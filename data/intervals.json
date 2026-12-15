@@ -1,0 +1,6632 @@
+{
+ "schema": "carpick-intervals/1",
+ "updated": "2026-12-15",
+ "title": "차종·엔진별 소모품 점검·교환 주기 — 제조사 공식 취급설명서 '정기 점검표(통상 조건)' 기준",
+ "basis": {
+  "rule": "각 제조사 공식 취급설명서의 '정기 점검 일람표 — 통상 조건'만 사용. 가혹 조건·영업용(택시·경찰·상용차) 기준과 관행 수치(일괄 5,000/10,000km)는 쓰지 않았다.",
+  "first_due": "거리와 기간이 함께 적힌 항목은 '먼저 도래하는 시점' 적용(제조사 공통 주석).",
+  "actions": {
+   "교체": "교체",
+   "점검": "점검(조정·보충·청소 포함, 필요 시 교체)",
+   "통상 무점검·무교환": "정기 교환 없음",
+   "통상 무교환": "정기 교환 없음",
+   "점검 후 필요 시 교환": "수시 점검, 마모 시 교환",
+   "해당 없음": "부품 없음(전기차 등)"
+  },
+  "fields": {
+   "km": "주행거리 기준(km)",
+   "months": "기간 기준(개월)",
+   "inspect_km": "점검 주기(km)"
+  }
+ },
+ "items": {
+  "engineOil": "엔진오일",
+  "oilFilter": "엔진오일 필터",
+  "airCleaner": "에어클리너 필터",
+  "cabinFilter": "에어컨(공조) 필터",
+  "wiperBlade": "와이퍼 블레이드",
+  "sparkPlug": "점화플러그",
+  "brakePad": "브레이크 패드",
+  "brakeDisc": "브레이크 디스크",
+  "brakeFluid": "브레이크액",
+  "transOil": "변속기 오일(자동/DCT/IVT/CVT/감속기)",
+  "coolant": "냉각수(부동액)",
+  "driveBelt": "구동벨트(외부 V벨트)",
+  "fuelFilter": "연료필터(가솔린/디젤/LPG)",
+  "battery12v": "12V 배터리",
+  "tire": "타이어(위치교환·공기압·마모 한계)"
+ },
+ "sources": {
+  "hy-cn7-2026": {
+   "brand": "hyundai",
+   "model": "아반떼",
+   "code": "CN7",
+   "year": 2026,
+   "doc": "2026 아반떼 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/CN7/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "hy-cn7-2021": {
+   "brand": "hyundai",
+   "model": "아반떼",
+   "code": "CN7",
+   "year": 2021,
+   "doc": "2021 아반떼 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/CN7/2021/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-ad-2020": {
+   "brand": "hyundai",
+   "model": "아반떼",
+   "code": "AD",
+   "year": 2020,
+   "doc": "2020 아반떼 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/AD/2020/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-11~7-14",
+   "checked": "2026-12-15"
+  },
+  "hy-dn8-2026": {
+   "brand": "hyundai",
+   "model": "쏘나타",
+   "code": "DN8",
+   "year": 2026,
+   "doc": "2026 쏘나타(DN8 디 엣지) 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/DN8/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "hy-gn7-2026": {
+   "brand": "hyundai",
+   "model": "그랜저",
+   "code": "GN7",
+   "year": 2026,
+   "doc": "2026 그랜저 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/GN7/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-7~9-10",
+   "checked": "2026-12-15"
+  },
+  "hy-ig-2021": {
+   "brand": "hyundai",
+   "model": "그랜저",
+   "code": "IG",
+   "year": 2021,
+   "doc": "2021 그랜저 IG 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/IG/2021/ko_KR",
+   "section": "8. 정기 점검 — 통상 조건",
+   "pages": "8-9~8-12",
+   "checked": "2026-12-15"
+  },
+  "hy-nx4-2021": {
+   "brand": "hyundai",
+   "model": "투싼",
+   "code": "NX4",
+   "year": 2021,
+   "doc": "2021 투싼 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/NX4/2021/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "hy-nx4-2026": {
+   "brand": "hyundai",
+   "model": "투싼",
+   "code": "NX4",
+   "year": 2026,
+   "doc": "2026 투싼 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/NX4/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "hy-tm-2023": {
+   "brand": "hyundai",
+   "model": "싼타페",
+   "code": "TM",
+   "year": 2023,
+   "doc": "2023 싼타페(TM) 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/TM/2023/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "hy-mx5-2026": {
+   "brand": "hyundai",
+   "model": "싼타페",
+   "code": "MX5",
+   "year": 2026,
+   "doc": "2026 싼타페(MX5) 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/MX5/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-7~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-lx2-2024": {
+   "brand": "hyundai",
+   "model": "팰리세이드",
+   "code": "LX2",
+   "year": 2024,
+   "doc": "2024 팰리세이드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/LX2/2024/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "hy-ax-2026": {
+   "brand": "hyundai",
+   "model": "캐스퍼",
+   "code": "AX",
+   "year": 2026,
+   "doc": "2026 캐스퍼 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/AX/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-7~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-sx2-2025": {
+   "brand": "hyundai",
+   "model": "코나",
+   "code": "SX2",
+   "year": 2025,
+   "doc": "2025 코나 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/SX2/2025/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-7~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-us4-2026": {
+   "brand": "hyundai",
+   "model": "스타리아",
+   "code": "US4",
+   "year": 2026,
+   "doc": "2026 스타리아 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/US4/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "hy-qt-2026": {
+   "brand": "hyundai",
+   "model": "포터2",
+   "code": "QT",
+   "year": 2026,
+   "doc": "2026 포터2 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/QT/2026/ko_KR",
+   "section": "10. 정기점검 — 통상 조건",
+   "pages": "10-9~10-14",
+   "checked": "2026-12-15"
+  },
+  "hy-cn8-2027": {
+   "brand": "hyundai",
+   "model": "아반떼",
+   "code": "CN8",
+   "year": 2027,
+   "doc": "2027 아반떼(CN8) 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/CN8/2027/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-7~9-10",
+   "checked": "2026-12-15"
+  },
+  "hy-lx3-2026": {
+   "brand": "hyundai",
+   "model": "팰리세이드",
+   "code": "LX3",
+   "year": 2026,
+   "doc": "2026 팰리세이드(LX3) 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/LX3/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-7~9-10",
+   "checked": "2026-12-15"
+  },
+  "hy-ne1-2026": {
+   "brand": "hyundai",
+   "model": "아이오닉5",
+   "code": "NE1",
+   "year": 2026,
+   "doc": "2026 아이오닉5 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/NE1/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-7~9-10",
+   "checked": "2026-12-15"
+  },
+  "hy-ce1-2025": {
+   "brand": "hyundai",
+   "model": "아이오닉6",
+   "code": "CE1",
+   "year": 2025,
+   "doc": "2025 아이오닉6 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/CE1/2025/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-7~9-10",
+   "checked": "2026-12-15"
+  },
+  "kia-cv1-2026": {
+   "brand": "kia",
+   "model": "EV6",
+   "code": "CV1",
+   "year": 2026,
+   "doc": "2026 EV6 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/CV1/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-9~7-11",
+   "checked": "2026-12-15"
+  },
+  "kia-mv1-2026": {
+   "brand": "kia",
+   "model": "EV9",
+   "code": "MV1",
+   "year": 2026,
+   "doc": "2026 EV9 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/MV1/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-9~7-11",
+   "checked": "2026-12-15"
+  },
+  "kia-sp3-2026": {
+   "brand": "kia",
+   "model": "셀토스",
+   "code": "SP3",
+   "year": 2026,
+   "doc": "2026 셀토스(SP3) 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/SP3/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-tk1-2026": {
+   "brand": "kia",
+   "model": "타스만",
+   "code": "TK1",
+   "year": 2026,
+   "doc": "2026 타스만 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/TK1/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-bd-2024": {
+   "brand": "kia",
+   "model": "K3",
+   "code": "BD",
+   "year": 2024,
+   "doc": "2024 K3 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/BD/2024/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-9~7-10",
+   "checked": "2026-12-15"
+  },
+  "kia-dl3-2026": {
+   "brand": "kia",
+   "model": "K5",
+   "code": "DL3",
+   "year": 2026,
+   "doc": "2026 K5 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/DL3/2026/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-gl3-2026": {
+   "brand": "kia",
+   "model": "K8",
+   "code": "GL3",
+   "year": 2026,
+   "doc": "2026 K8 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/GL3/2026/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-9~7-11",
+   "checked": "2026-12-15"
+  },
+  "kia-nq5-2026": {
+   "brand": "kia",
+   "model": "스포티지",
+   "code": "NQ5",
+   "year": 2026,
+   "doc": "2026 스포티지 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/NQ5/2026/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-10~7-13",
+   "checked": "2026-12-15"
+  },
+  "kia-mq4-2026": {
+   "brand": "kia",
+   "model": "쏘렌토",
+   "code": "MQ4",
+   "year": 2026,
+   "doc": "2026 쏘렌토 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/MQ4/2026/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-10~7-13",
+   "checked": "2026-12-15"
+  },
+  "kia-mq4kh-2026": {
+   "brand": "kia",
+   "model": "쏘렌토 Hybrid",
+   "code": "MQ4KH",
+   "year": 2026,
+   "doc": "2026 쏘렌토 하이브리드 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/MQ4KH/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-ka4-2026": {
+   "brand": "kia",
+   "model": "카니발",
+   "code": "KA4",
+   "year": 2026,
+   "doc": "2026 카니발 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/KA4/2026/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-10~7-13",
+   "checked": "2026-12-15"
+  },
+  "kia-ja-2026": {
+   "brand": "kia",
+   "model": "모닝",
+   "code": "JA",
+   "year": 2026,
+   "doc": "2026 모닝 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/JA/2026/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-9~7-11",
+   "checked": "2026-12-15"
+  },
+  "kia-tam-2026": {
+   "brand": "kia",
+   "model": "레이",
+   "code": "TAM",
+   "year": 2026,
+   "doc": "2026 레이 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/TAM/2026/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-9~7-11",
+   "checked": "2026-12-15"
+  },
+  "kia-sp2-2026": {
+   "brand": "kia",
+   "model": "셀토스",
+   "code": "SP2",
+   "year": 2026,
+   "doc": "2026 셀토스 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/SP2/2026/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-sg2-2027": {
+   "brand": "kia",
+   "model": "니로",
+   "code": "SG2",
+   "year": 2027,
+   "doc": "2027 니로 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/SG2/2027/ko_KR",
+   "section": "7. 정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-pu-2026": {
+   "brand": "kia",
+   "model": "봉고3",
+   "code": "PU",
+   "year": 2026,
+   "doc": "2026 봉고3 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/PU/2026/ko_KR",
+   "section": "6. 정기 점검 — 통상 조건",
+   "pages": "6-9~6-12",
+   "checked": "2026-12-15"
+  },
+  "gen-rg3-2026": {
+   "brand": "genesis",
+   "model": "G80",
+   "code": "RG3",
+   "year": 2026,
+   "doc": "2026 G80 취급설명서",
+   "url": "https://ownersmanual.genesis.com/full_pdf/RG3/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "gen-jk-2026": {
+   "brand": "genesis",
+   "model": "GV70",
+   "code": "JK",
+   "year": 2026,
+   "doc": "2026 GV70 취급설명서",
+   "url": "https://ownersmanual.genesis.com/full_pdf/JK/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "gen-jx-2026": {
+   "brand": "genesis",
+   "model": "GV80",
+   "code": "JX",
+   "year": 2026,
+   "doc": "2026 GV80 취급설명서",
+   "url": "https://ownersmanual.genesis.com/full_pdf/JX/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-12",
+   "checked": "2026-12-15"
+  },
+  "kgm-tivoli-2023": {
+   "brand": "kgm",
+   "model": "티볼리",
+   "code": null,
+   "year": 2023,
+   "doc": "KGM 티볼리(티볼리 에어) 취급설명서 6. 정기 점검 및 관리",
+   "url": "https://www.kg-mobility.com/attached/contents/display/__icsFiles/afieldfile/2023/01/13/06_4.pdf",
+   "section": "6. 정기 점검 및 관리 — 일반 조건",
+   "pages": "p.362~368",
+   "checked": "2026-12-15",
+   "note": "매뉴얼 표기 엔진은 '가솔린 1.5 / 디젤 1.6'. 도감의 1.6 가솔린 트림에는 같은 매뉴얼의 가솔린 행 주기를 적용"
+  },
+  "kgm-rexton-2023": {
+   "brand": "kgm",
+   "model": "렉스턴 스포츠",
+   "code": null,
+   "year": 2023,
+   "doc": "KGM 렉스턴 스포츠/칸 취급설명서 6. 정기 점검 및 관리",
+   "url": "https://www.kg-mobility.com/attached/contents/display/file/100003600360001/20260128100846625_2lvAYt.pdf",
+   "section": "6. 정기 점검 및 관리 — 일반 조건",
+   "pages": "p.424~429",
+   "checked": "2026-12-15"
+  },
+  "kgm-torres-2024": {
+   "brand": "kgm",
+   "model": "토레스",
+   "code": null,
+   "year": 2024,
+   "doc": "KGM 토레스 취급설명서 6. 정기 점검 및 관리",
+   "url": "https://www.kg-mobility.com/attached/contents/display/file/100003600320001/20250909111537584_7cgJhX.pdf",
+   "section": "6. 정기 점검 및 관리 — 일반 조건",
+   "pages": "p.394~399",
+   "checked": "2026-12-15"
+  },
+  "ren-qm6-2024": {
+   "brand": "renault",
+   "model": "QM6",
+   "code": null,
+   "year": 2024,
+   "doc": "르노코리아 QM6 사용설명서(2024.05) — 정기 점검",
+   "url": "https://cdn.renault.co.kr/upload/asset/manual/QM6_06_period_2405.pdf",
+   "section": "정기점검 및 교환주기표 (1/5) 일반조건",
+   "pages": "4.7",
+   "checked": "2026-12-15"
+  },
+  "ren-sm6-2024": {
+   "brand": "renault",
+   "model": "SM6",
+   "code": null,
+   "year": 2024,
+   "doc": "르노코리아 SM6 사용설명서(2024.05) — 정기 점검",
+   "url": "https://cdn.renault.co.kr/upload/asset/manual/SM6_06_period_2405.pdf",
+   "section": "정기점검 및 교환주기표 (1/5) 일반조건",
+   "pages": "4.7",
+   "checked": "2026-12-15"
+  },
+  "gen-jw-2026": {
+   "brand": "genesis",
+   "model": "GV60",
+   "code": "JW",
+   "year": 2026,
+   "doc": "2026 GV60 취급설명서",
+   "url": "https://ownersmanual.genesis.com/full_pdf/JW/2026/ko_KR",
+   "section": "9. 정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "ren-ar1-2026": {
+   "brand": "renault",
+   "model": "그랑 콜레오스",
+   "code": "AR1",
+   "year": 2026,
+   "doc": "르노코리아 그랑 콜레오스 사용설명서(2026.09) — 정기 점검",
+   "url": "https://cdn.renault.co.kr/upload/asset/manual/GRAND_KOLEOS_06_period_2609.pdf",
+   "section": "정기점검 및 교환주기표 — 일반 조건",
+   "pages": "p.217",
+   "checked": "2026-12-15"
+  },
+  "chev-trax": {
+   "brand": "chevrolet",
+   "model": "트랙스 크로스오버",
+   "code": null,
+   "year": null,
+   "doc": "쉐보레 트랙스 크로스오버 취급설명서 — 서비스 및 정비",
+   "url": "https://www.chevrolet.co.kr/content/dam/chevrolet/as/kr/ko/index/owner-manuals/01-pdfs/trax-crossover/03-pdfs/10-Service%20and%20Maintenance.pdf",
+   "section": "서비스 및 정비 — 추가적인 정비(일반 조건)",
+   "pages": "p.417~424",
+   "checked": "2026-12-15"
+  },
+  "chev-trailblazer": {
+   "brand": "chevrolet",
+   "model": "트레일블레이저",
+   "code": null,
+   "year": null,
+   "doc": "쉐보레 트레일블레이저 취급설명서 — 서비스 및 정비",
+   "url": "https://www.chevrolet.co.kr/content/dam/chevrolet/as/kr/ko/index/owner-manuals/01-pdfs/new-trailblazer/02-pdfs/10-service-and-maintenance.pdf",
+   "section": "서비스 및 정비 — 주기점검표(일반 조건)",
+   "pages": "p.389~396",
+   "checked": "2026-12-15"
+  },
+  "chev-malibu": {
+   "brand": "chevrolet",
+   "model": "말리부",
+   "code": null,
+   "year": null,
+   "doc": "쉐보레 말리부 취급설명서 — 서비스 및 정비",
+   "url": "https://www.chevrolet.co.kr/content/dam/chevrolet/as/kr/ko/index/owner-manuals/02-pdfs/all-new-malibu/11-service-maintenance.pdf",
+   "section": "서비스 및 정비 — 주기점검표(일반 조건)",
+   "pages": "p.447~450",
+   "checked": "2026-12-15"
+  },
+  "tesla-model3": {
+   "brand": "tesla",
+   "model": "모델 3",
+   "code": null,
+   "year": null,
+   "doc": "Tesla Model 3 정비 설명서(DIY) — 차량 정비 주기",
+   "url": "https://service.tesla.com/docs/Public/diy/model3/ko_kr/GUID-A84FDD77-7A8C-42F6-9385-E3F9CEE245A4.html",
+   "section": "차량 정비 주기",
+   "pages": "웹 문서",
+   "checked": "2026-12-15"
+  },
+  "tesla-modely": {
+   "brand": "tesla",
+   "model": "모델 Y",
+   "code": null,
+   "year": null,
+   "doc": "Tesla Model Y 정비 설명서(DIY) — 차량 정비 주기",
+   "url": "https://service.tesla.com/docs/Public/diy/modely/ko_kr/",
+   "section": "차량 정비 주기",
+   "pages": "웹 문서",
+   "checked": "2026-12-15"
+  },
+  "polestar-2": {
+   "brand": "polestar",
+   "model": "폴스타 2",
+   "code": "534",
+   "year": null,
+   "doc": "Polestar 2 사양·서비스 안내 및 Status and Warranty",
+   "url": "https://www.polestar.com/kr/polestar-2/specifications/",
+   "section": "서비스 및 유지보수(정기 점검 주기)",
+   "pages": "웹 페이지",
+   "checked": "2026-12-15",
+   "note": "정기 서비스 주기 2년 또는 약 30,000km(공식 홈페이지). 항목별 주기는 Status and Warranty 문서에 명시(24개월/18,750마일)"
+  },
+  "hy-cn7hev-2026": {
+   "brand": "hyundai",
+   "model": "아반떼 HEV",
+   "code": "CN7HEV",
+   "year": 2026,
+   "doc": "2026 아반떼 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/CN7HEV/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-10",
+   "checked": "2026-12-15"
+  },
+  "hy-dn8hev-2026": {
+   "brand": "hyundai",
+   "model": "쏘나타 HEV",
+   "code": "DN8HEV",
+   "year": 2026,
+   "doc": "2026 쏘나타 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/DN8HEV/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-gn7hev-2026": {
+   "brand": "hyundai",
+   "model": "그랜저 HEV",
+   "code": "GN7HEV",
+   "year": 2026,
+   "doc": "2026 그랜저 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/GN7HEV/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-nx4hev-2026": {
+   "brand": "hyundai",
+   "model": "투싼 HEV",
+   "code": "NX4HEV",
+   "year": 2026,
+   "doc": "2026 투싼 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/NX4HEV/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-mx5hev-2026": {
+   "brand": "hyundai",
+   "model": "싼타페 HEV",
+   "code": "MX5HEV",
+   "year": 2026,
+   "doc": "2026 싼타페 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/MX5HEV/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-tmhev-2023": {
+   "brand": "hyundai",
+   "model": "싼타페 HEV",
+   "code": "TMHEV",
+   "year": 2023,
+   "doc": "2023 싼타페 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/TMHEV/2023/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-sx2hev-2025": {
+   "brand": "hyundai",
+   "model": "코나 HEV",
+   "code": "SX2HEV",
+   "year": 2025,
+   "doc": "2025 코나 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/SX2HEV/2025/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-10",
+   "checked": "2026-12-15"
+  },
+  "hy-lx3hev-2026": {
+   "brand": "hyundai",
+   "model": "팰리세이드 HEV",
+   "code": "LX3HEV",
+   "year": 2026,
+   "doc": "2026 팰리세이드 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/LX3HEV/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "hy-us4hev-2026": {
+   "brand": "hyundai",
+   "model": "스타리아 HEV",
+   "code": "US4HEV",
+   "year": 2026,
+   "doc": "2026 스타리아 하이브리드 취급설명서",
+   "url": "https://ownersmanual.hyundai.com/full_pdf/US4HEV/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "9-8~9-11",
+   "checked": "2026-12-15"
+  },
+  "kia-dl3kh-2026": {
+   "brand": "kia",
+   "model": "K5 Hybrid",
+   "code": "DL3KH",
+   "year": 2026,
+   "doc": "2026 K5 하이브리드 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/DL3KH/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-gl3kh-2026": {
+   "brand": "kia",
+   "model": "K8 Hybrid",
+   "code": "GL3KH",
+   "year": 2026,
+   "doc": "2026 K8 하이브리드 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/GL3KH/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-ka4kh-2026": {
+   "brand": "kia",
+   "model": "카니발 Hybrid",
+   "code": "KA4KH",
+   "year": 2026,
+   "doc": "2026 카니발 하이브리드 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/KA4KH/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  },
+  "kia-nq5kh-2026": {
+   "brand": "kia",
+   "model": "스포티지 Hybrid",
+   "code": "NQ5KH",
+   "year": 2026,
+   "doc": "2026 스포티지 하이브리드 사용 설명서",
+   "url": "https://ownersmanual.kia.com/full_pdf/NQ5KH/2026/ko_KR",
+   "section": "정기 점검 — 통상 조건",
+   "pages": "7-10~7-12",
+   "checked": "2026-12-15"
+  }
+ },
+ "profiles": {
+  "hy_mpi15_s160": {
+   "src": "hy-cn7-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "매뉴얼 연식에 따라 '매 12개월' 또는 '매 15,000km' 표기 — 둘 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 160000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기(IVT 포함) 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검(교환 주기 미지정)"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(상태 점검). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_mpi15_s165": {
+   "src": "hy-dn8-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "매뉴얼 연식에 따라 '매 12개월' 또는 '매 15,000km' 표기 — 둘 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 165000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기(IVT 포함) 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검(교환 주기 미지정)"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(상태 점검). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_mpi15_s60": {
+   "src": "hy-ad-2020",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "매뉴얼 연식에 따라 '매 12개월' 또는 '매 15,000km' 표기 — 둘 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 60000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기(IVT 포함) 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검(교환 주기 미지정)"
+    },
+    "fuelFilter": {
+     "action": "점검",
+     "km": 30000,
+     "note": "가솔린 연료필터 매 30,000km 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(상태 점검). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_turbo_s75": {
+   "src": "hy-nx4-2021",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "매뉴얼 연식에 따라 '매 12개월' 또는 '매 15,000km' 표기 — 둘 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 75000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환 / DCT는 매 60,000km 또는 48개월 점검(사양)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_turbo_s70": {
+   "src": "hy-mx5-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "매뉴얼 연식에 따라 '매 12개월' 또는 '매 15,000km' 표기 — 둘 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환 / DCT는 매 60,000km 또는 48개월 점검(사양)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_diesel20": {
+   "src": "hy-nx4-2021",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 20000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 20000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "해당 없음",
+     "note": "디젤 엔진 — 점화플러그 없음"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환(DCT는 사양에 따라 점검)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 20000,
+     "months": 12,
+     "note": "최초 80,000km 또는 48개월 점검, 이후 매 20,000km 또는 12개월 점검"
+    },
+    "fuelFilter": {
+     "action": "교체",
+     "km": 60000,
+     "note": "연료필터 카트리지 매 30,000km 점검, 매 60,000km 교체(물 배출은 경고등 점등 시)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_lpg_s60": {
+   "src": "hy-cn7-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "매뉴얼 연식에 따라 '매 12개월' 또는 '매 15,000km' 표기 — 둘 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 60000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "fuelFilter": {
+     "action": "점검",
+     "km": 60000,
+     "note": "LPG 연료필터 매 60,000km 점검(충전구 인렛필터 포함)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_lpg_s160": {
+   "src": "hy-us4-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "매뉴얼 연식에 따라 '매 12개월' 또는 '매 15,000km' 표기 — 둘 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 160000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "fuelFilter": {
+     "action": "점검",
+     "km": 60000,
+     "note": "LPG 연료필터 매 60,000km 점검(충전구 인렛필터 포함)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "kia_g15_s150": {
+   "src": "kia-dl3-2026",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 150000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    }
+   }
+  },
+  "kia_g15_s160": {
+   "src": "kia-sp2-2026",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 160000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    }
+   }
+  },
+  "kia_t10_s70": {
+   "src": "kia-mq4kh-2026",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "DCT 오일 무점검·무교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    }
+   }
+  },
+  "kia_d20_s0": {
+   "src": "kia-mq4-2026",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 20000,
+     "months": 12,
+     "note": "최초 80,000km 또는 48개월 점검, 이후 매 20,000km 또는 12개월 점검(타이밍벨트 240,000km 교체·120,000km 점검)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 20000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 20000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "해당 없음",
+     "note": "디젤 엔진 — 점화플러그 없음"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "DCT 사양은 매 60,000km 점검"
+    },
+    "fuelFilter": {
+     "action": "교체",
+     "km": 60000,
+     "note": "연료필터 카트리지 매 30,000km 점검·매 60,000km 교체, 물 배출 수시"
+    }
+   }
+  },
+  "kia_g10_s150": {
+   "src": "kia-tam-2026",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 150000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    }
+   }
+  },
+  "kia_hev15_s150": {
+   "src": "kia-sg2-2027",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "HSG 구동벨트 매 15,000km 또는 12개월 점검, 매 105,000km 또는 48개월 교체"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 150000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "DCT 오일 무점검·무교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    }
+   }
+  },
+  "kia_d15_s0": {
+   "src": "kia-ka4-2026",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "해당 없음",
+     "note": "디젤 엔진 — 점화플러그 없음"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환"
+    },
+    "fuelFilter": {
+     "action": "교체",
+     "km": 30000,
+     "note": "디젤 연료필터 매 30,000km 교체·수분 배출 수시"
+    }
+   }
+  },
+  "gen_g_s70": {
+   "src": "gen-rg3-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "매 12개월마다 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    },
+    "battery12v": {
+     "action": "점검",
+     "km": 12000,
+     "months": 12,
+     "note": "매 12,000km 또는 12개월마다 점검"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    }
+   }
+  },
+  "gen_g_s80": {
+   "src": "gen-jk-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "매 12개월마다 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    },
+    "battery12v": {
+     "action": "점검",
+     "km": 12000,
+     "months": 12,
+     "note": "매 12,000km 또는 12개월마다 점검"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 80000
+    }
+   }
+  },
+  "gen_g_s80_mhev": {
+   "src": "gen-jx-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "매 12개월마다 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "일반 구동벨트: 최초 90,000km/72개월 점검 후 30,000km/24개월. MHEV(48V) 벨트: 매 10,000km 또는 12개월 점검, 매 100,000km 또는 48개월 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    },
+    "battery12v": {
+     "action": "점검",
+     "km": 12000,
+     "months": 12,
+     "note": "매 12,000km 또는 12개월마다 점검"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 80000
+    }
+   }
+  },
+  "kgm_g15_s60": {
+   "src": "kgm-tivoli-2023",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 30000,
+     "note": "최초 5,000km 청소, 이후 매 10,000km 청소, 매 30,000km 교체"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 10000
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "일상 점검 항목. 교환 주기 미지정"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 조정·교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다 교체"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 200000,
+     "note": "5년마다 또는 200,000km 주행 시마다(먼저 도래)"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "note": "매 15,000km 점검, 필요 시 교체"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 점검 항목). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 5000,
+      "note": "매 5,000km 주행 시마다"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 60000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환(수동변속기 오일은 60,000km 또는 3년마다 점검·보충)"
+    },
+    "fuelFilter": {
+     "action": "점검",
+     "km": 30000,
+     "note": "가솔린 연료필터 매 30,000km 점검 후 연료압력 이상 시 교체"
+    }
+   }
+  },
+  "kgm_g15t_s60": {
+   "src": "kgm-torres-2024",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 30000,
+     "note": "최초 5,000km 청소, 이후 매 10,000km 청소, 매 30,000km 교체"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 10000
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "일상 점검 항목. 교환 주기 미지정"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 조정·교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다 교체"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 200000,
+     "note": "5년마다 또는 200,000km 주행 시마다(먼저 도래)"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "note": "매 15,000km 점검, 필요 시 교체"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 점검 항목). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 5000,
+      "note": "매 5,000km 주행 시마다"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 60000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환(트랜스퍼 오일 30,000km 점검, 리어액슬 100,000km 교체)"
+    },
+    "fuelFilter": {
+     "action": "점검",
+     "km": 30000,
+     "note": "가솔린 연료필터 매 30,000km 점검 후 연료압력 이상 시 교체"
+    }
+   }
+  },
+  "kgm_d22_s0": {
+   "src": "kgm-rexton-2023",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 30000,
+     "note": "최초 5,000km 청소, 이후 매 10,000km 청소, 매 30,000km 교체"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 10000
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "일상 점검 항목. 교환 주기 미지정"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 조정·교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다 교체"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 200000,
+     "note": "5년마다 또는 200,000km 주행 시마다(먼저 도래)"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "note": "매 15,000km 점검, 필요 시 교체"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 점검 항목). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 5000,
+      "note": "매 5,000km 주행 시마다"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 20000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 20000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "sparkPlug": {
+     "action": "해당 없음",
+     "note": "디젤 엔진 — 점화플러그 없음"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환(트랜스퍼 60,000km, 앞 액슬 30,000km, 뒤 액슬 60,000km 교체)"
+    },
+    "fuelFilter": {
+     "action": "교체",
+     "km": 30000,
+     "note": "매 30,000km 교체(수분 제거 매 20,000km)"
+    }
+   }
+  },
+  "ren_g_s60": {
+   "src": "ren-qm6-2024",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "note": "매 15,000km(점검 주기표상 매년 교환 표시 포함)"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 15000,
+     "note": "에어컨 필터와 함께 매 15,000km 교체"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "매 15,000km 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 15000,
+     "note": "기본 점검(매 15,000km) 시 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 15000,
+     "note": "기본 점검(매 15,000km) 시 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 45000,
+     "note": "매 45,000km 교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 90000,
+     "note": "매 90,000km 교환"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 90000,
+     "note": "구동벨트·오토텐셔너·아이들러·풀리 매 90,000km 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 충전 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 60000
+    },
+    "transOil": {
+     "action": "통상 무교환",
+     "note": "에스트로닉(CVT) 변속기 오일 — 무교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터 — 무교환"
+    }
+   }
+  },
+  "ren_lpg_s30": {
+   "src": "ren-qm6-2024",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "note": "매 15,000km(점검 주기표상 매년 교환 표시 포함)"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 15000,
+     "note": "에어컨 필터와 함께 매 15,000km 교체"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "매 15,000km 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 15000,
+     "note": "기본 점검(매 15,000km) 시 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 15000,
+     "note": "기본 점검(매 15,000km) 시 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 45000,
+     "note": "매 45,000km 교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 90000,
+     "note": "매 90,000km 교환"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 90000,
+     "note": "구동벨트·오토텐셔너·아이들러·풀리 매 90,000km 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 충전 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 30000
+    },
+    "transOil": {
+     "action": "통상 무교환",
+     "note": "에스트로닉(CVT) 변속기 오일 — 무교환"
+    },
+    "fuelFilter": {
+     "action": "교체",
+     "km": 45000,
+     "note": "LPG 연료필터 매 45,000km 교환(LPG 충전필터 매 60,000km)"
+    }
+   }
+  },
+  "ren_tce_s60": {
+   "src": "ren-sm6-2024",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "note": "매 15,000km(점검 주기표상 매년 교환 표시 포함)"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 15000,
+     "note": "에어컨 필터와 함께 매 15,000km 교체"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "매 15,000km 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 15000,
+     "note": "기본 점검(매 15,000km) 시 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 15000,
+     "note": "기본 점검(매 15,000km) 시 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 45000,
+     "note": "매 45,000km 교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 90000,
+     "note": "매 90,000km 교환"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 90000,
+     "note": "구동벨트·오토텐셔너·아이들러·풀리 매 90,000km 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 충전 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 60000
+    },
+    "transOil": {
+     "action": "교체",
+     "km": 120000,
+     "note": "EDC(듀얼클러치) 변속기 오일 매 120,000km 교환"
+    },
+    "fuelFilter": {
+     "action": "교체",
+     "km": 120000,
+     "note": "가솔린 연료필터 매 120,000km 교환"
+    }
+   }
+  },
+  "chev_tb": {
+   "src": "chev-trailblazer",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "note": "엔진오일 수명 시스템(DIC) 메시지 시 1,000km 이내 교환, 최소 1년에 1회 교환"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "note": "엔진오일과 동시 교체(오일 수명 시스템 메시지 기준)"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 72000,
+     "months": 48,
+     "inspect_km": 19000,
+     "note": "매 19,000 또는 1년마다 점검, 매 72,000 또는 4년마다 교환"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 12000,
+     "months": 12,
+     "note": "매 12,000 또는 12개월 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "km": 5000,
+     "months": 6,
+     "note": "매 5,000km 또는 6개월마다 점검, 마모·손상 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 96000
+    },
+    "brakePad": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "1년 또는 15,000km마다 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "1년 또는 15,000km마다 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다 교환(일반 조건)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 정기 교환 없음(일반 조건 표에 없음). 가혹 조건은 매 72,000km"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 240000,
+     "months": 60,
+     "note": "매 240,000km 또는 5년 중 먼저 도래"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 240000,
+     "months": 24,
+     "note": "매 2년 점검, 매 240,000km 또는 10년마다 교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터 — 정기 교환 항목 없음(증발가스 계통 점검 매 72,000km)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상·월간 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 12000,
+      "note": "매 12,000km(타이어 로테이션 및 필수 정비)"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계선 도달 또는 코드 노출 시 교체"
+     }
+    }
+   }
+  },
+  "chev_trax": {
+   "src": "chev-trax",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "note": "엔진오일 수명 시스템(DIC) 메시지 시 1,000km 이내 교환, 최소 1년에 1회 교환"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "note": "엔진오일과 동시 교체(오일 수명 시스템 메시지 기준)"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 72000,
+     "months": 48,
+     "inspect_km": 19000,
+     "note": "매 19,000 또는 1년마다 점검, 매 72,000 또는 4년마다 교환"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 12000,
+     "months": 12,
+     "note": "매 12,000 또는 12개월 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "km": 5000,
+     "months": 6,
+     "note": "매 5,000km 또는 6개월마다 점검, 마모·손상 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 96000
+    },
+    "brakePad": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "1년 또는 15,000km마다 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "1년 또는 15,000km마다 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다 교환(일반 조건)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 정기 교환 없음(일반 조건 표에 없음)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 240000,
+     "months": 60,
+     "note": "매 240,000km 또는 5년 중 먼저 도래"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 240000,
+     "months": 24,
+     "note": "매 2년 점검, 매 240,000km 또는 10년마다 교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터 — 정기 교환 항목 없음(증발가스 계통 점검 매 72,000km)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상·월간 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 12000,
+      "note": "매 12,000km(타이어 로테이션 및 필수 정비)"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계선 도달 또는 코드 노출 시 교체"
+     }
+    }
+   }
+  },
+  "chev_mb": {
+   "src": "chev-malibu",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "note": "엔진오일 수명 시스템(DIC) 메시지 시 1,000km 이내 교환, 최소 1년에 1회 교환"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "note": "엔진오일과 동시 교체(오일 수명 시스템 메시지 기준)"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 72000,
+     "months": 48,
+     "inspect_km": 19000,
+     "note": "매 19,000 또는 1년마다 점검, 매 72,000 또는 4년마다 교환"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "매 10,000 또는 12개월 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "km": 5000,
+     "months": 6,
+     "note": "매 5,000km 또는 6개월마다 점검, 마모·손상 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 96000
+    },
+    "brakePad": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "1년 또는 15,000km마다 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "1년 또는 15,000km마다 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다 교환(일반 조건)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "1.5L 가솔린 자동변속기 오일 정기 교환 없음(1.8L 하이브리드만 매 240,000km)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 240000,
+     "months": 60,
+     "note": "매 240,000km 또는 5년 중 먼저 도래"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 240000,
+     "months": 24,
+     "note": "매 2년 점검, 매 240,000km 또는 10년마다 교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터 — 정기 교환 항목 없음(증발가스 계통 점검 매 72,000km)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상·월간 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 12000,
+      "note": "매 12,000km(타이어 로테이션 및 필수 정비)"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계선 도달 또는 코드 노출 시 교체"
+     }
+    }
+   }
+  },
+  "tesla_ev": {
+   "src": "tesla-model3",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "해당 없음",
+     "note": "전기차 — 엔진오일 없음"
+    },
+    "oilFilter": {
+     "action": "해당 없음",
+     "note": "전기차 — 엔진오일 필터 없음"
+    },
+    "airCleaner": {
+     "action": "해당 없음",
+     "note": "전기차 — 엔진 에어클리너 없음"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다(중국은 매년). HEPA 장착 차량은 3년마다"
+    },
+    "wiperBlade": {
+     "action": "교체",
+     "months": 12,
+     "note": "매년 교체"
+    },
+    "sparkPlug": {
+     "action": "해당 없음"
+    },
+    "brakePad": {
+     "action": "점검",
+     "note": "회생제동으로 마모 적음 — 상태 수시 점검, 겨울 제설 지역은 매년 또는 20,000km마다 캘리퍼 세척·윤활"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "note": "상태 수시 점검"
+    },
+    "brakeFluid": {
+     "action": "점검",
+     "months": 48,
+     "note": "4년마다 상태 확인, 필요 시 교체"
+    },
+    "transOil": {
+     "action": "해당 없음",
+     "note": "감속기 오일 — 정비 주기 미지정(정비 설명서 별도)"
+    },
+    "coolant": {
+     "action": "통상 무교환",
+     "note": "배터리 냉각수: 대부분 차량 수명까지 교환 불필요"
+    },
+    "driveBelt": {
+     "action": "해당 없음"
+    },
+    "fuelFilter": {
+     "action": "해당 없음"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "저전압 배터리 — 주기 미지정, 경고 시 점검"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km 또는 트레드 깊이 차 1.5mm 이상 시(먼저 도래)"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일일 점검(터치스크린·앱 표시)"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "법정 한계 1.6mm, 매뉴얼은 3mm(빗길)·4mm(겨울) 권장 교체"
+     }
+    }
+   }
+  },
+  "polestar_ev": {
+   "src": "polestar-2",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "해당 없음",
+     "note": "전기차 — 엔진오일 없음"
+    },
+    "oilFilter": {
+     "action": "해당 없음"
+    },
+    "airCleaner": {
+     "action": "해당 없음"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "note": "정기 서비스(2년 또는 약 30,000km) 시 교체 — Status and Warranty 문서 기준"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "해당 없음"
+    },
+    "brakePad": {
+     "action": "점검",
+     "note": "정기 서비스 시 점검·마모 수시 확인"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "note": "정기 서비스 시 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다(정기 서비스 주기와 동일)"
+    },
+    "transOil": {
+     "action": "통상 무교환",
+     "note": "감속기(변속기) 오일 — 정상 주행 조건에서 수명 동안 교환 불필요"
+    },
+    "coolant": {
+     "action": "점검",
+     "note": "주기 미지정 — 서비스 시 점검"
+    },
+    "driveBelt": {
+     "action": "해당 없음"
+    },
+    "fuelFilter": {
+     "action": "해당 없음"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "점검",
+      "note": "주기 미지정 — 정기 서비스 시 점검"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "공기압 수시 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_porter": {
+   "src": "hy-qt-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "months": 12,
+     "note": "매뉴얼 표기: 매 1년 교체(거리 기준 없음)"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "엔진오일과 동시 교체(매 1년)"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "note": "통상 조건 표에 '교체(●)'만 표기 — 거리 확인 필요"
+    },
+    "cabinFilter": {
+     "action": "점검",
+     "note": "공조장치용 에어필터 — 점검·필요 시 교환(주기 미지정)"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "해당 없음",
+     "note": "디젤 엔진 — 점화플러그 없음"
+    },
+    "brakePad": {
+     "action": "점검",
+     "note": "정기점검 시 점검·필요 시 교체(기호 표기)"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "note": "정기점검 시 점검·필요 시 교체(기호 표기)"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "클러치액/브레이크액 — 매 2년 교체"
+    },
+    "transOil": {
+     "action": "교체",
+     "note": "수동변속기 오일 매 2년 교체 / ZF 8AP800 자동변속기 오일 매 3년 교체 / ALLISON 매 4년(오일필터 매 2년)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "LLC-2 사용 시 매 40,000km 또는 2년마다 교체"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "note": "V-리브드 벨트: 90,000km 이후 매 10,000km마다 점검"
+    },
+    "fuelFilter": {
+     "action": "교체",
+     "note": "프리 연료필터(카트리지) 교체 — 거리 확인 필요"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "점검",
+      "note": "매뉴얼 통상 조건 표에 위치교환 주기 미기재(타이어 마모 수시 점검)"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "kia_bongo": {
+   "src": "kia-pu-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "확인 필요",
+     "note": "통상 조건 표에서 디젤 엔진오일 행 미확인(가혹 조건표는 매 5,000km 또는 6개월)"
+    },
+    "oilFilter": {
+     "action": "확인 필요",
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "확인 필요",
+     "note": "표에 기호만 있어 거리 확인 필요"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "공조장치용 에어필터 매 15,000km 또는 12개월"
+    },
+    "wiperBlade": {
+     "action": "점검",
+     "note": "와이퍼 작동 상태·와셔액 점검(교환 주기 미지정)"
+    },
+    "sparkPlug": {
+     "action": "해당 없음",
+     "note": "디젤 엔진 — 점화플러그 없음"
+    },
+    "brakePad": {
+     "action": "점검",
+     "km": 20000,
+     "note": "브레이크 패드·라이닝 매 20,000km 점검"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "km": 20000,
+     "note": "브레이크 디스크·드럼 매 20,000km 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "브레이크액·클러치액 매 50,000km 교체"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동·수동변속기 오일 모두 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "확인 필요",
+     "note": "통상 조건 표에서 구동벨트 행 확인 필요"
+    },
+    "fuelFilter": {
+     "action": "확인 필요",
+     "note": "디젤 연료필터 교환 주기 확인 필요"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "매 10,000km 또는 12개월"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "타이어 공기압·마모 상태 점검(수시)"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_ev": {
+   "src": "hy-ne1-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "해당 없음",
+     "note": "전기차 — 엔진오일 없음"
+    },
+    "oilFilter": {
+     "action": "해당 없음"
+    },
+    "airCleaner": {
+     "action": "해당 없음"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "공조장치용 에어필터 매 12개월 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "해당 없음"
+    },
+    "brakePad": {
+     "action": "점검",
+     "note": "정기점검 시 점검·필요 시 교환(회생제동으로 마모 적음)"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "note": "정기점검 시 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "매 50,000km 교체"
+    },
+    "transOil": {
+     "action": "점검",
+     "km": 60000,
+     "note": "감속기 오일 매 60,000km·120,000km 점검(정기 교환 표기 없음)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "해당 없음"
+    },
+    "fuelFilter": {
+     "action": "해당 없음"
+    },
+    "battery12v": {
+     "action": "점검",
+     "km": 12000,
+     "months": 12
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "kia_ev": {
+   "src": "kia-cv1-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "해당 없음",
+     "note": "전기차 — 엔진오일 없음"
+    },
+    "oilFilter": {
+     "action": "해당 없음"
+    },
+    "airCleaner": {
+     "action": "해당 없음"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "해당 없음"
+    },
+    "brakePad": {
+     "action": "점검",
+     "note": "정기점검 시 점검·필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "note": "정기점검 시 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000
+    },
+    "transOil": {
+     "action": "점검",
+     "km": 60000,
+     "note": "감속기 오일 매 60,000km·120,000km 점검(EV9은 매 120,000km)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "해당 없음"
+    },
+    "fuelFilter": {
+     "action": "해당 없음"
+    },
+    "battery12v": {
+     "action": "점검",
+     "km": 12000,
+     "months": 12
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_cn8": {
+   "src": "hy-cn8-2027",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "매뉴얼 연식에 따라 '매 12개월' 또는 '매 15,000km' 표기 — 둘 중 먼저 도래"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 150000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "IVT 오일 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검(교환 주기 미지정)"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(상태 점검). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "hy_lx3": {
+   "src": "hy-lx3-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "점검",
+     "months": 12,
+     "note": "공조필터 매 12개월 점검"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 160000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "자동변속기 오일 무점검·무교환 / DCT는 매 60,000km 또는 48개월 점검(사양)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검. 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "kia_sp3": {
+   "src": "kia-sp3-2026",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "AT·DCT 오일 무점검·무교환"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    }
+   }
+  },
+  "kia_tk1": {
+   "src": "kia-tk1-2026",
+   "basis": "manual",
+   "items": {
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "일상 점검(배터리 상태). 교환 주기 미지정"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    },
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "AT 오일 무점검·무교환(프론트/리어 디퍼런셜 120,000km 또는 60개월 교체)"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일"
+    }
+   }
+  },
+  "gen_ev60": {
+   "src": "gen-jw-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "해당 없음",
+     "note": "전기차 — 엔진오일 없음"
+    },
+    "oilFilter": {
+     "action": "해당 없음"
+    },
+    "airCleaner": {
+     "action": "해당 없음"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "공조장치용 에어필터 매 12개월 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "해당 없음"
+    },
+    "brakePad": {
+     "action": "점검",
+     "note": "정기점검 시 점검·필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "note": "정기점검 시 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "매 50,000km 교체"
+    },
+    "transOil": {
+     "action": "점검",
+     "km": 60000,
+     "note": "감속기 오일 매 60,000km·120,000km 점검"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "해당 없음"
+    },
+    "fuelFilter": {
+     "action": "해당 없음"
+    },
+    "battery12v": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "12V 배터리 매 10,000km 또는 12개월 점검"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "months": 12,
+      "note": "거리·기간 중 먼저 도래"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준). 매뉴얼은 마모 상태 수시 점검"
+     }
+    }
+   }
+  },
+  "ren_ar1_ice": {
+   "src": "ren-ar1-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "note": "내연기관(2.0 가솔린 터보) 매 10,000km"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 10000,
+     "note": "에어컨 필터·에어클리너 함께 매 10,000km 교체"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 10000,
+     "note": "매 10,000km 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 60000,
+     "note": "매 60,000km"
+    },
+    "brakePad": {
+     "action": "점검",
+     "km": 10000,
+     "note": "기본 점검(매 10,000km) 시 점검·필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "km": 10000,
+     "note": "기본 점검 시 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다 교체"
+    },
+    "transOil": {
+     "action": "교체",
+     "km": 80000,
+     "note": "2WD 7DCT 오일 매 80,000km 교체 / 4WD 아이신 8AT 오일 무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 90000,
+     "note": "매 90,000km"
+    },
+    "driveBelt": {
+     "action": "교체",
+     "km": 90000,
+     "note": "구동벨트 매 90,000km 교체(타이밍벨트도 매 90,000km 교체)"
+    },
+    "fuelFilter": {
+     "action": "점검",
+     "note": "정기 교환 항목 없음 — 기본 점검 시 확인"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "기본 점검 시 확인"
+    },
+    "tire": {
+     "rotation": {
+      "action": "점검",
+      "km": 10000,
+      "note": "타이어 위치 매 10,000km 점검(내연기관)"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "기본 점검 시 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "ren_ar1_hev": {
+   "src": "ren-ar1-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "note": "하이브리드(1.5 E-Tech) 매 15,000km"
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 15000,
+     "note": "에어컨 필터·에어클리너 함께 매 15,000km 교체"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "매 15,000km 교체"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 60000,
+     "note": "매 60,000km"
+    },
+    "brakePad": {
+     "action": "점검",
+     "km": 15000,
+     "note": "기본 점검(매 15,000km) 시 점검"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "km": 15000,
+     "note": "기본 점검 시 점검"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "months": 24,
+     "note": "2년마다 교체"
+    },
+    "transOil": {
+     "action": "교체",
+     "km": 75000,
+     "note": "하이브리드 변속기 오일 매 75,000km 교체"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 90000,
+     "note": "매 90,000km"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "note": "정기 교환 표기 없음 — 기본 점검 시 확인"
+    },
+    "fuelFilter": {
+     "action": "점검",
+     "note": "정기 교환 항목 없음"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "기본 점검 시 확인"
+    },
+    "tire": {
+     "rotation": {
+      "action": "점검",
+      "km": 15000,
+      "note": "타이어 위치 매 15,000km 점검(하이브리드)"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "기본 점검 시 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_cn7": {
+   "src": "hy-cn7hev-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 160000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 DCT 오일 — 통상 조건 무점검·무교환 / 엔진클러치 액추에이터 작동유 매 30,000km 또는 24개월 교체(15,000km 점검)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 105,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_tm": {
+   "src": "hy-tmhev-2023",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 75000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 105,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_sx2": {
+   "src": "hy-sx2hev-2025",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 75000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 DCT 오일 — 통상 조건 무점검·무교환 / 엔진클러치 액추에이터 작동유 매 30,000km 또는 24개월 교체(15,000km 점검)"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 105,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_dn8": {
+   "src": "hy-dn8hev-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 165000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 105,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_gn7": {
+   "src": "hy-gn7hev-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 160000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 100,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_nx4": {
+   "src": "hy-nx4hev-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 75000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 100,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_mx5": {
+   "src": "hy-mx5hev-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 75000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 100,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_us4": {
+   "src": "hy-us4hev-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 75000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 100,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "hy_hev_lx3": {
+   "src": "hy-lx3hev-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 160000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 30000,
+     "months": 24,
+     "note": "워터펌프 구동벨트 장력·마모 — 최초 90,000km 또는 72개월 점검, 이후 매 30,000km 또는 24개월 점검"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "kia_hev_dl3": {
+   "src": "kia-dl3kh-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 150000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 15000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 105,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "kia_hev_gl3": {
+   "src": "kia-gl3kh-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 100,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "kia_hev_ka4": {
+   "src": "kia-ka4kh-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 100,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "kia_hev_mq4": {
+   "src": "kia-mq4kh-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 100,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  },
+  "kia_hev_nq5": {
+   "src": "kia-nq5kh-2026",
+   "basis": "manual",
+   "items": {
+    "engineOil": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12
+    },
+    "oilFilter": {
+     "action": "교체",
+     "km": 10000,
+     "months": 12,
+     "note": "엔진오일과 동시 교체"
+    },
+    "airCleaner": {
+     "action": "교체",
+     "km": 40000,
+     "inspect_km": 10000,
+     "note": "점검 매 10,000km"
+    },
+    "cabinFilter": {
+     "action": "교체",
+     "km": 15000,
+     "months": 12,
+     "note": "에어컨(공조) 필터"
+    },
+    "wiperBlade": {
+     "action": "점검 후 필요 시 교환",
+     "note": "교환 주기 미지정 — 마모·소음 시 교환"
+    },
+    "sparkPlug": {
+     "action": "교체",
+     "km": 70000
+    },
+    "brakePad": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeDisc": {
+     "action": "점검",
+     "inspect_km": 10000,
+     "note": "매 10,000km 점검, 필요 시 교환"
+    },
+    "brakeFluid": {
+     "action": "교체",
+     "km": 50000,
+     "note": "거리 기준(매뉴얼 표기)"
+    },
+    "transOil": {
+     "action": "통상 무점검·무교환",
+     "note": "6단 자동변속기 오일 — 통상 조건 무점검·무교환"
+    },
+    "coolant": {
+     "action": "교체",
+     "km": 40000,
+     "months": 24,
+     "note": "최초 교체 200,000km 또는 10년, 이후 매 40,000km 또는 2년"
+    },
+    "driveBelt": {
+     "action": "점검",
+     "km": 10000,
+     "months": 12,
+     "note": "하이브리드 스타트&제너레이터(HSG) 구동벨트 — 매 100,000km 또는 48개월마다 교체"
+    },
+    "fuelFilter": {
+     "action": "통상 무교환",
+     "note": "가솔린 연료필터는 차량 수명과 동일(점검·교환 불필요)"
+    },
+    "battery12v": {
+     "action": "점검",
+     "note": "12V 보조배터리 — 일상 점검(교환 주기 미지정)"
+    },
+    "tire": {
+     "rotation": {
+      "action": "위치 교환",
+      "km": 10000,
+      "note": "매 10,000km"
+     },
+     "pressure": {
+      "action": "점검",
+      "note": "일상 점검 및 월 1회 공기압 점검"
+     },
+     "wearLimit": {
+      "mm": 1.6,
+      "note": "트레드 마모 한계 1.6mm(법정 기준)"
+     }
+    }
+   }
+  }
+ },
+ "models": {
+  "hyundai": {
+   "avante-cn7": {
+    "name": "아반떼",
+    "code": "CN7",
+    "years": "2020~",
+    "src": "hy-cn7-2026",
+    "trims": {
+     "1.6 가솔린": "hy_mpi15_s160",
+     "1.6 하이브리드": "hy_hev_cn7",
+     "1.6 LPG": "hy_lpg_s60"
+    },
+    "note": "가솔린·LPG는 2026 아반떼 매뉴얼, 하이브리드는 2026 아반떼 HEV 매뉴얼 기준"
+   },
+   "avante-ad": {
+    "name": "아반떼",
+    "code": "AD",
+    "years": "2015~2020",
+    "src": "hy-ad-2020",
+    "trims": {
+     "1.6 가솔린": "hy_mpi15_s60",
+     "1.6 디젤": "hy_diesel20"
+    }
+   },
+   "sonata-dn8": {
+    "name": "쏘나타",
+    "code": "DN8",
+    "years": "2019~",
+    "src": "hy-dn8-2026",
+    "trims": {
+     "2.0 가솔린": "hy_mpi15_s165",
+     "1.6 터보": "hy_turbo_s75",
+     "2.0 LPG": "hy_lpg_s60",
+     "2.0 하이브리드": "hy_hev_dn8"
+    },
+    "note": "가솔린·LPG는 2026 쏘나타 매뉴얼, 하이브리드는 2026 쏘나타 HEV 매뉴얼 기준"
+   },
+   "grandeur-gn7": {
+    "name": "그랜저",
+    "code": "GN7",
+    "years": "2022~",
+    "src": "hy-gn7-2026",
+    "trims": {
+     "2.5 가솔린": "hy_mpi15_s160",
+     "3.5 가솔린": "hy_mpi15_s160",
+     "1.6 터보 하이브리드": "hy_hev_gn7"
+    },
+    "note": "가솔린은 2026 그랜저 매뉴얼, 하이브리드는 2026 그랜저 HEV 매뉴얼 기준"
+   },
+   "grandeur-ig": {
+    "name": "그랜저",
+    "code": "IG",
+    "years": "2016~2022",
+    "src": "hy-ig-2021",
+    "trims": {
+     "2.4 가솔린": "hy_mpi15_s160",
+     "3.0 / 3.3 가솔린": "hy_mpi15_s160",
+     "2.2 디젤": "hy_diesel20"
+    }
+   },
+   "tucson-nx4": {
+    "name": "투싼",
+    "code": "NX4",
+    "years": "2020~",
+    "src": "hy-nx4-2021",
+    "trims": {
+     "1.6 터보 가솔린": "hy_turbo_s75",
+     "2.0 디젤": "hy_diesel20",
+     "1.6 터보 하이브리드": "hy_hev_nx4"
+    },
+    "note": "가솔린·디젤은 2021 투싼 매뉴얼, 하이브리드는 2026 투싼 HEV 매뉴얼 기준"
+   },
+   "santafe-tm": {
+    "name": "싼타페",
+    "code": "TM",
+    "years": "2018~2023",
+    "src": "hy-tm-2023",
+    "trims": {
+     "2.5 터보 가솔린": "hy_turbo_s75",
+     "2.2 디젤": "hy_diesel20",
+     "1.6 터보 하이브리드": "hy_hev_tm"
+    },
+    "note": "가솔린·디젤은 2023 싼타페 매뉴얼, 하이브리드는 2023 싼타페 HEV 매뉴얼 기준(HSG 벨트는 15,000km 점검만 규정)"
+   },
+   "santafe-mx5": {
+    "name": "싼타페",
+    "code": "MX5",
+    "years": "2023~",
+    "src": "hy-mx5-2026",
+    "trims": {
+     "2.5 터보 가솔린": "hy_turbo_s70",
+     "1.6 터보 하이브리드": "hy_hev_mx5"
+    },
+    "note": "가솔린은 2026 싼타페 매뉴얼, 하이브리드는 2026 싼타페 HEV 매뉴얼 기준"
+   },
+   "palisade-lx2": {
+    "name": "팰리세이드",
+    "code": "LX2",
+    "years": "2018~2025",
+    "src": "hy-lx2-2024",
+    "trims": {
+     "3.8 가솔린": "hy_mpi15_s160",
+     "2.2 디젤": "hy_diesel20"
+    }
+   },
+   "casper": {
+    "name": "캐스퍼",
+    "code": "AX1",
+    "years": "2021~",
+    "src": "hy-ax-2026",
+    "trims": {
+     "1.0 가솔린": "hy_mpi15_s160",
+     "1.0 터보 가솔린": "hy_turbo_s75"
+    },
+    "note": "1.0 가솔린 점화플러그 주기는 매뉴얼 표에서 확인되지 않아 자연흡기 계열 값(160,000km)을 임시 적용"
+   },
+   "kona-sx2": {
+    "name": "코나",
+    "code": "SX2",
+    "years": "2023~",
+    "src": "hy-sx2-2025",
+    "trims": {
+     "1.6 터보 가솔린": "hy_turbo_s75",
+     "2.0 가솔린": "hy_mpi15_s165",
+     "1.6 하이브리드": "hy_hev_sx2"
+    },
+    "note": "가솔린은 2025 코나 매뉴얼, 하이브리드는 2025 코나 HEV 매뉴얼 기준"
+   },
+   "staria": {
+    "name": "스타리아",
+    "code": "US4",
+    "years": "2021~",
+    "src": "hy-us4-2026",
+    "trims": {
+     "2.2 디젤": "hy_diesel20",
+     "3.5 LPG": "hy_lpg_s160",
+     "1.6 터보 하이브리드": "hy_hev_us4"
+    },
+    "note": "가솔린·LPG는 2026 스타리아 매뉴얼, 하이브리드는 2026 스타리아 HEV 매뉴얼 기준"
+   },
+   "porter2": {
+    "name": "포터2",
+    "code": "HR",
+    "years": "2004~",
+    "src": "hy-qt-2026",
+    "trims": {
+     "2.5 디젤": "hy_porter"
+    },
+    "note": "포터2 매뉴얼은 주행거리 대신 기간 기준 표기(엔진오일 매 1년 교체). 표에 km 기준이 없어 디젤 계열 km 값과 다를 수 있음"
+   },
+   "avante-cn8": {
+    "name": "아반떼",
+    "code": "CN8",
+    "years": "2026~",
+    "src": "hy-cn8-2027",
+    "trims": {
+     "2.0 가솔린": "hy_cn8",
+     "1.6 하이브리드": null
+    },
+    "note": "해당 차종 온라인 취급설명서에 하이브리드 전용 정기점검표가 없어 미확인(현대차 하이브리드 별도 취급설명서 확인 필요)"
+   },
+   "palisade-lx3": {
+    "name": "팰리세이드",
+    "code": "LX3",
+    "years": "2025~",
+    "src": "hy-lx3-2026",
+    "trims": {
+     "2.5 터보 가솔린": "hy_lx3",
+     "2.5 터보 하이브리드": "hy_hev_lx3"
+    },
+    "note": "가솔린은 2026 팰리세이드 매뉴얼, 하이브리드는 2026 팰리세이드 HEV 매뉴얼 기준"
+   },
+   "tucson-nx5": {
+    "name": "투싼",
+    "code": "NX5",
+    "years": "2026~",
+    "src": null,
+    "trims": {
+     "1.6 터보 가솔린": null,
+     "1.6 터보 하이브리드": null
+    },
+    "note": "NX5 온라인 매뉴얼(PDF) 미제공 — 확인 필요"
+   },
+   "ioniq5-ne1": {
+    "name": "아이오닉5",
+    "code": "NE1",
+    "years": "2022~",
+    "src": "hy-ne1-2026",
+    "trims": {
+     "롱레인지 / 스탠다드 (EV)": "hy_ev"
+    }
+   },
+   "ioniq6-ce1": {
+    "name": "아이오닉6",
+    "code": "CE1",
+    "years": "2023~",
+    "src": "hy-ce1-2025",
+    "trims": {
+     "롱레인지 / 스탠다드 (EV)": "hy_ev"
+    }
+   },
+   "ioniq9-me1": {
+    "name": "아이오닉9",
+    "code": "ME1",
+    "years": "2025~",
+    "src": null,
+    "trims": {
+     "롱레인지 / 퍼포먼스 (EV)": null
+    },
+    "note": "아이오닉9 온라인 매뉴얼(PDF) 미제공 — 확인 필요"
+   }
+  },
+  "kia": {
+   "k3-bd": {
+    "name": "K3",
+    "code": "BD",
+    "years": "2019~2024",
+    "src": "kia-bd-2024",
+    "trims": {
+     "1.6 가솔린": "kia_g15_s150",
+     "1.6 터보 가솔린": "kia_t10_s70"
+    },
+    "note": "2024 K3 매뉴얼의 1.6 가솔린 점화플러그는 주기 대신 기호(●)만 있어 계열 값(150,000km)을 적용 — 대리점 확인 권장"
+   },
+   "k5-dl3": {
+    "name": "K5",
+    "code": "DL3",
+    "years": "2020~",
+    "src": "kia-dl3-2026",
+    "trims": {
+     "2.0 가솔린": "kia_g15_s150",
+     "1.6 터보 가솔린": "kia_t10_s70",
+     "2.0 하이브리드": "kia_hev_dl3"
+    },
+    "note": "가솔린·LPG는 2026 K5 사용 설명서, 하이브리드는 2026 K5 HEV 사용 설명서 기준"
+   },
+   "k8-gl3": {
+    "name": "K8",
+    "code": "GL3",
+    "years": "2022~",
+    "src": "kia-gl3-2026",
+    "trims": {
+     "2.5 가솔린": "kia_g15_s150",
+     "3.5 가솔린 / LPG": "kia_g15_s150",
+     "1.6 터보 하이브리드": "kia_hev_gl3"
+    },
+    "note": "가솔린·LPG는 2026 K8 사용 설명서, 하이브리드는 2026 K8 HEV 사용 설명서 기준"
+   },
+   "sportage-nq5": {
+    "name": "스포티지",
+    "code": "NQ5",
+    "years": "2022~",
+    "src": "kia-nq5-2026",
+    "trims": {
+     "1.6 터보 가솔린": "kia_t10_s70",
+     "2.0 디젤": "kia_d20_s0",
+     "1.6 터보 하이브리드": "kia_hev_nq5"
+    },
+    "note": "가솔린·LPG는 2026 스포티지 사용 설명서, 하이브리드는 2026 스포티지 HEV 사용 설명서 기준"
+   },
+   "sorento-mq4": {
+    "name": "쏘렌토",
+    "code": "MQ4",
+    "years": "2022~",
+    "src": "kia-mq4-2026",
+    "trims": {
+     "2.5 터보 가솔린": "kia_t10_s70",
+     "2.2 디젤": "kia_d20_s0",
+     "1.6 터보 하이브리드": "kia_hev_mq4"
+    },
+    "note": "가솔린·디젤은 2026 쏘렌토 사용 설명서, 하이브리드는 2026 쏘렌토 HEV 사용 설명서 기준"
+   },
+   "carnival-ka4": {
+    "name": "카니발",
+    "code": "KA4",
+    "years": "2022~",
+    "src": "kia-ka4-2026",
+    "trims": {
+     "3.5 가솔린": "kia_g15_s150",
+     "2.2 디젤": "kia_d15_s0",
+     "1.6 터보 하이브리드": "kia_hev_ka4"
+    },
+    "note": "가솔린·디젤은 2026 카니발 사용 설명서, 하이브리드는 2026 카니발 HEV 사용 설명서 기준"
+   },
+   "morning-ja": {
+    "name": "모닝",
+    "code": "JA",
+    "years": "2017~",
+    "src": "kia-ja-2026",
+    "trims": {
+     "1.0 가솔린": "kia_g10_s150"
+    }
+   },
+   "ray": {
+    "name": "레이",
+    "code": "TAM",
+    "years": "2022~",
+    "src": "kia-tam-2026",
+    "trims": {
+     "1.0 가솔린": "kia_g10_s150"
+    }
+   },
+   "seltos-sp2": {
+    "name": "셀토스",
+    "code": "SP2",
+    "years": "2020~",
+    "src": "kia-sp2-2026",
+    "trims": {
+     "1.6 터보 가솔린": "kia_t10_s70",
+     "1.6 하이브리드": null
+    },
+    "note": "해당 차종 온라인 취급설명서에 하이브리드 전용 정기점검표가 없어 미확인(현대차 하이브리드 별도 취급설명서 확인 필요)"
+   },
+   "niro-sg2": {
+    "name": "니로",
+    "code": "SG2",
+    "years": "2022~",
+    "src": "kia-sg2-2027",
+    "trims": {
+     "1.6 하이브리드": "kia_hev15_s150"
+    }
+   },
+   "bongo3": {
+    "name": "봉고3",
+    "code": "PU",
+    "years": "2004~",
+    "src": "kia-pu-2026",
+    "trims": {
+     "2.5 디젤": "kia_bongo"
+    },
+    "note": "봉고3 매뉴얼에서 디젤 엔진오일·구동벨트 등 일부 항목의 통상 조건 주기를 확인하지 못했습니다(가혹 조건표만 확인)"
+   },
+   "seltos-sp3": {
+    "name": "셀토스",
+    "code": "SP3",
+    "years": "2026~",
+    "src": "kia-sp3-2026",
+    "trims": {
+     "1.6 터보 가솔린": "kia_sp3",
+     "1.6 하이브리드": null
+    },
+    "note": "해당 차종 온라인 취급설명서에 하이브리드 전용 정기점검표가 없어 미확인(현대차 하이브리드 별도 취급설명서 확인 필요)"
+   },
+   "ev3-sv1": {
+    "name": "EV3",
+    "code": "SV1",
+    "years": "2025~",
+    "src": "kia-cv1-2026",
+    "trims": {
+     "스탠다드 / 롱레인지 (EV)": "kia_ev"
+    },
+    "note": "EV3 매뉴얼 개별 확인 전 — EV6 매뉴얼(E-GMP 공통 항목) 기준 임시 적용"
+   },
+   "ev6-cv1": {
+    "name": "EV6",
+    "code": "CV1",
+    "years": "2022~",
+    "src": "kia-cv1-2026",
+    "trims": {
+     "롱레인지 / GT (EV)": "kia_ev"
+    }
+   },
+   "ev9-mv1": {
+    "name": "EV9",
+    "code": "MV1",
+    "years": "2024~",
+    "src": "kia-mv1-2026",
+    "trims": {
+     "롱레인지 / GT (EV)": "kia_ev"
+    }
+   },
+   "tasman-tk1": {
+    "name": "타스만",
+    "code": "TK1",
+    "years": "2026~",
+    "src": "kia-tk1-2026",
+    "trims": {
+     "2.5 터보 가솔린": "kia_tk1"
+    }
+   }
+  },
+  "genesis": {
+   "g80-rg3": {
+    "name": "G80",
+    "code": "RG3",
+    "years": "2020~",
+    "src": "gen-rg3-2026",
+    "trims": {
+     "2.5 터보 가솔린": "gen_g_s70",
+     "3.5 터보 가솔린": "gen_g_s70",
+     "2.2 디젤": "gen_g_s70"
+    }
+   },
+   "gv70-jk1": {
+    "name": "GV70",
+    "code": "JK1",
+    "years": "2021~",
+    "src": "gen-jk-2026",
+    "trims": {
+     "2.5 터보 가솔린": "gen_g_s80",
+     "3.5 터보 가솔린": "gen_g_s80",
+     "2.2 디젤": "gen_g_s80"
+    }
+   },
+   "gv80-jx1": {
+    "name": "GV80",
+    "code": "JX1",
+    "years": "2020~",
+    "src": "gen-jx-2026",
+    "trims": {
+     "2.5 터보 가솔린": "gen_g_s80_mhev",
+     "3.5 터보 가솔린": "gen_g_s80_mhev",
+     "3.0 디젤": "gen_g_s80"
+    }
+   },
+   "gv60-jw1": {
+    "name": "GV60",
+    "code": "JW1",
+    "years": "2022~",
+    "src": "gen-jw-2026",
+    "trims": {
+     "스탠다드 / 퍼포먼스 (EV)": "gen_ev60"
+    },
+    "note": "매뉴얼 차종 코드는 JW1이 아니라 JW"
+   }
+  },
+  "kgm": {
+   "kgm-tivoli": {
+    "name": "티볼리",
+    "code": null,
+    "years": "2015~",
+    "src": "kgm-tivoli-2023",
+    "trims": {
+     "1.6 가솔린": "kgm_g15_s60"
+    }
+   },
+   "kgm-rexton-sports": {
+    "name": "렉스턴 스포츠",
+    "code": null,
+    "years": "2018~",
+    "src": "kgm-rexton-2023",
+    "trims": {
+     "2.2 디젤": "kgm_d22_s0"
+    }
+   },
+   "kgm-torres": {
+    "name": "토레스",
+    "code": null,
+    "years": "2022~",
+    "src": "kgm-torres-2024",
+    "trims": {
+     "1.5 터보 가솔린": "kgm_g15t_s60"
+    }
+   },
+   "actyon-j120": {
+    "name": "액티언",
+    "code": "J120",
+    "years": "2024~",
+    "src": "kgm-torres-2024",
+    "trims": {
+     "1.5 터보 가솔린": "kgm_g15t_s60"
+    },
+    "note": "토레스(1.5 터보) 매뉴얼 기준 임시 적용 — 액티언 전용 매뉴얼 확인 권장"
+   },
+   "torres-evx": {
+    "name": "토레스 EVX",
+    "code": "U100",
+    "years": "2024~",
+    "src": null,
+    "trims": {
+     "EV (전기)": null
+    },
+    "note": "토레스 EVX 매뉴얼 정기점검표 확인 전 — 감속기 오일·냉각수 확인 필요"
+   }
+  },
+  "renault": {
+   "renault-qm6": {
+    "name": "QM6",
+    "code": null,
+    "years": "2016~",
+    "src": "ren-qm6-2024",
+    "trims": {
+     "2.0 GDe / LPe": "ren_g_s60",
+     "2.0 dCi 디젤": null
+    },
+    "note": "2024년판 QM6 매뉴얼은 가솔린·LPG만 수록(디젤 단산). LPG(LPe)는 점화플러그 30,000km·LPG 연료필터 45,000km로 가솔린과 다름 — 'variants' 참조",
+    "variants": {
+     "2.0 GDe / LPe": {
+      "가솔린(GDe)": "ren_g_s60",
+      "LPG(LPe)": "ren_lpg_s30"
+     }
+    }
+   },
+   "renault-sm6": {
+    "name": "SM6",
+    "code": null,
+    "years": "2016~",
+    "src": "ren-sm6-2024",
+    "trims": {
+     "TCe 1.6 터보": "ren_tce_s60"
+    }
+   },
+   "grand-koleos-ar1": {
+    "name": "그랑 콜레오스",
+    "code": "AR1",
+    "years": "2024~",
+    "src": "ren-ar1-2026",
+    "trims": {
+     "2.0 가솔린 터보": "ren_ar1_ice",
+     "1.5 E-Tech 하이브리드": "ren_ar1_hev"
+    }
+   }
+  },
+  "chevrolet": {
+   "chevrolet-trailblazer": {
+    "name": "트레일블레이저",
+    "code": null,
+    "years": "2020~",
+    "src": "chev-trailblazer",
+    "trims": {
+     "1.3 터보 가솔린": "chev_tb"
+    }
+   },
+   "chevrolet-malibu": {
+    "name": "말리부",
+    "code": null,
+    "years": "2016~",
+    "src": "chev-malibu",
+    "trims": {
+     "1.5 터보 가솔린": "chev_mb"
+    }
+   },
+   "trax-crossover": {
+    "name": "트랙스 크로스오버",
+    "code": "CUV",
+    "years": "2022~",
+    "src": "chev-trax",
+    "trims": {
+     "1.2 터보 가솔린": "chev_trax"
+    }
+   }
+  },
+  "tesla": {
+   "tesla-model3": {
+    "name": "모델 3",
+    "code": null,
+    "years": "2019~",
+    "src": "tesla-model3",
+    "trims": {
+     "스탠다드 / 롱레인지 / 퍼포먼스": "tesla_ev"
+    }
+   },
+   "tesla-modely": {
+    "name": "모델 Y",
+    "code": null,
+    "years": "2021~",
+    "src": "tesla-modely",
+    "trims": {
+     "롱레인지 / 퍼포먼스": "tesla_ev"
+    }
+   }
+  },
+  "polestar": {
+   "polestar-2": {
+    "name": "폴스타 2",
+    "code": "534",
+    "years": "2020~",
+    "src": "polestar-2",
+    "trims": {
+     "싱글 / 듀얼 모터 (EV)": "polestar_ev"
+    }
+   }
+  },
+  "honda": {
+   "honda-accord": {
+    "name": "어코드",
+    "code": "10세대",
+    "years": "2018~2022",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "1.5 터보 / 2.0 하이브리드": null
+    }
+   }
+  },
+  "peugeot": {
+   "peugeot-3008": {
+    "name": "3008",
+    "code": "P84",
+    "years": "2017~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "1.5 / 2.0 디젤": null
+    }
+   },
+   "peugeot-2008": {
+    "name": "2008",
+    "code": "P24",
+    "years": "2020~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "1.2 가솔린 / e-2008": null
+    }
+   }
+  },
+  "mini": {
+   "mini-cooper": {
+    "name": "쿠퍼",
+    "code": "F56",
+    "years": "2014~2023",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "쿠퍼 / 쿠퍼 S": null
+    }
+   },
+   "mini-countryman": {
+    "name": "컨트리맨",
+    "code": "F60",
+    "years": "2017~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "쿠퍼 / 쿠퍼 S ALL4": null
+    }
+   }
+  },
+  "vw": {
+   "vw-tiguan-ad1": {
+    "name": "티구안",
+    "code": "AD1",
+    "years": "2017~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.0 TSI / 2.0 TDI": null
+    }
+   },
+   "vw-golf-mk8": {
+    "name": "골프",
+    "code": "Mk8",
+    "years": "2020~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "1.4 TSI / 2.0 TDI": null
+    }
+   }
+  },
+  "lincoln": {
+   "lincoln-nautilus": {
+    "name": "노틸러스",
+    "code": "U540",
+    "years": "2019~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.0 터보 가솔린": null
+    }
+   }
+  },
+  "bmw": {
+   "bmw-5-g30": {
+    "name": "5시리즈",
+    "code": "G30",
+    "years": "2017~2023",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "520i / 530i 가솔린": null,
+     "520d / 530d 디젤": null
+    }
+   },
+   "bmw-3-g20": {
+    "name": "3시리즈",
+    "code": "G20",
+    "years": "2019~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "320i / 330i 가솔린": null
+    }
+   },
+   "bmw-x3-g01": {
+    "name": "X3",
+    "code": "G01",
+    "years": "2018~2024",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "xDrive20d / 30i": null
+    }
+   },
+   "bmw-x5-g05": {
+    "name": "X5",
+    "code": "G05",
+    "years": "2019~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "xDrive30d / 40i": null
+    }
+   },
+   "bmw-5-g60": {
+    "name": "5시리즈",
+    "code": "G60",
+    "years": "2023~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "520i / 523d (G60)": null
+    }
+   }
+  },
+  "landrover": {
+   "lr-discovery-sport": {
+    "name": "디스커버리 스포츠",
+    "code": "L550",
+    "years": "2015~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.0 디젤 / 가솔린": null
+    }
+   },
+   "lr-evoque": {
+    "name": "레인지로버 이보크",
+    "code": "L551",
+    "years": "2019~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.0 가솔린 / 디젤": null
+    }
+   }
+  },
+  "cadillac": {
+   "cadillac-ct5": {
+    "name": "CT5",
+    "code": "1세대",
+    "years": "2020~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.0 터보 가솔린": null
+    }
+   }
+  },
+  "jeep": {
+   "jeep-cherokee": {
+    "name": "체로키",
+    "code": "KL",
+    "years": "2014~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.0 디젤 / 2.4 가솔린": null
+    }
+   }
+  },
+  "ford": {
+   "ford-explorer": {
+    "name": "익스플로러",
+    "code": "U625",
+    "years": "2020~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.3 터보 가솔린": null
+    }
+   },
+   "ford-mustang": {
+    "name": "머스탱",
+    "code": "S550",
+    "years": "2015~2023",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.3 EcoBoost": null
+    }
+   }
+  },
+  "toyota": {
+   "toyota-camry": {
+    "name": "캠리",
+    "code": "XV70",
+    "years": "2018~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.5 가솔린 / 하이브리드": null
+    }
+   },
+   "toyota-prius": {
+    "name": "프리우스",
+    "code": "XW60",
+    "years": "2023~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "1.8 / 2.0 하이브리드": null
+    }
+   },
+   "toyota-camry-xv80": {
+    "name": "캠리",
+    "code": "XV80",
+    "years": "2024~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.5 하이브리드": null
+    }
+   }
+  },
+  "benz": {
+   "benz-e-w213": {
+    "name": "E클래스",
+    "code": "W213",
+    "years": "2016~2023",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "E200 / E250 가솔린": null,
+     "E220d 디젤": null
+    }
+   },
+   "benz-c-w206": {
+    "name": "C클래스",
+    "code": "W206",
+    "years": "2021~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "C200 / C300 가솔린": null
+    }
+   },
+   "benz-s-w223": {
+    "name": "S클래스",
+    "code": "W223",
+    "years": "2021~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "S400d / S500": null
+    }
+   },
+   "benz-glc-x253": {
+    "name": "GLC",
+    "code": "X253",
+    "years": "2015~2022",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "GLC220d / GLC300": null
+    }
+   },
+   "benz-e-w214": {
+    "name": "E클래스",
+    "code": "W214",
+    "years": "2023~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "E200 / E220d (W214)": null
+    }
+   }
+  },
+  "porsche": {
+   "porsche-cayenne": {
+    "name": "카이엔",
+    "code": "9YA",
+    "years": "2018~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "3.0 V6 / E-하이브리드": null
+    }
+   },
+   "porsche-911": {
+    "name": "911",
+    "code": "992",
+    "years": "2019~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "카레라 / 카레라 S": null
+    }
+   }
+  },
+  "volvo": {
+   "volvo-xc60": {
+    "name": "XC60",
+    "code": "2세대",
+    "years": "2017~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "B5 / D4": null
+    }
+   },
+   "volvo-xc40": {
+    "name": "XC40",
+    "code": "1세대",
+    "years": "2018~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "T4 / B4": null
+    }
+   },
+   "volvo-ex30": {
+    "name": "EX30",
+    "code": "EX30",
+    "years": "2024~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "싱글 / 트윈 모터 (EV)": null
+    }
+   }
+  },
+  "audi": {
+   "audi-a6-c8": {
+    "name": "A6",
+    "code": "C8",
+    "years": "2018~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "40 TFSI / 45 TFSI 가솔린": null,
+     "40 TDI 디젤": null
+    }
+   },
+   "audi-a4-b9": {
+    "name": "A4",
+    "code": "B9",
+    "years": "2016~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "40 TFSI 가솔린": null
+    }
+   },
+   "audi-q5-fy": {
+    "name": "Q5",
+    "code": "FY",
+    "years": "2017~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "45 TFSI / 40 TDI": null
+    }
+   }
+  },
+  "lexus": {
+   "lexus-es300h": {
+    "name": "ES300h",
+    "code": "XZ10",
+    "years": "2018~",
+    "src": null,
+    "status": "미확인",
+    "trims": {
+     "2.5 하이브리드": null
+    }
+   }
+  }
+ },
+ "unverified": [
+  {
+   "brand": "benz",
+   "models": "E클래스 W213, C클래스 W206, S클래스 W223, GLC X253",
+   "reason": "메르세데스-벤츠 코리아 공식 취급설명서는 차대번호(VIN) 기반 디지털 매뉴얼로만 제공되어 정기점검표 원문 확인 불가",
+   "status": "미확인"
+  },
+  {
+   "brand": "bmw",
+   "models": "5시리즈 G30, 3시리즈 G20, X3 G01, X5 G05",
+   "reason": "BMW는 CBS(조건 기반 정비) 방식으로 주행거리 고정 주기표를 공개하지 않고, 공식 매뉴얼도 로그인 기반 Driver's Guide에서만 제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "audi",
+   "models": "A6 C8, A4 B9, Q5 FY",
+   "reason": "아우디 코리아 공식 매뉴얼(정비 주기표) 웹 열람 경로 미제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "volvo",
+   "models": "XC60, XC40",
+   "reason": "볼보 공식 서비스 주기표는 딜러 시스템·차량 내 카드로 제공, 웹 매뉴얼에서 통상 조건 표 미확인",
+   "status": "미확인"
+  },
+  {
+   "brand": "lexus",
+   "models": "ES300h",
+   "reason": "렉서스 코리아 공식 취급설명서 PDF 미제공(딜러 요청)",
+   "status": "미확인"
+  },
+  {
+   "brand": "toyota",
+   "models": "캠리, 프리우스",
+   "reason": "토요타 코리아 공식 취급설명서 PDF 미제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "vw",
+   "models": "티구안 AD1, 골프 MK8",
+   "reason": "폭스바겐 코리아 공식 매뉴얼 웹 열람 경로 미제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "porsche",
+   "models": "카이엔, 911",
+   "reason": "포르쉐 공식 정비 주기표는 딜러 시스템에서 확인",
+   "status": "미확인"
+  },
+  {
+   "brand": "mini",
+   "models": "쿠퍼, 컨트리맨",
+   "reason": "MINI 공식 매뉴얼은 차량 내·딜러 제공, 웹 정기점검표 미확인",
+   "status": "미확인"
+  },
+  {
+   "brand": "polestar",
+   "models": "폴스타 2",
+   "reason": "폴스타 공식 매뉴얼은 웹에서 열람 가능하나 정비 주기표 항목 확인 전(추가 조사 필요)",
+   "status": "조사중"
+  },
+  {
+   "brand": "jeep",
+   "models": "체로키",
+   "reason": "지프 코리아 공식 매뉴얼 PDF 미제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "landrover",
+   "models": "디스커버리 스포츠, 레인지로버 이보크",
+   "reason": "랜드로버 공식 매뉴얼은 VIN 기반 웹 매뉴얼로만 제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "peugeot",
+   "models": "3008, 2008",
+   "reason": "푸조 코리아 공식 매뉴얼 PDF 미제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "honda",
+   "models": "어코드",
+   "reason": "혼다 코리아 공식 취급설명서 PDF 미제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "ford",
+   "models": "익스플로러, 머스탱",
+   "reason": "포드 코리아 공식 매뉴얼 PDF 미제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "lincoln",
+   "models": "노틸러스",
+   "reason": "링컨 공식 매뉴얼 PDF 미제공",
+   "status": "미확인"
+  },
+  {
+   "brand": "cadillac",
+   "models": "CT5",
+   "reason": "캐딜락 공식 매뉴얼 PDF 미제공",
+   "status": "미확인"
+  }
+ ],
+ "usage": "models[브랜드][차종].trims[트림명] 이 프로파일 키(문자열)이며 profiles[키].items 가 실제 주기. null이면 미확인. 각 항목은 {action, km, months, inspect_km, note, src}. tire는 {rotation, pressure, wearLimit} 하위 키. variants가 있으면 같은 트림 안에서 연료별 프로파일이 갈린다."
+}

@@ -1,0 +1,201 @@
+{
+ "id": "toyota",
+ "name": "토요타",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "toyota-camry",
+   "maker": "토요타",
+   "name": "캠리",
+   "code": "XV70",
+   "years": "2018~",
+   "alias": [
+    "캠리",
+    "Camry",
+    "토요타 캠리"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "2.5 가솔린 / 하이브리드",
+     "fuel": "가솔린",
+     "engine": "A25A",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP · ILSAC GF-6",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "04152-31090",
+       "am": "HU 7012 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "17801-F0030",
+       "am": "C 27 063",
+       "price": null,
+       "note": "A25A-FKS/FXS 공용"
+      },
+      "cabin": {
+       "no": "87139-0K090",
+       "am": "CUK 22 032",
+       "price": null,
+       "note": "교차 87139-0K070"
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-prius",
+   "maker": "토요타",
+   "name": "프리우스",
+   "code": "XW60",
+   "years": "2023~",
+   "alias": [
+    "프리우스",
+    "Prius"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "1.8 / 2.0 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "2ZR/ M20A-FXS",
+     "oil": {
+      "visc": "0W-16",
+      "spec": "API SP · ILSAC GF-6",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "90915-10009",
+       "am": null,
+       "price": null,
+       "note": "2023년 1월~2월 생산은 90915-10003"
+      },
+      "air": {
+       "no": "17801-24040",
+       "am": "C 18 021",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "87139-28020",
+       "am": "CUK 22 032",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": null,
+     "tires": null,
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "toyota-camry-xv80",
+   "maker": "토요타",
+   "name": "캠리",
+   "code": "XV80",
+   "years": "2024~",
+   "alias": [
+    "캠리",
+    "XV80",
+    "뉴캠리",
+    "camry"
+   ],
+   "wiper": {
+    "d": 660,
+    "p": 510,
+    "r": null,
+    "arm": null,
+    "src": "shop",
+    "note": "26인치 + 20인치(북미 사양 기준)"
+   },
+   "trims": [
+    {
+     "name": "2.5 하이브리드",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP · ILSAC GF-6",
+      "l": 4.5
+     },
+     "parts": {
+      "oil": {
+       "no": "90915-10009",
+       "am": null,
+       "price": null,
+       "note": "90915-YZZN1로 대체 판매"
+      },
+      "air": {
+       "no": "17801-F0020",
+       "am": null,
+       "price": null,
+       "note": "하이브리드 전용 에어박스"
+      },
+      "cabin": {
+       "no": "87139-0E040",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "북미 사양 기준(한국 판매 사양은 트림별 확인) · 배터리 규격 미확인",
+     "tires": [
+      "205/65R16",
+      "235/45R18",
+      "235/40R19"
+     ],
+     "psi": null,
+     "extra": {
+      "spark": {
+       "no": "90919-01290",
+       "note": "4기통 ×4개"
+      },
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "spec": "DOT-4",
+       "no": null,
+       "l": null,
+       "note": "토요타 순정 브레이크액"
+      },
+      "trans": null,
+      "coolant": {
+       "spec": "Toyota SLLC (장수명)",
+       "l": null,
+       "no": null
+      },
+      "belt": null,
+      "fuel": null,
+      "note": null
+     }
+    }
+   ]
+  }
+ ]
+}

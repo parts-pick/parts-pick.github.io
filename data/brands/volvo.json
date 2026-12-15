@@ -1,0 +1,204 @@
+{
+ "id": "volvo",
+ "name": "볼보",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "volvo-xc60",
+   "maker": "볼보",
+   "name": "XC60",
+   "code": "2세대",
+   "years": "2017~",
+   "alias": [
+    "XC60",
+    "볼보 XC60",
+    "B5",
+    "D4",
+    "volvo xc60"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": "확인 필요",
+    "arm": "볼보 전용",
+    "src": "mycar"
+   },
+   "trims": [
+    {
+     "name": "B5 / D4",
+     "fuel": "가솔린",
+     "engine": "2.0 마일드하이브리드·디젤",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "VCC RBS0-2AE",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "31372212",
+       "am": "HU 8014 Z",
+       "price": null,
+       "note": "교차 32140029"
+      },
+      "air": {
+       "no": "31370089",
+       "am": "C 29 021",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "31497285",
+       "am": "CUK 2733",
+       "price": null,
+       "note": "OE 30767024·31390880·30733893"
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "235/55R19"
+     ],
+     "psi": "39 / 39"
+    }
+   ]
+  },
+  {
+   "id": "volvo-xc40",
+   "maker": "볼보",
+   "name": "XC40",
+   "code": "1세대",
+   "years": "2018~",
+   "alias": [
+    "XC40",
+    "볼보 XC40",
+    "T4",
+    "B4",
+    "volvo xc40"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": "확인 필요",
+    "arm": "볼보 전용",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "T4 / B4",
+     "fuel": "가솔린",
+     "engine": "2.0 터보·마일드하이브리드",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "VCC RBS0-2AE",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "31372212",
+       "am": "HU 8014 Z",
+       "price": null,
+       "note": "교차 32140029"
+      },
+      "air": {
+       "no": "32146443",
+       "am": "C 24 051/1",
+       "price": null,
+       "note": "교차 31474521"
+      },
+      "cabin": {
+       "no": "31497285",
+       "am": "CUK 29010",
+       "price": null,
+       "note": "OE 32226484"
+      }
+     },
+     "battery": "AGM 70Ah",
+     "note": null,
+     "tires": [
+      "235/55R18",
+      "245/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "volvo-ex30",
+   "maker": "볼보",
+   "name": "EX30",
+   "code": "EX30",
+   "years": "2024~",
+   "alias": [
+    "EX30",
+    "이엑스서른",
+    "volvo ex30"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "차종 조견표 미등재 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "싱글 / 트윈 모터 (EV)",
+     "fuel": "전기",
+     "engine": "전동모터",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 (전기차)",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "볼보 순정 품번 미확인 — 딜러 조회 필요"
+      }
+     },
+     "battery": null,
+     "note": "권장 공기압은 운전석 B필러 라벨 기준 · 12V 배터리 규격 미확인",
+     "tires": [
+      "225/55R18",
+      "245/45R19",
+      "245/40R20"
+     ],
+     "psi": "45 (최대적재 기준)",
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

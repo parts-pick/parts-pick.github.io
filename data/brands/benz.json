@@ -1,0 +1,359 @@
+{
+ "id": "benz",
+ "name": "벤츠",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "benz-e-w213",
+   "maker": "벤츠",
+   "name": "E클래스",
+   "code": "W213",
+   "years": "2016~2023",
+   "alias": [
+    "E클래스",
+    "W213",
+    "E200",
+    "E250",
+    "E300",
+    "E220d",
+    "benz e"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 550,
+    "r": null,
+    "arm": "벤츠 전용(탑락)",
+    "src": "ws",
+    "note": "정품 A2138203604 · 보쉬 에어로트윈 A242S(600/550mm)"
+   },
+   "trims": [
+    {
+     "name": "E200 / E250 가솔린",
+     "fuel": "가솔린",
+     "engine": "M274 2.0T",
+     "oil": {
+      "visc": "5W-30 / 0W-30",
+      "spec": "MB 229.5",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "270-180-01-09",
+       "am": "HU 7044 Z",
+       "price": null,
+       "note": "M274 2.0T · HU 711/6 Z 대체 가능"
+      },
+      "air": {
+       "no": "274-094-01-04",
+       "am": "C 28 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null
+    },
+    {
+     "name": "E220d 디젤",
+     "fuel": "디젤",
+     "engine": "OM654 2.0D",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/55R17",
+      "245/45R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-c-w206",
+   "maker": "벤츠",
+   "name": "C클래스",
+   "code": "W206",
+   "years": "2021~",
+   "alias": [
+    "C클래스",
+    "W206",
+    "C200",
+    "C300"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "벤츠 전용",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "C200 / C300 가솔린",
+     "fuel": "가솔린",
+     "engine": "M254 2.0T (+EQ Boost)",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "MB 229.5 / 229.71",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "254-184-06-00",
+       "am": "HU 6033 Z",
+       "price": null,
+       "note": "M254 · 교차 254-184-05-00"
+      },
+      "air": {
+       "no": "254-094-02-00",
+       "am": "C 34 002",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "206-835-01-00",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 70Ah",
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "245/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-s-w223",
+   "maker": "벤츠",
+   "name": "S클래스",
+   "code": "W223",
+   "years": "2021~",
+   "alias": [
+    "S클래스",
+    "W223",
+    "S400d",
+    "S500"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "벤츠 전용",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "S400d / S500",
+     "fuel": "가솔린",
+     "engine": "OM656 2.9D · M256 3.0T",
+     "oil": {
+      "visc": "0W-30 / 5W-30",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "256-184-00-00",
+       "am": "HU 6028 Z",
+       "price": null,
+       "note": "S500(M256) 기준 · S400d(OM656)는 654-184-01-25"
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "223-835-00-00",
+       "am": "CUK 25 034-2",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 95Ah",
+     "note": null,
+     "tires": [
+      "245/45R19",
+      "275/40R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-glc-x253",
+   "maker": "벤츠",
+   "name": "GLC",
+   "code": "X253",
+   "years": "2015~2022",
+   "alias": [
+    "GLC",
+    "X253",
+    "GLC220d",
+    "GLC300"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "벤츠 전용",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "GLC220d / GLC300",
+     "fuel": "가솔린",
+     "engine": "OM651/OM654 · M274 2.0T",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "MB 229.5 / 229.51",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "654-184-01-25",
+       "am": "HU 6028 Z",
+       "price": null,
+       "note": "OM654 기준 · GLC300(M274) HU 7044 Z / 270-180-01-09 · OM651 GLC220d HU 7010 Z"
+      },
+      "air": {
+       "no": "654-094-00-04",
+       "am": "C 45 004",
+       "price": null,
+       "note": "OM651 GLC220d(2015~19)는 C 22 028 / 651-094-01-00"
+      },
+      "cabin": {
+       "no": "205-835-01-47",
+       "am": "CUK 26 023",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "255/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "benz-e-w214",
+   "maker": "벤츠",
+   "name": "E클래스",
+   "code": "W214",
+   "years": "2023~",
+   "alias": [
+    "E클래스",
+    "W214",
+    "E200",
+    "E220d",
+    "E class"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": null,
+    "src": null,
+    "note": "차종 조견표 미등재 — 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "E200 / E220d (W214)",
+     "fuel": "가솔린",
+     "engine": "M254 2.0 터보 · OM654 2.0 디젤",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "MB 229.51 / 229.52",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "254-184-06-00",
+       "am": "HU 6033 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "254-094-02-00",
+       "am": "C 34 002",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "254-830-15-02",
+       "am": null,
+       "price": null,
+       "note": "엔진룸 쪽 미세먼지 필터 · 실내 활성탄 필터는 별도 2단 구성"
+      }
+     },
+     "battery": null,
+     "note": "타이어·배터리 규격 미확인 — 차대번호 확인",
+     "tires": null,
+     "psi": null,
+     "extra": {
+      "spark": null,
+      "pad_f": null,
+      "pad_r": null,
+      "fluid": {
+       "spec": "DOT-4 Plus",
+       "no": null,
+       "l": null,
+       "note": "MB 순정 브레이크액"
+      },
+      "trans": null,
+      "coolant": null,
+      "belt": null,
+      "fuel": null,
+      "note": null
+     }
+    }
+   ]
+  }
+ ]
+}

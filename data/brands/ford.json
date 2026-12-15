@@ -1,0 +1,116 @@
+{
+ "id": "ford",
+ "name": "포드",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "ford-explorer",
+   "maker": "포드",
+   "name": "익스플로러",
+   "code": "U625",
+   "years": "2020~",
+   "alias": [
+    "익스플로러",
+    "Explorer"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "2.3 터보 가솔린",
+     "fuel": "가솔린",
+     "engine": "EcoBoost 2.3",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "Ford WSS-M2C946",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "FL-910S",
+       "am": null,
+       "price": null,
+       "note": "Motorcraft(Ford 순정 서비스 번호)"
+      },
+      "air": {
+       "no": "FA-1884",
+       "am": null,
+       "price": null,
+       "note": "Motorcraft"
+      },
+      "cabin": {
+       "no": "FP-100-A",
+       "am": null,
+       "price": null,
+       "note": "Motorcraft 활성탄"
+      }
+     },
+     "battery": null,
+     "note": "필터 품번 확인 필요",
+     "tires": null,
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "ford-mustang",
+   "maker": "포드",
+   "name": "머스탱",
+   "code": "S550",
+   "years": "2015~2023",
+   "alias": [
+    "머스탱",
+    "Mustang"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": null
+   },
+   "trims": [
+    {
+     "name": "2.3 EcoBoost",
+     "fuel": "가솔린",
+     "engine": "EcoBoost 2.3",
+     "oil": {
+      "visc": "5W-30",
+      "spec": "Ford WSS-M2C946",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "BE8Z-6731-AB",
+       "am": null,
+       "price": null,
+       "note": "Motorcraft FL-910S 계열"
+      },
+      "air": {
+       "no": "FR3Z-9601-A",
+       "am": null,
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "FR3Z-19N619-A",
+       "am": null,
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": null,
+     "note": "필터 품번 확인 필요",
+     "tires": null,
+     "psi": null
+    }
+   ]
+  }
+ ]
+}

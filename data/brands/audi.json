@@ -1,0 +1,228 @@
+{
+ "id": "audi",
+ "name": "아우디",
+ "group": "수입",
+ "updated": "2026-12-15",
+ "models": [
+  {
+   "id": "audi-a6-c8",
+   "maker": "아우디",
+   "name": "A6",
+   "code": "C8",
+   "years": "2018~",
+   "alias": [
+    "A6",
+    "C8",
+    "45 TFSI",
+    "40 TDI",
+    "audi a6"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "아우디 전용(푸시버튼)",
+    "src": "ws",
+    "note": "24인치 + 20인치"
+   },
+   "trims": [
+    {
+     "name": "40 TFSI / 45 TFSI 가솔린",
+     "fuel": "가솔린",
+     "engine": "EA888 2.0T",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "VW 508 00 / 504 00",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "06K-115-562",
+       "am": "HU 6013 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "4K0-133-844-A",
+       "am": "C 16 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "4M0-819-439",
+       "am": "CUK 31003",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/55R18",
+      "245/45R19"
+     ],
+     "psi": null
+    },
+    {
+     "name": "40 TDI 디젤",
+     "fuel": "디젤",
+     "engine": "EA288 2.0D",
+     "oil": {
+      "visc": "0W-30",
+      "spec": "VW 507 00",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "05L-115-562",
+       "am": "HU 7046 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "4K0-133-844-A",
+       "am": "C 16 018",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "4M0-819-439",
+       "am": "CUK 31003",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/55R18",
+      "245/45R19"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "audi-a4-b9",
+   "maker": "아우디",
+   "name": "A4",
+   "code": "B9",
+   "years": "2016~",
+   "alias": [
+    "A4",
+    "B9",
+    "40 TFSI",
+    "35 TDI",
+    "audi a4"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": null,
+    "arm": "아우디 전용(푸시버튼)",
+    "src": "ws",
+    "note": "24인치 + 20인치"
+   },
+   "trims": [
+    {
+     "name": "40 TFSI 가솔린",
+     "fuel": "가솔린",
+     "engine": "EA888 2.0T",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "VW 508 00 / 504 00",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "06K-115-562",
+       "am": "HU 6013 Z",
+       "price": null,
+       "note": null
+      },
+      "air": {
+       "no": "8W0-133-843-C",
+       "am": "C 17 013",
+       "price": null,
+       "note": null
+      },
+      "cabin": {
+       "no": "8W0-819-439",
+       "am": "CUK 31003",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "225/50R17",
+      "245/40R18"
+     ],
+     "psi": null
+    }
+   ]
+  },
+  {
+   "id": "audi-q5-fy",
+   "maker": "아우디",
+   "name": "Q5",
+   "code": "FY",
+   "years": "2017~",
+   "alias": [
+    "Q5",
+    "FY",
+    "45 TFSI",
+    "40 TDI",
+    "audi q5"
+   ],
+   "wiper": {
+    "d": 600,
+    "p": 500,
+    "r": "확인 필요",
+    "arm": "아우디 전용",
+    "src": "ws",
+    "note": "24인치 + 20인치"
+   },
+   "trims": [
+    {
+     "name": "45 TFSI / 40 TDI",
+     "fuel": "가솔린",
+     "engine": "EA888 2.0T · EA288 2.0D",
+     "oil": {
+      "visc": "0W-20 / 5W-30",
+      "spec": "VW 508 00 / 507 00",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": "06K-115-562",
+       "am": "HU 6013 Z",
+       "price": null,
+       "note": "40 TDI는 HU 7046 Z / 05L-115-562"
+      },
+      "air": {
+       "no": "8W0-133-843-C",
+       "am": "C 17 013",
+       "price": null,
+       "note": "40 TDI는 C 17 011 / 8W0-133-843-A"
+      },
+      "cabin": {
+       "no": "8W0-819-439",
+       "am": "CUK 31003",
+       "price": null,
+       "note": null
+      }
+     },
+     "battery": "AGM 80Ah",
+     "note": null,
+     "tires": [
+      "235/60R18",
+      "255/45R20"
+     ],
+     "psi": null
+    }
+   ]
+  }
+ ]
+}
