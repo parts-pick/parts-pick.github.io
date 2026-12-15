@@ -7562,8 +7562,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 2년마다"
+     "note": "브레이크액 2년마다",
+     "months": 24
     },
     "transOil": {
      "action": "통상 무점검·무교환",
@@ -7824,8 +7824,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 2년마다"
+     "note": "브레이크액 2년마다",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -7904,8 +7904,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 60,
-     "note": "브레이크액 DOT3 5년(고성능 DOT4 3년)"
+     "note": "브레이크액 DOT3 5년(고성능 DOT4 3년) 교체",
+     "months": 60
     },
     "transOil": {
      "action": "점검",
@@ -7987,8 +7987,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "통상 무교환",
@@ -8071,8 +8071,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "통상 무교환",
@@ -8156,8 +8156,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "교체",
@@ -8245,8 +8245,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "교체",
@@ -8333,8 +8333,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "교체",
@@ -8418,8 +8418,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "교체",
@@ -8505,8 +8505,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "교체",
@@ -8590,8 +8590,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "통상 무교환",
@@ -8676,8 +8676,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "통상 무교환",
@@ -9107,8 +9107,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "교체",
@@ -9195,8 +9195,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "통상 무교환",
@@ -9282,8 +9282,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "교체",
@@ -9362,8 +9362,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "점검",
@@ -9447,8 +9447,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "교체",
@@ -9535,8 +9535,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "점검",
@@ -9613,8 +9613,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "점검",
@@ -9698,8 +9698,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -9784,8 +9784,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "통상 무교환",
@@ -9870,8 +9870,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "교체",
@@ -9955,8 +9955,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 36,
-     "note": "브레이크액 36개월마다 교체"
+     "note": "브레이크액 36개월마다 교체",
+     "months": 36
     },
     "transOil": {
      "action": "통상 무교환",
@@ -10041,8 +10041,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "교체",
@@ -10130,8 +10130,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "통상 무교환",
@@ -10216,8 +10216,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "교체",
@@ -10293,8 +10293,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -10378,8 +10378,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "통상 무교환",
@@ -10454,8 +10454,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -10530,8 +10530,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -10606,8 +10606,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -10682,8 +10682,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -10758,8 +10758,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -10834,8 +10834,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -10910,8 +10910,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -11068,8 +11068,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -11144,8 +11144,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -11220,8 +11220,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -11296,8 +11296,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -11372,8 +11372,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -11448,8 +11448,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
@@ -11524,8 +11524,8 @@
     },
     "brakeFluid": {
      "action": "교체",
-     "km": 24,
-     "note": "브레이크액 24개월마다 교체"
+     "note": "브레이크액 24개월마다 교체",
+     "months": 24
     },
     "transOil": {
      "action": "점검",
