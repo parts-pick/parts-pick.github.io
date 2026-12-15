@@ -644,7 +644,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     </div>
 
     <div class="shop">
-      <div class="h"><h3>규격 맞는 쿠팡 상품</h3><span>누르면 검색어가 복사돼요</span></div>
+      <div class="h"><h3>규격 맞는 쿠팡 상품</h3><span>사진·가격은 쿠팡에서 확인</span></div>
       <div class="pgrid" id="prodGrid"></div>
     </div>
 
@@ -841,11 +841,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const s = (m.maker + ' ' + m.name + ' ' + m.code + ' ' + m.years + ' ' + (m.alias||[]).join(' ')).toLowerCase();
     return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => s.includes(w));
   }
-  /* 쿠팡 파트너스 간편 링크 — 지곡픽·동탄픽과 같은 확인된 단축 링크(lptag=AF6915822).
-     임의의 www.coupang.com 검색 URL 뒤에 lptag를 붙이지 않는다(그 방식은 403 차단·실적 누락).
-     검색어는 버튼을 누를 때 클립보드로 복사해 쿠팡 검색창에 붙여넣게 한다. */
-  const COUPANG_PARTNERS_HOME = 'https://link.coupang.com/a/jlgCzcwn3Q';
-  const coupang = q => COUPANG_PARTNERS_HOME;
+  /* 쿠팡 검색 — 버튼마다 그 차종·품번·세트 검색 결과로 바로 간다.
+     검색 URL 뒤에 lptag를 억지로 붙이지 않는다(파트너스 표기는 단축 링크 방식). */
+  const coupang = q => 'https://www.coupang.com/np/search?q=' + encodeURIComponent(q);
   const won = n => n ? n.toLocaleString('ko-KR') + '원' : '';
 
   /* ── 첫 화면 렌더: 국산/수입 → 브랜드 → 차종 → 연식 ── */
@@ -1072,8 +1070,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <div class="srow"><span class="k">🧰 오일필터</span><span class="v">${part(ofNo, ofAm, '만필터')}</span></div>
         <div class="srow"><span class="k">🌬️ 에어크리너</span><span class="v">${part(acNo, acAm, '만필터')}</span></div>
       </div>
-      <a class="sbtn" href="${coupang(q)}" data-q="${esc(q)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">쿠팡 파트너스에서 3종 세트 보기 →</a>
-      <p class="snote">버튼을 누르면 이 차 검색어가 복사됩니다 — 쿠팡 검색창에 붙여넣으세요. 세트가 안 보이면 아래 카드의 품번으로 따로 담아도 같은 구성입니다.</p>
+      <a class="sbtn" href="${coupang(q)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">쿠팡에서 3종 세트 보기 →</a>
+      <p class="snote">세트 상품이 안 보이면 아래 카드의 품번으로 따로 담아도 같은 구성입니다.</p>
     </div>`;
   }
 
@@ -1203,7 +1201,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <p class="subline">암 타입 <b>${esc(w.arm||'확인 필요')}</b></p>
           ${ivBadge(IV.wiperBlade)}
           ${w.note?`<p class="note">ⓘ <span>${esc(w.note)}</span></p>`:''}
-          <div class="cta"><a class="ghost-link" href="${coupang(wq)}" data-q="${esc(wq)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">이 규격 와이퍼 보기 →</a></div>
+          <div class="cta"><a class="ghost-link" href="${coupang(wq)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">이 규격 와이퍼 보기 →</a></div>
         </div>
       </article>`);
 
@@ -1220,7 +1218,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
                ${oil.l ? `<p class="subline">${oil.l<=4 ? `1L들이로 사면 <b>${Math.ceil(oil.l)}통</b>` : `4L 1통 + 1L <b>${Math.ceil(oil.l-4)}통</b>`}</p>` : '<p class="subline">주입량은 취급설명서 확인 필요</p>'}`}
           ${ivBadge(IV.engineOil)}
           <p class="note">ⓘ <span>${ev?'전기차는 감속기 오일·브레이크액만 점검합니다. 규격·물량은 제조사 정비 안내를 확인하세요.':(imp?'수입차는 규격(VW 508 00 · MB 229.5 · BMW LL-04 등)을 먼저 맞추세요.':'오일 필터를 함께 갈면 위 용량이 기준입니다. 넣은 뒤 오일 게이지로 F선을 맞추세요.')}</span></p>
-          ${ev?'':`<div class="cta"><a class="ghost-link" href="${coupang(oq)}" data-q="${esc(oq)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(oil.visc||'엔진오일')} 오일 보기 →</a></div>`}
+          ${ev?'':`<div class="cta"><a class="ghost-link" href="${coupang(oq)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(oil.visc||'엔진오일')} 오일 보기 →</a></div>`}
           ${oilSetHTML(m, t, imp, ev)}
         </div>
       </article>`);
@@ -1243,7 +1241,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
             ${ivBadge(IV[f.iv])}
             ${p && p.note?`<p class="note">ⓘ <span>${esc(p.note)}</span></p>`:''}
             <p class="note">ⓘ <span>${f.hint}</span></p>
-            ${(p && (p.no||p.am))?`<div class="cta"><a class="ghost-link" href="${coupang(f.q(p))}" data-q="${esc(f.q(p))}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">이 품번으로 쿠팡 보기 →</a></div>`:''}
+            ${(p && (p.no||p.am))?`<div class="cta"><a class="ghost-link" href="${coupang(f.q(p))}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">이 품번으로 쿠팡 보기 →</a></div>`:''}
           </div>
         </article>`);
     });
@@ -1256,7 +1254,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <p class="subline">${ev?'고전압 배터리는 제조사 공식 제원 기준, <b>12V 보조배터리</b>는 실물 라벨·단자 방향 확인.':'ISG(오토 스탑) 사양은 <b>AGM</b> 필수 — 일반 배터리로 바꾸면 수명이 짧습니다.'}</p>
           ${ivBadge(IV.battery12v)}
           <p class="note">ⓘ <span>단자 방향(L/R)까지 같은 규격으로. 트렁크·뒷좌석 장착 차종은 실물 라벨 확인.</span></p>
-          ${t.battery && !/kWh/.test(t.battery)?`<div class="cta"><a class="ghost-link" href="${coupang(t.battery+' 자동차 배터리')}" data-q="${esc(t.battery+' 자동차 배터리')}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(t.battery)} 배터리 보기 →</a></div>`:''}
+          ${t.battery && !/kWh/.test(t.battery)?`<div class="cta"><a class="ghost-link" href="${coupang(t.battery+' 자동차 배터리')}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(t.battery)} 배터리 보기 →</a></div>`:''}
         </div>
       </article>`);
 
@@ -1270,7 +1268,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <p class="subline">권장 공기압 <b>${esc(t.psi||'확인 필요')}</b>${t.psi?' psi':''}</p>
           ${ivTireBadge(IV.tire)}
           <p class="note">ⓘ <span>휠 인치별로 사이즈가 다릅니다. 지금 타이어 옆면 숫자와 운전석 B필러 라벨이 기준.</span></p>
-          ${tires?`<div class="cta"><a class="ghost-link" href="${coupang(tires[0]+' 타이어')}" data-q="${esc(tires[0]+' 타이어')}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(tires[0])} 타이어 보기 →</a></div>`:''}
+          ${tires?`<div class="cta"><a class="ghost-link" href="${coupang(tires[0]+' 타이어')}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(tires[0])} 타이어 보기 →</a></div>`:''}
         </div>
       </article>`);
 
@@ -1337,7 +1335,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     return order.filter(k=>picks[k]).map(k=>{
       const p = D.products.find(x=>x.key===k); if(!p) return '';
       const pk = picks[k];
-      return `<a class="prod" href="${coupang(pk.q)}" data-q="${esc(pk.q)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">
+      return `<a class="prod" href="${coupang(pk.q)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">
         <span class="ph"><img src="${p.img}" alt="${esc(p.cat)} 상품 이미지" loading="lazy"><span class="tag">${esc(pk.tag)}</span></span>
         <span class="meta">
           <span class="nm">${esc(p.name)}</span>
@@ -1385,11 +1383,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   q.addEventListener('keydown', e=>{ if(e.key==='Enter'){ if(window.trackCar) window.trackCar('search-use'); const first = $('#modelGrid .mbtn'); if(first) first.click(); } });
   $('#qClr').onclick = ()=>{ q.value=''; query=''; $('#searchBox').classList.remove('has'); renderList(); q.focus(); };
   $('#backBtn').onclick = ()=>closeModel(true);
-  /* 쿠팡 파트너스 간편 링크 — 새 탭이 열려도 이 화면이 남아 있으니 검색어를 복사해 둔다 */
-  document.addEventListener('click', e=>{
-    const a = e.target && e.target.closest ? e.target.closest('a[data-q]') : null;
-    if(a && a.dataset.q) copyText(a.dataset.q, '검색어 복사 — 쿠팡 검색창에 붙여넣으세요');
-  });
   /* 로고(왼쪽 위) — 어느 화면에서든 누르면 첫 화면으로 초기화 */
   function goHome(){
     query = ''; group = null; brand = null; family = null; curTrim = 0;
