@@ -327,6 +327,75 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .part.am .lab{color:#356fb8}
 .card .badge-ev{font-size:11px;font-weight:700;color:#0b6b52;background:#e6f7f1;border-radius:6px;padding:3px 7px}
 
+/* ── 출시 예정 신차 ───────────────────────── */
+.up{margin:20px 0 0}
+.up-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 5px}
+.up-h h3{margin:0;display:flex;align-items:baseline;gap:7px;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.up-h h3 em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:0;color:#b45309;background:var(--orange-soft);border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.upf{margin-left:auto;display:flex;gap:2px;background:#e9eef5;border-radius:999px;padding:3px}
+.upf button{border:0;background:transparent;color:var(--sub);font-size:11.5px;font-weight:700;letter-spacing:-.01em;padding:4px 10px;border-radius:999px;cursor:pointer}
+.upf button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,37,68,.16)}
+.up-sub{margin:0 2px 9px;font-size:11px;color:var(--sub);line-height:1.5;word-break:keep-all}
+.up-sub b{color:var(--ink2);font-weight:700}
+.up-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,68vw);gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1px 2px 4px}
+.up-rail::-webkit-scrollbar{display:none}
+.upcard{scroll-snap-align:start;min-width:0;padding:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .08s,border-color .14s}
+.upcard:active{transform:scale(.99)}
+.uph{position:relative;display:block;aspect-ratio:16/10;background:#e9edf3;overflow:hidden}
+.uph img{width:100%;height:100%;object-fit:cover;display:block}
+.upbadge{position:absolute;left:7px;top:7px;font-size:10px;font-weight:700;letter-spacing:0;color:#fff;background:rgba(15,37,68,.86);border-radius:6px;padding:3px 7px;backdrop-filter:blur(3px)}
+.upbadge.render{background:rgba(180,83,9,.92)}
+.upbadge.spy{background:rgba(71,85,105,.94)}
+.upbody{display:flex;flex-direction:column;gap:3px;padding:9px 10px 11px;min-width:0}
+.upmk{font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upnm{font-size:14.5px;font-weight:700;letter-spacing:-.015em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upwhen{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upwhen i{flex:0 0 auto;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:0;color:#8a6a00;background:#fff7e0;border-radius:4px;padding:1px 4px}
+.upwhen i.official{color:#0b6b52;background:var(--green-soft)}
+.upfuel{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
+.upfuel span{font-size:10px;font-weight:700;color:var(--ink2);background:#f1f4f8;border-radius:5px;padding:2px 6px}
+.upfuel span.ev{color:#0b6b52;background:var(--green-soft)}
+
+/* 출시 예정 신차 상세 */
+.upm{position:fixed;inset:0;z-index:160;background:rgba(15,37,68,.52);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.upm-sheet{position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(15,37,68,.28);animation:upmIn .18s ease-out}
+@keyframes upmIn{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.upm-bar{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;z-index:2}
+.upm-tag{font-size:10.5px;font-weight:700;letter-spacing:0;color:#fff;background:rgba(15,37,68,.86);border-radius:6px;padding:3px 8px;backdrop-filter:blur(3px)}
+.upm-tag.render{background:rgba(180,83,9,.92)}
+.upm-tag.spy{background:rgba(71,85,105,.94)}
+.upm-x{margin-left:auto;width:30px;height:30px;border:0;border-radius:50%;background:rgba(15,37,68,.62);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.upm-img{aspect-ratio:16/10;background:#e9edf3}
+.upm-img img{width:100%;height:100%;object-fit:cover;display:block}
+.upm-in{padding:13px 15px 18px}
+.upm-mk{margin:0;font-size:11px;font-weight:700;color:var(--mute)}
+.upm-in h3{margin:3px 0 0;font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.upm-when{margin:5px 0 0;font-size:12px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.upm-when i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:0;color:#8a6a00;background:#fff7e0;border-radius:5px;padding:2px 6px}
+.upm-when i.official{color:#0b6b52;background:var(--green-soft)}
+.upm-spec{margin:9px 0 0;display:grid;gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:11px;overflow:hidden}
+.upm-spec div{display:flex;gap:10px;background:#fff;padding:8px 10px}
+.upm-spec dt{flex:0 0 62px;font-size:11px;font-weight:700;color:var(--mute);letter-spacing:0}
+.upm-spec dd{margin:0;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
+.upm-sum{margin:10px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.6;word-break:keep-all}
+.upm-pts{margin:9px 0 0;padding:0 0 0 2px;list-style:none}
+.upm-pts li{position:relative;padding:0 0 5px 12px;font-size:12px;color:var(--sub);line-height:1.5;word-break:keep-all}
+.upm-pts li::before{content:""; position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:#c7d2e0}
+.upm-note{margin:10px 0 0;background:#f7f9fc;border:1px solid #e6ecf4;border-radius:11px;padding:9px 11px;font-size:11.5px;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.upm-note b{display:block;font-size:10.5px;color:var(--mute);letter-spacing:0;margin-bottom:3px}
+.upm-src{margin:9px 0 0;font-size:11px;color:var(--sub);line-height:1.55;word-break:keep-all}
+.upm-src b{color:var(--ink2);font-weight:700}
+.upm-cta{margin:12px 0 0;display:grid;gap:7px}
+.upm-btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:11px;text-align:center}
+.upm-btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+@media (min-width:720px){
+  .up-rail{grid-auto-columns:266px;gap:10px;padding-bottom:6px}
+  .upm{align-items:center;padding:24px}
+  .upm-sheet{border-radius:18px;max-height:86vh}
+  .upm-in h3{font-size:23px}
+  .upm-cta{grid-template-columns:1fr 1fr}
+}
+
 /* ── toast ───────────────────────────────── */
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:rgba(15,37,68,.95);color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:200;box-shadow:0 10px 26px rgba(15,37,68,.25);max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -373,7 +442,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <p>차종별 소모품·순정 품번</p>
       </div>
     </div>
-    <div class="top-stat"><b id="topCount">27</b><span>세대</span></div>
+    <div class="top-stat"><b id="topCount">496</b><span>세대</span></div>
   </div>
 </header>
 
@@ -401,7 +470,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           </svg>
         </span>
         <span class="nm">국산차</span>
-        <span class="ct">6개 브랜드 · 34차종</span>
+        <span class="ct">6개 브랜드 · 122차종</span>
         <span class="cv" aria-hidden="true">▾</span>
       </button>
       <button class="gbtn" data-g="수입" aria-expanded="false" aria-controls="brandPanel">
@@ -414,7 +483,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           </svg>
         </span>
         <span class="nm">수입차</span>
-        <span class="ct">18개 브랜드 · 35차종</span>
+        <span class="ct">19개 브랜드 · 211차종</span>
         <span class="cv" aria-hidden="true">▾</span>
       </button>
     </div>
@@ -442,6 +511,20 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       <div class="lab">많이 찾는 차종</div>
       <div class="row" id="quickRow"></div>
     </div>
+
+    <!-- 출시 예정 신차 (data/upcoming.json) -->
+    <section class="up" id="upcomingSec" hidden>
+      <div class="up-h">
+        <h3>출시 예정 신차<em>2026.12 – 2027</em></h3>
+        <div class="upf" id="upFilter" role="group" aria-label="출시 예정 신차 국산·수입 필터">
+          <button data-g="전체" aria-pressed="true">전체</button>
+          <button data-g="국산" aria-pressed="false">국산</button>
+          <button data-g="수입" aria-pressed="false">수입</button>
+        </div>
+      </div>
+      <p class="up-sub"><b id="upCount"></b> — 아직 판매를 시작하지 않은 차만 모았습니다. 카드 왼쪽 위 배지는 이미지 성격(<b>공식 공개</b>·<b>예상도</b>), 출시 시기 옆 작은 표시는 <b>제조사 발표</b>와 <b>보도</b> 구분입니다.</p>
+      <div class="up-rail" id="upRail"></div>
+    </section>
   </section>
 
   <!-- 상세 -->
@@ -491,6 +574,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <li><b>추가 소모품</b> — 점화플러그는 엔진 코드별 적용표(현대모비스·북미 기아 부품 카탈로그), 브레이크 패드는 모비스 대리점 몰의 차종·연식 표기로 확인했습니다. 변속기·냉각수·구동벨트·연료필터 주기는 <b>제조사 공식 취급설명서·정비 주기표</b>에서 확인해 채웠습니다.</li>
         <li><b>교환 주기</b> — 국산은 현대·기아·제네시스·KGM·르노코리아·쉐보레 공식 취급설명서의 통상 조건표, 수입은 제조사 공식 정비 매뉴얼(BMW CBS·벤츠 ASSYST PLUS·아우디·폭스바겐 정비 주기표·볼보·토요타·렉서스·혼다·포드·캐딜락·지프·랜드로버·푸조·포르쉐·MINI) 기준입니다.</li>
         <li><b>전기차</b> — 엔진오일 필터·에어크리너·점화플러그·연료필터가 없어 <b>‘해당 없음’</b>으로 표시합니다.</li>
+        <li><b>출시 예정 신차</b> — 제조사 보도자료(현대차그룹·제네시스·KGM·벤츠·BMW·폴스타·포르쉐·폭스바겐)와 국내 보도로 확인했고, 카드에 <b>이미지 성격(공식 공개·예상도)</b>과 <b>일정 출처(제조사 발표·보도)</b>를 나눠 표기했습니다. 예상도는 제조사 공식 이미지가 아닙니다.</li>
         <li>확인되지 않은 값은 추측해서 채우지 않고 <b>‘확인 필요’</b>로 비워 뒀습니다.</li>
       </ul>
     </details>
@@ -503,11 +587,29 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <li>엔진오일은 점도보다 <b>규격(API SP·ILSAC GF-6·ACEA C2/C3 등)</b>이 우선입니다.</li>
       </ul>
     </details>
-    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-15 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다.</p>
+    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-16 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다.</p>
   </div>
 </main>
 
 <div class="toast" id="toast"></div>
+
+<div class="upm" id="upModal" hidden>
+  <div class="upm-sheet" role="dialog" aria-modal="true" aria-labelledby="upmTitle">
+    <div class="upm-bar"><span class="upm-tag" id="upmTag"></span><button class="upm-x" id="upmClose" aria-label="닫기">✕</button></div>
+    <div class="upm-img"><img id="upmImg" alt=""></div>
+    <div class="upm-in">
+      <p class="upm-mk" id="upmMk"></p>
+      <h3 id="upmTitle"></h3>
+      <p class="upm-when" id="upmWhen"></p>
+      <dl class="upm-spec" id="upmSpec"></dl>
+      <p class="upm-sum" id="upmSum"></p>
+      <ul class="upm-pts" id="upmPts"></ul>
+      <div class="upm-note" id="upmNote"></div>
+      <div class="upm-src" id="upmSrc"></div>
+      <div class="upm-cta" id="upmCta"></div>
+    </div>
+  </div>
+</div>
 
 <script src="data/cars.js"></script>
 <script>
@@ -640,11 +742,13 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   const won = n => n ? n.toLocaleString('ko-KR') + '원' : '';
 
   /* ── 첫 화면 렌더: 국산/수입 → 브랜드 → 차종 → 연식 ── */
+  /* 코드가 차 이름과 같으면(GV90·EX30·EQ900 등) 코드 칸을 비워 'GV90 GV90' 중복을 막는다 */
+  const codeDup = m => !m.code || String(m.code).replace(/\s+/g,'').toLowerCase() === String(m.name).replace(/\s+/g,'').toLowerCase();
   const mbtnHTML = m => `
       <button class="mbtn" data-id="${esc(m.id)}">
         <span class="mk">${esc(m.maker)}</span>
         <span class="nm">${esc(m.name)}</span>
-        <span class="cd">${esc(m.code)}</span>
+        ${codeDup(m) ? '' : `<span class="cd">${esc(m.code)}</span>`}
         <span class="yr">${esc(m.years)}</span>
       </button>`;
 
@@ -669,6 +773,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   function renderList(){
     const searching = !!query;
     const res = searching ? D.models.filter(m=>match(m, query)) : [];
+    const upSec = $('#upcomingSec'); if(upSec) upSec.hidden = searching || upSec.dataset.ready !== '1';
 
     renderPicker();
     $('#picker').hidden = searching;
@@ -790,7 +895,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     renderGenChips(m);
     $('#dMaker').textContent = m.maker;
     $('#dYears').textContent = m.years;
-    $('#dName').innerHTML = esc(m.name) + ' <span>' + esc(m.code) + '</span>';
+    $('#dName').innerHTML = esc(m.name) + (codeDup(m) ? '' : ' <span>' + esc(m.code) + '</span>');
     $('#dHint').innerHTML = imp
       ? `수입차는 <b>OEM 품번</b>과 <b>만필터(MANN) 표준 품번</b>을 함께 표기합니다. 연식·엔진에 따라 달라지니 차대번호(VIN)로 확인하세요.`
       : `엔진·트림을 고르면 규격과 <b>현대모비스 순정 품번</b>이 바뀝니다. ${m.trims.length>1?'아래 칩에서 연료를 확인하세요.':''}`;
@@ -1152,6 +1257,111 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   window.addEventListener('hashchange', syncHash);
   document.addEventListener('intervals-ready', function(){ if(curModel) renderDetail(); });
   syncHash();
+})();
+</script>
+<script>
+/* ── 출시 예정 신차(data/upcoming.json) ─────────────────
+   cars.js 빌드와 충돌하지 않게 별도 파일을 비동기로 불어온다.
+   파일을 못 불러오면(로컬 file:// 등) 섹션은 숨긴 채로 둔다. */
+(function () {
+  var sec = document.getElementById('upcomingSec');
+  if (!sec) return;
+  var rail = document.getElementById('upRail');
+  var countEl = document.getElementById('upCount');
+  var filter = document.getElementById('upFilter');
+  var modal = document.getElementById('upModal');
+  var items = [], group = '전체';
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function track(ev){ try{ if(window.trackCar) window.trackCar(ev); }catch(_){} }
+  function badgeClass(kind){ return kind === 'render' ? 'render' : (kind === 'spy' ? 'spy' : ''); }
+  function confClass(c){ return c === '제조사 발표' ? 'official' : ''; }
+
+  function cardHTML(it){
+    var fuels = (it.fuel||[]).map(function(f){
+      return '<span class="' + (/전기/.test(f)?'ev':'') + '">' + esc(f) + '</span>';
+    }).join('');
+    return '<button class="upcard" data-id="' + esc(it.id) + '">' +
+      '<span class="uph"><img src="' + esc(it.image) + '" alt="' + esc(it.brand + ' ' + it.name + ' 이미지') + '" loading="lazy" decoding="async">' +
+      '<span class="upbadge ' + badgeClass(it.imgKind) + '">' + esc(it.imgBadge) + '</span></span>' +
+      '<span class="upbody"><span class="upmk">' + esc(it.brand) + ' · ' + esc(it.body) + '</span>' +
+      '<span class="upnm">' + esc(it.name) + '</span>' +
+      '<span class="upwhen">' + esc(it.launch) + '<i class="' + confClass(it.launchConf) + '">' + esc(it.launchConf) + '</i></span>' +
+      '<span class="upfuel">' + fuels + '</span></span></button>';
+  }
+
+  function render(){
+    var list = items.filter(function(it){ return group === '전체' || it.group === group; });
+    rail.innerHTML = list.map(cardHTML).join('');
+    countEl.textContent = list.length + '종';
+  }
+
+  function open(it){
+    document.getElementById('upmTag').className = 'upm-tag ' + badgeClass(it.imgKind);
+    document.getElementById('upmTag').textContent = it.imgBadge;
+    var img = document.getElementById('upmImg');
+    img.src = it.image; img.alt = it.brand + ' ' + it.name + ' 이미지';
+    document.getElementById('upmMk').textContent = it.brand + ' · ' + it.body + (it.sub ? ' · ' + it.sub : '');
+    document.getElementById('upmTitle').textContent = it.name;
+    document.getElementById('upmWhen').innerHTML = esc(it.launch) +
+      '<i class="' + confClass(it.launchConf) + '">' + esc(it.launchConf) + '</i>';
+    document.getElementById('upmSpec').innerHTML =
+      '<div><dt>파워트레인</dt><dd>' + esc(it.powertrain) + '</dd></div>' +
+      '<div><dt>연료</dt><dd>' + (it.fuel||[]).map(esc).join(' · ') + '</dd></div>';
+    document.getElementById('upmSum').textContent = it.summary || '';
+    document.getElementById('upmPts').innerHTML = (it.points||[]).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+    var note = document.getElementById('upmNote');
+    if (it.partsNote) { note.innerHTML = '<b>예상 소모품</b>' + esc(it.partsNote); note.hidden = false; } else { note.hidden = true; }
+    document.getElementById('upmSrc').innerHTML = '<b>이미지 출처</b> — ' + esc(it.imgNote || '') +
+      (it.srcUrl ? '<br><a href="' + esc(it.srcUrl) + '" target="_blank" rel="noopener">' + esc(it.srcName || '원문') + (it.srcDate ? ' (' + esc(it.srcDate) + ')' : '') + ' →</a>' : '');
+    var cta = '';
+    if (it.sameAsId) cta += '<a class="upm-btn" href="#' + esc(it.sameAsId) + '" data-close="1">' + esc(it.sameAsName) + ' 규격 보기 →</a>';
+    if (it.srcUrl) cta += '<a class="upm-btn ghost" href="' + esc(it.srcUrl) + '" target="_blank" rel="noopener">공식 발표 원문 보기 →</a>';
+    var ctaEl = document.getElementById('upmCta');
+    ctaEl.innerHTML = cta;
+    var c = ctaEl.querySelector('[data-close]');
+    if (c) c.addEventListener('click', function(){ close(); });
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    track('upcoming-detail');
+  }
+
+  function close(){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  rail.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.upcard') : null;
+    if (!b) return;
+    var it = items.filter(function(x){ return x.id === b.dataset.id; })[0];
+    if (it) { track('upcoming-click'); open(it); }
+  });
+  filter.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-g]') : null;
+    if (!b) return;
+    group = b.dataset.g;
+    Array.prototype.forEach.call(filter.querySelectorAll('button'), function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    render();
+    rail.scrollLeft = 0;
+    track('upcoming-filter');
+  });
+  document.getElementById('upmClose').addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) close(); });
+
+  fetch('data/upcoming.json', { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      if (!j || !j.items || !j.items.length) return;
+      items = j.items;
+      render();
+      sec.dataset.ready = '1';
+      sec.hidden = false;
+    })
+    .catch(function(){});
 })();
 </script>
 </body>

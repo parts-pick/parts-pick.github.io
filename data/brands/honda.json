@@ -2,7 +2,7 @@
  "id": "honda",
  "name": "혼다",
  "group": "수입",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "models": [
   {
    "id": "honda-accord",
@@ -55,7 +55,24 @@
      "battery": null,
      "note": null,
      "tires": null,
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -112,7 +129,24 @@
       "225/50R17",
       "235/45R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -175,7 +209,24 @@
       "225/50R17",
       "235/45R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -236,7 +287,21 @@
       "225/50R17",
       "235/45R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -294,7 +359,24 @@
       "225/65R17",
       "235/60R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -351,7 +433,24 @@
       "235/65R17",
       "235/60R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     },
     {
      "name": "2.0 하이브리드",
@@ -383,7 +482,21 @@
       "235/65R17",
       "235/60R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -439,7 +552,21 @@
       "235/60R18",
       "235/55R19"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -500,7 +627,24 @@
       "205/55R16",
       "215/45R17"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -557,7 +701,24 @@
       "215/50R17",
       "235/40R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -614,7 +775,21 @@
       "215/50R17",
       "235/40R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -669,7 +844,24 @@
       "215/55R17",
       "215/50R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -723,7 +915,21 @@
       "195/55R16",
       "205/45R17"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -778,7 +984,24 @@
       "245/60R18",
       "245/50R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -838,7 +1061,24 @@
       "245/60R18",
       "245/50R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -898,7 +1138,24 @@
       "235/60R18",
       "235/55R19"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "혼다 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "Honda Type 2 프리믹스",
+       "note": "혼다 순정 냉각수(블루)"
+      },
+      "trans": {
+       "spec": "CVT · Honda HCF-2"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   }

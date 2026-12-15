@@ -2,14 +2,14 @@
  "id": "tesla",
  "name": "테슬라",
  "group": "수입",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "models": [
   {
    "id": "tesla-model3",
    "maker": "테슬라",
    "name": "모델 3",
    "code": "Model 3",
-   "years": "2019~ (하이랜드 포함)",
+   "years": "2019~2023",
    "alias": [
     "모델3",
     "model 3",
@@ -64,7 +64,7 @@
       "235/35R20",
       "275/30R20"
      ],
-     "psi": null,
+     "psi": "42 psi",
      "extra": {
       "belt": {
        "na": true,
@@ -77,17 +77,30 @@
       "spark": {
        "na": true,
        "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-3",
+       "note": "테슬라 매뉴얼 기준 DOT-3"
+      },
+      "coolant": {
+       "spec": "Tesla G-48 (블루) 프리믹스",
+       "note": "테슬라 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
       }
      }
     }
-   ]
+   ],
+   "note": "하이랜드는 2023년형부터 별도 세대로 분리"
   },
   {
    "id": "tesla-modely",
    "maker": "테슬라",
    "name": "모델 Y",
    "code": "Model Y",
-   "years": "2021~ (주니퍼 포함)",
+   "years": "2021~2025",
    "alias": [
     "모델Y",
     "model y",
@@ -142,7 +155,7 @@
       "255/35R21",
       "275/35R21"
      ],
-     "psi": null,
+     "psi": "42 psi",
      "extra": {
       "belt": {
        "na": true,
@@ -155,17 +168,30 @@
       "spark": {
        "na": true,
        "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-3",
+       "note": "테슬라 매뉴얼 기준 DOT-3"
+      },
+      "coolant": {
+       "spec": "Tesla G-48 (블루) 프리믹스",
+       "note": "테슬라 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
       }
      }
     }
-   ]
+   ],
+   "note": "주니퍼(2025)는 별도 세대로 분리"
   },
   {
    "id": "tesla-models",
    "maker": "테슬라",
    "name": "모델 S",
    "code": "Model S",
-   "years": "2016~2021",
+   "years": "2016~2021 · 2023~2026",
    "alias": [
     "모델S",
     "model s",
@@ -207,23 +233,42 @@
       },
       "cabin": null
      },
-     "battery": null,
+     "battery": "16V 리튬 보조배터리",
      "note": "전기차 — 엔진오일·에어크리너 없음. 캐빈필터는 HEPA 사양 별도",
      "tires": [
       "245/45R19",
       "245/35R21",
       "265/35R21"
      ],
-     "psi": null
+     "psi": "42~45 psi",
+     "extra": {
+      "fluid": {
+       "spec": "DOT-3",
+       "note": "테슬라 매뉴얼 기준 DOT-3"
+      },
+      "coolant": {
+       "spec": "Tesla G-48 (블루) 프리믹스",
+       "note": "테슬라 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      },
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      }
+     }
     }
-   ]
+   ],
+   "note": "2026년 3월 31일 국내 신규 주문 종료(단종)"
   },
   {
    "id": "tesla-modelx",
    "maker": "테슬라",
    "name": "모델 X",
    "code": "Model X",
-   "years": "2016~2021",
+   "years": "2016~2021 · 2023~2026",
    "alias": [
     "모델X",
     "model x",
@@ -265,14 +310,386 @@
       },
       "cabin": null
      },
-     "battery": null,
+     "battery": "16V 리튬 보조배터리",
      "note": "전기차 — 엔진오일·에어크리너 없음. HEPA 필터 별도",
      "tires": [
       "255/45R20",
       "265/35R22",
       "285/35R22"
      ],
-     "psi": null
+     "psi": "42~45 psi",
+     "extra": {
+      "fluid": {
+       "spec": "DOT-3",
+       "note": "테슬라 매뉴얼 기준 DOT-3"
+      },
+      "coolant": {
+       "spec": "Tesla G-48 (블루) 프리믹스",
+       "note": "테슬라 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      },
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      }
+     }
+    }
+   ],
+   "note": "2026년 3월 31일 국내 신규 주문 종료(단종)"
+  },
+  {
+   "id": "tesla-cybertruck",
+   "maker": "테슬라",
+   "name": "사이버트럭",
+   "code": "Cybertruck",
+   "years": "2025~",
+   "alias": [
+    "사이버트럭",
+    "cybertruck",
+    "테슬라 픽업",
+    "사이버비스트",
+    "cyberbeast"
+   ],
+   "wiper": {
+    "d": 610,
+    "p": null,
+    "r": null,
+    "arm": "테슬라 전용(운전석 1개 대형 와이퍼)",
+    "src": "tesla",
+    "note": "운전석 단일 대형 블레이드(약 24인치) 구조"
+   },
+   "trims": [
+    {
+     "name": "AWD / 사이버비스트",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "테슬라 부품 카탈로그(차대번호 조회) — 실내 필터 품번 미확인"
+      }
+     },
+     "battery": "저전압 리튬이온(48V 아키텍처)",
+     "note": "전기 픽업 · 국내 2025년 8월 29일 출시, AWD 1억 4,500만원·사이버비스트 1억 6,000만원",
+     "tires": [
+      "285/65R20"
+     ],
+     "psi": null,
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기) · 테슬라 규격",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      },
+      "fluid": {
+       "spec": "DOT-3",
+       "note": "테슬라 매뉴얼 기준 DOT-3"
+      },
+      "coolant": {
+       "spec": "Tesla G-48 (블루) 프리믹스",
+       "note": "테슬라 순정 냉각수 · 배터리 열관리 회로 포함"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tesla-modely-l",
+   "maker": "테슬라",
+   "name": "모델 Y L",
+   "code": "Model Y L",
+   "years": "2026~",
+   "alias": [
+    "모델Y L",
+    "model y l",
+    "6인승 모델Y",
+    "모델와이엘"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "잠금 탭(테슬라 전용)",
+    "src": "tesla",
+    "note": "모델 Y와 같은 규격(보쉬 에어로트윈 A621S 650/500mm)"
+   },
+   "trims": [
+    {
+     "name": "프리미엄 AWD 6인승",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "1107681-00-A",
+       "am": "FP 25 015",
+       "price": null,
+       "note": "모델 Y와 같은 2장 1세트 · HEPA 사양은 1896189-00-A"
+      }
+     },
+     "battery": "저전압 리튬이온(16V)",
+     "note": "2026년 4월 3일 국내 출시(미국보다 3개월 앞섬) · 7,299만원 · 3열 6인승 롱바디",
+     "tires": [
+      "255/45R19",
+      "255/40R20"
+     ],
+     "psi": "42 psi",
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-3",
+       "note": "테슬라 매뉴얼 기준 DOT-3"
+      },
+      "coolant": {
+       "spec": "Tesla G-48 (블루) 프리믹스",
+       "note": "테슬라 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tesla-model3-highland",
+   "maker": "테슬라",
+   "name": "모델 3 (하이랜드)",
+   "code": "Model 3 Highland",
+   "years": "2023~",
+   "alias": [
+    "하이랜드",
+    "model 3 highland",
+    "신형 모델3",
+    "모델3 하이랜드"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 475,
+    "r": null,
+    "arm": "잠금 탭(테슬라 전용)",
+    "src": "tesla",
+    "note": "보쉬 에어로트윈 A102S (650/475mm)"
+   },
+   "trims": [
+    {
+     "name": "RWD / 프리미엄 롱레인지 RWD / 퍼포먼스 AWD",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "1107681-00-A",
+       "am": "FP 25 015",
+       "price": null,
+       "note": "실내 필터 2장 1세트 · 보쉬 0 986 628 583"
+      }
+     },
+     "battery": "저전압 리튬이온(16V)",
+     "note": "2023년형 부분변경(하이랜드) · 2026년 국내 트림 RWD 4,699만 / 롱레인지 5,999만 / 퍼포먼스 6,999만원",
+     "tires": [
+      "235/45R18",
+      "235/40R19",
+      "235/35R20"
+     ],
+     "psi": "42 psi",
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-3",
+       "note": "테슬라 매뉴얼 기준 DOT-3"
+      },
+      "coolant": {
+       "spec": "Tesla G-48 (블루) 프리믹스",
+       "note": "테슬라 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tesla-modely-juniper",
+   "maker": "테슬라",
+   "name": "모델 Y (주니퍼)",
+   "code": "Model Y Juniper",
+   "years": "2025~",
+   "alias": [
+    "주니퍼",
+    "model y juniper",
+    "신형 모델Y",
+    "모델Y 주니퍼"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 500,
+    "r": null,
+    "arm": "잠금 탭(테슬라 전용)",
+    "src": "tesla",
+    "note": "보쉬 에어로트윈 A621S (650/500mm)"
+   },
+   "trims": [
+    {
+     "name": "프리미엄 RWD / 프리미엄 롱레인지 AWD",
+     "fuel": "전기",
+     "engine": "EV (엔진오일 없음)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": "1107681-00-A",
+       "am": "FP 25 015",
+       "price": null,
+       "note": "2장 1세트 · HEPA(바이오웨폰) 사양은 1896189-00-A"
+      }
+     },
+     "battery": "저전압 리튬이온(16V)",
+     "note": "2025년 4월 국내 출시 · 1열 통풍시트·2열 디스플레이 기본 · 2026년 프리미엄 RWD 4,999만 / 롱레인지 AWD 6,699만원",
+     "tires": [
+      "255/45R19",
+      "255/40R20"
+     ],
+     "psi": "42 psi",
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-3",
+       "note": "테슬라 매뉴얼 기준 DOT-3"
+      },
+      "coolant": {
+       "spec": "Tesla G-48 (블루) 프리믹스",
+       "note": "테슬라 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      }
+     }
     }
    ]
   }

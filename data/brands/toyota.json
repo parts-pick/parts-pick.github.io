@@ -2,7 +2,7 @@
  "id": "toyota",
  "name": "토요타",
  "group": "수입",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "models": [
   {
    "id": "toyota-camry",
@@ -16,11 +16,12 @@
     "토요타 캠리"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 450,
     "r": null,
-    "arm": "확인 필요",
-    "src": null
+    "arm": "어댑터 02",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · XV70 · 2017-2023"
    },
    "trims": [
     {
@@ -30,7 +31,7 @@
      "oil": {
       "visc": "0W-20",
       "spec": "API SP · ILSAC GF-6",
-      "l": null
+      "l": 4.5
      },
      "parts": {
       "oil": {
@@ -52,10 +53,30 @@
        "note": "교차 87139-0K070"
       }
      },
-     "battery": null,
+     "battery": "AGM 60Ah (트렁크 12V 보조배터리)",
      "note": null,
-     "tires": null,
-     "psi": null
+     "tires": [
+      "215/55R17",
+      "235/45R18"
+     ],
+     "psi": "35 psi",
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "8단 자동(Direct Shift-8AT) · Toyota ATF WS"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -109,7 +130,25 @@
      "battery": null,
      "note": null,
      "tires": null,
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -163,14 +202,14 @@
        "note": null
       }
      },
-     "battery": null,
+     "battery": "AGM 60Ah (트렁크 12V 보조배터리)",
      "note": "북미 사양 기준(한국 판매 사양은 트림별 확인) · 배터리 규격 미확인",
      "tires": [
       "205/65R16",
       "235/45R18",
       "235/40R19"
      ],
-     "psi": null,
+     "psi": "35 psi",
      "extra": {
       "spark": {
        "no": "90919-01290",
@@ -184,13 +223,19 @@
        "l": null,
        "note": "토요타 순정 브레이크액"
       },
-      "trans": null,
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
       "coolant": {
        "spec": "Toyota SLLC (장수명)",
        "l": null,
        "no": null
       },
-      "belt": null,
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      },
       "fuel": null,
       "note": null
      }
@@ -212,12 +257,12 @@
     "toyota camry"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 450,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 02",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · XV50 · 2011-2017"
    },
    "trims": [
     {
@@ -256,7 +301,24 @@
       "225/45R18",
       "235/45R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "8단 자동(Direct Shift-8AT) · Toyota ATF WS"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     },
     {
      "name": "2.5 하이브리드",
@@ -293,7 +355,25 @@
       "215/55R17",
       "225/45R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -355,7 +435,24 @@
       "225/65R17",
       "235/55R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "8단 자동(Direct Shift-8AT) · Toyota ATF WS"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     },
     {
      "name": "2.5 하이브리드",
@@ -392,7 +489,25 @@
       "225/65R17",
       "235/55R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -426,7 +541,7 @@
      "oil": {
       "visc": "0W-20 / 5W-30",
       "spec": "API SP / ILSAC GF-6 (토요타 0W-20 권장)",
-      "l": null
+      "l": 4.5
      },
      "parts": {
       "oil": {
@@ -443,13 +558,30 @@
        "note": null
       }
      },
-     "battery": null,
+     "battery": "AGM 60Ah (트렁크 12V)",
      "note": null,
      "tires": [
       "225/65R17",
       "235/55R19"
      ],
-     "psi": null
+     "psi": "35~36 psi",
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "8단 자동(Direct Shift-8AT) · Toyota ATF WS"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     },
     {
      "name": "2.5 하이브리드",
@@ -458,7 +590,7 @@
      "oil": {
       "visc": "0W-20",
       "spec": "API SP / ILSAC GF-6 (하이브리드 0W-20)",
-      "l": null
+      "l": 4.5
      },
      "parts": {
       "oil": {
@@ -480,13 +612,31 @@
        "note": null
       }
      },
-     "battery": null,
+     "battery": "AGM 60Ah (트렁크 12V)",
      "note": null,
      "tires": [
       "225/65R17",
       "235/55R19"
      ],
-     "psi": null
+     "psi": "35~36 psi",
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -503,12 +653,12 @@
     "2.5 하이브리드"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 450,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 02",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · XU70 · 2021-2023"
    },
    "trims": [
     {
@@ -546,7 +696,25 @@
       "235/65R18",
       "235/55R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -581,7 +749,7 @@
        "0W-20 / 5W-30",
        "API SP / ILSAC GF-6"
       ],
-      "spec": null,
+      "spec": "API SP / ILSAC GF-6A (0W-20)",
       "l": null
      },
      "parts": {
@@ -611,7 +779,24 @@
       "235/55R18",
       "235/50R19"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "8단 자동(Direct Shift-8AT) · Toyota ATF WS"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -672,7 +857,25 @@
       "225/60R17",
       "235/50R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -733,7 +936,25 @@
       "225/60R18",
       "225/55R19"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -751,12 +972,12 @@
     "toyota prius"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 400,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 02",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · XW30 · 2009-2015"
    },
    "trims": [
     {
@@ -794,7 +1015,25 @@
       "195/65R15",
       "215/45R17"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -856,7 +1095,25 @@
       "195/65R15",
       "215/45R17"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -916,7 +1173,25 @@
       "215/55R17",
       "235/45R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -976,7 +1251,25 @@
       "225/45R21",
       "235/45R21"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -1010,7 +1303,7 @@
        "0W-20 / 5W-30",
        "API SP / ILSAC GF-6"
       ],
-      "spec": null,
+      "spec": "API SP / ILSAC GF-6A (0W-20)",
       "l": null
      },
      "parts": {
@@ -1039,7 +1332,24 @@
       "215/45R17",
       "225/40R18"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "8단 자동(Direct Shift-8AT) · Toyota ATF WS"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -1100,7 +1410,220 @@
       "235/60R18",
       "235/50R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "toyota-rav4-xa60",
+   "maker": "토요타",
+   "name": "RAV4",
+   "code": "XA60",
+   "years": "2026~",
+   "alias": [
+    "RAV4",
+    "라브4",
+    "6세대 RAV4",
+    "RAV4 PHEV"
+   ],
+   "wiper": {
+    "d": 650,
+    "p": 400,
+    "r": null,
+    "arm": "P1-2",
+    "src": "wiper",
+    "note": "5세대(XA50) 조견표 기준 · 6세대 실측 권장"
+   },
+   "trims": [
+    {
+     "name": "HEV XLE / HEV LIMITED (AWD)",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS 2.5 HEV",
+     "oil": {
+      "visc": "0W-16 / 0W-20",
+      "spec": "API SP / ILSAC GF-6A",
+      "l": 4.5
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "6세대 신형 — MANN 카탈로그 미등재(5세대는 W 6031 계열)"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "6세대 신형 — MANN 카탈로그 미등재"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "6세대 신형 — MANN 카탈로그 미등재"
+      }
+     },
+     "battery": "리튬이온 HV + 12V",
+     "note": "2026년 국내 출시 · HEV XLE 4,990만 / LIMITED 5,820만원",
+     "tires": [
+      "225/60R18",
+      "235/55R19"
+     ],
+     "psi": "35~36 psi",
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
+    },
+    {
+     "name": "PHEV XSE / PHEV GR SPORT (AWD)",
+     "fuel": "하이브리드",
+     "engine": "A25A-FXS 2.5 PHEV",
+     "oil": {
+      "visc": "0W-16 / 0W-20",
+      "spec": "API SP / ILSAC GF-6A",
+      "l": 4.5
+     },
+     "parts": {
+      "oil": null,
+      "air": null,
+      "cabin": null
+     },
+     "battery": "리튬이온 PHEV + 12V",
+     "note": "2026년 국내 출시 · PHEV XSE 6,250만 / GR SPORT 6,270만원",
+     "tires": [
+      "235/55R19"
+     ],
+     "psi": "35~36 psi",
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "e-CVT(전기식 무단) · Toyota CVTF WS",
+       "note": "하이브리드 — 유단 변속기 아님"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "toyota-gr86-zn8",
+   "maker": "토요타",
+   "name": "GR86",
+   "code": "ZN8",
+   "years": "2021~",
+   "alias": [
+    "GR86",
+    "GR 86",
+    "86",
+    "지알86"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "U훅",
+    "src": "",
+    "note": "2세대(ZN8) 조견표 미등재 — 실측 권장(1세대 86은 550/500mm)"
+   },
+   "trims": [
+    {
+     "name": "2.4 가솔린 (6MT / 6AT)",
+     "fuel": "가솔린",
+     "engine": "FA24 2.4 수평대향",
+     "oil": {
+      "visc": "0W-20",
+      "spec": "API SP / ILSAC GF-6A",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "MANN GR 86(ZN8) 카탈로그에 오일필터 행 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "MANN GR 86(ZN8) 카탈로그에 에어필터 행 없음"
+      },
+      "cabin": {
+       "no": null,
+       "am": "CUK 1827",
+       "price": null,
+       "note": "MANN GR 86(ZN8) 활성탄 필터"
+      }
+     },
+     "battery": "납산 60Ah",
+     "note": "4,360만원부터 · 231마력 · 후륜구동",
+     "tires": [
+      "215/45R17",
+      "225/40R18"
+     ],
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "토요타 순정 브레이크액"
+      },
+      "coolant": {
+       "spec": "Toyota SLLC 프리믹스(희석 불필요)",
+       "note": "토요타 슈퍼 롱라이프 쿨런트"
+      },
+      "trans": {
+       "spec": "6단 수동 / 6단 자동 · Toyota ATF WS(자동)·MT 오일(수동)",
+       "note": "수평대향 FA24 · 자동은 6AT(토요타 ATF WS)"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   }

@@ -2,7 +2,7 @@
  "id": "porsche",
  "name": "포르쉐",
  "group": "수입",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "models": [
   {
    "id": "porsche-cayenne",
@@ -29,7 +29,7 @@
      "oil": {
       "visc": "0W-20 / 5W-30",
       "spec": "Porsche A40 / C20",
-      "l": null
+      "l": 7.6
      },
      "parts": {
       "oil": {
@@ -51,10 +51,31 @@
        "note": "활성탄"
       }
      },
-     "battery": null,
+     "battery": "12V 리튬/AGM (조수석 발판 아래)",
      "note": null,
-     "tires": null,
-     "psi": null
+     "tires": [
+      "255/55R19",
+      "275/50R19"
+     ],
+     "psi": "36~42 psi",
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "8단 티프트로닉(Aisin) · Porsche ATF",
+       "note": "카이엔·파나메라는 PDK가 아닌 8단 자동"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -70,11 +91,12 @@
     "카레라"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 525,
+    "p": 575,
     "r": null,
-    "arm": "확인 필요",
-    "src": null
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 992 · 2019-2022"
    },
    "trims": [
     {
@@ -109,7 +131,25 @@
      "battery": null,
      "note": null,
      "tires": null,
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "PDK(듀얼클러치) · Porsche PDK Fluid",
+       "note": "PDK 오일 교환은 장비 필요"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -129,12 +169,12 @@
     "porsche cayenne"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 650,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 03",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 92A · 2010-2017"
    },
    "trims": [
     {
@@ -176,7 +216,29 @@
       "265/50R19",
       "275/45R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "8단 티프트로닉(Aisin) · Porsche ATF",
+       "note": "카이엔·파나메라는 PDK가 아닌 8단 자동"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      },
+      "fuel": {
+       "spec": "디젤 연료필터(순정 카트리지)",
+       "note": "정기점검표 교체 주기 참고 · 품번은 차대번호로 조회"
+      }
+     }
     },
     {
      "name": "3.6 / 4.8 가솔린",
@@ -214,7 +276,25 @@
       "265/50R19",
       "275/45R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "8단 티프트로닉(Aisin) · Porsche ATF",
+       "note": "카이엔·파나메라는 PDK가 아닌 8단 자동"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -232,12 +312,12 @@
     "porsche macan"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 500,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 95B · 2014-2022"
    },
    "trims": [
     {
@@ -275,7 +355,25 @@
       "235/60R18",
       "265/45R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "PDK(듀얼클러치) · Porsche PDK Fluid",
+       "note": "PDK 오일 교환은 장비 필요"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -294,12 +392,12 @@
     "porsche panamera"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 525,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 02",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 970 · 2009-2016"
    },
    "trims": [
     {
@@ -338,7 +436,25 @@
       "255/45R19",
       "275/40R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "8단 티프트로닉(Aisin) · Porsche ATF",
+       "note": "카이엔·파나메라는 PDK가 아닌 8단 자동"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     },
     {
      "name": "3.0 디젤",
@@ -378,7 +494,29 @@
       "245/50R18",
       "255/45R19"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "8단 티프트로닉(Aisin) · Porsche ATF",
+       "note": "카이엔·파나메라는 PDK가 아닌 8단 자동"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      },
+      "fuel": {
+       "spec": "디젤 연료필터(순정 카트리지)",
+       "note": "정기점검표 교체 주기 참고 · 품번은 차대번호로 조회"
+      }
+     }
     }
    ]
   },
@@ -397,12 +535,12 @@
     "porsche panamera"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 525,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 971 · 2016-2022"
    },
    "trims": [
     {
@@ -436,7 +574,25 @@
       "275/40R20",
       "315/35R21"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "8단 티프트로닉(Aisin) · Porsche ATF",
+       "note": "카이엔·파나메라는 PDK가 아닌 8단 자동"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -456,12 +612,12 @@
     "porsche 718"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 575,
+    "p": 525,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 982 · 2016-2022, 2019-2022"
    },
    "trims": [
     {
@@ -495,7 +651,25 @@
       "265/45R18",
       "245/35R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": "PDK(듀얼클러치) · Porsche PDK Fluid",
+       "note": "PDK 오일 교환은 장비 필요"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -553,7 +727,25 @@
       "265/45R19",
       "285/40R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      },
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      }
+     }
     }
    ]
   },
@@ -614,7 +806,28 @@
       "245/35R20",
       "295/30R20"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수"
+      },
+      "trans": {
+       "spec": [
+        "PDK(듀얼클러치) · Porsche PDK Fluid",
+        "PDK 오일 교환은 장비 필요"
+       ],
+       "note": "수동(7MT) 사양은 변속기 오일 미해당"
+      },
+      "belt": {
+       "spec": "겉벨트(알터네이터·워터펌프·에어컨)",
+       "note": "품번은 엔진 코드로 조회 · 정기점검표 점검 항목"
+      }
+     }
     }
    ]
   },
@@ -686,6 +899,103 @@
       "spark": {
        "na": true,
        "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "porsche-cayenne-electric",
+   "maker": "포르쉐",
+   "name": "카이엔 일렉트릭",
+   "code": "EV",
+   "years": "2026~",
+   "alias": [
+    "카이엔 일렉트릭",
+    "Cayenne Electric",
+    "전기 카이엔",
+    "카이엔 EV"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "신형 전기 카이엔 — 와이퍼 규격 카탈로그 미등재"
+   },
+   "trims": [
+    {
+     "name": "Cayenne Electric / S / Turbo (쿠페 포함)",
+     "fuel": "전기",
+     "engine": "EV (113kWh)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "신형 전기 카이엔 — MANN 카탈로그 미등재"
+      }
+     },
+     "battery": "저전압 리튬이온(12V)",
+     "note": "1억 4,370만원부터 · 468~530km · 2026년 국내 인도 · 타이어 규격은 국내 출고 사양 확인 필요",
+     "tires": null,
+     "psi": null,
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-4",
+       "note": "포르쉐 순정 브레이크액 DOT-4"
+      },
+      "coolant": {
+       "spec": "G12evo 계열 · 50% 희석",
+       "note": "포르쉐 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
       }
      }
     }

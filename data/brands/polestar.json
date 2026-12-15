@@ -2,7 +2,7 @@
  "id": "polestar",
  "name": "폴스타",
  "group": "수입",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "models": [
   {
    "id": "polestar-2",
@@ -69,6 +69,18 @@
       "spark": {
        "na": true,
        "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-4 Plus",
+       "note": "볼보·폴스타 순정 브레이크액(DOT-4 Plus)"
+      },
+      "coolant": {
+       "spec": "Volvo VCS (순정 부동액) · 50% 희석",
+       "note": "폴스타·볼보 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
       }
      }
     }
@@ -126,7 +138,112 @@
       "255/50R20",
       "265/40R22"
      ],
-     "psi": null
+     "psi": null,
+     "extra": {
+      "fluid": {
+       "spec": "DOT-4 Plus",
+       "note": "볼보·폴스타 순정 브레이크액(DOT-4 Plus)"
+      },
+      "coolant": {
+       "spec": "Volvo VCS (순정 부동액) · 50% 희석",
+       "note": "폴스타·볼보 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      },
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "polestar-3",
+   "maker": "폴스타",
+   "name": "폴스타 3",
+   "code": "3",
+   "years": "2024~",
+   "alias": [
+    "폴스타 3",
+    "Polestar 3",
+    "폴스타3"
+   ],
+   "wiper": {
+    "d": null,
+    "p": null,
+    "r": null,
+    "arm": "확인 필요",
+    "src": "",
+    "note": "와이퍼 규격 카탈로그 미등재"
+   },
+   "trims": [
+    {
+     "name": "롱레인지 듀얼모터 / 퍼포먼스",
+     "fuel": "전기",
+     "engine": "EV (107kWh)",
+     "oil": {
+      "visc": null,
+      "spec": "엔진오일 없음 · 감속기 오일 별도",
+      "l": null
+     },
+     "parts": {
+      "oil": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진오일 필터 없음"
+      },
+      "air": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "na": true,
+       "note": "전기차 — 엔진 에어크리너 없음"
+      },
+      "cabin": {
+       "no": null,
+       "am": null,
+       "price": null,
+       "note": "폴스타 순정 품번 미확인 — 딜러 조회 필요"
+      }
+     },
+     "battery": "저전압 리튬이온(12V)",
+     "note": "7,628만원부터 · 438~486km",
+     "tires": [
+      "255/50R20",
+      "265/45R21"
+     ],
+     "psi": null,
+     "extra": {
+      "belt": {
+       "na": true,
+       "note": "전기차 — 엔진 구동벨트 없음"
+      },
+      "fuel": {
+       "na": true,
+       "note": "전기차 — 연료필터 없음"
+      },
+      "spark": {
+       "na": true,
+       "note": "전기차 — 점화장치 없음"
+      },
+      "fluid": {
+       "spec": "DOT-4 Plus",
+       "note": "볼보·폴스타 순정 브레이크액(DOT-4 Plus)"
+      },
+      "coolant": {
+       "spec": "Volvo VCS (순정 부동액) · 50% 희석",
+       "note": "폴스타·볼보 순정 냉각수 · 배터리 열관리 회로 포함"
+      },
+      "trans": {
+       "spec": "감속기 오일(1단 감속기)",
+       "note": "전기차 — 변속기 대신 감속기 오일 점검"
+      }
+     }
     }
    ]
   }
