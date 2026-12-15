@@ -6,12 +6,18 @@
 <title>파츠픽 — 차종별 와이퍼·엔진오일·순정부품 품번</title>
 <meta name="description" content="아반떼 CN7, 쏘렌토 MQ4, K5 DL3… 차종과 엔진만 고르면 와이퍼 길이, 엔진오일 점도·용량, 에어컨필터·오일필터·에어크리너 현대모비스 순정 품번, 배터리, 타이어 공기압까지 바로 나옵니다.">
 <meta name="theme-color" content="#0f2544">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="파츠픽">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정부품 규격">
 <meta property="og:description" content="차종·엔진 고르면 와이퍼·엔진오일·순정 품번·배터리·타이어 공기압이 0초에. 순정 품번은 복사해서 모비스 대리점·쿠팡에서 바로.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2544'/%3E%3Cpath d='M14 40h36l-3-9-5-6H22l-5 6z' fill='%23ff8a3d'/%3E%3Ccircle cx='23' cy='44' r='4' fill='%23fff'/%3E%3Ccircle cx='41' cy='44' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192">
 <style>
 :root{
   --ink:#0f1724; --ink2:#334155; --sub:#64748b; --mute:#94a3b8;
@@ -396,6 +402,22 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   .upm-cta{grid-template-columns:1fr 1fr}
 }
 
+/* ── 홈 화면에 추가(앱처럼 쓰기) ─────────────── */
+.a2hs{background:linear-gradient(180deg,#173a66,#122d51);border-bottom:1px solid rgba(255,255,255,.09)}
+.a2hs .in{max-width:1180px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:6px}
+.a2hs-btn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em;padding:3px 0;cursor:pointer;text-align:left}
+.a2hs-btn .ic{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:12px;background:linear-gradient(145deg,#ffa45c,#f97316);box-shadow:0 4px 10px rgba(249,115,22,.28)}
+.a2hs-btn .tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a2hs-btn .tag{flex:0 0 auto;background:linear-gradient(145deg,#ffa45c,#f97316);color:#fff;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.a2hs-x{flex:0 0 auto;border:0;background:rgba(255,255,255,.10);color:#c3d2e6;width:24px;height:24px;border-radius:50%;font-size:11px;line-height:1;cursor:pointer;padding:0}
+.a2hs-modal{position:fixed;inset:0;background:rgba(9,20,36,.55);display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:9999}
+.a2hs-modal.open{display:flex}
+.a2hs-sheet{width:100%;max-width:440px;background:#fff;color:var(--ink);border-radius:20px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 12px 32px rgba(15,37,68,.28)}
+.a2hs-sheet h3{margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.a2hs-sheet p{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.a2hs-sheet strong{color:var(--ink);font-weight:800}
+.a2hs-ok{width:100%;border:0;background:linear-gradient(145deg,#ffa45c,#f97316);color:#fff;font-size:14px;font-weight:800;padding:12px;border-radius:13px;cursor:pointer}
+
 /* ── toast ───────────────────────────────── */
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:rgba(15,37,68,.95);color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:200;box-shadow:0 10px 26px rgba(15,37,68,.25);max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -413,6 +435,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .top-in{padding:14px 18px}
+  .a2hs .in{padding:9px 18px}
+  .a2hs-modal{align-items:center;padding:24px}
   section{padding:0 18px}
   .foot{padding:0 18px 40px}
   .searchbar .in{padding:10px 18px 9px}
@@ -445,6 +469,17 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     <div class="top-stat"><b id="topCount">496</b><span>세대</span></div>
   </div>
 </header>
+
+<div class="a2hs" id="a2hsBar" hidden>
+  <div class="in">
+    <button class="a2hs-btn" id="a2hsBtn" type="button">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span class="tx">홈 화면에 바로가기 추가</span>
+      <span class="tag">앱처럼 쓰기</span>
+    </button>
+    <button class="a2hs-x" id="a2hsClose" type="button" aria-label="닫기">✕</button>
+  </div>
+</div>
 
 <div class="searchbar">
   <div class="in">
@@ -1362,6 +1397,94 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       sec.hidden = false;
     })
     .catch(function(){});
+})();
+</script>
+
+<div id="a2hsModal" class="a2hs-modal" role="dialog" aria-modal="true" aria-label="홈 화면에 추가 안내">
+  <div class="a2hs-sheet">
+    <h3>📲 홈 화면에 파츠픽 추가하기</h3>
+    <p id="a2hsDesc"></p>
+    <button id="a2hsOk" class="a2hs-ok" type="button">확인</button>
+  </div>
+</div>
+
+<script>
+/* 홈 화면에 바로가기 추가(A2HS) — 요쇼는 이 스크립트보다 위에 있으므로 DOMContentLoaded 없이 바로 연결한다.
+   요쇼가 하나라도 없으면 아무 것도 하지 않고 종료(예전 지곡픽의 null 참조 버그 방지). */
+(function(){
+  var bar = document.getElementById('a2hsBar');
+  var btn = document.getElementById('a2hsBtn');
+  var closeBtn = document.getElementById('a2hsClose');
+  var modal = document.getElementById('a2hsModal');
+  var desc = document.getElementById('a2hsDesc');
+  var ok = document.getElementById('a2hsOk');
+  if (!bar || !btn || !closeBtn || !modal || !desc || !ok) return;
+
+  var KEY = 'parts_a2hs_hide';
+  var standalone = false;
+  try {
+    standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  } catch (e) {}
+  var dismissed = false;
+  try { dismissed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+
+  if (!standalone && !dismissed) bar.hidden = false;
+
+  function hide(persist){
+    bar.hidden = true;
+    if (persist) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  }
+
+  /* 서비스워커: 설치 프롬프트 요건 + 오프라인 캐시용(자체 sw.js는 캐시하지 않음) */
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+
+  var promptEvent = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    promptEvent = e;
+  });
+  window.addEventListener('appinstalled', function(){ hide(true); promptEvent = null; });
+
+  closeBtn.addEventListener('click', function(){ hide(true); });
+
+  function openModal(html){
+    desc.innerHTML = html;
+    modal.classList.add('open');
+  }
+
+  btn.addEventListener('click', function(){
+    if (promptEvent) {
+      var ev = promptEvent;
+      promptEvent = null;
+      ev.prompt();
+      if (ev.userChoice && ev.userChoice.then) {
+        ev.userChoice.then(function(r){ if (r && r.outcome === 'accepted') hide(true); }).catch(function(){});
+      } else {
+        hide(true);
+      }
+      return;
+    }
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/.test(ua);
+    var inApp = /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    var isMobile = /Android|Mobile/i.test(ua);
+    var tail = '<br><br>추가하면 주소창 없이 앱처럼 전체 화면으로 열려요.';
+    if (inApp) {
+      openModal('지금 쓰고 계신 앱 안에서는 바로 추가할 수 없어요.<br>오른쪽 위 <strong>⋮</strong> → <strong>다른 브라우저로 열기</strong>를 누른 뒤,<br>브라우저 메뉴에서 <strong>홈 화면에 추가</strong>를 선택해 주세요.' + tail);
+    } else if (isIOS) {
+      openModal('사파리 하단의 <strong>공유 버튼 (□↑)</strong>을 누른 뒤,<br>목록에서 <strong>홈 화면에 추가</strong>를 누르면 돼요.' + tail);
+    } else if (isMobile) {
+      openModal('크롬·삼성 인터넷 오른쪽 위 <strong>⋮ (또는 ☰)</strong> 메뉴에서<br><strong>홈 화면에 추가</strong>(또는 <strong>앱 설치</strong>)를 누르면 돼요.' + tail);
+    } else {
+      openModal('크롬 주소창 오른쪽의 <strong>설치 아이콘</strong> 또는 <strong>⋮ 메뉴 → 저장 및 공유 → 앱 설치</strong>를 누르면 <br>파츠픽이 앱처럼 따로 열려요.' + tail);
+    }
+  });
+
+  ok.addEventListener('click', function(){ modal.classList.remove('open'); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
 </body>
