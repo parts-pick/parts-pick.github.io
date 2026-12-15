@@ -352,6 +352,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .upbadge{position:absolute;left:7px;top:7px;font-size:10px;font-weight:700;letter-spacing:0;color:#fff;background:rgba(15,37,68,.86);border-radius:6px;padding:3px 7px;backdrop-filter:blur(3px)}
 .upbadge.render{background:rgba(180,83,9,.92)}
 .upbadge.spy{background:rgba(71,85,105,.94)}
+.upcount{position:absolute;right:7px;top:7px;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;letter-spacing:0;color:var(--navy);background:rgba(255,255,255,.93);border-radius:6px;padding:3px 6px;backdrop-filter:blur(3px);box-shadow:0 1px 3px rgba(15,37,68,.16);font-variant-numeric:tabular-nums}
+.upcount svg{width:11px;height:11px;display:block;flex:0 0 auto}
 .upbody{display:flex;flex-direction:column;gap:3px;padding:9px 10px 11px;min-width:0}
 .upmk{font-size:10px;font-weight:700;color:var(--mute);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .upnm{font-size:14.5px;font-weight:700;letter-spacing:-.015em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -371,8 +373,21 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .upm-tag.render{background:rgba(180,83,9,.92)}
 .upm-tag.spy{background:rgba(71,85,105,.94)}
 .upm-x{margin-left:auto;width:30px;height:30px;border:0;border-radius:50%;background:rgba(15,37,68,.62);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.upm-img{aspect-ratio:16/10;background:#e9edf3}
-.upm-img img{width:100%;height:100%;object-fit:cover;display:block}
+.upm-stage{position:relative;aspect-ratio:16/10;background:#e9edf3;overflow:hidden;touch-action:pan-y}
+.upm-slides{position:absolute;inset:0}
+.upm-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .16s ease;pointer-events:none}
+.upm-slide.on{opacity:1}
+.upm-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--navy);font-size:20px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(15,37,68,.24);z-index:3;padding:0}
+.upm-nav.prev{left:8px}
+.upm-nav.next{right:8px}
+.upm-nav:active{transform:translateY(-50%) scale(.94)}
+.upm-count{position:absolute;right:8px;bottom:8px;font-size:10.5px;font-weight:700;letter-spacing:0;color:#fff;background:rgba(15,37,68,.7);border-radius:6px;padding:3px 7px;backdrop-filter:blur(3px);font-variant-numeric:tabular-nums;z-index:3}
+.upm-cap{margin:0;padding:7px 12px;font-size:11.5px;font-weight:700;color:var(--ink2);background:#fff;letter-spacing:-.01em;line-height:1.4;min-height:30px;display:flex;align-items:center;border-bottom:1px solid var(--line2);word-break:keep-all}
+.upm-thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 9px;background:#fff;scrollbar-width:none}
+.upm-thumbs::-webkit-scrollbar{display:none}
+.upm-th{flex:0 0 auto;width:66px;aspect-ratio:16/10;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#e9edf3;cursor:pointer;opacity:.5;transition:opacity .12s,border-color .12s}
+.upm-th img{width:100%;height:100%;object-fit:cover;display:block}
+.upm-th[aria-current="true"]{opacity:1;border-color:var(--orange)}
 .upm-in{padding:13px 15px 18px}
 .upm-mk{margin:0;font-size:11px;font-weight:700;color:var(--mute)}
 .upm-in h3{margin:3px 0 0;font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
@@ -394,6 +409,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .upm-cta{margin:12px 0 0;display:grid;gap:7px}
 .upm-btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:700;padding:11px;text-align:center}
 .upm-btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+@media (max-width:430px){
+  .upm-nav{width:30px;height:30px;font-size:18px}
+  .upm-nav.prev{left:6px}
+  .upm-nav.next{right:6px}
+  .upm-th{width:58px}
+}
 @media (min-width:720px){
   .up-rail{grid-auto-columns:266px;gap:10px;padding-bottom:6px}
   .upm{align-items:center;padding:24px}
@@ -557,7 +578,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <button data-g="수입" aria-pressed="false">수입</button>
         </div>
       </div>
-      <p class="up-sub"><b id="upCount"></b> — 아직 판매를 시작하지 않은 차만 모았습니다. 카드 왼쪽 위 배지는 이미지 성격(<b>공식 공개</b>·<b>예상도</b>), 출시 시기 옆 작은 표시는 <b>제조사 발표</b>와 <b>보도</b> 구분입니다.</p>
+      <p class="up-sub"><b id="upCount"></b> — 아직 판매를 시작하지 않은 차만 모았습니다. 카드 왼쪽 위 배지는 이미지 성격(<b>공식 공개</b>·<b>예상도</b>), 출시 시기 옆 작은 표시는 <b>제조사 발표</b>와 <b>보도</b> 구분입니다. 카드를 누르면 정면·측면·실내 사진을 넘겨볼 수 있습니다.</p>
       <div class="up-rail" id="upRail"></div>
     </section>
   </section>
@@ -630,8 +651,17 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 
 <div class="upm" id="upModal" hidden>
   <div class="upm-sheet" role="dialog" aria-modal="true" aria-labelledby="upmTitle">
-    <div class="upm-bar"><span class="upm-tag" id="upmTag"></span><button class="upm-x" id="upmClose" aria-label="닫기">✕</button></div>
-    <div class="upm-img"><img id="upmImg" alt=""></div>
+    <div class="upm-bar"><span class="upm-tag" id="upmKind"></span><button class="upm-x" id="upmClose" aria-label="닫기">✕</button></div>
+    <div class="upm-gal">
+      <div class="upm-stage" id="upmStage">
+        <div class="upm-slides" id="upmSlides"></div>
+        <button class="upm-nav prev" id="upmPrev" type="button" aria-label="이전 사진">‹</button>
+        <button class="upm-nav next" id="upmNext" type="button" aria-label="다음 사진">›</button>
+        <span class="upm-count" id="upmCount" aria-live="polite"></span>
+      </div>
+      <p class="upm-cap" id="upmCap"></p>
+      <div class="upm-thumbs" id="upmThumbs" role="group" aria-label="사진 선택"></div>
+    </div>
     <div class="upm-in">
       <p class="upm-mk" id="upmMk"></p>
       <h3 id="upmTitle"></h3>
@@ -1306,11 +1336,85 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   var filter = document.getElementById('upFilter');
   var modal = document.getElementById('upModal');
   var items = [], group = '전체';
+  var gal = [], gi = 0;
+  var slidesEl = document.getElementById('upmSlides');
+  var thumbsEl = document.getElementById('upmThumbs');
+  var galCountEl = document.getElementById('upmCount');
+  var capEl = document.getElementById('upmCap');
+  var kindEl = document.getElementById('upmKind');
+  var stageEl = document.getElementById('upmStage');
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function track(ev){ try{ if(window.trackCar) window.trackCar(ev); }catch(_){} }
   function badgeClass(kind){ return kind === 'render' ? 'render' : (kind === 'spy' ? 'spy' : ''); }
   function confClass(c){ return c === '제조사 발표' ? 'official' : ''; }
+
+  /* 사진 한 장씩 -- 대표 image + images 배열을 합치고 중복(같은 파일)은 뺀다. */
+  function galOf(it){
+    if (it._gal) return it._gal;
+    var out = [], seen = {};
+    function add(src, caption, kind, kindCode){
+      if (!src || seen[src]) return;
+      seen[src] = 1;
+      out.push({ src: src, caption: caption || '', kind: kind || it.imgBadge || '이미지', kindCode: kindCode || it.imgKind || 'official' });
+    }
+    add(it.image, it.caption, it.imgBadge, it.imgKind);
+    (it.images || []).forEach(function(im){ add(im.src, im.caption, im.kind, im.kindCode); });
+    it._gal = out;
+    return out;
+  }
+
+  function camSVG(){
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.2h3l1.5-2.2h6.6l1.5 2.2h3a1 1 0 0 1 1 1v8.6a1 1 0 0 1-1 1H4.2a1 1 0 0 1-1-1V9.2a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13.4" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+  }
+
+  function paintSlide(){
+    var n = gal.length, p = gal[gi];
+    if (!p) return;
+    var i, imgs = slidesEl.children, ths = thumbsEl.children;
+    for (i = 0; i < imgs.length; i++) imgs[i].classList.toggle('on', i === gi);
+    for (i = 0; i < ths.length; i++) ths[i].setAttribute('aria-current', i === gi ? 'true' : 'false');
+    kindEl.className = 'upm-tag ' + badgeClass(p.kindCode);
+    kindEl.textContent = p.kind;
+    capEl.textContent = p.caption;
+    galCountEl.textContent = (gi + 1) + ' / ' + n;
+    var cur = ths[gi];
+    if (cur && thumbsEl.scrollWidth > thumbsEl.clientWidth + 2) {
+      var r = cur.getBoundingClientRect(), tr = thumbsEl.getBoundingClientRect();
+      if (r.left < tr.left || r.right > tr.right) thumbsEl.scrollLeft += (r.left - tr.left) - 8;
+    }
+  }
+
+  function goSlide(d){
+    if (gal.length < 2) return;
+    gi = (gi + d + gal.length) % gal.length;
+    paintSlide();
+  }
+
+  function setSlide(i){
+    if (!gal.length) return;
+    gi = Math.max(0, Math.min(gal.length - 1, i));
+    paintSlide();
+  }
+
+  /* 첫 장만 바로 받고 나머지는 lazy. 썸네일을 누르면 그 사진은 바로 받게 바꾼다. */
+  function buildGallery(it){
+    gal = galOf(it);
+    gi = 0;
+    var name = it.brand + ' ' + it.name;
+    slidesEl.innerHTML = gal.map(function(p, i){
+      return '<img class="upm-slide' + (i === 0 ? ' on' : '') + '"' + (i === 0 ? ' id="upmImg"' : '') +
+        ' data-i="' + i + '" src="' + esc(p.src) + '"' +
+        ' alt="' + esc(name + ' — ' + (p.caption || ('사진 ' + (i + 1)))) + '"' +
+        (i === 0 ? ' decoding="async"' : ' loading="lazy" decoding="async"') + '>';
+    }).join('');
+    thumbsEl.innerHTML = gal.map(function(p, i){
+      return '<button class="upm-th" type="button" data-i="' + i + '" aria-current="' + (i === 0 ? 'true' : 'false') + '"' +
+        ' aria-label="' + esc(p.caption || ('사진 ' + (i + 1))) + '"><img src="' + esc(p.src) + '" alt="" loading="lazy" decoding="async"></button>';
+    }).join('');
+    thumbsEl.scrollLeft = 0;
+    paintSlide();
+  }
 
   function cardHTML(it){
     var fuels = (it.fuel||[]).map(function(f){
@@ -1318,7 +1422,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     }).join('');
     return '<button class="upcard" data-id="' + esc(it.id) + '">' +
       '<span class="uph"><img src="' + esc(it.image) + '" alt="' + esc(it.brand + ' ' + it.name + ' 이미지') + '" loading="lazy" decoding="async">' +
-      '<span class="upbadge ' + badgeClass(it.imgKind) + '">' + esc(it.imgBadge) + '</span></span>' +
+      '<span class="upbadge ' + badgeClass(it.imgKind) + '">' + esc(it.imgBadge) + '</span>' +
+      '<span class="upcount">' + camSVG() + '<b>' + galOf(it).length + '장</b></span></span>' +
       '<span class="upbody"><span class="upmk">' + esc(it.brand) + ' · ' + esc(it.body) + '</span>' +
       '<span class="upnm">' + esc(it.name) + '</span>' +
       '<span class="upwhen">' + esc(it.launch) + '<i class="' + confClass(it.launchConf) + '">' + esc(it.launchConf) + '</i></span>' +
@@ -1332,10 +1437,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   }
 
   function open(it){
-    document.getElementById('upmTag').className = 'upm-tag ' + badgeClass(it.imgKind);
-    document.getElementById('upmTag').textContent = it.imgBadge;
-    var img = document.getElementById('upmImg');
-    img.src = it.image; img.alt = it.brand + ' ' + it.name + ' 이미지';
+    buildGallery(it);
     document.getElementById('upmMk').textContent = it.brand + ' · ' + it.body + (it.sub ? ' · ' + it.sub : '');
     document.getElementById('upmTitle').textContent = it.name;
     document.getElementById('upmWhen').innerHTML = esc(it.launch) +
@@ -1384,6 +1486,35 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     track('upcoming-filter');
   });
   document.getElementById('upmClose').addEventListener('click', close);
+  document.getElementById('upmPrev').addEventListener('click', function(){ goSlide(-1); });
+  document.getElementById('upmNext').addEventListener('click', function(){ goSlide(1); });
+  thumbsEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.upm-th') : null;
+    if (!b) return;
+    var i = parseInt(b.dataset.i, 10);
+    if (isNaN(i)) return;
+    var im = slidesEl.children[i];
+    if (im) im.loading = 'eager';
+    setSlide(i);
+  });
+  (function(){
+    var tx = 0, ty = 0;
+    stageEl.addEventListener('touchstart', function(e){
+      if (e.touches.length !== 1) return;
+      tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+    }, { passive: true });
+    stageEl.addEventListener('touchend', function(e){
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t || gal.length < 2) return;
+      var dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy) * 1.4) goSlide(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
+  document.addEventListener('keydown', function(e){
+    if (modal.hidden || gal.length < 2) return;
+    if (e.key === 'ArrowRight') goSlide(1);
+    else if (e.key === 'ArrowLeft') goSlide(-1);
+  });
   modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) close(); });
 
