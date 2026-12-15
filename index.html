@@ -870,11 +870,18 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     return `<div class="offi"><span class="tg">${badgeOwner()}</span><span class="tx">${esc(bits.join(' · '))}${p.note?`<em>${esc(p.note)}</em>`:''}</span></div>`;
   }
   /* 이 차종·트림의 프로파일 → items */
+  /* 트림 전용 키가 없으면 같은 차종의 다른 트림 주기로 대체(주기 없이 비워 두지 않는다) */
+  function ivKeyOf(mm, t){
+    const tr = (mm && mm.trims) || {};
+    if(tr[t.name]) return tr[t.name];
+    const alt = Object.keys(tr).map(k=>tr[k]).find(Boolean);
+    return alt || null;
+  }
   function ivItems(m, t){
     const I = window.CAR_INTERVALS; if(!I || !I.models) return null;
     const bid = (D.brands.find(b=>b.name===m.maker)||{}).id;
     const mm = (I.models[bid] || {})[m.id]; if(!mm || !mm.trims) return null;
-    const key = mm.trims[t.name];
+    const key = ivKeyOf(mm, t);
     const prof = key ? I.profiles[key] : null;
     return prof ? (prof.items || {}) : null;
   }
@@ -892,8 +899,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <p>수치를 지어내지 않았습니다. 공식 원문이 확인되는 차종부터 하나씩 채웁니다.</p>
       </div>`;
     }
+    const ownKey = (mm.trims || {})[t.name];
     const prof = (() => {
-      const key = (mm.trims || {})[t.name];
+      const key = ivKeyOf(mm, t);
       return key ? I.profiles[key] : null;
     })();
     const s = srcOf(prof ? prof.src : mm.src);
@@ -909,6 +917,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         ${isService
           ? '<p>제조사가 공표한 정비 주기표의 <b>일반(통상) 조건</b>만 옮겼습니다. 상태 기반(CBS·IOLM·오일 수명 시스템) 방식은 차량 알림이 우선이며 여기에는 <b>최대 주기</b>를 적었습니다.</p>'
           : '<p>공식 정비 주기표의 <b>‘통상 조건’</b>만 옮겼습니다. 가혹 조건·영업용(택시·경찰·상용) 기준이나 흔한 <b>‘5,000km·10,000km’ 일괄 수치가 아닙니다.</b></p>'}
+        ${!ownKey && prof ? '<p>※ 이 트림의 전용 정기점검표가 없어 <b>같은 차종 다른 트림의 주기</b>를 기준으로 표시합니다.</p>' : ''}
         ${s && !sameModel?`<p>※ ${s.model && (String(s.model).indexOf(mm.name) === 0 || String(mm.name).indexOf(s.model) === 0) ? '같은 차종의 다른 엔진(파워트레인) 매뉴얼' : '같은 엔진 계열(또는 같은 브랜드 공통) 정비 주기'} 값을 준용했습니다.</p>`:''}
         ${s && s.url?`<p><a href="${esc(s.url)}" target="_blank" rel="noopener">${isService ? '제조사 정비 주기 원문 보기 →' : '취급설명서 원문 보기 →'}</a></p>`:''}
       </div>`;
