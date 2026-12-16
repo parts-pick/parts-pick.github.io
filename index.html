@@ -848,7 +848,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <li><b>수입차 OEM 품번</b> — MANN-FILTER 공식 카탈로그의 적용 차종·엔진코드 표와 OE 번호를 기준으로, 각 사 부품 카탈로그(RealOEM·PartSouq 등)와 판매사 적용표를 교차 확인했습니다. 같은 이름이라도 엔진·연식별로 갈리는 차종은 카드 비고에 다른 번호를 함께 적었습니다.</li>
         <li><b>추가 소모품</b> — 점화플러그는 엔진 코드별 적용표(현대모비스·북미 기아 부품 카탈로그), 브레이크 패드는 모비스 대리점 몰의 차종·연식 표기로 확인했습니다. 변속기·냉각수·구동벨트·연료필터 주기는 <b>제조사 공식 취급설명서·정비 주기표</b>에서 확인해 채웠습니다.</li>
         <li><b>교환 주기</b> — 국산은 현대·기아·제네시스·KGM·르노코리아·쉐보레 공식 취급설명서의 통상 조건표, 수입은 제조사 공식 정비 매뉴얼(BMW CBS·벤츠 ASSYST PLUS·아우디·폭스바겐 정비 주기표·볼보·토요타·렉서스·혼다·포드·캐딜락·지프·랜드로버·푸조·포르쉐·MINI) 기준입니다.</li>
-        <li><b>전기차</b> — 엔진오일 필터·에어크리너·점화플러그·연료필터가 없어 <b>‘해당 없음’</b>으로 표시합니다.</li>
+        <li><b>전기차</b> — 엔진오일 카드에 <b>⚡ 전기차</b>로 표시하고, 엔진오일 필터·에어크리너·점화플러그·구동벨트·연료필터처럼 실제로 없는 부품은 카드에서 빼고 감속기 오일·브레이크·냉각수만 보여줍니다.</li>
         <li><b>출시 예정 신차</b> — 제조사 보도자료(현대차그룹·제네시스·KGM·벤츠·BMW·폴스타·포르쉐·폭스바겐)와 국내 보도로 확인했고, 카드에 <b>이미지 성격(공식 공개·예상도)</b>과 <b>일정 출처(제조사 발표·보도)</b>를 나눠 표기했습니다. 예상도는 제조사 공식 이미지가 아닙니다.</li>
         <li>확인되지 않은 값은 추측해서 채우지 않고 <b>‘확인 필요’</b>로 비워 뒀습니다.</li>
       </ul>
@@ -1419,6 +1419,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   }
   function ivBadge(it){
     if(!it) return '';
+    /* 부품 자체가 없는 항목("해당 없음")에는 매뉴얼 배지를 붙이지 않는다 — 카드가 이미 그렇게 말한다 */
+    if(String(it.action || '').trim() === '해당 없음') return '';
     const s = ivText(it);
     let note = String(it.note || '').trim();
     if(note && s && (note.indexOf(s) === 0 || s.indexOf(note) >= 0)) note = note.indexOf(s) === 0 ? note.slice(s.length).replace(/^[\s,·:\-]+/, '') : '';  // 본문과 겹치는 문구 제거
@@ -1495,6 +1497,21 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     </div>`;
   }
 
+  /* ── 전기차 판정 ─────────────────────────────────────────────
+     연료 표기가 '전기'이거나, 엔진오일 점도가 없고 규격이 '엔진오일 없음'인 트림,
+     또는 엔진오일·에어크리너 부품이 나란히 '해당 없음'인 트림을 전기차로 본다.
+     전기차에는 엔진오일·오일필터·에어크리너가 실제로 없으므로, 없는 부품 카드에
+     '공임'·'5분 셀프' 배지나 내연기관 안내문을 붙이지 않는다. */
+  function isEV(t){
+    if(!t) return false;
+    const oil = t.oil || {}, P = t.parts || {};
+    if(/전기/.test(String(t.fuel || ''))) return true;
+    if(!String(oil.visc || '').trim() && /엔진오일 없음/.test(String(oil.spec || ''))) return true;
+    return !!(P.oil && P.oil.na && P.air && P.air.na);
+  }
+  /* 이 트림에서 해당 부품이 없는지(해당 없음) */
+  const isNA = p => !!(p && p.na);
+
   function cards(m, t, imp){
     const w = m.wiper, out = [], P = t.parts || {}, oil = t.oil || {};
     /* 쿠팡 버튼을 누르면 이 검색어가 클립보드에 복사된다 */
@@ -1517,7 +1534,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         </div>
       </article>`);
 
-    const ev = !oil.visc && /엔진오일 없음/.test(oil.spec||'');
+    const ev = isEV(t);
     out.push(`
       <article class="card oil">
         <div class="top"><span class="ic">🛢️</span><h4>엔진오일</h4>
@@ -1530,7 +1547,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
                ${oil.l ? `<p class="subline">${oil.l<=4 ? `1L들이로 사면 <b>${Math.ceil(oil.l)}통</b>` : `4L 1통 + 1L <b>${Math.ceil(oil.l-4)}통</b>`}</p>` : '<p class="subline">주입량은 취급설명서 확인 필요</p>'}`}
           ${ivBadge(IV.engineOil)}
           ${gimOilLine(m, t, ev)}
-          <p class="note">ⓘ <span>${ev?'전기차는 감속기 오일·브레이크액만 점검합니다. 규격·물량은 제조사 정비 안내를 확인하세요.':(imp?'수입차는 규격(VW 508 00 · MB 229.5 · BMW LL-04 등)을 먼저 맞추세요.':'오일 필터를 함께 갈면 위 용량이 기준입니다. 넣은 뒤 오일 게이지로 F선을 맞추세요.')}</span></p>
+          <p class="note">ⓘ <span>${ev?'감속기 오일 규격·물량은 제조사 정비 안내를 확인하세요.':(imp?'수입차는 규격(VW 508 00 · MB 229.5 · BMW LL-04 등)을 먼저 맞추세요.':'오일 필터를 함께 갈면 위 용량이 기준입니다. 넣은 뒤 오일 게이지로 F선을 맞추세요.')}</span></p>
           ${ev?'':`<div class="cta"><a class="ghost-link" href="${coupang(oq)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(oil.visc||'엔진오일')} 오일 보기 →</a></div>`}
           ${oilSetHTML(m, t, imp, ev)}
         </div>
@@ -1546,6 +1563,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     ];
     FILTERS.forEach(f=>{
       const p = P[f.k];
+      /* 부품이 아예 없는 트림(전기차의 오일필터·에어크리너)은 카드를 만들지 않는다 —
+         '해당 없음' 카드에 내연기관 배지·안내문이 붙던 문제 */
+      if(isNA(p)) return;
       out.push(`
         <article class="card filt">
           <div class="top"><span class="ic">${f.ic}</span><h4>${f.label}</h4><span class="diff ${f.cls}">${f.diff}</span></div>
@@ -1617,7 +1637,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   }
 
   function extraCard(m, t, imp){
-    const X = t.extra || {}, ev = /전기/.test(t.fuel||''), diesel = /디젤/.test(t.fuel||'');
+    const X = t.extra || {}, ev = isEV(t), diesel = /디젤/.test(t.fuel||'');
     const IV = ivItems(m, t) || {};
     /* 브레이크 패드 공임 참고 — 공임나라 표준공임표 */
     const pad = gimLaborRow(imp ? '브레이크패드 (좌우 1SET)' : '브레이크 패드교환', imp ? 'imported' : 'domestic');
@@ -1628,22 +1648,26 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const fuel = ev ? {na:true, note:'전기차 — 연료필터 없음'} : diesel ? X.fuel
       : (/LPG/.test(t.fuel||'') ? {na:true, note:'LPG — 필터가 탱크 일체형이라 순정 품번이 따로 없습니다(공식 주기는 점검 항목)'}
                               : {na:true, note:'가솔린 — 연료필터는 탱크 일체형(정밀 필터 별도)'});
+    /* 행 하나 — na('해당 없음') 여부를 같이 들고 있어 전기차에서 없는 줄만 골라 뺀다 */
+    const row = (label, item, iv, tail) => ({label, na: !!(item && item.na), html: xItem(item) + ivBadge(iv) + (tail || '')});
     const rows = [
-      ['점화플러그', xItem(spark) + ivBadge(IV.sparkPlug)],
-      ['브레이크 패드 앞', xItem(X.pad_f) + ivBadge(IV.brakePad) + padGim],
-      ['브레이크 패드 뒤', xItem(X.pad_r) + ivBadge(IV.brakePad) + padGim],
-      ['브레이크액', xItem(X.fluid) + ivBadge(IV.brakeFluid)],
-      ['변속기·감속기 오일', xItem(X.trans) + ivBadge(IV.transOil)],
-      ['냉각수·부동액', xItem(X.coolant) + ivBadge(IV.coolant)],
-      ['구동벨트', xItem(X.belt) + ivBadge(IV.driveBelt)],
-      ['연료필터', xItem(fuel) + ivBadge(IV.fuelFilter)],
+      row('점화플러그', spark, IV.sparkPlug),
+      row('브레이크 패드 앞', X.pad_f, IV.brakePad, padGim),
+      row('브레이크 패드 뒤', X.pad_r, IV.brakePad, padGim),
+      row('브레이크액', X.fluid, IV.brakeFluid),
+      row(ev ? '감속기 오일' : '변속기·감속기 오일', X.trans, IV.transOil),
+      row('냉각수·부동액', X.coolant, IV.coolant),
+      row('구동벨트', X.belt, IV.driveBelt),
+      row('연료필터', fuel, IV.fuelFilter),
     ];
+    /* 전기차는 실제로 있는 항목(감속기 오일·브레이크·냉각수)만 남기고 '해당 없음' 줄은 빼서 깔끔하게 */
+    const shown = rows.filter(r => !(ev && r.na));
     return `
       <article class="card extra" style="grid-column:1/-1">
         <div class="top"><span class="ic" style="background:#eef3fa">🧾</span><h4>추가 소모품</h4>
           <span class="diff">${imp?'OEM':'순정'} 품번·규격</span></div>
         <div class="body">
-          <div class="xlist">${rows.map(([k,v])=>`<div class="xrow"><span class="lab">${k}</span><span class="val">${v}</span></div>`).join('')}</div>
+          <div class="xlist">${shown.map(r=>`<div class="xrow"><span class="lab">${r.label}</span><span class="val">${r.html}</span></div>`).join('')}</div>
           <p class="note">ⓘ <span>${esc(X.note || (imp ? '점화플러그·브레이크·오일류는 엔진·연식별로 갈립니다. 확인 필요 칸은 해당 브랜드 공식 서비스센터에 차대번호로 조회하세요.' : '점화플러그·브레이크·오일류는 엔진·연식별로 갈립니다. 확인 필요 칸은 현대모비스 대리점에 차대번호로 조회하세요.'))}</span></p>
         </div>
       </article>`;
@@ -1695,7 +1719,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if(X.spark && X.spark.no) L.push(`점화플러그 ${X.spark.no}`);
     xl('pad_f','브레이크패드 앞'); xl('pad_r','브레이크패드 뒤');
     if(X.fluid && X.fluid.spec) L.push(`브레이크액 ${X.fluid.spec}`);
-    if(X.trans && X.trans.spec) L.push(`변속기오일 ${X.trans.spec}${X.trans.l?' '+X.trans.l+'L':''}`);
+    if(X.trans && X.trans.spec) L.push(`${isEV(t)?'감속기오일':'변속기오일'} ${X.trans.spec}${X.trans.l?' '+X.trans.l+'L':''}`);
     if(X.coolant && X.coolant.spec) L.push(`냉각수 ${X.coolant.spec}${X.coolant.l?' '+X.coolant.l+'L':''}`);
     xl('belt','구동벨트'); xl('fuel','연료필터');
     return L.join('\n');
