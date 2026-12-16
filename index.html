@@ -132,15 +132,15 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 /* 대표 차종명(세대 묶음) 그리드 — 차 이름만, 누르면 그 자리에서 연식이 펼쳐짐 */
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .fbtn{
-  min-width:0;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:13px 10px 13px 11px;
+  position:relative;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:13px 26px 13px 11px;
   display:flex;align-items:center;gap:6px;text-align:left;cursor:pointer;
   box-shadow:0 1px 2px rgba(15,37,68,.03);transition:border-color .12s,background .12s,transform .08s
 }
 .fbtn:active{transform:scale(.985);background:#f8fafc}
 .fbtn .nm{min-width:0;font-size:14.5px;font-weight:700;letter-spacing:-.015em;line-height:1.2;word-break:keep-all}
-.fbtn .cv{margin-left:auto;flex:0 0 auto;color:var(--mute);font-size:10.5px;line-height:1;transition:transform .16s,color .12s}
+.fbtn .cv{margin-left:0;flex:0 0 auto;position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:10.5px;line-height:1;transition:transform .16s,color .12s}
 .fbtn[aria-expanded="true"]{grid-column:1/-1;border-color:#c9d3e0;background:#f8fafc;box-shadow:0 1px 2px rgba(15,37,68,.05)}
-.fbtn[aria-expanded="true"] .cv{transform:rotate(180deg);color:var(--ink2)}
+.fbtn[aria-expanded="true"] .cv{transform:translateY(-50%) rotate(180deg);color:var(--ink2)}
 
 /* 차 이름을 누르면 그 아래로 펼쳐지는 연식·세대 목록 */
 .genrow{grid-column:1/-1;margin:-2px 0 3px;padding:9px;border:1px solid #dde4ec;border-radius:13px;background:#fbfcfe}
@@ -608,7 +608,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .gimline .tx em{font-style:normal;font-weight:600;color:var(--sub);font-size:10.5px;margin-left:2px}
 .gimline a{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--blue);white-space:nowrap}
 .gens .gen .nm2{flex:0 0 auto;max-width:44%;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fbtn .gn{flex:0 0 auto;font-size:10px;font-weight:700;color:var(--mute);background:#f1f4f8;border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:720px){
   .favg{grid-template-columns:repeat(3,minmax(0,1fr))}
   .glist{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -1229,7 +1228,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         const open = (family === f.name && f.gens.length > 1);
         return `<button class="fbtn" data-n="${esc(f.name)}" aria-expanded="${open}">
           <span class="nm">${esc(f.name)}</span>
-          ${f.multi ? `<span class="gn">${f.gens.length}개</span>` : ''}
           ${f.gens.length > 1 ? `<span class="cv" aria-hidden="true">▾</span>` : ''}
         </button>` + (open ? genRowHTML(f) : '');
       }).join('');
