@@ -605,10 +605,10 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .gimline{margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;background:#f7f9fc;border:1px solid #e6ecf4;border-radius:9px;padding:7px 9px;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.45}
 .gimline .tg{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:0;color:#1e3a5f;background:#e7edf5;border-radius:5px;padding:2px 5px}
 .gimline .tx{min-width:0}
-.gimline .tx em{font-style:normal;font-weight:600;color:var(--sub);font-size:10.5px}
+.gimline .tx em{font-style:normal;font-weight:600;color:var(--sub);font-size:10.5px;margin-left:2px}
 .gimline a{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--blue);white-space:nowrap}
 .gens .gen .nm2{flex:0 0 auto;max-width:44%;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fbtn .gn{flex:0 0 auto;font-size:10px;font-weight:700;color:var(--mute);background:#f1f4f8;border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums}
+.fbtn .gn{flex:0 0 auto;font-size:10px;font-weight:700;color:var(--mute);background:#f1f4f8;border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (min-width:720px){
   .favg{grid-template-columns:repeat(3,minmax(0,1fr))}
   .glist{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -1730,7 +1730,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       txt = [gas ? '가솔린 ' + gas.price : '', dis ? '디젤 ' + dis.price : ''].filter(Boolean).join(' · ');
       if(!txt) return '';
     }
-    return `<div class="gimline"><span class="tg">공임나라</span><span class="tx">표준공임 참고: ${esc(txt)} <em>부품값 별도</em></span><a href="#gongim" data-gim="1">지점·공임표 →</a></div>`;
+    return `<div class="gimline"><span class="tg">공임나라</span><span class="tx">표준공임 참고: ${esc(txt)} <em>· 부품값 별도</em></span><a href="#gongim" data-gim="1">지점·공임표 →</a></div>`;
   }
 
   function gimFiltered(ignoreSggu){
