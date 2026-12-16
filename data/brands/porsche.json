@@ -15,11 +15,12 @@
     "Cayenne"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 525,
     "r": null,
-    "arm": "확인 필요",
-    "src": null
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 카이엔 2018-2022 · 아답터 04"
    },
    "trims": [
     {
@@ -57,7 +58,7 @@
       "255/55R19",
       "275/50R19"
      ],
-     "psi": "36~42 psi",
+     "psi": "36~42",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -407,7 +408,7 @@
      "oil": {
       "visc": "0W-40 / 5W-40",
       "spec": "PORSCHE A40 / C40",
-      "l": null
+      "l": 8.5
      },
      "parts": {
       "oil": {
@@ -686,12 +687,12 @@
     "porsche taycan"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 500,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 타이칸 2020-2022 · 아답터 04"
    },
    "trims": [
     {
@@ -763,12 +764,12 @@
     "porsche 911"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 525,
+    "p": 550,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 911(쿠페991) 2012-2019 · 아답터 04"
    },
    "trims": [
     {

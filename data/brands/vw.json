@@ -17,11 +17,12 @@
     "tiguan"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 525,
     "r": "확인 필요",
-    "arm": "VW 전용",
-    "src": null
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 티구안 2세대 2016-2021 · 아답터 04"
    },
    "trims": [
     {
@@ -59,7 +60,7 @@
       "215/65R17",
       "235/55R18"
      ],
-     "psi": "35~38 psi",
+     "psi": "35~38",
      "extra": {
       "fluid": {
        "spec": "DOT-4 (VW 501 14)",
@@ -138,7 +139,7 @@
       "205/55R16",
       "225/45R17"
      ],
-     "psi": "35~36 psi",
+     "psi": "35~36",
      "extra": {
       "fluid": {
        "spec": "DOT-4 (VW 501 14)",
@@ -617,12 +618,12 @@
     "vw passat"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 450,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 파사트(세단B8) 2015-2020 · 아답터 04"
    },
    "trims": [
     {
@@ -1447,12 +1448,12 @@
     "vw scirocco"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 475,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 01",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 시로코(쿠페) 2008- · 아답터 01"
    },
    "trims": [
     {
@@ -1581,12 +1582,12 @@
     "vw troc"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 500,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "VW 전용",
+    "src": "wiper",
+    "note": "wischerkompass T-Roc A1(650/500)"
    },
    "trims": [
     {
@@ -1794,12 +1795,12 @@
     "vw id4"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 700,
+    "p": 450,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "VW 전용",
+    "src": "wiper",
+    "note": "wischerkompass ID.4 E2(700/450)"
    },
    "trims": [
     {
@@ -2027,12 +2028,12 @@
     "ID5"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 700,
+    "p": 450,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "ID.4와 같은 계열 · 길이 카탈로그 미등재"
+    "arm": "VW 전용",
+    "src": "wiper",
+    "note": "wischerkompass ID.5 E3(700/450)"
    },
    "trims": [
     {

@@ -91,12 +91,12 @@
     "cadillac srx"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 425,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 01",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · SRX 2010-2015 · 아답터 01"
    },
    "trims": [
     {
@@ -703,12 +703,12 @@
     "cadillac escalade"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 550,
+    "p": 550,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 02",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 에스컬레이드 2015-2018 · 아답터 02"
    },
    "trims": [
     {

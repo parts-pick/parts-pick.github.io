@@ -15,11 +15,12 @@
     "Explorer"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 525,
     "r": null,
-    "arm": "확인 필요",
-    "src": null
+    "arm": "어댑터 07",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 익스플로러 2019- · 아답터 07"
    },
    "trims": [
     {
@@ -87,11 +88,12 @@
     "Mustang"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 550,
+    "p": 450,
     "r": null,
-    "arm": "확인 필요",
-    "src": null
+    "arm": "어댑터 07",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 머스탱 쿠페/컨버터블 FM·FN 2015-2021 · 아답터 07"
    },
    "trims": [
     {
@@ -401,12 +403,12 @@
     "ford kuga"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 400,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 01",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 쿠가(SUV)MK1 2008-2012 · 아답터 01"
    },
    "trims": [
     {
@@ -844,12 +846,12 @@
     "ford ranger"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 400,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 01",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 레인저(PJXMK2) 2015-2018 · 아답터 01"
    },
    "trims": [
     {
@@ -986,12 +988,12 @@
     "ford ranger"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 400,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 01",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 레인저(PJXMK3) 2018- · 아답터 01"
    },
    "trims": [
     {

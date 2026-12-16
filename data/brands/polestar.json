@@ -98,12 +98,12 @@
     "폴스타 4"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 625,
+    "p": 550,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "전용 클립",
+    "src": "wiper",
+    "note": "wischerkompass Polestar 4(625/550)"
    },
    "trims": [
     {
@@ -172,12 +172,12 @@
     "폴스타3"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 475,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 규격 카탈로그 미등재"
+    "arm": "전용 클립",
+    "src": "wiper",
+    "note": "wischerkompass Polestar 3(600/475)"
    },
    "trims": [
     {

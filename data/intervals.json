@@ -5749,79 +5749,6 @@
     }
    }
   },
-  "inster-ax__ev": {
-   "src": "man-hyu-inster-ax",
-   "basis": "manual",
-   "items": {
-    "engineOil": {
-     "action": "해당 없음",
-     "note": "전기차 — 엔진오일 없음"
-    },
-    "oilFilter": {
-     "action": "해당 없음",
-     "note": "엔진오일 필터 없음"
-    },
-    "airCleaner": {
-     "action": "해당 없음",
-     "note": "엔진 에어클리너 없음(공조 필터는 아래 참조)"
-    },
-    "sparkPlug": {
-     "action": "해당 없음",
-     "note": "점화플러그 없음"
-    },
-    "driveBelt": {
-     "action": "해당 없음"
-    },
-    "fuelFilter": {
-     "action": "해당 없음"
-    },
-    "transOil": {
-     "action": "점검",
-     "km": 60000,
-     "note": "감속기 오일 점검(제조사 정기점검표)"
-    },
-    "coolant": {
-     "action": "교체",
-     "km": 200000,
-     "months": 120,
-     "note": "배터리·모터 냉각수 — 최초 200,000km 또는 10년"
-    },
-    "battery12v": {
-     "action": "점검",
-     "note": "정기 점검 시 배터리 상태 점검(교환 주기 미지정)"
-    },
-    "wiperBlade": {
-     "action": "점검 후 필요 시 교환",
-     "note": "취급설명서에 교환 주기 미지정 — 마모·균열·소음 시 교환"
-    },
-    "brakePad": {
-     "action": "점검",
-     "inspect_km": 10000,
-     "note": "회생제동 차량 — 매 10,000km 패드 점검"
-    },
-    "tire": {
-     "rotation": {
-      "action": "위치 교환",
-      "km": 10000,
-      "months": 12,
-      "note": "거리·기간 중 먼저 도래"
-     },
-     "pressure": {
-      "action": "점검",
-      "note": "일상 점검(운행 전) 및 월 1회 공기압 점검, 규격은 차량 라벨"
-     },
-     "wearLimit": {
-      "mm": 1.6,
-      "note": "트레드 마모 한계 1.6mm(법정 기준)"
-     }
-    },
-    "brakeDisc": {
-     "action": "점검",
-     "inspect_km": 10000,
-     "note": "매 10,000km 점검, 필요 시 교환"
-    }
-   }
-  },
   "ev3-sv1__ev": {
    "src": "man-kia-ev3-sv1",
    "basis": "manual",
@@ -38134,15 +38061,6 @@
     "src": "man-hyu-ioniq5-n",
     "trims": {
      "EV (전기)": "ioniq5-n__ev"
-    }
-   },
-   "inster-ax": {
-    "name": "인스터",
-    "code": "AX",
-    "years": "2024~",
-    "src": "man-hyu-inster-ax",
-    "trims": {
-     "스탠다드 / 롱레인지": "inster-ax__ev"
     }
    }
   },

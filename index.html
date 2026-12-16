@@ -13,9 +13,21 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<meta property="og:title" content="파츠픽 — 차종별 소모품·순정부품 규격">
-<meta property="og:description" content="차종·엔진 고르면 와이퍼·엔진오일·순정 품번·배터리·타이어 공기압이 0초에. 순정 품번은 복사해서 모비스 대리점·쿠팡에서 바로.">
+<meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
+<meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 586개 공임나라 표준공임까지 한 화면에.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="파츠픽">
+<meta property="og:url" content="https://parts-pick.github.io/">
+<meta property="og:image" content="https://parts-pick.github.io/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
+<meta name="twitter:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 586개 공임나라 표준공임까지.">
+<meta name="twitter:image" content="https://parts-pick.github.io/assets/og-image.png">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
 <style>
@@ -481,10 +493,18 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   .fgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
   .gens{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .picker{max-width:720px;gap:12px}
-  .gbtn{padding:17px 17px 15px}
-  .gbtn .nm{font-size:19px}
-  .gbtn .flag{width:30px;height:17px}
+  /* 첫 화면 카드·공임나라 줄도 컨테이너 폭을 그대로 쓴다.
+     예전엔 720/760px에서 끊겨 넓은 PC 화면에서 왼쪽만 차고 오른쪽이 비었다. */
+  .picker{max-width:none;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;
+    align-items:center;column-gap:14px;padding:16px 18px
+  }
+  .gbtn .flag{grid-column:1;grid-row:1 / span 2;width:40px;height:22px}
+  .gbtn .nm{grid-column:2;grid-row:1;margin-top:0;font-size:19px}
+  .gbtn .ct{grid-column:2;grid-row:2;margin-top:2px;font-size:11.5px}
+  .gbtn .cv{grid-column:3;grid-row:1 / span 2;position:static;width:22px;height:22px}
+  .gm-entry{max-width:none;padding:15px 18px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .top-in{padding:14px 18px}
@@ -499,7 +519,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   .fgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .gens{grid-template-columns:repeat(3,minmax(0,1fr))}
   .bgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .picker{max-width:760px}
+  .picker{max-width:none}
+  .gbtn{padding:18px 20px;column-gap:16px}
+  .gbtn .flag{width:46px;height:25px}
+  .gbtn .nm{font-size:20.5px}
+  .gbtn .ct{font-size:12px}
+  .gm-entry{padding:17px 20px}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .mhead h2{font-size:24px}
@@ -618,7 +643,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   .favg{grid-template-columns:repeat(3,minmax(0,1fr))}
   .glist{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .grow2{grid-template-columns:1fr 1fr}
-  .gm-entry{max-width:720px}
+  .gm-entry{max-width:none}
   #gongimSec{padding:0 18px}
   .gtable{padding:2px 14px 8px}
 }
@@ -649,7 +674,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <p>차종별 소모품·순정 품번</p>
       </div>
     </a>
-    <div class="top-stat"><b id="topCount">496</b><span>모델</span></div>
+    <div class="top-stat"><b id="topCount">495</b><span>모델</span></div>
   </div>
 </header>
 
@@ -688,7 +713,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           </svg>
         </span>
         <span class="nm">국산차</span>
-        <span class="ct">6개 브랜드 · 122차종</span>
+        <span class="ct">6개 브랜드 · 177모델</span>
         <span class="cv" aria-hidden="true">▾</span>
       </button>
       <button class="gbtn" data-g="수입" aria-expanded="false" aria-controls="brandPanel">
@@ -701,7 +726,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           </svg>
         </span>
         <span class="nm">수입차</span>
-        <span class="ct">19개 브랜드 · 215차종</span>
+        <span class="ct">19개 브랜드 · 318모델</span>
         <span class="cv" aria-hidden="true">▾</span>
       </button>
     </div>
@@ -1039,9 +1064,11 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const y = el.getBoundingClientRect().top + window.scrollY - off;
     window.scrollTo({top: Math.max(0, y), behavior:'smooth'});
   };
+  /* 헤더의 '모델' 수(D.models.length)와 같은 기준 — 세대(트림 묶음)를 하나로 센다.
+     브랜드별 계열 수(countFor)를 세면 합계가 헤더와 어긋나므로 쓰지 않는다. */
   const groupStats = g => {
     const bs = D.brands.filter(b => b.group === g);
-    return { b: bs.length, m: bs.reduce((n,b)=>n+countFor(b.name), 0) };
+    return { b: bs.length, m: bs.reduce((n,b)=>n + (b.models || 0), 0) };
   };
 
   function toast(msg){
@@ -1107,7 +1134,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     $$('#picker .gbtn').forEach(btn=>{
       const s = groupStats(btn.dataset.g);
       btn.setAttribute('aria-expanded', String(group===btn.dataset.g));
-      btn.querySelector('.ct').textContent = `${s.b}개 브랜드 · ${s.m}차종`;
+      btn.querySelector('.ct').textContent = `${s.b}개 브랜드 · ${s.m}모델`;
     });
   }
   /* ── ⭐ 내 차 즐겨찾기(localStorage) — 상세에서 담은 차종만 메인에 카드로 ──
@@ -1845,6 +1872,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const svc = (s.services || []).map(x => `<span class="bd${x==='수입차'?' imp':(x==='타이어'?' tire':'')}">${esc(x)}</span>`).join('')
       + (s.same_day_booking ? '<span class="bd day">당일예약</span>' : '');
     const tel = s.tel || s.mobile || '';
+    const telHTML = tel
+      ? `<a href="tel:${esc(String(tel).replace(/[^0-9+]/g,''))}">☎ ${esc(tel)}</a>`
+      : (s.tel_note ? `<span class="hr">☎ ${esc(s.tel_note)}</span>` : '');
     const days = (s.closed_days && s.closed_days.length) ? '휴무 ' + s.closed_days.join('·') : '';
     const hours = [s.hours, days].filter(Boolean).join(' · ');
     const rate = s.rating ? `<span class="rt">★ ${Number(s.rating).toFixed(1)} <i>후기 ${s.review_count || 0}</i></span>` : '';
@@ -1853,7 +1883,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       <div class="r1"><span class="nm">${esc(s.name)}</span>${svc}${rate}</div>
       <p class="ad">${esc(s.address)}</p>
       <div class="mt">
-        ${tel ? `<a href="tel:${esc(String(tel).replace(/[^0-9+]/g,''))}">☎ ${esc(tel)}</a>` : ''}
+        ${telHTML}
         ${hours ? `<span class="hr">${esc(hours)}</span>` : ''}
       </div>
       <div class="lk">
@@ -2126,12 +2156,16 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     paintSlide();
   }
 
-  function cardHTML(it){
+  /* 카드 이미지 — 가로 스크롤 레일 안에서는 loading="lazy"가 화면 밖 카드를 영영
+     늦게 불러와 첫 화면에 회색 빈칸으로 보였다(2026-12-16 지적). 앞 카드 4장은 바로,
+     나머지는 섹션이 뜬 뒤 유휴 시간에 전부 eager로 돌려 11종이 다 그려지게 한다. */
+  function cardHTML(it, idx){
     var fuels = (it.fuel||[]).map(function(f){
       return '<span class="' + (/전기/.test(f)?'ev':'') + '">' + esc(f) + '</span>';
     }).join('');
     return '<button class="upcard" data-id="' + esc(it.id) + '">' +
-      '<span class="uph"><img src="' + esc(it.image) + '" alt="' + esc(it.brand + ' ' + it.name + ' 이미지') + '" loading="lazy" decoding="async">' +
+      '<span class="uph"><img src="' + esc(it.image) + '" alt="' + esc(it.brand + ' ' + it.name + ' 이미지') + '" width="1000" height="625"' +
+      (idx < 4 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' +
       '<span class="upbadge ' + badgeClass(it.imgKind) + '">' + esc(it.imgBadge) + '</span>' +
       '<span class="upcount">' + camSVG() + '<b>' + galOf(it).length + '장</b></span></span>' +
       '<span class="upbody"><span class="upmk">' + esc(it.brand) + ' · ' + esc(it.body) + '</span>' +
@@ -2144,6 +2178,17 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     var list = items.filter(function(it){ return group === '전체' || it.group === group; });
     rail.innerHTML = list.map(cardHTML).join('');
     countEl.textContent = list.length + '종';
+  }
+
+  /* 레일 카드 이미지를 화면 밖까지 전부 받아 둔다 — 필터로 다시 그릴 때마다 한 번. */
+  function warmImages(){
+    var go = function(){
+      Array.prototype.forEach.call(rail.querySelectorAll('img'), function(im){
+        if (im.loading === 'lazy') im.loading = 'eager';
+      });
+    };
+    if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 1200 });
+    else setTimeout(go, 300);
   }
 
   function open(it){
@@ -2193,6 +2238,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     });
     render();
     rail.scrollLeft = 0;
+    warmImages();
     track('upcoming-filter');
   });
   document.getElementById('upmClose').addEventListener('click', close);
@@ -2236,6 +2282,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       render();
       sec.dataset.ready = '1';
       sec.hidden = false;
+      warmImages();
     })
     .catch(function(){});
 })();

@@ -17,11 +17,12 @@
     "Cooper"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 450,
+    "p": 475,
     "r": null,
-    "arm": "확인 필요",
-    "src": null
+    "arm": "어댑터 02",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 쿠퍼(R55,R56) 2014-2022 · 아답터 02"
    },
    "trims": [
     {
@@ -248,12 +249,12 @@
     "mini cooper"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 530,
+    "p": 530,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "BMW 전용(핀치탭)",
+    "src": "wiper",
+    "note": "wischerkompass Mini 3/5도어 F66(530/530)"
    },
    "trims": [
     {
@@ -327,12 +328,12 @@
     "mini clubman"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 550,
+    "p": 500,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 04",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 클럽맨(R54) 2015-2022 · 아답터 04"
    },
    "trims": [
     {
@@ -483,12 +484,12 @@
     "mini countryman"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 500,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "어댑터 07",
+    "src": "wiper",
+    "note": "와이퍼 조견표(미쉐린와이퍼/natuber) · 컨트리맨(F60) 2017-2022 · 아답터 07"
    },
    "trims": [
     {
@@ -640,12 +641,12 @@
     "MINI 에이스맨"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 550,
+    "p": 500,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "신형 전기 — 와이퍼 규격 카탈로그 미등재"
+    "arm": "BMW 전용(핀치탭)",
+    "src": "wiper",
+    "note": "wischerkompass Aceman J05(550/500)"
    },
    "trims": [
     {

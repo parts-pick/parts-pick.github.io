@@ -62,7 +62,7 @@
       "245/45R18",
       "245/40R19"
      ],
-     "psi": "34~38 psi",
+     "psi": "34~38",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -117,7 +117,7 @@
       "245/45R18",
       "245/40R19"
      ],
-     "psi": "34~38 psi",
+     "psi": "34~38",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -200,7 +200,7 @@
       "225/45R18",
       "255/40R18"
      ],
-     "psi": "34~38 psi",
+     "psi": "34~38",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -278,7 +278,7 @@
       "225/60R18",
       "245/50R19"
      ],
-     "psi": "35~38 psi",
+     "psi": "35~38",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -360,7 +360,7 @@
       "265/50R19",
       "275/45R20"
      ],
-     "psi": "36~40 psi",
+     "psi": "36~40",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -444,7 +444,7 @@
       "245/40R20",
       "275/35R20"
      ],
-     "psi": "35~38 psi",
+     "psi": "35~38",
      "extra": {
       "spark": null,
       "pad_f": null,
@@ -533,7 +533,7 @@
       "225/45R17",
       "225/40R18"
      ],
-     "psi": null,
+     "psi": "32~39 / 35~41",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -588,7 +588,7 @@
       "205/50R17",
       "225/45R17"
      ],
-     "psi": null,
+     "psi": "32~39 / 35~41",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -672,7 +672,7 @@
       "225/45R17",
       "225/40R18"
      ],
-     "psi": null,
+     "psi": "32~39 / 35~41",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -699,7 +699,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -727,7 +727,7 @@
       "225/45R17",
       "225/40R18"
      ],
-     "psi": null,
+     "psi": "32~39 / 35~41",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -811,7 +811,7 @@
       "225/45R17",
       "225/40R18"
      ],
-     "psi": null,
+     "psi": "32~44 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -838,7 +838,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -866,7 +866,7 @@
       "225/45R17",
       "225/40R18"
      ],
-     "psi": null,
+     "psi": "32~44 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -977,7 +977,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-01 / LL-17FE+",
-      "l": null
+      "l": 4.25
      },
      "parts": {
       "oil": {
@@ -1040,12 +1040,12 @@
     "218d"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 425,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "BMW 전용(핀치탭)",
+    "src": "wiper",
+    "note": "wischerkompass 2er Active Tourer U06(650/425)"
    },
    "trims": [
     {
@@ -1055,7 +1055,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-01 / LL-17FE+",
-      "l": null
+      "l": 4.25
      },
      "parts": {
       "oil": {
@@ -1110,7 +1110,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -1221,7 +1221,7 @@
       "225/45R18",
       "255/40R18"
      ],
-     "psi": null,
+     "psi": "32~44 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1304,7 +1304,7 @@
       "225/45R18",
       "225/40R19"
      ],
-     "psi": "33~36 psi",
+     "psi": "33~36",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1359,7 +1359,7 @@
       "225/45R18",
       "225/40R19"
      ],
-     "psi": "33~36 psi",
+     "psi": "33~36",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1414,7 +1414,7 @@
       "225/50R17",
       "225/45R18"
      ],
-     "psi": "33~36 psi",
+     "psi": "33~36",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1499,7 +1499,7 @@
       "225/50R17",
       "225/45R18"
      ],
-     "psi": null,
+     "psi": "32~44 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1554,7 +1554,7 @@
       "225/45R18",
       "225/40R19"
      ],
-     "psi": null,
+     "psi": "32~44 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1609,7 +1609,7 @@
       "225/50R17",
       "225/45R18"
      ],
-     "psi": null,
+     "psi": "32~44 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1692,7 +1692,7 @@
       "225/50R17",
       "225/45R18"
      ],
-     "psi": null,
+     "psi": "32~44 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1719,7 +1719,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -1747,7 +1747,7 @@
       "225/50R17",
       "225/45R18"
      ],
-     "psi": null,
+     "psi": "32~44 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1830,7 +1830,7 @@
       "225/45R18",
       "255/35R19"
      ],
-     "psi": "34~38 psi",
+     "psi": "34~38",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1912,7 +1912,7 @@
       "255/40R18",
       "255/35R19"
      ],
-     "psi": null,
+     "psi": "36~38 / 44~45",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -1965,7 +1965,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.2
      },
      "parts": {
       "oil": {
@@ -1993,7 +1993,7 @@
       "225/55R17",
       "245/45R18"
      ],
-     "psi": null,
+     "psi": "35~41 / 35~42",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2052,7 +2052,7 @@
       "225/55R17",
       "245/45R18"
      ],
-     "psi": null,
+     "psi": "35~41 / 35~42",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2132,7 +2132,7 @@
       "245/45R18",
       "245/40R19"
      ],
-     "psi": null,
+     "psi": "33~35 / 38~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2187,7 +2187,7 @@
       "245/45R18",
       "245/40R19"
      ],
-     "psi": null,
+     "psi": "33~35 / 38~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2297,7 +2297,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -2548,7 +2548,7 @@
       "245/50R18",
       "245/45R19"
      ],
-     "psi": null,
+     "psi": "33~35 / 33~35",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2579,7 +2579,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-01 / LL-17FE+",
-      "l": null
+      "l": 6.5
      },
      "parts": {
       "oil": {
@@ -2607,7 +2607,7 @@
       "245/50R18",
       "245/45R19"
      ],
-     "psi": null,
+     "psi": "33~35 / 33~35",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2644,12 +2644,12 @@
     "i7"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 475,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "BMW 전용(핀치탭)",
+    "src": "wiper",
+    "note": "wischerkompass 7er G70(650/475)"
    },
    "trims": [
     {
@@ -2659,7 +2659,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-01 / LL-17FE+",
-      "l": null
+      "l": 6.5
      },
      "parts": {
       "oil": {
@@ -2682,7 +2682,7 @@
       "245/50R19",
       "285/40R20"
      ],
-     "psi": null,
+     "psi": "33~35 / 33~35",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2709,7 +2709,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-01 / LL-17FE+",
-      "l": null
+      "l": 6.5
      },
      "parts": {
       "oil": {
@@ -2732,7 +2732,7 @@
       "245/50R19",
       "285/40R20"
      ],
-     "psi": null,
+     "psi": "33~35 / 33~35",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2769,12 +2769,12 @@
     "M850i"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 425,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "BMW 전용(핀치탭)",
+    "src": "wiper",
+    "note": "wischerkompass 8er G14/G15/G16(650/425)"
    },
    "trims": [
     {
@@ -2784,7 +2784,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-01 / LL-17FE+",
-      "l": null
+      "l": 6.5
      },
      "parts": {
       "oil": {
@@ -2812,7 +2812,7 @@
       "245/40R19",
       "275/35R19"
      ],
-     "psi": null,
+     "psi": "32~35 / 36~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2867,7 +2867,7 @@
       "245/40R19",
       "275/35R19"
      ],
-     "psi": null,
+     "psi": "32~35 / 36~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -2922,7 +2922,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.2
      },
      "parts": {
       "oil": {
@@ -3090,7 +3090,7 @@
       "225/50R18",
       "225/45R19"
      ],
-     "psi": null,
+     "psi": "32~41 / 32~42",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3117,7 +3117,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -3145,7 +3145,7 @@
       "225/55R17",
       "225/50R18"
      ],
-     "psi": null,
+     "psi": "32~41 / 32~42",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3228,7 +3228,7 @@
       "225/50R18",
       "225/45R19"
      ],
-     "psi": null,
+     "psi": "32~41 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3255,7 +3255,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -3283,7 +3283,7 @@
       "225/50R18",
       "225/45R19"
      ],
-     "psi": null,
+     "psi": "32~41 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3367,7 +3367,7 @@
       "225/60R17",
       "245/50R18"
      ],
-     "psi": null,
+     "psi": "35~39 / 36~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3426,7 +3426,7 @@
       "225/60R17",
       "245/50R18"
      ],
-     "psi": null,
+     "psi": "35~39 / 36~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3477,7 +3477,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -3505,7 +3505,7 @@
       "225/60R17",
       "245/50R18"
      ],
-     "psi": null,
+     "psi": "32~36 / 35~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3564,7 +3564,7 @@
       "225/60R17",
       "245/50R18"
      ],
-     "psi": null,
+     "psi": "32~36 / 35~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3615,7 +3615,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -3643,7 +3643,7 @@
       "225/60R18",
       "245/50R19"
      ],
-     "psi": null,
+     "psi": "32~36 / 35~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3702,7 +3702,7 @@
       "225/60R18",
       "245/50R19"
      ],
-     "psi": null,
+     "psi": "32~36 / 35~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3781,7 +3781,7 @@
       "255/55R18",
       "255/50R19"
      ],
-     "psi": null,
+     "psi": "35~38 / 35~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3840,7 +3840,7 @@
       "255/55R18",
       "255/50R19"
      ],
-     "psi": null,
+     "psi": "35~38 / 35~39",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3919,7 +3919,7 @@
       "255/50R19",
       "275/40R20"
      ],
-     "psi": null,
+     "psi": "32~41 / 36~46",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -3978,7 +3978,7 @@
       "255/50R19",
       "275/40R20"
      ],
-     "psi": null,
+     "psi": "32~41 / 36~46",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4057,7 +4057,7 @@
       "255/50R19",
       "275/40R20"
      ],
-     "psi": null,
+     "psi": "32~41 / 36~46",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4116,7 +4116,7 @@
       "255/50R19",
       "275/40R20"
      ],
-     "psi": null,
+     "psi": "32~41 / 36~46",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4195,7 +4195,7 @@
       "275/50R20",
       "285/45R21"
      ],
-     "psi": null,
+     "psi": "35~38 / 41~45",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4226,7 +4226,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-01 / LL-17FE+",
-      "l": null
+      "l": 6.5
      },
      "parts": {
       "oil": {
@@ -4254,7 +4254,7 @@
       "275/50R20",
       "285/45R21"
      ],
-     "psi": null,
+     "psi": "35~38 / 41~45",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4416,7 +4416,7 @@
       "255/50R20",
       "275/40R22"
      ],
-     "psi": null,
+     "psi": "36~39 / 44~46",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4450,12 +4450,12 @@
     "bmw ix3"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 500,
     "r": null,
-    "arm": "확인 필요",
-    "src": "",
-    "note": "와이퍼 길이는 차종·연식별 카탈로그 확인 필요"
+    "arm": "BMW 전용(핀치탭)",
+    "src": "wiper",
+    "note": "wischerkompass iX3 G08(650/500)"
    },
    "trims": [
     {
@@ -4495,7 +4495,7 @@
       "245/50R19",
       "245/45R20"
      ],
-     "psi": null,
+     "psi": "39~42 / 39~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4547,7 +4547,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-01 / LL-17FE+",
-      "l": null
+      "l": 4.25
      },
      "parts": {
       "oil": {
@@ -4575,7 +4575,7 @@
       "225/55R18",
       "245/45R19"
      ],
-     "psi": "34~36 psi",
+     "psi": "34~36",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4602,7 +4602,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -4630,7 +4630,7 @@
       "225/55R18",
       "245/45R19"
      ],
-     "psi": "34~36 psi",
+     "psi": "34~36",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4668,12 +4668,12 @@
     "뉴 X3"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 475,
     "r": null,
-    "arm": null,
-    "src": null,
-    "note": "조견표 미등재 — 실측 권장"
+    "arm": "BMW 전용(핀치탭)",
+    "src": "wiper",
+    "note": "wischerkompass X3 G45(600/475)"
    },
    "trims": [
     {
@@ -4708,7 +4708,7 @@
      "battery": null,
      "note": null,
      "tires": null,
-     "psi": null,
+     "psi": "35~39 / 36~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -4826,12 +4826,12 @@
     "전기 X2"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 600,
+    "p": 475,
     "r": null,
     "arm": "BMW 전용(핀치탭)",
-    "src": "",
-    "note": "X2(U10)과 같은 규격 · 길이 카탈로그 미등재"
+    "src": "wiper",
+    "note": "wischerkompass X2 U10·iX2(600/475)"
    },
    "trims": [
     {
@@ -4912,12 +4912,12 @@
     "iX3 (신형)"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 450,
     "r": null,
     "arm": "BMW 전용(핀치탭)",
-    "src": "",
-    "note": "노이어 클라쎄 신형 — 규격 카탈로그 미등재"
+    "src": "wiper",
+    "note": "wischerkompass iX3 NA5(650/450)"
    },
    "trims": [
     {
@@ -5039,7 +5039,7 @@
      "battery": "저전압 리튬이온(12V)",
      "note": "2024년 국내 출시 · 8,228만원부터 · 405~497km",
      "tires": null,
-     "psi": "35~38 psi",
+     "psi": "35~38",
      "extra": {
       "belt": {
        "na": true,
@@ -5124,7 +5124,7 @@
      "battery": "저전압 리튬이온(12V)",
      "note": "2023년 국내 출시 · 1억 8,250만원부터 · 463~469km",
      "tires": null,
-     "psi": null,
+     "psi": "36~39 / 39~42",
      "extra": {
       "belt": {
        "na": true,
@@ -5207,7 +5207,7 @@
      "battery": "AGM 70Ah",
      "note": "5,110만원부터 · 복합 10.6~12.3km/L",
      "tires": null,
-     "psi": null,
+     "psi": "36~42 / 35~42",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5234,7 +5234,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -5259,7 +5259,7 @@
      "battery": "AGM 80Ah",
      "note": "디젤 · 연료필터 WK 5015(MANN)",
      "tires": null,
-     "psi": null,
+     "psi": "36~42 / 35~42",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5338,7 +5338,7 @@
      "battery": "AGM 80Ah",
      "note": "6,320만원부터 · 복합 10.8~14.4km/L",
      "tires": null,
-     "psi": null,
+     "psi": "33~41 / 33~45",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5365,7 +5365,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04",
-      "l": null
+      "l": 5.0
      },
      "parts": {
       "oil": {
@@ -5390,7 +5390,7 @@
      "battery": "AGM 80Ah",
      "note": "디젤 · 연료필터 WK 5017(MANN)",
      "tires": null,
-     "psi": null,
+     "psi": "33~41 / 33~45",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5471,7 +5471,7 @@
       "225/45R18",
       "255/40R18"
      ],
-     "psi": "34~38 psi",
+     "psi": "34~38",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5546,7 +5546,7 @@
      "battery": "AGM 80Ah",
      "note": "7,070만원부터 · 복합 10~10.8km/L",
      "tires": null,
-     "psi": null,
+     "psi": "32~41 / 32~44",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5596,7 +5596,7 @@
      "oil": {
       "visc": "0W-30 / 5W-30",
       "spec": "BMW LL-04 / LL-17FE+",
-      "l": null
+      "l": 6.5
      },
      "parts": {
       "oil": {
@@ -5621,7 +5621,7 @@
      "battery": "AGM 92Ah",
      "note": "1억 2,930만원부터 · 복합 7~11.9km/L",
      "tires": null,
-     "psi": null,
+     "psi": "32~41 / 36~46",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5673,7 +5673,7 @@
      "battery": "AGM 92Ah",
      "note": "디젤 · 연료필터 WK 5017(MANN)",
      "tires": null,
-     "psi": null,
+     "psi": "32~41 / 36~46",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5752,7 +5752,7 @@
      "battery": "AGM 70Ah",
      "note": "7,810만원부터 · 복합 10.2~10.7km/L",
      "tires": null,
-     "psi": null,
+     "psi": "32~38 / 32~38",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
@@ -5786,12 +5786,12 @@
     "엑스엠"
    ],
    "wiper": {
-    "d": null,
-    "p": null,
+    "d": 650,
+    "p": 500,
     "r": null,
     "arm": "BMW 전용(핀치탭)",
-    "src": "",
-    "note": "X7(G07) 계열 와이퍼 규격"
+    "src": "wiper",
+    "note": "wischerkompass XM G09(650/500)"
    },
    "trims": [
     {
@@ -5826,7 +5826,7 @@
      "battery": "고전압(25.7kWh) + 12V",
      "note": "2억 3,140만원부터 · 복합 7.1km/L",
      "tires": null,
-     "psi": null,
+     "psi": "32~38 / 35~41",
      "extra": {
       "fluid": {
        "spec": "DOT-4",
