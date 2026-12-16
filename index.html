@@ -498,6 +498,129 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .mhead h2{font-size:24px}
 }
+
+/* ── ⭐ 즐겨찾기 ─────────────────────────────── */
+.fav{margin:18px 0 0}
+.fav .sec-h{margin-top:0}
+.favg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.favc{position:relative;display:flex;min-width:0;border:1px solid #e8dcc0;background:linear-gradient(180deg,#fffdf8,#fff8ea);border-radius:13px;box-shadow:0 1px 2px rgba(15,37,68,.03)}
+.favc .fo{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:10px 30px 10px 11px;cursor:pointer;display:flex;flex-direction:column;gap:1px;border-radius:13px}
+.favc .fo:active{background:#fdf3d8}
+.favc .mk{font-size:10px;font-weight:700;color:#a1791f;letter-spacing:.01em}
+.favc .nm{font-size:14px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favc .cd{align-self:flex-start;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:700;color:#7b6428;background:#fdf3d8;border:1px solid #f0e2bd;border-radius:5px;padding:0 5px}
+.favc .yr{font-size:10.5px;font-weight:600;color:#a1906a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favc .fx{position:absolute;right:3px;top:3px;width:27px;height:27px;border:0;background:transparent;color:#e0a324;font-size:14px;line-height:1;cursor:pointer;border-radius:50%}
+.favc .fx:active{background:#fdf3d8}
+.favbtn{margin-left:4px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 9px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.favbtn:active{background:#f1f4f8}
+.favbtn[aria-pressed="true"]{border-color:#efd9a2;background:#fffaeb;color:#8a6a00}
+
+/* ── 공임나라 진입 카드 ─────────────────────── */
+.gm-entry{width:100%;margin-top:9px;display:flex;align-items:center;gap:10px;border:1px solid #d9e2ee;background:#fff;border-radius:16px;padding:12px 13px;cursor:pointer;box-shadow:var(--shadow);text-align:left;transition:border-color .14s,transform .08s}
+.gm-entry:active{transform:scale(.995);border-color:#b9c8db}
+.gm-entry .ic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:linear-gradient(145deg,#eef3fa,#e1e9f5)}
+.gm-entry .tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.gm-entry b{font-size:14.5px;font-weight:700;letter-spacing:-.015em;color:#122c4f}
+.gm-entry em{font-style:normal;font-size:11px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-entry .tag{flex:0 0 auto;font-size:10px;font-weight:700;color:#b45309;background:var(--orange-soft);border-radius:6px;padding:3px 7px;white-space:nowrap}
+.gm-entry .arw{flex:0 0 auto;color:var(--mute);font-size:16px;font-weight:700}
+
+/* ── 공임나라 화면 ─────────────────────────── */
+#gongimSec{padding:0 14px}
+.gmhead{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:13px 14px 12px;margin-bottom:10px;position:relative;overflow:hidden}
+.gmhead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#2563eb,#8fb4f2)}
+.gmhead .hd{display:flex;align-items:center;gap:9px}
+.gmhead .ic{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#eef3fa;font-size:15px}
+.gmhead h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.015em}
+.gmhead p{margin:2px 0 0;font-size:11.5px;font-weight:600;color:var(--sub)}
+.gmhead p b{color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums}
+.gtabs{display:flex;gap:2px;background:#e9eef5;border-radius:999px;padding:3px;margin-top:11px}
+.gtabs button{flex:1;border:0;background:transparent;color:var(--sub);font-size:12px;font-weight:700;letter-spacing:-.01em;padding:7px 6px;border-radius:999px;cursor:pointer}
+.gtabs button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,37,68,.16)}
+.gtabs.sub{margin:0 0 8px}
+.gf{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 10px 11px;box-shadow:0 1px 2px rgba(15,37,68,.03)}
+.schips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:1px 0 3px}
+.schips::-webkit-scrollbar{display:none}
+.schips.cats{margin:0 0 8px;flex-wrap:nowrap}
+.schip{flex:0 0 auto;border:1px solid var(--line);background:#f8fafc;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:baseline;gap:4px}
+.schip b{font-size:10px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.schip:active{background:#eef2f7}
+.schip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.schip[aria-pressed="true"] b{color:#b9cbe5}
+.gkw{margin-top:8px}
+.gkw input{width:100%;border:1px solid var(--line);background:#f8fafc;border-radius:11px;height:40px;padding:0 11px;font-size:14px;font-weight:600;letter-spacing:-.01em;outline:0;-webkit-appearance:none}
+.gkw input::-webkit-search-decoration,.gkw input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.gkw input:focus{background:#fff;border-color:#bcd0f5;box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+.grow2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.grow2 select{width:100%;border:1px solid var(--line);background:#f8fafc;border-radius:11px;height:38px;padding:0 8px;font-size:12.5px;font-weight:700;color:var(--ink2);outline:0}
+.gcnt{margin:11px 2px 7px;font-size:11.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.gcnt b{color:var(--ink2);font-weight:700}
+.glist{display:grid;grid-template-columns:1fr;gap:8px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px 10px;box-shadow:0 1px 2px rgba(15,37,68,.03)}
+.gcard .r1{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.gcard .nm{font-size:14.5px;font-weight:700;letter-spacing:-.015em;word-break:keep-all}
+.gcard .rt{margin-left:auto;font-size:11px;font-weight:700;color:#8a6a00;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gcard .rt i{font-style:normal;color:var(--mute);font-weight:700}
+.bd{font-size:10px;font-weight:700;letter-spacing:0;border-radius:5px;padding:1px 5px;background:#eef3fa;color:#1e3a5f}
+.bd.imp{background:#fdf0f2;color:#881337}
+.bd.tire{background:#f1f4f8;color:#334155}
+.bd.day{background:var(--green-soft);color:#0b6b52}
+.gcard .ad{margin:4px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45;word-break:keep-all}
+.gcard .mt{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:3px 9px;align-items:center;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.gcard .mt a{color:#1d4ed8;font-variant-numeric:tabular-nums}
+.gcard .mt .hr{font-weight:600;color:var(--sub);font-size:11px;font-variant-numeric:tabular-nums}
+.gcard .lk{margin-top:8px;display:flex;gap:5px;flex-wrap:wrap}
+.gcard .lk a{flex:1 1 0;text-align:center;border:1px solid #dbe3ee;background:#fff;border-radius:9px;padding:6px 6px;font-size:11px;font-weight:700;color:var(--blue);white-space:nowrap}
+.gcard .lk a:active{background:#f4f8ff}
+.gcard .lk a.off{color:#334155;border-color:#e6ecf4;background:#f8fafc}
+.gmore{width:100%;margin:9px 0 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.gmore:active{background:#f1f4f8}
+.gempty{margin-top:10px;padding:26px 12px;text-align:center;color:var(--sub);font-size:13px;background:#fff;border:1px dashed var(--line);border-radius:14px}
+.gempty b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.gtable{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 11px 6px;box-shadow:0 1px 2px rgba(15,37,68,.03)}
+.gcat{padding:9px 0 3px;border-bottom:1px solid var(--line2)}
+.gcat:last-child{border-bottom:0}
+.gcat h4{margin:2px 0 5px;font-size:12px;font-weight:700;color:#122c4f;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.gcat h4 span{font-size:10px;font-weight:700;color:var(--mute);background:#f1f4f8;border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums}
+.gcat h5{margin:7px 0 2px;font-size:10.5px;font-weight:700;color:var(--mute);letter-spacing:0}
+.grow{display:flex;align-items:baseline;gap:8px;padding:5px 0;border-top:1px dashed #eef2f7}
+.grow:first-of-type{border-top:0}
+.grow .s{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--ink2);line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.grow .s em{display:block;font-style:normal;font-size:10.5px;font-weight:600;color:var(--sub);margin-top:1px;word-break:keep-all}
+.grow .p{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.grow .t{flex:0 0 auto;width:54px;text-align:right;font-size:10.5px;font-weight:600;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.grow.chk{border-top:0;padding-top:1px}
+.grow.chk .s{font-size:10.5px;color:var(--sub);font-weight:600}
+.glabnote{margin:4px 0 6px;font-size:10.5px;color:var(--sub);line-height:1.55;word-break:keep-all}
+.gnote{margin:11px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.gnote h4{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.gnote h4 + .vat{margin-top:-2px}
+.gnote .vat{margin:0 0 8px;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.gnote ul{margin:0 0 0;padding-left:15px}
+.gnote li{font-size:11px;color:var(--sub);line-height:1.55;margin-bottom:3px;word-break:keep-all}
+.gnote .src{margin:9px 0 0;font-size:10.5px;color:var(--mute);line-height:1.55}
+.gnote .src a{color:var(--sub);text-decoration:underline;text-underline-offset:2px;font-weight:700}
+/* 상세 엔진오일 카드 — 공임나라 표준공임 참고 한 줄 */
+.gimline{margin-top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;background:#f7f9fc;border:1px solid #e6ecf4;border-radius:9px;padding:7px 9px;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.45}
+.gimline .tg{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:0;color:#1e3a5f;background:#e7edf5;border-radius:5px;padding:2px 5px}
+.gimline .tx{min-width:0}
+.gimline .tx em{font-style:normal;font-weight:600;color:var(--sub);font-size:10.5px}
+.gimline a{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--blue);white-space:nowrap}
+.gens .gen .nm2{flex:0 0 auto;max-width:44%;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbtn .gn{flex:0 0 auto;font-size:10px;font-weight:700;color:var(--mute);background:#f1f4f8;border-radius:5px;padding:1px 5px;font-variant-numeric:tabular-nums}
+@media (min-width:720px){
+  .favg{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .glist{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .grow2{grid-template-columns:1fr 1fr}
+  .gm-entry{max-width:720px}
+  #gongimSec{padding:0 18px}
+  .gtable{padding:2px 14px 8px}
+}
+@media (min-width:1024px){
+  .favg{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .glist{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -578,6 +701,14 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       </button>
     </div>
 
+    <!-- 공임나라 — 전국 지점 찾기 + 표준공임 정가제 -->
+    <button class="gm-entry" id="gongimBtn" type="button">
+      <span class="ic" aria-hidden="true">🔧</span>
+      <span class="tx"><b>공임나라</b><em id="gongimEntrySub">전국 지점 찾기 · 표준공임 정가제</em></span>
+      <span class="tag">지점·공임표</span>
+      <span class="arw" aria-hidden="true">›</span>
+    </button>
+
     <div id="brandPanel" hidden>
       <div class="sec-h"><h3 id="brandTitle">국산 브랜드</h3><span class="cnt" id="brandCount"></span></div>
       <div class="bgrid" id="brandGrid"></div>
@@ -597,9 +728,10 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     </div>
     <div class="empty" id="noResult" hidden><b>검색 결과가 없습니다</b>차종명이나 코드(CN7·MQ4 등)로 다시 검색해 보세요.</div>
 
-    <div class="quick" id="quickWrap">
-      <div class="lab">많이 찾는 차종</div>
-      <div class="row" id="quickRow"></div>
+    <!-- ⭐ 내 차 즐겨찾기 — 담은 차가 없으면 섹션 자체를 숨긴다(localStorage) -->
+    <div class="fav" id="favSec" hidden>
+      <div class="sec-h"><h3>⭐ 내 차 즐겨찾기</h3><span class="cnt" id="favCount"></span></div>
+      <div class="favg" id="favGrid"></div>
     </div>
 
     <!-- 출시 예정 신차 (data/upcoming.json) -->
@@ -621,6 +753,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   <section id="detailSec" hidden>
     <div class="backbar">
       <button class="back" id="backBtn">‹ 차종 고르기</button>
+      <button class="favbtn" id="favBtn" type="button" aria-pressed="false">☆ 즐겨찾기</button>
       <button class="info" id="infoBtn">품번 확인 안내</button>
     </div>
     <div class="genchips" id="genChips" hidden></div>
@@ -649,6 +782,59 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     </div>
 
     <div class="disclosure" id="disclosure"></div>
+  </section>
+
+  <!-- 공임나라 (data/gongim.json — 열 때 지연 로드) -->
+  <section id="gongimSec" hidden>
+    <div class="backbar">
+      <button class="back" id="gongimBack">‹ 차종 고르기</button>
+      <button class="info" id="gongimInfo">공임표 안내</button>
+    </div>
+
+    <div class="gmhead">
+      <div class="hd">
+        <span class="ic" aria-hidden="true">🔧</span>
+        <div>
+          <h2>공임나라</h2>
+          <p id="gmSub">전국 <b>586</b>개 지점 · 표준공임 정가제(부가세 포함)</p>
+        </div>
+      </div>
+      <div class="gtabs" id="gmTabs" role="tablist" aria-label="공임나라 보기">
+        <button type="button" data-t="stores" aria-pressed="true" role="tab">지점 찾기</button>
+        <button type="button" data-t="labor" aria-pressed="false" role="tab">표준 공임표</button>
+      </div>
+    </div>
+
+    <div id="gmStores">
+      <div class="gf">
+        <div class="schips" id="gmSido" role="group" aria-label="시·도 선택"></div>
+        <div class="gkw"><input id="gmQ" type="search" autocomplete="off" placeholder="지점명·주소 검색 — 예: 강남, 서산" aria-label="지점명·주소 검색"></div>
+        <div class="grow2">
+          <select id="gmSigungu" aria-label="시·군·구"><option value="">시·군·구 전체</option></select>
+          <select id="gmSvc" aria-label="서비스 필터">
+            <option value="">서비스 전체</option>
+            <option value="국산차">국산차</option>
+            <option value="수입차">수입차</option>
+            <option value="타이어">타이어</option>
+            <option value="당일예약">당일예약</option>
+          </select>
+        </div>
+      </div>
+      <div class="gcnt" id="gmCount" aria-live="polite"></div>
+      <div class="glist" id="gmList"></div>
+      <button class="gmore" id="gmMore" type="button" hidden>더 보기</button>
+    </div>
+
+    <div id="gmLabor" hidden>
+      <div class="gtabs sub" id="gmLabTabs" role="tablist" aria-label="공임표 종류">
+        <button type="button" data-t="domestic" aria-pressed="true" role="tab">국산차</button>
+        <button type="button" data-t="imported" aria-pressed="false" role="tab">수입차</button>
+        <button type="button" data-t="tire" aria-pressed="false" role="tab">타이어</button>
+      </div>
+      <div class="schips cats" id="gmCats" role="group" aria-label="공임 카테고리"></div>
+      <div class="gtable" id="gmTable"></div>
+      <div class="gnote" id="gmNotice"></div>
+    </div>
   </section>
 
   <div class="foot">
@@ -769,7 +955,10 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       else if (t.closest('#picker .gbtn[data-g="수입"]')) window.trackCar('import-tab');
       else if (t.closest('#brandGrid .bbtn')) window.trackCar('brand-click');
       else if (t.closest('#familyGrid .fbtn') || t.closest('#modelGrid .mbtn') ||
-               t.closest('#genChips .gchip') || t.closest('#quickRow .qchip')) window.trackCar('model-click');
+               t.closest('#genChips .gchip') || t.closest('#favGrid .fo')) window.trackCar('model-click');
+      else if (t.closest('#gongimBtn') || t.closest('a[data-gim]')) window.trackCar('gongim-open');
+      else if (t.closest('#favBtn') || t.closest('#favGrid .fx')) window.trackCar('fav-toggle');
+      else if (t.closest('#gmList .gcard a[href^="http"]')) window.trackCar('gongim-store');
       else if (t.closest('a.sbtn')) { window.trackCar('coupang-click'); window.trackCar('oil-set-click'); }
       else if (t.closest('a.ghost-link') || t.closest('a.prod')) window.trackCar('coupang-click');
       else if (t.closest('#copyAllBtn') || t.closest('.copy')) window.trackCar('copy-click');
@@ -784,31 +973,59 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const QUICK = [
-    { n:'아반떼',  c:'CN7' },
-    { n:'쏘렌토',  c:'MQ4' },
-    { n:'카니발',  c:'KA4' },
-    { n:'5시리즈', c:'G30', lab:'BMW 5' },
-  ];
+  let group = null, brand = null, family = null, query = '', curModel = null, curTrim = 0, savedY = 0, view = 'list';
 
-  let group = null, brand = null, family = null, query = '', curModel = null, curTrim = 0, savedY = 0;
-
-  const countFor = id => new Set(D.models.filter(m => m.maker === id).map(m => m.name)).size; // 세대는 한 차종으로
+  /* 국산 브랜드 노출 순서 — 제네시스 → 현대 → 기아 → KGM → 르노 → 쉐보레 */
+  const DOM_ORDER = ['제네시스', '현대', '기아', 'KGM', '르노코리아', '쉐보레'];
   const shortYears = m => String(m.years||'').split('(')[0].trim() || '연식 확인';
   const yearOf = m => parseInt(m.years) || 0;
 
-  /* 같은 차종명 = 한 차종으로 묶고, 세대(연식)는 최신순 */
+  /* ── 모델 계열 묶기 ───────────────────────────────────
+     같은 계열의 파생(전기차·N·쿠페·Electrified·숫자 시리즈)은 대표 버튼 하나로 묶고,
+     상세 화면 상단 연식 칩에서 고른다.
+       아이오닉 · 아이오닉 5 · 아이오닉 5 N · 아이오닉 6 · 아이오닉 6 N · 아이오닉 9 → 아이오닉
+       코나 · 코나 N · 코나 일렉트릭 → 코나 / G80 · Electrified G80 → G80
+     K3/K5/EV3/EV6, G70/G80/G90, 1시리즈/3시리즈, 모델 3/모델 Y처럼 이름이 다른 차종은 그대로 둔다. */
+  const MAKE_NAMES = (() => {
+    const m = new Map();
+    D.models.forEach(x => { if(!m.has(x.maker)) m.set(x.maker, new Set()); m.get(x.maker).add(x.name); });
+    return m;
+  })();
+  const FAM_SUFFIX = [' N', ' EV', ' 일렉트릭', ' 쿠페', ' L', ' SE', ' EVX'];
+  function famKey(maker, name){
+    const n = String(name||'').trim();
+    const names = MAKE_NAMES.get(maker) || new Set();
+    if(/^아이오닉( \d+)?( N)?$/.test(n)) return '아이오닉';
+    const el = n.match(/^Electrified (.+)$/);
+    if(el && names.has(el[1].trim())) return el[1].trim();
+    for(const suf of FAM_SUFFIX){
+      if(n.endsWith(suf)){
+        const base = n.slice(0, -suf.length).trim();
+        if(base && names.has(base)) return base;   /* 기본 이름이 실제로 있을 때만 묶는다 */
+      }
+    }
+    return n;
+  }
+
+  /* 같은 계열 = 한 차종으로 묶고, 세대(연식)는 최신순 */
   const FAMILIES = (() => {
     const map = new Map();
     D.models.forEach(m => {
-      const k = m.maker + '|' + m.name;
-      if(!map.has(k)) map.set(k, { maker:m.maker, name:m.name, gens:[] });
-      map.get(k).gens.push(m);
+      const key = famKey(m.maker, m.name);
+      const k = m.maker + '|' + key;
+      if(!map.has(k)) map.set(k, { maker:m.maker, name:key, gens:[], names:new Set() });
+      const f = map.get(k); f.gens.push(m); f.names.add(m.name);
     });
-    return [...map.values()].map(f => { f.gens.sort((a,b)=>yearOf(b)-yearOf(a)); return f; });
+    return [...map.values()].map(f => {
+      f.gens.sort((a,b)=>yearOf(b)-yearOf(a));
+      f.multi = f.names.size > 1;     /* 파생이 둘 이상인 계열 — 칩·세대 목록에 이름을 함께 적는다 */
+      return f;
+    });
   })();
   const famsOf = maker => FAMILIES.filter(f => f.maker === maker);
-  const sibsOf = m => { const f = FAMILIES.find(x=>x.maker===m.maker && x.name===m.name); return f ? f.gens : [m]; };
+  const famOfModel = m => FAMILIES.find(f => f.maker===m.maker && f.name===famKey(m.maker, m.name));
+  const sibsOf = m => { const f = famOfModel(m); return f ? f.gens : [m]; };
+  const countFor = id => famsOf(id).length;   /* 계열 수 — 세대·파생은 한 차종으로 */
   const scrollUnderBar = el => {
     if(!el || el.hidden) return;
     const bar = $('.searchbar');
@@ -902,15 +1119,59 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       btn.querySelector('.ct').textContent = `${s.b}개 브랜드 · ${s.m}차종`;
     });
   }
-  function renderQuick(){
-    $('#quickRow').innerHTML = QUICK.map(q=>{
-      const m = D.models.find(x=>x.name===q.n && x.code===q.c) || D.models.find(x=>x.name===q.n);
-      return m ? `<button class="qchip" data-id="${esc(m.id)}">${esc(q.lab||m.name)}<span>${esc(m.code)}</span></button>` : '';
-    }).join('');
-    $$('#quickRow .qchip').forEach(b=>b.onclick=()=>{
+  /* ── ⭐ 내 차 즐겨찾기(localStorage) — 상세에서 담은 차종만 메인에 카드로 ──
+     담은 차가 하나도 없으면 섹션을 아예 숨져 메인이 복잡해지지 않는다. */
+  const FAV_KEY = 'parts_fav_v1';
+  let favIds = (() => {
+    try {
+      const j = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      return Array.isArray(j) ? j.filter(x => typeof x === 'string') : [];
+    } catch (_) { return []; }
+  })();
+  const isFav = id => favIds.indexOf(id) >= 0;
+  const saveFav = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify(favIds)); } catch (_) {} };
+  const favModels = () => favIds.map(id => D.models.find(m => m.id === id)).filter(Boolean);
+
+  function renderFav(){
+    const sec = $('#favSec'); if(!sec) return;
+    const list = favModels();
+    const show = list.length > 0 && !query;
+    sec.hidden = !show;
+    if(!show){ $('#favGrid').innerHTML = ''; return; }
+    $('#favCount').textContent = list.length + '차종';
+    $('#favGrid').innerHTML = list.map(m => `
+      <div class="favc">
+        <button class="fo" data-id="${esc(m.id)}" type="button">
+          <span class="mk">${esc(m.maker)}</span>
+          <span class="nm">${esc(m.name)}</span>
+          ${codeDup(m) ? '' : `<span class="cd">${esc(m.code)}</span>`}
+          <span class="yr">${esc(shortYears(m))}</span>
+        </button>
+        <button class="fx" data-rm="${esc(m.id)}" type="button" aria-label="${esc(m.maker + ' ' + m.name)} 즐겨찾기 해제">★</button>
+      </div>`).join('');
+    $$('#favGrid .fo').forEach(b=>b.onclick=()=>{
       const m = D.models.find(x=>x.id===b.dataset.id);
-      if(m) openModel(m, false, null);
+      if(m) openModel(m);
     });
+    $$('#favGrid .fx').forEach(b=>b.onclick=()=>{
+      const m = D.models.find(x=>x.id===b.dataset.rm);
+      if(m) toggleFav(m, true);
+    });
+  }
+  function updateFavBtn(){
+    const b = $('#favBtn'); if(!b) return;
+    const on = !!(curModel && isFav(curModel.id));
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? '★ 즐겨찾기됨' : '☆ 즐겨찾기';
+  }
+  function toggleFav(m, quiet){
+    const at = favIds.indexOf(m.id);
+    let added = false;
+    if(at >= 0) favIds.splice(at, 1);
+    else { favIds.unshift(m.id); added = true; if(favIds.length > 24) favIds.length = 24; }
+    saveFav(); renderFav(); updateFavBtn();
+    if(window.trackCar) window.trackCar(added ? 'fav-add' : 'fav-remove');
+    if(!quiet) toast(added ? '메인 화면 ⭐ 내 차 즐겨찾기에 담았습니다' : '즐겨찾기에서 뺐습니다');
   }
 
   function renderList(){
@@ -920,7 +1181,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 
     renderPicker();
     $('#picker').hidden = searching;
-    $('#quickWrap').hidden = searching || !!group;
+    if($('#gongimBtn')) $('#gongimBtn').hidden = searching;
+    renderFav();
     $('#brandPanel').hidden = searching || !group;
     $('#familyWrap').hidden = searching || !brand;
     $('#modelsWrap').hidden = !searching;
@@ -939,7 +1201,11 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     }
 
     if(group){
-      const bs = D.brands.filter(b=>b.group===group);
+      const bs = D.brands.filter(b=>b.group===group).sort((a,b)=>{
+        if(group !== '국산') return 0;                 /* 수입은 데이터 순서 그대로 */
+        const ia = DOM_ORDER.indexOf(a.name), ib = DOM_ORDER.indexOf(b.name);
+        return (ia < 0 ? 90 : ia) - (ib < 0 ? 90 : ib);
+      });
       $('#brandTitle').textContent = group + ' 브랜드';
       $('#brandPanel').setAttribute('data-g', group);
       $('#brandCount').textContent = bs.length + '개';
@@ -958,11 +1224,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       const list = famsOf(brand);
       $('#crumbBrand').textContent = '‹ ' + (group==='수입' ? '수입차' : '국산차');
       $('#familyTitle').textContent = brand;
-      $('#familyCount').textContent = list.length + '차종';
+      $('#familyCount').textContent = list.length + '계열';
       $('#familyGrid').innerHTML = list.map(f=>{
         const open = (family === f.name && f.gens.length > 1);
         return `<button class="fbtn" data-n="${esc(f.name)}" aria-expanded="${open}">
           <span class="nm">${esc(f.name)}</span>
+          ${f.multi ? `<span class="gn">${f.gens.length}</span>` : ''}
           ${f.gens.length > 1 ? `<span class="cv" aria-hidden="true">▾</span>` : ''}
         </button>` + (open ? genRowHTML(f) : '');
       }).join('');
@@ -981,12 +1248,13 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     }
   }
 
-  /* 차 이름 아래로 펼쳐지는 연식·세대 목록 (최신순) */
+  /* 차 이름 아래로 펼쳐지는 연식·세대 목록 (최신순) — 계열로 묶인 파생은 이름도 함께 */
   function genRowHTML(f){
     return `<div class="genrow" data-for="${esc(f.name)}">
-      <div class="lg">연식·세대 ${f.gens.length}개 — 최신순</div>
+      <div class="lg">${f.multi ? '계열 ' : '연식·세대 '}${f.gens.length}개 — 최신순</div>
       <div class="gens">${f.gens.map(m=>`
         <button class="gen" data-id="${esc(m.id)}">
+          ${f.multi ? `<span class="nm2">${esc(m.name)}</span>` : ''}
           <span class="cd">${esc(m.code)}</span>
           <span class="yr">${esc(shortYears(m))}</span>
           <span class="tr">${(m.trims||[]).length}트림</span>
@@ -999,31 +1267,35 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   function openModel(m, keepTrim, fam){
     if(!curModel) savedY = window.scrollY || 0;
     if(fam) family = fam;
-    curModel = m;
+    curModel = m; view = 'detail';
     if(window.trackCar) window.trackCar('detail-view');
     curTrim = keepTrim ? Math.min(curTrim, m.trims.length-1) : 0;
     history.replaceState(null,'','#'+m.id);
     $('#listSec').hidden = true; $('#detailSec').hidden = false;
+    if($('#gongimSec')) $('#gongimSec').hidden = true;
     window.scrollTo({top:0,behavior:'instant'});
     renderDetail();
   }
   function closeModel(restore){
-    curModel = null;
+    curModel = null; view = 'list';
     history.replaceState(null,'','#');
     $('#detailSec').hidden = true; $('#listSec').hidden = false;
+    if($('#gongimSec')) $('#gongimSec').hidden = true;
     renderList();
     window.scrollTo({top: restore===false ? 0 : savedY, behavior:'instant'});
   }
   const FUEL_ICON = { '가솔린':'⛽','디젤':'🛢️','LPG':'💧','하이브리드':'🔌','전기':'⚡' };
   const isImport = m => (D.brands.find(b=>b.name===m.maker)||{}).group === '수입';
 
+  /* 상세 상단 연식 칩 — 계열로 묶인 차종은 파생 이름을 함께 보여 고를 수 있게 */
   function renderGenChips(m){
     const row = $('#genChips'), sibs = sibsOf(m);
+    const multis = new Set(sibs.map(s => s.name)).size > 1;
     if(sibs.length < 2){ row.hidden = true; row.innerHTML = ''; return; }
     row.hidden = false;
-    row.innerHTML = '<span class="lab">연식</span>' + sibs.map(s=>`
+    row.innerHTML = '<span class="lab">' + (multis ? '계열' : '연식') + '</span>' + sibs.map(s=>`
       <button class="gchip" data-id="${esc(s.id)}" aria-pressed="${s.id===m.id}">
-        <b>${esc(s.code)}</b><span>${esc(shortYears(s))}</span>
+        <b>${esc(multis ? s.name : s.code)}</b><span>${esc(multis ? s.code + ' · ' + shortYears(s) : shortYears(s))}</span>
       </button>`).join('');
     $$('#genChips .gchip').forEach(b=>b.onclick=()=>{
       const x = D.models.find(y=>y.id===b.dataset.id);
@@ -1036,6 +1308,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const up = query ? '검색 결과' : (family ? family : (brand ? brand : '차종 고르기'));
     $('#backBtn').textContent = '‹ ' + up;
     renderGenChips(m);
+    updateFavBtn();
     $('#dMaker').textContent = m.maker;
     $('#dYears').textContent = m.years;
     $('#dName').innerHTML = esc(m.name) + (codeDup(m) ? '' : ' <span>' + esc(m.code) + '</span>');
@@ -1255,6 +1528,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
                <p class="subline">규격 <b>${esc(oil.spec||'확인 필요')}</b></p>
                ${oil.l ? `<p class="subline">${oil.l<=4 ? `1L들이로 사면 <b>${Math.ceil(oil.l)}통</b>` : `4L 1통 + 1L <b>${Math.ceil(oil.l-4)}통</b>`}</p>` : '<p class="subline">주입량은 취급설명서 확인 필요</p>'}`}
           ${ivBadge(IV.engineOil)}
+          ${gimOilLine(m, t, ev)}
           <p class="note">ⓘ <span>${ev?'전기차는 감속기 오일·브레이크액만 점검합니다. 규격·물량은 제조사 정비 안내를 확인하세요.':(imp?'수입차는 규격(VW 508 00 · MB 229.5 · BMW LL-04 등)을 먼저 맞추세요.':'오일 필터를 함께 갈면 위 용량이 기준입니다. 넣은 뒤 오일 게이지로 F선을 맞추세요.')}</span></p>
           ${ev?'':`<div class="cta"><a class="ghost-link" href="${coupang(oq)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(oil.visc||'엔진오일')} 오일 보기 →</a></div>`}
           ${oilSetHTML(m, t, imp, ev)}
@@ -1409,12 +1683,203 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     return L.join('\n');
   }
 
+  /* ── 공임나라(data/gongim.json) ────────────────────────────
+     전국 지점 586곳(테스트·관리용 2건 제외) + 표준공임표 448행. 412KB라 첫 화면에서는
+     받지 않고, 아이들 시간이나 공임나라 화면·차종 상세에서 처음 필요해질 때 한 번만 받는다. */
+  let GIM = null, gimLoading = null;
+  const gm = { tab:'stores', sido:'전체', sggu:'', svc:'', q:'', limit:24, labTab:'domestic', cat:'' };
+
+  function loadGongim(){
+    if(GIM) return Promise.resolve(GIM);
+    if(gimLoading) return gimLoading;
+    gimLoading = fetch('data/gongim.json', { cache:'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if(j && j.stores && j.labor){ GIM = j; gimReady(); } return GIM; })
+      .catch(() => null)
+      .then(x => { gimLoading = null; return x; });
+    return gimLoading;
+  }
+  const gimStores = () => (GIM && GIM.stores ? GIM.stores : []).filter(s => !s.test_record);
+  function gimReady(){
+    const n = gimStores().length;
+    const sub = $('#gongimEntrySub');
+    if(sub) sub.textContent = `전국 ${n}개 지점 · 표준공임 정가제`;
+    const gs = $('#gmSub');
+    if(gs) gs.innerHTML = `전국 <b>${n}</b>개 지점 · 표준공임 정가제(부가세 포함)`;
+    if(view === 'gongim') gimRender();
+    if(curModel) renderDetail();            /* 엔진오일 카드의 표준공임 참고 줄 */
+  }
+
+  /* 차종 상세 엔진오일 카드에 붙는 한 줄 — 부품값을 뺀 작업비(공임) 참고 */
+  function gimOilLine(m, t, ev){
+    if(!GIM || ev) return '';
+    const q = ((GIM.labor && GIM.labor.quick_labor) || []).filter(x => x.category === '엔진오일');
+    if(!q.length) return '';
+    const imp = isImport(m), diesel = /디젤/.test(t.fuel || '');
+    let txt = '';
+    if(imp){
+      const one = q.find(x => /수입차/.test(x.label));
+      if(!one) return '';
+      txt = '수입차 ' + one.price + (one.time ? ' (' + String(one.time).replace(/[()]/g,'') + ')' : '');
+    } else {
+      const gas = q.find(x => /국산 가솔린/.test(x.label));
+      const dis = q.find(x => /국산 디젤/.test(x.label));
+      txt = (diesel && dis ? '디젤 ' + dis.price : gas ? '가솔린 ' + gas.price : '');
+      if(!txt) return '';
+      if(diesel && gas) txt += ' · 가솔린 ' + gas.price;
+    }
+    return `<div class="gimline"><span class="tg">공임나라</span><span class="tx">표준공임 참고: ${esc(txt)} <em>부품값 별도</em></span><a href="#gongim" data-gim="1">지점·공임표 →</a></div>`;
+  }
+
+  function gimFiltered(ignoreSggu){
+    const list = gimStores();
+    const q = String(gm.q || '').toLowerCase().replace(/\s+/g,' ').trim();
+    return list.filter(s => {
+      if(gm.sido !== '전체' && s.sido !== gm.sido) return false;
+      if(!ignoreSggu && gm.sggu && s.sigungu !== gm.sggu) return false;
+      if(gm.svc){
+        if(gm.svc === '당일예약'){ if(!s.same_day_booking) return false; }
+        else if((s.services || []).indexOf(gm.svc) < 0) return false;
+      }
+      if(q){
+        const hay = [s.name, s.address, s.sigungu, s.emd, s.type_label].join(' ').toLowerCase();
+        if(!q.split(' ').every(w => hay.indexOf(w) >= 0)) return false;
+      }
+      return true;
+    });
+  }
+  function gimRenderSido(){
+    const box = $('#gmSido'); if(!box || !GIM) return;
+    const list = gimStores(), cnt = {};
+    list.forEach(s => { cnt[s.sido] = (cnt[s.sido] || 0) + 1; });
+    const order = (GIM.sido_order || Object.keys(cnt)).filter(x => cnt[x]);
+    box.innerHTML = `<button class="schip" data-sido="전체" aria-pressed="${gm.sido==='전체'}">전체<b>${list.length}</b></button>` +
+      order.map(x => `<button class="schip" data-sido="${esc(x)}" aria-pressed="${gm.sido===x}">${esc(x)}<b>${cnt[x]||0}</b></button>`).join('');
+    $$('#gmSido .schip').forEach(b=>b.onclick=()=>{ gm.sido = b.dataset.sido; gm.sggu = ''; gm.limit = 24; gimRenderStores(); });
+  }
+  function gimSgguOptions(){
+    const sel = $('#gmSigungu'); if(!sel) return;
+    const names = [...new Set(gimFiltered(true).map(s => s.sigungu).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+    sel.innerHTML = '<option value="">시·군·구 전체</option>' + names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    sel.value = gm.sggu || '';
+  }
+  function gimCard(s){
+    const svc = (s.services || []).map(x => `<span class="bd${x==='수입차'?' imp':(x==='타이어'?' tire':'')}">${esc(x)}</span>`).join('')
+      + (s.same_day_booking ? '<span class="bd day">당일예약</span>' : '');
+    const tel = s.tel || s.mobile || '';
+    const days = (s.closed_days && s.closed_days.length) ? '휴무 ' + s.closed_days.join('·') : '';
+    const hours = [s.hours, days].filter(Boolean).join(' · ');
+    const rate = s.rating ? `<span class="rt">★ ${Number(s.rating).toFixed(1)} <i>후기 ${s.review_count || 0}</i></span>` : '';
+    const mq = encodeURIComponent('공임나라 ' + s.name + ' ' + (s.address || ''));
+    return `<article class="gcard">
+      <div class="r1"><span class="nm">${esc(s.name)}</span>${svc}${rate}</div>
+      <p class="ad">${esc(s.address)}</p>
+      <div class="mt">
+        ${tel ? `<a href="tel:${esc(String(tel).replace(/[^0-9+]/g,''))}">☎ ${esc(tel)}</a>` : ''}
+        ${hours ? `<span class="hr">${esc(hours)}</span>` : ''}
+      </div>
+      <div class="lk">
+        <a href="${esc(s.url || ('https://www.gongim.com/location/' + s.id))}" target="_blank" rel="noopener">공식 지점·예약</a>
+        <a class="off" href="https://map.naver.com/p/search/${mq}" target="_blank" rel="noopener">네이버지도</a>
+        <a class="off" href="https://map.kakao.com/link/search/${mq}" target="_blank" rel="noopener">카카오맵</a>
+      </div>
+    </article>`;
+  }
+  function gimRenderStores(){
+    const list = $('#gmList'), cntEl = $('#gmCount');
+    gimRenderSido();
+    if(!GIM){
+      cntEl.textContent = '';
+      list.innerHTML = '<div class="gempty">지점 정보를 불러오는 중입니다…</div>';
+      $('#gmMore').hidden = true;
+      return;
+    }
+    gimSgguOptions();
+    const res = gimFiltered(false);
+    const part = res.slice(0, gm.limit);
+    cntEl.innerHTML = `<b>${res.length}</b>곳` + (gm.sido !== '전체' ? ` · ${esc(gm.sido)}` : '') +
+      (gm.sggu ? ` ${esc(gm.sggu)}` : '') + (gm.svc ? ` · ${esc(gm.svc)}` : '');
+    list.innerHTML = part.length ? part.map(gimCard).join('')
+      : '<div class="gempty"><b>조건에 맞는 지점이 없습니다</b>시·도나 서비스 필터를 바꿔 보세요.</div>';
+    const more = $('#gmMore');
+    more.hidden = res.length <= part.length;
+    more.textContent = `더 보기 (${part.length}/${res.length}곳)`;
+  }
+  function gimRenderLabor(){
+    const box = $('#gmTable'), noteEl = $('#gmNotice');
+    $$('#gmLabTabs button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.t === gm.labTab)));
+    if(!GIM){
+      box.innerHTML = '<div class="gempty">공임표를 불러오는 중입니다…</div>';
+      noteEl.innerHTML = ''; $('#gmCats').innerHTML = '';
+      return;
+    }
+    const L = GIM.labor || {}, t = (L.tables || {})[gm.labTab];
+    if(!t){ box.innerHTML = ''; noteEl.innerHTML = ''; return; }
+    const cats = t.categories || [];
+    $('#gmCats').innerHTML = `<button class="schip" data-cat="" aria-pressed="${!gm.cat}">전체<b>${t.item_count || ''}</b></button>` +
+      cats.map(c => {
+        const n = (t.groups || []).filter(g => g.category === c).reduce((s,g)=>s + (g.rows||[]).length, 0);
+        return `<button class="schip" data-cat="${esc(c)}" aria-pressed="${gm.cat===c}">${esc(c)}<b>${n}</b></button>`;
+      }).join('');
+    $$('#gmCats .schip').forEach(b=>b.onclick=()=>{ gm.cat = b.dataset.cat; gimRenderLabor(); });
+
+    const groups = (t.groups || []).filter(g => !gm.cat || g.category === gm.cat);
+    let h = t.note ? `<p class="glabnote">${esc(t.note)}</p>` : '';
+    let last = '';
+    groups.forEach(g => {
+      if(g.category !== last){ h += `<section class="gcat"><h4>${esc(g.category)}</h4>`; last = g.category; }
+      if(g.group && g.group !== g.category && g.group !== '공통') h += `<h5>${esc(g.group)}</h5>`;
+      (g.rows || []).forEach(r => {
+        if(r.fuel === '체크사항' || (!r.price && !r.time)){
+          if(r.subject) h += `<div class="grow chk"><span class="s">${esc(r.subject)}</span></div>`;
+          return;
+        }
+        h += `<div class="grow"><span class="s">${esc(r.subject)}${r.fuel ? `<em>${esc(r.fuel)}</em>` : ''}</span>` +
+             `<span class="p">${esc(r.price || '')}</span><span class="t">${esc(r.time || '')}</span></div>`;
+      });
+    });
+    box.innerHTML = h || '<div class="gempty">표시할 공임 항목이 없습니다</div>';
+
+    noteEl.innerHTML = `<h4>${esc(L.title || '표준공임표')} 안내</h4>` +
+      (L.vat_note ? `<p class="vat">${esc(L.vat_note)}</p>` : '') +
+      `<ul>${(L.notice || []).concat(L.notes || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` +
+      `<p class="src">출처 — 공임나라 공식 홈페이지(gongim.com) 표준공임표 · 지점 정보 ${esc((GIM && GIM.updated_at) || '')} 기준. 지점별로 금액이 다를 수 있습니다. <a href="https://www.gongim.com/" target="_blank" rel="noopener">공식 사이트</a></p>`;
+  }
+  function gimRender(){
+    const tab = gm.tab || 'stores';
+    $$('#gmTabs button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.t === tab)));
+    $('#gmStores').hidden = tab !== 'stores';
+    $('#gmLabor').hidden = tab !== 'labor';
+    if(tab === 'stores') gimRenderStores(); else gimRenderLabor();
+  }
+  function openGongim(tab){
+    if(tab) gm.tab = tab;
+    view = 'gongim';
+    curModel = null;
+    $('#listSec').hidden = true; $('#detailSec').hidden = true; $('#gongimSec').hidden = false;
+    history.replaceState(null, '', '#gongim');
+    window.scrollTo({top:0, behavior:'instant'});
+    gimRender();
+    if(window.trackCar) window.trackCar('gongim-open');
+    loadGongim().then(()=>{ if(view === 'gongim') gimRender(); });
+  }
+  function closeGongim(){
+    view = 'list';
+    $('#gongimSec').hidden = true;
+    $('#detailSec').hidden = true; $('#listSec').hidden = false;
+    history.replaceState(null, '', '#');
+    renderList();
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+
   /* ── 이벤트 ── */
   const q = $('#q');
   let searchT;
   q.addEventListener('input', ()=>{
     query = q.value.trim(); $('#searchBox').classList.toggle('has', !!query);
-    if(curModel) closeModel(false); else renderList();
+    if(curModel) closeModel(false);
+    else if(view === 'gongim') closeGongim();
+    else renderList();
     clearTimeout(searchT);
     if(query.length >= 2) searchT = setTimeout(()=>{ if(window.trackCar) window.trackCar('search-use'); }, 900);
   });
@@ -1425,8 +1890,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   function goHome(){
     query = ''; group = null; brand = null; family = null; curTrim = 0;
     q.value = ''; $('#searchBox').classList.remove('has');
-    curModel = null;
+    curModel = null; view = 'list';
     $('#detailSec').hidden = true; $('#listSec').hidden = false;
+    if($('#gongimSec')) $('#gongimSec').hidden = true;
     history.replaceState(null, '', '#');
     renderList();
     window.scrollTo({top:0, behavior:'smooth'});
@@ -1448,18 +1914,46 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     renderList();
   });
 
+  /* &#x2500;&#x2500; 공임나라·즐겨찾기 연결 ── */
+  if($('#favBtn')) $('#favBtn').onclick = ()=>{ if(curModel) toggleFav(curModel); };
+  if($('#gongimBtn')) $('#gongimBtn').onclick = ()=>openGongim('stores');
+  if($('#gongimBack')) $('#gongimBack').onclick = closeGongim;
+  if($('#gongimInfo')) $('#gongimInfo').onclick = ()=>openGongim('labor');
+  $$('#gmTabs button').forEach(b=>b.onclick=()=>{ gm.tab = b.dataset.t; gimRender(); });
+  $$('#gmLabTabs button').forEach(b=>b.onclick=()=>{ gm.labTab = b.dataset.t; gm.cat = ''; gimRenderLabor(); });
+  if($('#gmQ')) $('#gmQ').addEventListener('input', e=>{ gm.q = e.target.value.trim(); gm.limit = 24; gimRenderStores(); });
+  if($('#gmSigungu')) $('#gmSigungu').addEventListener('change', e=>{ gm.sggu = e.target.value; gm.limit = 24; gimRenderStores(); });
+  if($('#gmSvc')) $('#gmSvc').addEventListener('change', e=>{ gm.svc = e.target.value; gm.limit = 24; gimRenderStores(); });
+  if($('#gmMore')) $('#gmMore').onclick = ()=>{ gm.limit += 30; gimRenderStores(); };
+  document.addEventListener('click', e=>{
+    const a = e.target && e.target.closest ? e.target.closest('a[data-gim]') : null;
+    if(!a) return;
+    e.preventDefault();
+    openGongim('stores');
+    if(window.trackCar) window.trackCar('gongim-oil-link');
+  });
+
   /* ── 시작 ── */
-  renderQuick(); renderList();
+  renderList();
   $('#topCount').textContent = D.models.length;
   function syncHash(){
     const id = location.hash.slice(1);
+    if(id === 'gongim'){ if(view !== 'gongim') openGongim(); return; }
+    if(view === 'gongim'){ $('#gongimSec').hidden = true; view = 'list'; $('#listSec').hidden = false; }
     const m = id ? D.models.find(x=>x.id===id) : null;
     if(m){ if(!curModel || curModel.id!==m.id) openModel(m); }
     else if(curModel){ closeModel(); }
+    else renderList();
   }
   window.addEventListener('hashchange', syncHash);
   document.addEventListener('intervals-ready', function(){ if(curModel) renderDetail(); });
   syncHash();
+  /* 공임나라는 첫 화면을 그린 뒤 아이들 시간에 미리 받아 둔다 */
+  (function(){
+    const go = () => { loadGongim(); };
+    if(window.requestIdleCallback) setTimeout(()=>window.requestIdleCallback(go, { timeout: 3000 }), 900);
+    else setTimeout(go, 2200);
+  })();
 })();
 </script>
 <script>
