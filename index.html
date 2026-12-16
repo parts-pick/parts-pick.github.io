@@ -1604,17 +1604,34 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if(item.note) bits.push(`<span class="nt">${esc(item.note)}</span>`);
     return bits.join('');
   }
+  /* 공임표에서 한 항목을 찾아 온다(브레이크 패드 등 카드에 공임 참고를 붙일 때) */
+  function gimLaborRow(label, tkey){
+    if(!GIM) return null;
+    const t = ((GIM.labor || {}).tables || {})[tkey]; if(!t) return null;
+    for(const g of (t.groups || [])){
+      for(const r of (g.rows || [])){
+        if((r.subject || '').indexOf(label) >= 0 && r.price && r.price !== '업체 문의') return r;
+      }
+    }
+    return null;
+  }
+
   function extraCard(m, t, imp){
     const X = t.extra || {}, ev = /전기/.test(t.fuel||''), diesel = /디젤/.test(t.fuel||'');
     const IV = ivItems(m, t) || {};
+    /* 브레이크 패드 공임 참고 — 공임나라 표준공임표 */
+    const pad = gimLaborRow(imp ? '브레이크패드 (좌우 1SET)' : '브레이크 패드교환', imp ? 'imported' : 'domestic');
+    const padGim = pad
+      ? `<span class="nt">공임나라 표준공임 ${esc(pad.price)}${pad.time ? ` (좌우 1SET · ${esc(String(pad.time).replace(/[()]/g,''))})` : ''} · 부품값 별도</span>`
+      : '';
     const spark = ev ? {na:true, note:'전기차 — 점화장치 없음'} : diesel ? {na:true, note:'디젤 — 점화플러그 없음'} : X.spark;
     const fuel = ev ? {na:true, note:'전기차 — 연료필터 없음'} : diesel ? X.fuel
       : (/LPG/.test(t.fuel||'') ? {na:true, note:'LPG — 필터가 탱크 일체형이라 순정 품번이 따로 없습니다(공식 주기는 점검 항목)'}
                               : {na:true, note:'가솔린 — 연료필터는 탱크 일체형(정밀 필터 별도)'});
     const rows = [
       ['점화플러그', xItem(spark) + ivBadge(IV.sparkPlug)],
-      ['브레이크 패드 앞', xItem(X.pad_f) + ivBadge(IV.brakePad)],
-      ['브레이크 패드 뒤', xItem(X.pad_r) + ivBadge(IV.brakePad)],
+      ['브레이크 패드 앞', xItem(X.pad_f) + ivBadge(IV.brakePad) + padGim],
+      ['브레이크 패드 뒤', xItem(X.pad_r) + ivBadge(IV.brakePad) + padGim],
       ['브레이크액', xItem(X.fluid) + ivBadge(IV.brakeFluid)],
       ['변속기·감속기 오일', xItem(X.trans) + ivBadge(IV.transOil)],
       ['냉각수·부동액', xItem(X.coolant) + ivBadge(IV.coolant)],
