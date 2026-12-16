@@ -249,8 +249,13 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .pill.orange{background:var(--orange-soft);color:#b45309}
 .pill.warn{background:#fff7e0;color:#8a6a00}
 .pill.na{background:#f6f7f9;color:#8a94a3}
-.tires{display:flex;flex-wrap:wrap;gap:5px;line-height:1.2}
+.tires{display:flex;flex-wrap:wrap;gap:6px;line-height:1.2;align-items:center}
 .tires .pill{font-family:var(--mono);font-size:12px;padding:4px 7px}
+.tires .tlab{font-size:10.5px;font-weight:800;color:var(--mute);margin-right:1px;letter-spacing:0}
+/* 규격이 2개 이상이면 칩을 눌러 고른다 — 고른 칩만 진한 파랑, 나머지는 테두리만 */
+.tire-chip{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:0;padding:5px 9px;border-radius:8px;border:1px solid #d9e3f0;background:#fff;color:#4a5a70;cursor:pointer;line-height:1.15;transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .1s}
+.tire-chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 9px rgba(37,99,235,.22)}
+.tire-chip:active{transform:scale(.97)}
 
 .part{margin-top:9px;display:flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid var(--line2);border-radius:10px;padding:8px 9px}
 .part .lab{font-size:10.5px;font-weight:700;color:var(--mute);letter-spacing:0;flex:0 0 auto}
@@ -959,6 +964,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       else if (t.closest('#favBtn') || t.closest('#favGrid .fx')) window.trackCar('fav-toggle');
       else if (t.closest('#gmList .gcard a[href^="http"]')) window.trackCar('gongim-store');
       else if (t.closest('a.sbtn')) { window.trackCar('coupang-click'); window.trackCar('oil-set-click'); }
+      else if (t.closest('.tire-chip')) window.trackCar('tire-size-pick');
       else if (t.closest('a.ghost-link') || t.closest('a.prod')) window.trackCar('coupang-click');
       else if (t.closest('#copyAllBtn') || t.closest('.copy')) window.trackCar('copy-click');
     });
@@ -1058,8 +1064,13 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => s.includes(w));
   }
   /* 쿠팡 검색 — 버튼마다 그 차종·품번·세트 검색 결과로 바로 간다.
-     검색 URL 뒤에 lptag를 억지로 붙이지 않는다(파트너스 표기는 단축 링크 방식). */
-  const coupangWeb = q => 'https://www.coupang.com/np/search?component=&q=' + encodeURIComponent(q) + '&channel=user';
+     검색 URL 뒤에 lptag를 억지로 붙이지 않는다(파트너스 표기는 단축 링크 방식).
+     2026-12-16 지시: 결과를 '판매량 많이 팔린 순'(sorter=saleCountDesc)으로 받는다 —
+     상품평·판매량이 많은 상품이 먼저 오게. 카테고리(component=183960 자동차용품)는
+     확인 전까지 걸지 않는다: 품번·타이어 규격처럼 좁은 검색어에서 카테고리를 걸면
+     0건이 뜰 수 있고, 쿠팡이 이 환경을 403으로 막아 결과 확인이 안 됐다. */
+  const COUPANG_SORT = 'sorter=saleCountDesc';
+  const coupangWeb = q => 'https://www.coupang.com/np/search?component=&q=' + encodeURIComponent(q) + '&channel=user&' + COUPANG_SORT;
   const coupang = q => coupangWeb(q);
   /* 폰 인앱 브라우저(카톡·네이버·크롬 커스텀탭)에서 쿠팡 웹을 열면 403(사용권한 없음)이라
      링크 기본값은 웹 URL로 두고, 클릭할 때 폰이면 쿠팡 앱 딥링크로 넘긴다.
@@ -1067,7 +1078,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
      iOS: coupang:// 호출 후 900ms 안에 앱이 안 열리면(페이지가 그대로면) 웹으로 fallback. */
   const isAndroid = /Android/i.test(navigator.userAgent || '');
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-  const coupangIntent = q => 'intent://search?q=' + encodeURIComponent(q) +
+  const coupangIntent = q => 'intent://search?q=' + encodeURIComponent(q) + '&' + COUPANG_SORT +
     '#Intent;scheme=coupang;package=com.coupang.mobile;S.browser_fallback_url=' +
     encodeURIComponent(coupangWeb(q)) + ';end';
   function openCoupangApp(q){
@@ -1079,7 +1090,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const fr = document.createElement('iframe');
     fr.setAttribute('aria-hidden', 'true');
     fr.style.cssText = 'position:fixed;width:1px;height:1px;left:-9px;top:-9px;opacity:0;border:0';
-    fr.src = 'coupang://search?q=' + encodeURIComponent(q);
+    fr.src = 'coupang://search?q=' + encodeURIComponent(q) + '&' + COUPANG_SORT;
     document.body.appendChild(fr);
     setTimeout(() => {
       fr.remove();
@@ -1092,8 +1103,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if(!isAndroid && !isIOS) return;
     const a = e.target && e.target.closest ? e.target.closest('a[href*="coupang.com/np/search"]') : null;
     if(!a) return;
-    let q = '';
-    try { q = new URL(a.href, location.href).searchParams.get('q') || ''; } catch (_) { return; }
+    let q = a.dataset.q || '';
+    if(!q){ try { q = new URL(a.href, location.href).searchParams.get('q') || ''; } catch (_) { return; } }
     if(!q) return;
     e.preventDefault();
     openCoupangApp(q);
@@ -1328,6 +1339,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     $('#ivSource').innerHTML = ivs;
     $('#ivSource').hidden = !ivs;
     $$('#cardGrid .copy').forEach(b=>b.onclick=()=>copyText(b.dataset.no, b.dataset.no + ' 복사 완료'));
+    $$('#cardGrid .tire-chip').forEach(b=>b.onclick=()=>pickTire(b));
     $('#copyAllBtn').onclick = ()=>copyText(bulkText(m,t), '이 트림 품번 전체를 복사했습니다');
     $('#prodGrid').innerHTML = products(m,t);
     $('#disclosure').innerHTML = `<b>쿠팡 파트너스 고지</b> — ${esc(D.disclosure)}`;
@@ -1512,6 +1524,39 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   /* 이 트림에서 해당 부품이 없는지(해당 없음) */
   const isNA = p => !!(p && p.na);
 
+  /* ── 타이어 규격 ────────────────────────────────────────────
+     한 트림에 규격이 여러 개(휠 인치·타이어 패키지별)면 카드 안 칩으로 고른다.
+     한 칸에 '전 245/40R19 / 후 275/35R19'처럼 앞뒤가 묶여 있으면 두 칩으로 나눠
+     각각 그 규격으로 검색되게 한다. 검색어는 규격 숫자만 쓴다('전'·'후' 글자가 끼면 결과가 엉킨다). */
+  function tireOpts(t){
+    const out = [];
+    ((t && t.tires) || []).forEach(s=>{
+      const str = String(s || '').trim(); if(!str) return;
+      const pair = str.match(/[전前]\s*(\d{2,3}\/\d{2}R\d{2})\s*[/·,+&]?\s*[후後]\s*(\d{2,3}\/\d{2}R\d{2})/i);
+      if(pair){
+        out.push({label:'전 '+pair[1], q:pair[1]+' 타이어'});
+        out.push({label:'후 '+pair[2], q:pair[2]+' 타이어'});
+        return;
+      }
+      const tok = str.match(/\d{2,3}\/\d{2}R\d{2}/i);
+      out.push({label:str, q:(tok ? tok[0] : str) + ' 타이어'});
+    });
+    return out;
+  }
+  /* 칩을 고르면 같은 카드의 쿠팡 버튼과 하단 '규격 맞는 쿠팡 상품' 타이어 카드가 함께 바뀐다 */
+  function pickTire(btn){
+    const card = btn.closest('.card.tire'); if(!card) return;
+    const q = btn.dataset.q || '', label = btn.dataset.tire || '';
+    card.querySelectorAll('.tire-chip').forEach(b=>b.setAttribute('aria-pressed', String(b===btn)));
+    const cta = card.querySelector('a[data-tire-cta]');
+    if(cta){ cta.dataset.q = q; cta.href = coupangWeb(q); cta.textContent = label + ' 타이어 보기 →'; }
+    const prod = document.querySelector('#prodGrid a.prod[data-prod="tire"]');
+    if(prod){
+      prod.dataset.q = q; prod.href = coupangWeb(q);
+      const tag = prod.querySelector('[data-prod-tag]'); if(tag) tag.textContent = label;
+    }
+  }
+
   function cards(m, t, imp){
     const w = m.wiper, out = [], P = t.parts || {}, oil = t.oil || {};
     /* 쿠팡 버튼을 누르면 이 검색어가 클립보드에 복사된다 */
@@ -1591,17 +1636,25 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         </div>
       </article>`);
 
-    const tires = (t.tires && t.tires.length) ? t.tires : null;
+    /* 규격이 여러 개면 칩으로 고른다 — 고른 규격이 아래 쿠팡 검색·상품 카드로 이어진다 */
+    const tireO = tireOpts(t), tire0 = tireO[0] || null;
     out.push(`
       <article class="card tire">
         <div class="top"><span class="ic">🛞</span><h4>타이어 · 공기압</h4><span class="diff">⭐⭐ 10분 점검</span></div>
         <div class="body">
-          ${tires?`<div class="tires">${tires.map(s=>`<span class="pill blue">${esc(s)}</span>`).join('')}</div>`
-                 :'<span class="pill na">확인 필요</span>'}
+          ${tireO.length > 1
+            ? `<div class="tires" role="group" aria-label="타이어 규격 선택">
+                 <span class="tlab">규격</span>
+                 ${tireO.map((o,i)=>`<button type="button" class="tire-chip" data-tire="${esc(o.label)}" data-q="${esc(o.q)}" aria-pressed="${i===0}">${esc(o.label)}</button>`).join('')}
+               </div>`
+            : (tire0 ? `<div class="tires"><span class="pill blue">${esc(tire0.label)}</span></div>`
+                     : '<span class="pill na">확인 필요</span>')}
           <p class="subline">권장 공기압 <b>${esc(t.psi||'확인 필요')}</b>${t.psi?' psi':''}</p>
           ${ivTireBadge(IV.tire)}
-          <p class="note">ⓘ <span>휠 인치별로 사이즈가 다릅니다. 지금 타이어 옆면 숫자와 운전석 B필러 라벨이 기준.</span></p>
-          ${tires?`<div class="cta"><a class="ghost-link" href="${coupang(tires[0]+' 타이어')}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(tires[0])} 타이어 보기 →</a></div>`:''}
+          <p class="note">ⓘ <span>${tireO.length > 1
+            ? '위 <b>규격</b>을 누르면 아래 쿠팡 버튼과 상품 카드가 그 규격으로 바뀝니다. 지금 타이어 옆면 숫자와 운전석 B필러 라벨이 기준.'
+            : '휠 인치별로 사이즈가 다릅니다. 지금 타이어 옆면 숫자와 운전석 B필러 라벨이 기준.'}</span></p>
+          ${tire0?`<div class="cta"><a class="ghost-link" data-tire-cta href="${coupang(tire0.q)}" data-q="${esc(tire0.q)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">${esc(tire0.label)} 타이어 보기 →</a></div>`:''}
         </div>
       </article>`);
 
@@ -1678,6 +1731,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     /* '해당 없음' 부품은 쿠팡 상품에도 올리지 않는다(품번이 남아 있어도 없는 부품) */
     const has = p => !!(p && !p.na && (p.no || p.am));
     const ev = isEV(t);
+    const tireOne = tireOpts(t)[0];
     const picks = {
       cabin: has(P.cabin) ? {q:(P.cabin.am||P.cabin.no)+' 에어컨필터', tag:(P.cabin.am||P.cabin.no)} : null,
       wiper: w.d ? {q:m.name+' '+[w.d,w.p].filter(x=>x!=null).join('mm ')+'mm 와이퍼', tag:[w.d,w.p].filter(x=>x!=null).join('/')+'mm'} : null,
@@ -1685,14 +1739,14 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       oilfilter: has(P.oil) ? {q:(P.oil.no||P.oil.am)+' 오일필터', tag:(P.oil.am||P.oil.no)} : null,
       airfilter: has(P.air) ? {q:(P.air.no||P.air.am)+' 에어크리너', tag:(P.air.am||P.air.no)} : null,
       battery: (t.battery && !/kWh/.test(t.battery)) ? {q:t.battery+' 자동차 배터리', tag:t.battery} : null,
-      tire: (t.tires&&t.tires[0]) ? {q:t.tires[0]+' 타이어', tag:t.tires[0]} : null,
+      tire: tireOne ? {q:tireOne.q, tag:tireOne.label} : null,
     };
     const order = ['cabin','wiper','oil','oilfilter','airfilter','battery','tire'];
     return order.filter(k=>picks[k]).map(k=>{
       const p = D.products.find(x=>x.key===k); if(!p) return '';
       const pk = picks[k];
-      return `<a class="prod" href="${coupang(pk.q)}" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">
-        <span class="ph"><img src="${p.img}" alt="${esc(p.cat)} 상품 이미지" loading="lazy"><span class="tag">${esc(pk.tag)}</span></span>
+      return `<a class="prod" href="${coupang(pk.q)}" data-q="${esc(pk.q)}"${k==='tire'?' data-prod="tire"':''} target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">
+        <span class="ph"><img src="${p.img}" alt="${esc(p.cat)} 상품 이미지" loading="lazy"><span class="tag"${k==='tire'?' data-prod-tag':''}>${esc(pk.tag)}</span></span>
         <span class="meta">
           <span class="nm">${esc(p.name)}</span>
           <span class="ds">${esc(p.desc)}</span>
