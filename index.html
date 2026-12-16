@@ -1064,52 +1064,32 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const s = (m.maker + ' ' + m.name + ' ' + m.code + ' ' + m.years + ' ' + (m.alias||[]).join(' ')).toLowerCase();
     return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => s.includes(w));
   }
-  /* 쿠팡 검색 — 버튼마다 그 차종·품번·세트 검색 결과로 바로 간다.
-     검색 URL 뒤에 lptag를 억지로 붙이지 않는다(파트너스 표기는 단축 링크 방식).
-     2026-12-16 지시: 결과를 '판매량 많이 팔린 순'(sorter=saleCountDesc)으로 받는다 —
-     상품평·판매량이 많은 상품이 먼저 오게. 카테고리(component=183960 자동차용품)는
-     확인 전까지 걸지 않는다: 품번·타이어 규격처럼 좁은 검색어에서 카테고리를 걸면
-     0건이 뜰 수 있고, 쿠팡이 이 환경을 403으로 막아 결과 확인이 안 됐다. */
+  /* 쿠팡 파트너스 연결 — 대표 파트너스 단축링크 맵.
+     - 차종·트림마다 고유 품번/규격이 달라 개별 단축링크가 없으면 카테고리 대표 파트너스 단축링크로 연결한다.
+     - 대표 5개 품목(와이퍼·엔진오일·에어컨필터·배터리·타이어)은 검색 결과 URL로 발급한 실제 link.coupang.com/a/... 단축링크 사용.
+     - 그 외(엔진오일 3종 세트·오일필터·에어크리너 등)는 메인 파트너스 단축링크(https://link.coupang.com/a/i2Ad2dkV3s)를 거쳐 lptag=AF6915822 쿠키가 심어지도록 연결한다. */
   const COUPANG_SORT = 'sorter=saleCountDesc';
+  const COUPANG_PARTNERS = {
+    main: 'https://link.coupang.com/a/i2Ad2dkV3s',
+    wiper: 'https://link.coupang.com/a/jwfK4WufmK',
+    oil: 'https://link.coupang.com/a/jwfPwbGbK0',
+    cabin: 'https://link.coupang.com/a/jwfQx86qSi',
+    battery: 'https://link.coupang.com/a/jwfRyqlcDk',
+    tire: 'https://link.coupang.com/a/jwfSweSs2e',
+  };
   const coupangWeb = q => 'https://www.coupang.com/np/search?component=&q=' + encodeURIComponent(q) + '&channel=user&' + COUPANG_SORT;
-  const coupang = q => coupangWeb(q);
-  /* 폰 인앱 브라우저(카톡·네이버·크롬 커스텀탭)에서 쿠팡 웹을 열면 403(사용권한 없음)이라
-     링크 기본값은 웹 URL로 두고, 클릭할 때 폰이면 쿠팡 앱 딥링크로 넘긴다.
-     Android: intent:// → 쿠팡 앱(coupang://search) 검색 결과. 앱이 없으면 browser_fallback_url(웹)로.
-     iOS: coupang:// 호출 후 900ms 안에 앱이 안 열리면(페이지가 그대로면) 웹으로 fallback. */
+  function coupangPartnerUrl(q){
+    const s = String(q || '');
+    if(/와이퍼/.test(s)) return COUPANG_PARTNERS.wiper;
+    if(/엔진오일/.test(s) && !/세트|필터/.test(s)) return COUPANG_PARTNERS.oil;
+    if(/에어컨필터/.test(s)) return COUPANG_PARTNERS.cabin;
+    if(/배터리/.test(s)) return COUPANG_PARTNERS.battery;
+    if(/타이어/.test(s)) return COUPANG_PARTNERS.tire;
+    return COUPANG_PARTNERS.main;
+  }
+  const coupang = q => coupangPartnerUrl(q);
   const isAndroid = /Android/i.test(navigator.userAgent || '');
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-  const coupangIntent = q => 'intent://search?q=' + encodeURIComponent(q) + '&' + COUPANG_SORT +
-    '#Intent;scheme=coupang;package=com.coupang.mobile;S.browser_fallback_url=' +
-    encodeURIComponent(coupangWeb(q)) + ';end';
-  function openCoupangApp(q){
-    if(isAndroid){ location.href = coupangIntent(q); return; }
-    /* iOS: coupang:// 호출은 숨은 iframe으로 시도한다 — 앱이 없을 때 본문 이동이 막히지 않는다.
-       앱이 없어 열리지 않으면(페이지가 그대로 보이면) 900ms 뒤 웹 URL로 간다. */
-    let gone = false;
-    document.addEventListener('visibilitychange', () => { if(document.hidden) gone = true; }, { once:true });
-    const fr = document.createElement('iframe');
-    fr.setAttribute('aria-hidden', 'true');
-    fr.style.cssText = 'position:fixed;width:1px;height:1px;left:-9px;top:-9px;opacity:0;border:0';
-    fr.src = 'coupang://search?q=' + encodeURIComponent(q) + '&' + COUPANG_SORT;
-    document.body.appendChild(fr);
-    setTimeout(() => {
-      fr.remove();
-      if(gone || document.hidden) return;      /* 앱이 열렸으면 웹으로 보내지 않는다 */
-      location.href = coupangWeb(q);
-    }, 900);
-  }
-  /* 폰(Android·iOS)에서만 가로챈다 — PC는 링크 그대로 새 탭에 쿠팡 검색 결과 */
-  document.addEventListener('click', e => {
-    if(!isAndroid && !isIOS) return;
-    const a = e.target && e.target.closest ? e.target.closest('a[href*="coupang.com/np/search"]') : null;
-    if(!a) return;
-    let q = a.dataset.q || '';
-    if(!q){ try { q = new URL(a.href, location.href).searchParams.get('q') || ''; } catch (_) { return; } }
-    if(!q) return;
-    e.preventDefault();
-    openCoupangApp(q);
-  }, true);
   const won = n => n ? n.toLocaleString('ko-KR') + '원' : '';
 
   /* ── 첫 화면 렌더: 국산/수입 → 브랜드 → 차종 → 연식 ── */
@@ -1550,10 +1530,10 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const q = btn.dataset.q || '', label = btn.dataset.tire || '';
     card.querySelectorAll('.tire-chip').forEach(b=>b.setAttribute('aria-pressed', String(b===btn)));
     const cta = card.querySelector('a[data-tire-cta]');
-    if(cta){ cta.dataset.q = q; cta.href = coupangWeb(q); cta.textContent = label + ' 타이어 보기 →'; }
+    if(cta){ cta.dataset.q = q; cta.href = coupang(q); cta.textContent = label + ' 타이어 보기 →'; }
     const prod = document.querySelector('#prodGrid a.prod[data-prod="tire"]');
     if(prod){
-      prod.dataset.q = q; prod.href = coupangWeb(q);
+      prod.dataset.q = q; prod.href = coupang(q);
       const tag = prod.querySelector('[data-prod-tag]'); if(tag) tag.textContent = label;
     }
   }
