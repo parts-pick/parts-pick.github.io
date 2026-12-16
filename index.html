@@ -1229,7 +1229,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         const open = (family === f.name && f.gens.length > 1);
         return `<button class="fbtn" data-n="${esc(f.name)}" aria-expanded="${open}">
           <span class="nm">${esc(f.name)}</span>
-          ${f.multi ? `<span class="gn">${f.gens.length}</span>` : ''}
+          ${f.multi ? `<span class="gn">${f.gens.length}개</span>` : ''}
           ${f.gens.length > 1 ? `<span class="cv" aria-hidden="true">▾</span>` : ''}
         </button>` + (open ? genRowHTML(f) : '');
       }).join('');
@@ -1268,6 +1268,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if(!curModel) savedY = window.scrollY || 0;
     if(fam) family = fam;
     curModel = m; view = 'detail';
+    /* 다른 계열 차종으로 바로 들어와도(해시·즐겨찾기) 위로 가기 이름이 어긋나지 않게 */
+    const fm = famOfModel(m);
+    if(!fam && fm && family !== fm.name) family = fm.name;
     if(window.trackCar) window.trackCar('detail-view');
     curTrim = keepTrim ? Math.min(curTrim, m.trims.length-1) : 0;
     history.replaceState(null,'','#'+m.id);
@@ -1715,7 +1718,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if(!GIM || ev) return '';
     const q = ((GIM.labor && GIM.labor.quick_labor) || []).filter(x => x.category === '엔진오일');
     if(!q.length) return '';
-    const imp = isImport(m), diesel = /디젤/.test(t.fuel || '');
+    const imp = isImport(m);
     let txt = '';
     if(imp){
       const one = q.find(x => /수입차/.test(x.label));
@@ -1724,9 +1727,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     } else {
       const gas = q.find(x => /국산 가솔린/.test(x.label));
       const dis = q.find(x => /국산 디젤/.test(x.label));
-      txt = (diesel && dis ? '디젤 ' + dis.price : gas ? '가솔린 ' + gas.price : '');
+      txt = [gas ? '가솔린 ' + gas.price : '', dis ? '디젤 ' + dis.price : ''].filter(Boolean).join(' · ');
       if(!txt) return '';
-      if(diesel && gas) txt += ' · 가솔린 ' + gas.price;
     }
     return `<div class="gimline"><span class="tg">공임나라</span><span class="tx">표준공임 참고: ${esc(txt)} <em>부품값 별도</em></span><a href="#gongim" data-gim="1">지점·공임표 →</a></div>`;
   }
