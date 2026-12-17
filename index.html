@@ -1374,7 +1374,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   const mapQuery = (name, addr) => {
     const n = mapClean(name);
     let q = n;
-    if (MAP_GENERIC.test(n) || n.replace(/\s/g, '').length <= 4) {
+    if (MAP_GENERIC.test(n) || n.replace(/\s/g, '').length <= 5) {
       const region = mapClean(addr).split(' ').filter(t => t && !/^[\d-]+$/.test(t)).slice(0, 2).join(' ');
       if (region) q = n + ' ' + region;
     }
