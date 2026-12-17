@@ -237,7 +237,8 @@
     if (!hub || !view) return;
     var top = $('#nearTopBar');
     if (NSUB === 'hub') {
-      hub.hidden = false; view.hidden = true; view.innerHTML = '';
+      /* 화면을 지우지 않고 숨기기만 한다 — 뒤로/앞으로 와도 필터·목록이 그대로 */
+      hub.hidden = false; view.hidden = true;
       if (top) top.hidden = false;
       return;
     }
