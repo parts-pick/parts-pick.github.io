@@ -330,6 +330,8 @@
     sgEl.addEventListener('change', function () { st.sggu = sgEl.value; st.limit = 24; cenRender(); });
     if (sortEl) sortEl.addEventListener('change', function () {
       st.sort = sortEl.value;
+      var gb0 = $('#cvGeo');
+      if (gb0) gb0.setAttribute('aria-pressed', String(st.sort === 'dist'));
       if (st.sort === 'dist') askGeo(function () { cenRender(); });
       cenRender();
     });
@@ -526,7 +528,9 @@
           if (km != null && km < bestKm) { bestKm = km; best = m; }
         });
         btn.setAttribute('aria-pressed', 'true');
-        if (best) cwPickSido(best.n, true);
+        CW.sort = 'dist';
+        var sel = $('#cwSort'); if (sel) sel.value = 'dist';
+        if (best) cwPickSido(best.n, true); else cwRender();
       });
     });
     $('#cwQ').addEventListener('input', function () { CW.q = this.value.trim(); CW.limit = 24; cwRender(); });
