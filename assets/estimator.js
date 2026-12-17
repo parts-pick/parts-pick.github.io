@@ -19,6 +19,10 @@
     '<path d="M6 19.6v-3.4c0-1.1.8-2 1.8-2.3l6.4-1.6 5.2-5.1c.8-.8 1.9-1.3 3-1.3h9.4c1.2 0 2.3.5 3.1 1.4l4 4.5 7.1 1.6c1.1.3 1.9 1.2 1.9 2.3v4.4h-3.6a3.6 3.6 0 0 0-7.2 0H24.4a3.6 3.6 0 0 0-7.2 0z" fill="#b9c8db"/>' +
     '<circle cx="20.8" cy="19.9" r="2.4" fill="#8ea3bd"/><circle cx="37.6" cy="19.9" r="2.4" fill="#8ea3bd"/></svg>';
   function track(ev) { try { if (window.trackCar) window.trackCar(ev); } catch (e) {} }
+  /* 라우터(window.PPNav)를 같이 쓴다 — 없으면 해시 대입으로 되돌아간다 */
+  function PPNavGo(h) { if (window.PPNav) window.PPNav.go(h); else location.hash = h; }
+  function PPNavReplace(h) { if (window.PPNav) window.PPNav.replace(h); else location.hash = h; }
+  function PPNavBack() { if (window.PPNav) window.PPNav.back(); else location.hash = '#'; }
   function num(v) { return typeof v === 'number' ? v : 0; }
 
   var SITE = 'https://parts-pick.github.io/';
@@ -52,7 +56,7 @@
     if (!idx) return;
     var tag = $('#estEntryTag'), sub = $('#estEntrySub');
     if (tag) tag.textContent = idx.counts.models + '모델';
-    if (sub) sub.textContent = '취등록세·자동차세·할부까지';
+    if (sub) sub.textContent = '브랜드·트림·옵션 차량 가격';
   }
 
   function paintKpi() {
@@ -131,10 +135,11 @@
   function openModel(key) {
     ensureIndex(function () {
       var entry = (idx.models || []).filter(function (m) { return m.key === key; })[0];
-      if (!entry) { location.hash = '#estimate'; return; }
+      if (!entry) { PPNavReplace('#estimate'); return; }
       $('#estList').hidden = true;
       $('#estModel').hidden = false;
       $('#estBar').hidden = true;
+      window.scrollTo({ top: 0, behavior: 'instant' });   /* 목록 아래에서 차를 눌러도 새 화면은 맨 위부터 */
       showModelHead(entry);
       var steps = $('#emSteps');
       if (cache[key]) {
@@ -493,7 +498,7 @@
     if (tr.name) q.push('t=' + encodeURIComponent(tr.name));
     q.push('name=' + encodeURIComponent((cur.brand_name || '') + ' ' + cur.name));
     track('estimate-tax');
-    location.hash = '#calc?' + q.join('&');
+    PPNavGo('#calc?' + q.join('&'));
   }
   /* 연료 정보가 비어 있는 모델(제네시스 전기차 등)은 이름으로 알아본다 — 계산기 전기차 감면용 */
   function guessFuel(mod, tr) {
@@ -704,18 +709,25 @@
   }
 
   /* ── 모달/토스트 ───────────────────────────── */
+  /* 모달도 한 칸 기록을 남긴다 — 폰 뒤로가기하면 견적 화면은 그대로 두고 모달만 닫힌다 */
   function showModal(id) {
     var m = document.getElementById(id);
     if (!m) return;
     m.hidden = false;
     document.body.style.overflow = 'hidden';
+    if (window.PPNav) window.PPNav.overlay('estmodal');
   }
   function closeModal(id) {
     var m = document.getElementById(id);
-    if (!m) return;
-    m.hidden = true;
+    if (m) m.hidden = true;
+    document.body.style.overflow = '';
+    if (window.PPNav && window.PPNav.closeOverlay('estmodal')) return;
+  }
+  function closeAllModals() {
+    $$('.est-modal').forEach(function (m) { m.hidden = true; });
     document.body.style.overflow = '';
   }
+  window.EstOverlay = { closeQuiet: closeAllModals };
   var toastT = null;
   function hideToast() {
     var el = $('#estToast');
@@ -777,14 +789,10 @@
     var entry = $('#estBtn');
     if (entry) entry.addEventListener('click', function () {
       track('estimate-open');
-      location.hash = '#estimate';
+      PPNavGo('#estimate');
     });
     var back = $('#estBack');
-    if (back) back.addEventListener('click', function () {
-      var id = location.hash.replace(/^#/, '');
-      if (id.indexOf('estimate/') === 0) location.hash = '#estimate';
-      else location.hash = '#';
-    });
+    if (back) back.addEventListener('click', function () { PPNavBack(); });
     var tabs = $('#estGTabs');
     if (tabs) tabs.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-g]');
@@ -805,7 +813,7 @@
     if (models) models.addEventListener('click', function (e) {
       var c = e.target.closest('.emcard');
       if (!c) return;
-      location.hash = '#estimate/' + c.dataset.key;
+      PPNavGo('#estimate/' + c.dataset.key);
       track('est-model');
     });
     var steps = $('#emSteps');
@@ -846,19 +854,19 @@
     });
     document.addEventListener('click', function (e) {
       if (e.target.classList && e.target.classList.contains('est-bd') && e.target.closest('.est-modal')) {
-        e.target.closest('.est-modal').hidden = true;
-        document.body.style.overflow = '';
+        closeModal(e.target.closest('.est-modal').id);
       }
       var x = e.target.closest && e.target.closest('.est-modal .x');
       if (x) {
         var m = x.closest('.est-modal');
-        if (m) { m.hidden = true; document.body.style.overflow = ''; }
+        if (m) closeModal(m.id);
       }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
-      $$('.est-modal').forEach(function (m) { if (!m.hidden) m.hidden = true; });
-      document.body.style.overflow = '';
+      var open = $$('.est-modal').filter(function (m) { return !m.hidden; })[0];
+      if (open) closeModal(open.id);
+      else closeAllModals();
     });
     window.addEventListener('hashchange', function () {
       var h = location.hash.replace(/^#/, '');
@@ -881,7 +889,7 @@
     var btn = document.getElementById('estLinkBtn');
     if (btn) btn.onclick = function () {
       track('estimate-from-detail');
-      location.hash = '#estimate/' + entry.key;
+      PPNavGo('#estimate/' + entry.key);
     };
   };
 
@@ -902,6 +910,6 @@
     });
   }
 
-  window.Est = { route: route, open: function () { location.hash = '#estimate'; }, state: function () { return { idx: idx, cur: cur, sel: sel }; } };
+  window.Est = { route: route, open: function () { PPNavGo('#estimate'); }, hide: hideEstimate, state: function () { return { idx: idx, cur: cur, sel: sel }; } };
   init();
 })();

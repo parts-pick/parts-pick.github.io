@@ -73,8 +73,8 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/estimator.css?v=20261217l">
-<link rel="stylesheet" href="assets/aux.css?v=20261217f">
+<link rel="stylesheet" href="assets/estimator.css?v=20261218a">
+<link rel="stylesheet" href="assets/aux.css?v=20261218a">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 공임나라 586지점 표준공임과 서비스센터·검사소·세차장 2만여 곳까지 한 화면에.">
 <meta property="og:type" content="website">
@@ -797,7 +797,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <p>차종별 소모품·순정 품번</p>
       </div>
     </a>
-    <div class="top-stat"><b id="topCount">495</b><span>모델</span></div>
   </div>
 </header>
 
@@ -825,28 +824,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 <main>
   <!-- 목록 -->
   <section id="listSec">
-    <!-- ── 4대 메뉴 (첫 화면) ──────────────────────────────
-         1 내 차 소모품·품번(아래 picker) · 2 신차 견적·유지비 · 3 내 주변 찾기 · 4 운전자 도우미 -->
-    <div class="hmenu" id="homeMenu">
-      <button class="hm hm-parts" id="hmPartsBtn" type="button">
-        <span class="ic" aria-hidden="true">🔧</span>
-        <span class="tx"><b>내 차 소모품·품번</b><em>495 모델 규격·순정 품번</em></span>
-      </button>
-      <div class="hm hm-est" id="estBtn" role="button" tabindex="0" aria-label="신차 견적내기">
-        <span class="ic" aria-hidden="true">💰</span>
-        <span class="tx"><b>신차 견적·유지비</b><em id="estEntrySub">취등록세·자동차세·할부까지</em>
-          <button class="mini" id="taxBtn" type="button">세금·할부 계산 →</button>
-        </span>
-        <span class="tag" id="estEntryTag">전 차종</span>
-      </div>
-      <button class="hm hm-near" id="nearBtn" type="button">
-        <span class="ic" aria-hidden="true">📍</span>
-        <span class="tx"><b>내 주변 찾기</b><em class="keep">공임나라 · 서비스센터 · 검사소 · 세차장</em></span>
-      </button>
-      <button class="hm hm-help" id="helpBtn" type="button">
-        <span class="ic" aria-hidden="true">🚨</span>
-        <span class="tx"><b>운전자 도우미</b><em>정비 알리미·경고등·과태료</em></span>
-      </button>
+    <!-- ── 첫 화면 순서 ────────────────────────────────────
+         ① 내 차 소모품·품번(국산차·수입차) → ② 출시 예정 신차 → ③ 나머지 메뉴
+         검색어가 있으면 ①·③은 숨기고 검색 결과만 보여 준다. -->
+    <div class="hsec-head" id="partsHead">
+      <h2>🔧 내 차 소모품·순정 품번</h2>
+      <p>국산차·수입차 브랜드를 고르면 차종 → 연식 → 규격·순정 품번 순서로 펼쳐집니다.</p>
     </div>
 
     <div class="picker" id="picker">
@@ -920,6 +903,28 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <button class="up-nav next" id="upNext" type="button" aria-label="다음 출시 예정 신차">›</button>
       </div>
     </section>
+
+    <!-- ── 3. 나머지 메뉴 (국산·수입 → 출시 예정 아래) ──────────
+         신차 견적과 세금·할부 계산기는 서로 다른 화면이므로 카드를 따로 둔다. -->
+    <div class="hmenu" id="homeMenu">
+      <button class="hm hm-est" id="estBtn" type="button">
+        <span class="ic" aria-hidden="true">💰</span>
+        <span class="tx"><b>신차 견적</b><em id="estEntrySub">브랜드·트림·옵션 차량 가격</em></span>
+        <span class="tag" id="estEntryTag">전 차종</span>
+      </button>
+      <button class="hm hm-calc" id="calcBtn" type="button">
+        <span class="ic" aria-hidden="true">🧮</span>
+        <span class="tx"><b>세금·할부 계산기</b><em>취등록세·자동차세·월 할부</em></span>
+      </button>
+      <button class="hm hm-near" id="nearBtn" type="button">
+        <span class="ic" aria-hidden="true">📍</span>
+        <span class="tx"><b>내 주변 찾기</b><em class="keep">공임나라 · 서비스센터 · 검사소 · 세차장</em></span>
+      </button>
+      <button class="hm hm-help" id="helpBtn" type="button">
+        <span class="ic" aria-hidden="true">🚨</span>
+        <span class="tx"><b>운전자 도우미</b><em>정비 알리미·경고등·과태료</em></span>
+      </button>
+    </div>
   </section>
 
   <!-- 상세 -->
@@ -1272,6 +1277,96 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let group = null, brand = null, family = null, query = '', curModel = null, curTrim = 0, savedY = 0, view = 'list';
 
+  /* ══ 화면 이동 · 뒤로가기 ═══════════════════════════════
+     모든 화면 전환은 history.pushState 로 한 칸씩 쌓고, 폰/브라우저 뒤로가기(popstate)는
+     그 한 칸을 되돌려 직전 화면을 다시 그린다(예전에는 replaceState 라서 뒤로가기가 사이트를 닫았다).
+       #                       첫 화면(차종 목록)
+       #{차종id}               차종 상세
+       #gongim · #near/gongim   공임나라(뒤로 → 첫 화면 / 내 주변 찾기)
+       #near, #near/{탭}        내 주변 찾기
+       #helper, #helper/{도구}  운전자 도우미
+       #calc[?…]               세금·할부 계산기
+       #estimate, #estimate/{key} 신차 견적
+       #up/{id}                출시 예정 신차 상세(모달)
+     오버레이(세차장 시트·견적 모달)는 해시를 바꾸지 않고 ov 표시만 남겨,
+     뒤로가기가 오버레이부터 닫고 그 다음 칸으로 내려간다. */
+  let ppCur = 0;                     /* 지금 기록이 몇 번째 칸인지 */
+  let ppSynced = null;               /* 마지막으로 그린 해시 */
+  const ppState = (d, ov) => ({ pp: 1, d: d, ov: ov || '' });
+  const ppHash = h => {
+    h = String(h == null ? '' : h).trim();
+    if(!h || h === '#') return '#';
+    return '#' + h.replace(/^#+/, '');
+  };
+  const ppDepth = () => {
+    const s = history.state;
+    return (s && s.pp) ? (s.d || 0) : 0;
+  };
+  function ppGo(h){
+    h = ppHash(h);
+    if((location.hash || '#') === h && !(history.state && history.state.ov)){ syncRoute(true); return; }
+    ppCur = ppDepth() + 1;
+    try{ history.pushState(ppState(ppCur), '', h); }
+    catch(_){ location.hash = h; return; }
+    syncRoute(true);
+  }
+  function ppReplace(h){
+    h = ppHash(h);
+    ppCur = ppDepth();
+    try{ history.replaceState(ppState(ppCur), '', h); }catch(_){ return; }
+    syncRoute(true);
+  }
+  /* 화면 안의 '‹ 뒤로' — 한 칸 되돌린다. 첫 칸이면 홈으로 덮어써 사이트가 닫히지 않게 한다. */
+  function ppBack(){
+    if(ppDepth() > 0){ history.back(); return; }
+    try{ history.replaceState(ppState(0), '', '#'); }catch(_){}
+    syncRoute(true);
+  }
+  function ppOverlay(name){
+    const s = history.state;
+    if(s && s.ov === name) return;
+    ppCur = ppDepth() + 1;
+    try{ history.pushState(ppState(ppCur, name), '', location.href); }catch(_){}
+  }
+  /* 오버레이 닫기 — 그 오버레이 기록이 남아 있으면 한 칸 되돌리고(그리면 popstate 가 닫는다), 아니면 그냥 닫는다. */
+  function ppCloseOverlay(name){
+    const s = history.state;
+    if(s && s.ov === name){ history.back(); return true; }
+    return false;
+  }
+  function closeOverlays(){
+    if(window.PPUp && window.PPUp.closeQuiet) window.PPUp.closeQuiet();
+    if(window.AuxSheet && window.AuxSheet.closeQuiet) window.AuxSheet.closeQuiet();
+    if(window.EstOverlay && window.EstOverlay.closeQuiet) window.EstOverlay.closeQuiet();
+  }
+  window.PPNav = {
+    go: ppGo, replace: ppReplace, back: ppBack, sync: () => syncRoute(true),
+    overlay: ppOverlay, closeOverlay: ppCloseOverlay,
+    depth: ppDepth
+  };
+
+  /* ══ 지도·길찾기 링크 ══════════════════════════════════
+     폰에서는 map.naver.com/p/search 가 '앱 설치·앱 열기' 안내 화면으로 튕겨
+     검색어가 사라졌다 → 모바일은 m.map.naver.com(모바일 지도 웹) 검색 결과로 바로 보낸다.
+     카카오맵도 모바일은 m.map.kakao.com 검색 화면으로 보낸다. PC는 지금 쓰던 주소 그대로. */
+  const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  const mapQuery = (name, addr) => {
+    const clean = s => String(s == null ? '' : s).replace(/[\[\](){}<>"']/g, ' ').replace(/\s+/g, ' ').trim();
+    const n = clean(name), a = clean(addr);
+    const q = (a && a.indexOf(n) < 0) ? n + ' ' + a : n;
+    return encodeURIComponent(q);
+  };
+  window.PPMap = {
+    mobile: isMobileUA,
+    naver(name, addr){ const q = mapQuery(name, addr); return isMobileUA
+      ? 'https://m.map.naver.com/search?query=' + q
+      : 'https://map.naver.com/p/search/' + q; },
+    kakao(name, addr){ const q = mapQuery(name, addr); return isMobileUA
+      ? 'https://m.map.kakao.com/actions/searchView?q=' + q
+      : 'https://map.kakao.com/link/search/' + q; },
+    route(name, lat, lng){ return 'https://map.kakao.com/link/to/' + encodeURIComponent(String(name || '').replace(/[\[\](){}<>]/g, ' ').trim()) + ',' + lat + ',' + lng; }
+  };
+
   /* 국산 브랜드 노출 순서 — 제네시스 → 현대 → 기아 → KGM → 르노 → 쉐보레 */
   const DOM_ORDER = ['제네시스', '현대', '기아', 'KGM', '르노코리아', '쉐보레'];
   const shortYears = m => String(m.years||'').split('(')[0].trim() || '연식 확인';
@@ -1440,7 +1535,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       </div>`).join('');
     $$('#favGrid .fo').forEach(b=>b.onclick=()=>{
       const m = D.models.find(x=>x.id===b.dataset.id);
-      if(m) openModel(m);
+      if(m) ppGo('#'+m.id);
     });
     $$('#favGrid .fx').forEach(b=>b.onclick=()=>{
       const m = D.models.find(x=>x.id===b.dataset.rm);
@@ -1470,7 +1565,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 
     renderPicker();
     $('#picker').hidden = searching;
-    if($('#gongimBtn')) $('#gongimBtn').hidden = searching;
+    if($('#partsHead')) $('#partsHead').hidden = searching;
+    if($('#favSec')) $('#favSec').hidden = searching;
     if($('#homeMenu')) $('#homeMenu').hidden = searching;
     renderFav();
     $('#brandPanel').hidden = searching || !group;
@@ -1485,7 +1581,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       $('#modelGrid').innerHTML = res.map(mbtnHTML).join('');
       $$('#modelGrid .mbtn').forEach(b=>b.onclick=()=>{
         const m = D.models.find(x=>x.id===b.dataset.id);
-        if(m) openModel(m, false, null);
+        if(m && m.id !== (curModel && curModel.id)) ppGo('#'+m.id);
       });
       return;
     }
@@ -1524,7 +1620,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       }).join('');
       $$('#familyGrid .fbtn').forEach(el=>el.onclick=()=>{
         const f = list.find(x=>x.name===el.dataset.n); if(!f) return;
-        if(f.gens.length === 1){ family = f.name; openModel(f.gens[0], false, f.name); return; }
+        if(f.gens.length === 1){ family = f.name; ppGo('#'+f.gens[0].id); return; }
         family = (family === f.name) ? null : f.name;
         renderList();
         const row = $('#familyGrid .genrow');
@@ -1532,7 +1628,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       });
       $$('#familyGrid .gen').forEach(el=>el.onclick=()=>{
         const m = D.models.find(x=>x.id===el.dataset.id);
-        if(m) openModel(m, false, family);
+        if(m) ppGo('#'+m.id);
       });
     }
   }
@@ -1563,7 +1659,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if(!fam && fm && family !== fm.name) family = fm.name;
     if(window.trackCar) window.trackCar('detail-view');
     curTrim = keepTrim ? Math.min(curTrim, m.trims.length-1) : 0;
-    history.replaceState(null,'','#'+m.id);
     $('#listSec').hidden = true; $('#detailSec').hidden = false;
     if($('#gongimSec')) $('#gongimSec').hidden = true;
     window.scrollTo({top:0,behavior:'instant'});
@@ -1571,7 +1666,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   }
   function closeModel(restore){
     curModel = null; view = 'list';
-    history.replaceState(null,'','#');
     $('#detailSec').hidden = true; $('#listSec').hidden = false;
     if($('#gongimSec')) $('#gongimSec').hidden = true;
     renderList();
@@ -1592,7 +1686,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       </button>`).join('');
     $$('#genChips .gchip').forEach(b=>b.onclick=()=>{
       const x = D.models.find(y=>y.id===b.dataset.id);
-      if(x && x.id !== curModel.id) openModel(x, true);
+      if(x && x.id !== curModel.id) ppReplace('#'+x.id);   /* 연식 칩은 같은 화면의 탭 — 기록을 쌓지 않는다 */
     });
   }
 
@@ -2162,7 +2256,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const days = (s.closed_days && s.closed_days.length) ? '휴무 ' + s.closed_days.join('·') : '';
     const hours = [s.hours, days].filter(Boolean).join(' · ');
     const rate = s.rating ? `<span class="rt">★ ${Number(s.rating).toFixed(1)} <i>후기 ${s.review_count || 0}</i></span>` : '';
-    const mq = encodeURIComponent('공임나라 ' + s.name + ' ' + (s.address || ''));
+    const M = window.PPMap;
+    const nv = M ? M.naver('공임나라 ' + s.name, s.address) : 'https://map.naver.com/p/search/' + encodeURIComponent('공임나라 ' + s.name + ' ' + (s.address || ''));
+    const kk = M ? M.kakao('공임나라 ' + s.name, s.address) : 'https://map.kakao.com/link/search/' + encodeURIComponent('공임나라 ' + s.name + ' ' + (s.address || ''));
     return `<article class="gcard">
       <div class="r1"><span class="nm">${esc(s.name)}</span>${svc}${rate}</div>
       <p class="ad">${esc(s.address)}</p>
@@ -2172,8 +2268,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       </div>
       <div class="lk">
         <a href="${esc(s.url || ('https://www.gongim.com/location/' + s.id))}" target="_blank" rel="noopener">공식 지점·예약</a>
-        <a class="naver" href="https://map.naver.com/p/search/${mq}" target="_blank" rel="noopener">${N_BTN_ICO.naver}네이버지도</a>
-        <a class="kakao" href="https://map.kakao.com/link/search/${mq}" target="_blank" rel="noopener">${N_BTN_ICO.kakao}카카오맵</a>
+        <a class="naver" href="${nv}" target="_blank" rel="noopener">${N_BTN_ICO.naver}네이버지도</a>
+        <a class="kakao" href="${kk}" target="_blank" rel="noopener">${N_BTN_ICO.kakao}카카오맵</a>
       </div>
     </article>`;
   }
@@ -2244,13 +2340,15 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     $('#gmLabor').hidden = tab !== 'labor';
     if(tab === 'stores') gimRenderStores(); else gimRenderLabor();
   }
-  function openGongim(tab){
+  function openGongim(tab, from){
     if(tab) gm.tab = tab;
     if(window.Aux) window.Aux.hideAll();
     view = 'gongim';
     curModel = null;
+    gimFrom = (from === 'near') ? 'near' : (from === 'home' ? 'home' : gimFrom);
     $('#listSec').hidden = true; $('#detailSec').hidden = true; $('#gongimSec').hidden = false;
-    history.replaceState(null, '', '#gongim');
+    const backBtn = $('#gongimBack');
+    if(backBtn) backBtn.textContent = gimFrom === 'near' ? '‹ 내 주변 찾기' : '‹ 처음으로';
     window.scrollTo({top:0, behavior:'instant'});
     gimRender();
     if(window.trackCar) window.trackCar('gongim-open');
@@ -2260,30 +2358,34 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     view = 'list';
     $('#gongimSec').hidden = true;
     $('#detailSec').hidden = true; $('#listSec').hidden = false;
-    history.replaceState(null, '', '#');
     renderList();
     window.scrollTo({top:0, behavior:'instant'});
   }
+  let gimFrom = 'home';
+  let jumpTop = false;    /* 검색으로 첫 화면에 돌아올 때는 이전 스크롤 대신 맨 위 */
 
   /* ── 이벤트 ── */
   const q = $('#q');
   let searchT;
   q.addEventListener('input', ()=>{
     query = q.value.trim(); $('#searchBox').classList.toggle('has', !!query);
-    if(curModel) closeModel(false);
-    else if(view === 'gongim') closeGongim();
+    /* 다른 화면(상세·내 주변·견적…)에서 검색어를 넣으면 첫 화면의 검색 결과로 간다 */
+    if(location.hash && location.hash !== '#'){ jumpTop = true; ppReplace('#'); }
+    else if(curModel) closeModel(false);
     else renderList();
     clearTimeout(searchT);
     if(query.length >= 2) searchT = setTimeout(()=>{ if(window.trackCar) window.trackCar('search-use'); }, 900);
   });
   q.addEventListener('keydown', e=>{ if(e.key==='Enter'){ if(window.trackCar) window.trackCar('search-use'); const first = $('#modelGrid .mbtn'); if(first) first.click(); } });
-  $('#qClr').onclick = ()=>{ q.value=''; query=''; $('#searchBox').classList.remove('has'); renderList(); q.focus(); };
+  $('#qClr').onclick = ()=>{ q.value=''; query=''; $('#searchBox').classList.remove('has');
+    if(location.hash && location.hash !== '#'){ jumpTop = true; ppReplace('#'); } else renderList();
+    q.focus(); };
   /* 주소의 ?q= 검색어로 바로 검색 (서치콘솔 SearchAction 대응) */
   try {
     const q0 = new URLSearchParams(location.search).get('q');
     if(q0 && q0.trim()){ q.value = q0.trim(); q.dispatchEvent(new Event('input')); }
   } catch(e) {}
-  $('#backBtn').onclick = ()=>closeModel(true);
+  $('#backBtn').onclick = ()=>ppBack();
   /* 로고(왼쪽 위) — 어느 화면에서든 누르면 첫 화면으로 초기화 */
   function goHome(){
     query = ''; group = null; brand = null; family = null; curTrim = 0;
@@ -2291,10 +2393,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     curModel = null; view = 'list';
     $('#detailSec').hidden = true; $('#listSec').hidden = false;
     if($('#gongimSec')) $('#gongimSec').hidden = true;
-    history.replaceState(null, '', '#');
-    renderList();
-    window.scrollTo({top:0, behavior:'smooth'});
     if(window.trackCar) window.trackCar('home-logo');
+    ppGo('#');
+    window.scrollTo({top:0, behavior:'smooth'});
   }
   const logoBtn = $('#logoBtn');
   if(logoBtn){
@@ -2302,7 +2403,11 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     logoBtn.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } });
   }
   $('#crumbBrand').onclick = ()=>{ brand = null; family = null; renderList(); };
-  $('#infoBtn').onclick = ()=>{ closeModel(false); const d = $$('.foot details')[1]; d.open = true; d.scrollIntoView({behavior:'smooth',block:'center'}); };
+  $('#infoBtn').onclick = ()=>{
+    /* 품번 확인 안내는 첫 화면 아래쪽 안내문이다 — 상세를 닫고 첫 화면으로 돌아가 펼친다 */
+    ppBack();
+    setTimeout(()=>{ const d = $$('.foot details')[1]; if(d){ d.open = true; d.scrollIntoView({behavior:'smooth',block:'center'}); } }, 120);
+  };
 
   /* ── 첫 화면: 국산 / 수입 버튼 (누르면 브랜드가 아래로 펼쳐짐) ── */
   $$('#picker .gbtn').forEach(btn=>btn.onclick=()=>{
@@ -2314,9 +2419,10 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 
   /* &#x2500;&#x2500; 공임나라·즐겨찾기 연결 ── */
   if($('#favBtn')) $('#favBtn').onclick = ()=>{ if(curModel) toggleFav(curModel); };
-  if($('#gongimBtn')) $('#gongimBtn').onclick = ()=>openGongim('stores');
-  if($('#gongimBack')) $('#gongimBack').onclick = closeGongim;
-  if($('#gongimInfo')) $('#gongimInfo').onclick = ()=>openGongim('labor');
+  /* 내 주변 찾기 허브의 공임나라 카드 — 뒤로가기가 허브로 돌아오도록 #near/gongim */
+  if($('#gongimBtn')) $('#gongimBtn').onclick = ()=>{ if(window.trackCar) window.trackCar('gongim-open'); ppGo('#near/gongim'); };
+  if($('#gongimBack')) $('#gongimBack').onclick = ()=>ppBack();
+  if($('#gongimInfo')) $('#gongimInfo').onclick = ()=>openGongim('labor', gimFrom);
   $$('#gmTabs button').forEach(b=>b.onclick=()=>{ gm.tab = b.dataset.t; gimRender(); });
   $$('#gmLabTabs button').forEach(b=>b.onclick=()=>{ gm.labTab = b.dataset.t; gm.cat = ''; gimRenderLabor(); });
   if($('#gmQ')) $('#gmQ').addEventListener('input', e=>{ gm.q = e.target.value.trim(); gm.limit = 24; gimRenderStores(); });
@@ -2327,29 +2433,80 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const a = e.target && e.target.closest ? e.target.closest('a[data-gim]') : null;
     if(!a) return;
     e.preventDefault();
-    openGongim('stores');
     if(window.trackCar) window.trackCar('gongim-oil-link');
+    ppGo('#gongim');
   });
+
+  /* ── 라우터 — 해시 하나로 화면을 정한다 ────────────────── */
+  function syncRoute(force){
+    const h = location.hash || '#';
+    if(!force && h === ppSynced) return;
+    ppSynced = h;
+    const id = h.replace(/^#/, '');
+
+    /* 출시 예정 신차 상세 — 목록을 깔고 그 위에 모달 */
+    if(id.indexOf('up/') === 0){
+      if(window.Aux) window.Aux.hideAll();
+      closeOverlays();
+      if(curModel) closeModel(false);
+      if(view === 'gongim'){ $('#gongimSec').hidden = true; view = 'list'; }
+      if(window.Est && window.Est.hide) window.Est.hide();
+      $('#detailSec').hidden = true; $('#listSec').hidden = false; renderList();
+      window.scrollTo({top:0, behavior:'instant'});
+      if(window.PPUp) window.PPUp.openById(id.slice(3));
+      return;
+    }
+    closeOverlays();
+
+    if(id.indexOf('estimate') === 0){
+      if(window.Aux) window.Aux.hideAll();
+      if(window.Est) window.Est.route(id);
+      return;
+    }
+    if(window.Est && window.Est.hide) window.Est.hide();   /* 견적 화면을 벗어나면 견적 화면을 닫는다 */
+    if(id === 'gongim' || id === 'near/gongim'){
+      openGongim(null, id === 'near/gongim' ? 'near' : 'home');
+      return;
+    }
+    if(window.Aux && window.Aux.handles(id)){ window.Aux.route(id); return; }
+    if(window.Aux) window.Aux.hideAll();
+
+    if(view === 'gongim'){ $('#gongimSec').hidden = true; view = 'list'; }
+    const m = id ? D.models.find(x => x.id === id) : null;
+    if(m){ if(!curModel || curModel.id !== m.id) openModel(m); return; }
+    if(curModel){ const r = jumpTop ? false : undefined; jumpTop = false; closeModel(r); return; }
+    $('#detailSec').hidden = true; $('#listSec').hidden = false;
+    renderList();
+    if(id === '') window.scrollTo({top:0, behavior:'instant'});
+  }
 
   /* ── 시작 ── */
   renderList();
-  $('#topCount').textContent = D.models.length;
-  function syncHash(){
-    const id = location.hash.slice(1);
-    if(id.indexOf('estimate') === 0){ if(window.Aux) window.Aux.hideAll(); if(window.Est) window.Est.route(id); return; }
-    if(window.Aux && window.Aux.handles(id)){ window.Aux.route(id); return; }
-    if(window.Aux) window.Aux.hideAll();
-    if(id === 'gongim'){ if(view !== 'gongim') openGongim(); return; }
-    if(view === 'gongim'){ $('#gongimSec').hidden = true; view = 'list'; $('#listSec').hidden = false; }
-    const m = id ? D.models.find(x=>x.id===id) : null;
-    if(m){ if(!curModel || curModel.id!==m.id) openModel(m); }
-    else if(curModel){ closeModel(); }
-    else { $('#listSec').hidden = false; renderList(); }
-  }
-  window.addEventListener('hashchange', syncHash);
+  if($('#topCount')) $('#topCount').textContent = D.models.length;
+  /* 첫 기록을 우리 표시(pp)로 바꿔 둔다 */
+  (function(){
+    const s = history.state;
+    ppCur = (s && s.pp) ? (s.d || 0) : 0;
+    try{ history.replaceState(ppState(ppCur), '', location.href); }catch(_){}
+  })();
+
+  window.addEventListener('popstate', function(){
+    const s = history.state;
+    ppCur = (s && s.pp) ? (s.d || 0) : 0;
+    if(!s || !s.pp) try{ history.replaceState(ppState(ppCur), '', location.href); }catch(_){}
+    if(!s || !s.ov) closeOverlays();    /* 오버레이 기록을 되돌렸으면 오버레이부터 닫는다 */
+    syncRoute(true);
+  });
+  window.addEventListener('hashchange', function(){
+    if((location.hash || '#') === ppSynced) return;   /* popstate와 겹친 경우 */
+    const s = history.state;
+    if(!s || !s.pp){ ppCur = ppCur + 1; try{ history.replaceState(ppState(ppCur), '', location.href); }catch(_){} }
+    closeOverlays();
+    syncRoute(true);
+  });
   document.addEventListener('intervals-ready', function(){ if(curModel) renderDetail(); });
   document.addEventListener('est-ready', function(){ if(curModel && window.estLinkHook) window.estLinkHook(curModel); });
-  syncHash();
+  syncRoute(true);
   /* 공임나라는 첫 화면을 그린 뒤 아이들 시간에 미리 받아 둔다 */
   (function(){
     const go = () => { loadGongim(); };
@@ -2501,6 +2658,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   }
 
   function open(it){
+    if(!it) return;
     buildGallery(it);
     document.getElementById('upmMk').textContent = it.brand + ' · ' + it.body + (it.sub ? ' · ' + it.sub : '');
     document.getElementById('upmTitle').textContent = it.name;
@@ -2521,16 +2679,38 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     var ctaEl = document.getElementById('upmCta');
     ctaEl.innerHTML = cta;
     var c = ctaEl.querySelector('[data-close]');
-    if (c) c.addEventListener('click', function(){ close(); });
+    if (c) c.addEventListener('click', function(ev){
+      ev.preventDefault();
+      /* 지금 모달 기록을 차종 상세 기록으로 바꿔 둔다 — 뒤로가기하면 모달이 아니라 첫 화면 */
+      var h = c.getAttribute('href');
+      if(window.PPNav) window.PPNav.replace(h);
+      else { hideNow(); location.hash = h; }
+    });
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     track('upcoming-detail');
   }
 
-  function close(){
+  /* 모달을 그냥 닫는다(기록은 건드리지 않는다) */
+  function hideNow(){
     modal.hidden = true;
     document.body.style.overflow = '';
   }
+  /* 사용자가 ✕·배경·Esc로 닫을 때 — 쌓아 둔 기록을 한 칸 되돌린다(그러면 popstate가 hideNow를 부른다) */
+  function close(){
+    if(modal.hidden) return;
+    if(window.PPNav) window.PPNav.back();
+    else hideNow();
+  }
+  /* 라우터가 부를 때 — 기록은 라우터가 이미 처리했다 */
+  function openById(id){
+    var it = items.filter(function(x){ return x.id === id; })[0];
+    if(!it){ hideNow(); return; }
+    if(!modal.hidden && modal.dataset.id === id) return;
+    open(it);
+    modal.dataset.id = id;
+  }
+  window.PPUp = { openById: openById, closeQuiet: hideNow };
 
   var dragDown = false, dragMoved = false, dragStartX = 0, dragStartLeft = 0;
   rail.addEventListener('mousedown', function(e){
@@ -2558,7 +2738,11 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     var b = e.target.closest ? e.target.closest('.upcard') : null;
     if (!b) return;
     var it = items.filter(function(x){ return x.id === b.dataset.id; })[0];
-    if (it) { track('upcoming-click'); open(it); }
+    if (!it) return;
+    track('upcoming-click');
+    /* 상세는 #up/{id} 기록으로 열린다 — 폰 뒤로가기가 사이트를 닫지 않고 이 모달만 닫는다 */
+    if(window.PPNav) window.PPNav.go('#up/' + it.id);
+    else open(it);
   });
   filter.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button[data-g]') : null;
@@ -2625,6 +2809,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       sec.dataset.ready = '1';
       sec.hidden = false;
       warmImages();
+      /* 주소로 바로 들어온 #up/{id} 는 데이터가 온 뒤에 연다 */
+      if(location.hash.indexOf('#up/') === 0) openById(location.hash.slice(4));
     })
     .catch(function(){});
 })();
@@ -2717,7 +2903,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261217l"></script>
-<script src="assets/aux.js?v=20261217f"></script>
+<script src="assets/estimator.js?v=20261218a"></script>
+<script src="assets/aux.js?v=20261218a"></script>
 </body>
 </html>

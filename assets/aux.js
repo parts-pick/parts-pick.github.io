@@ -78,6 +78,7 @@
   /* ══ 라우팅 ══════════════════════════════════════════════ */
   function auxId(id) {
     id = String(id || '');
+    if (id === 'near/gongim') return '';          /* 공임나라는 index.html 화면이 맡는다 */
     return /^(near|helper|calc)(\/|\?|$)/.test(id) ? id : '';
   }
   function route(id) {
@@ -194,12 +195,16 @@
     return '<a href="tel:' + esc(String(tel).replace(/[^0-9+]/g, '')) + '">☎ ' + esc(tel) + '</a>';
   }
   function mapLk(name, addr, lat, lng) {
-    var q = encodeURIComponent(name + ' ' + (addr || ''));
+    var M = window.PPMap;
+    var nv = M ? M.naver(name, addr) : 'https://map.naver.com/p/search/' + encodeURIComponent(name + ' ' + (addr || ''));
+    var kk = M ? M.kakao(name, addr) : 'https://map.kakao.com/link/search/' + encodeURIComponent(name + ' ' + (addr || ''));
     var h = '<div class="lk">' +
-      '<a class="naver" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">' + NICO.naver + '네이버지도</a>' +
-      '<a class="kakao" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener">' + NICO.kakao + '카카오맵</a>';
+      '<a class="naver" href="' + esc(nv) + '" target="_blank" rel="noopener">' + NICO.naver + '네이버지도</a>' +
+      '<a class="kakao" href="' + esc(kk) + '" target="_blank" rel="noopener">' + NICO.kakao + '카카오맵</a>';
     if (lat != null && lng != null) {
-      h += '<a class="off" href="https://map.kakao.com/link/to/' + encodeURIComponent(name) + ',' + lat + ',' + lng + '" target="_blank" rel="noopener">길찾기</a>';
+      var rt = (M && M.route) ? M.route(name, lat, lng)
+        : 'https://map.kakao.com/link/to/' + encodeURIComponent(name) + ',' + lat + ',' + lng;
+      h += '<a class="off" href="' + esc(rt) + '" target="_blank" rel="noopener">길찾기</a>';
     }
     return h + '</div>';
   }
@@ -251,8 +256,10 @@
   function nearGo(sub) {
     if (['centers', 'inspection', 'carwash', 'prices'].indexOf(sub) < 0) sub = 'hub';
     NSUB = sub;
-    sheetClose();
+    sheetClose(true);   /* 화면을 옮길 때는 기록을 건드리지 않고 시트만 닫는다 */
     nearRender();
+    /* 탭을 옮기면 늘 맨 위부터 — 허브 아래쪽에서 들어와도 목록 처음부터 보인다 */
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function nearShell(active, head, body) {
     return '<div class="backbar"><button class="back" data-nback="1" type="button">‹ 내 주변 찾기</button>' +
@@ -284,14 +291,22 @@
       var tab = t.closest ? t.closest('[data-ntab]') : null;
       if (tab) {
         var k = tab.getAttribute('data-ntab');
-        if (k === 'gongim') location.hash = '#gongim';
-        else if (k !== NSUB) location.hash = '#near/' + k;
+        /* 공임나라는 별도 화면 — 앞으로 한 칸 쌓아 두면 뒤로가기가 원래 탭으로 돌아온다 */
+        if (k === 'gongim') { if (k !== NSUB) PPNavGo('#near/gongim'); return; }
+        if (k !== NSUB) PPNavReplace('#near/' + k);    /* 탭끼리는 같은 화면 — 기록을 쌓지 않는다 */
         return;
       }
-      if (t.closest && t.closest('[data-nback]')) { location.hash = '#near'; return; }
+      if (t.closest && t.closest('[data-nback]')) { PPNavBack(); return; }
       if (t.closest && t.closest('[data-ninfo]')) { nearInfoSheet(); return; }
     });
   }
+
+  /* 라우터(window.PPNav)를 같이 쓴다 — 없으면 해시 대입으로 되돌아간다 */
+  function PPNavGo(h) { if (window.PPNav) window.PPNav.go(h); else location.hash = h; }
+  function PPNavReplace(h) { if (window.PPNav) window.PPNav.replace(h); else location.hash = h; }
+  function PPNavBack() { if (window.PPNav) window.PPNav.back(); else location.hash = ''; }
+  function PPNavOverlay(id) { if (window.PPNav) window.PPNav.overlay(id); }
+  function PPNavCloseOverlay(id) { if (window.PPNav) return window.PPNav.closeOverlay(id); return false; }
 
   /* ── 공식 서비스센터 · 자동차검사소 ─────────────────────── */
   function mountCenters(kind) {
@@ -676,11 +691,14 @@
     $('#nshBody').innerHTML = html;
     el.classList.add('on');
     document.body.style.overflow = 'hidden';
+    /* 시트도 한 칸 기록을 남긴다 — 폰 뒤로가기하면 화면을 닫지 않고 시트부터 닫힌다 */
+    PPNavOverlay('nearsheet');
   }
-  function sheetClose() {
+  function sheetClose(fromHistory) {
     var el = $('#nearSheet');
     if (el) el.classList.remove('on');
     document.body.style.overflow = '';
+    if (!fromHistory && PPNavCloseOverlay('nearsheet')) return;
   }
   function cwSheet(i) {
     var r = (cwFiltered())[i] || (CW.rows || [])[i];
@@ -776,7 +794,7 @@
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-near');
         track('near-' + k);
-        location.hash = '#near/' + k;
+        PPNavGo('#near/' + k);
       });
     });
   }
@@ -810,13 +828,9 @@
       }).join('');
       $('#helperGrid').addEventListener('click', function (e) {
         var b = e.target.closest('[data-tool]');
-        if (b) location.hash = '#helper/' + b.dataset.tool;
+        if (b) PPNavGo('#helper/' + b.dataset.tool);
       });
-      $('#helperBack').addEventListener('click', function () {
-        var h = location.hash.slice(1);
-        if (h.indexOf('helper/') === 0) location.hash = '#helper';
-        else location.hash = '';
-      });
+      $('#helperBack').addEventListener('click', function () { PPNavBack(); });
     }
   }
 
@@ -826,6 +840,7 @@
     var home = sub === 'home' || !map[sub];
     $('#helperHome').hidden = !home;
     Object.keys(map).forEach(function (k) { $(map[k]).hidden = true; });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     if (home) { $('#helperBack').textContent = '‹ 처음으로'; return; }
     var box = $(map[sub]);
     box.hidden = false;
@@ -836,7 +851,6 @@
       toolMounted[sub] = true;
     }
     if (sub === 'maint' && maintPending) maintCalc();
-    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /* ── 2-1. 주행거리 정비 알리미 ─────────────────────────── */
@@ -1544,7 +1558,7 @@
       '</div>' +
       '<p class="est-note" style="margin:4px 2px 0">세율·감면은 2026년 현행 지방세법·지방세특례제한법 기준입니다. 전기차 취득세 감면은 2026-12-31 취득분까지, 경차 75만원 감면은 2027-12-31까지입니다. 번호판·인지대·등록대행료는 별도입니다. 실제 고지액은 관할 구청·등록대행사에서 확인하세요.</p>';
 
-    $('#calcBack').addEventListener('click', function () { location.hash = ''; });
+    $('#calcBack').addEventListener('click', function () { PPNavBack(); });
     ['ccPrice', 'ccKind', 'ccFuel', 'ccCc', 'ccAge', 'ccBond', 'ccDown', 'ccMonths', 'ccRate'].forEach(function (id) {
       $('#' + id).addEventListener('input', calcUpdate);
       $('#' + id).addEventListener('change', calcUpdate);
@@ -1785,37 +1799,29 @@
     b.textContent = '규격 읽기 · DOT 제조년월 · 공기압 가이드 →';
     b.onclick = function () {
       window.AuxTirePreset = model.id;
-      location.hash = '#helper/tire';
+      PPNavGo('#helper/tire');
     };
     body.appendChild(b);
   }
 
   window.PPRepair = { render: rpRender };
+  window.AuxSheet = { closeQuiet: function () { sheetClose(true); } };
   window.Aux = { handles: auxId, route: route, hideAll: hideAll,
-    near: function () { location.hash = '#near'; },
-    helper: function () { location.hash = '#helper'; },
-    calc: function () { location.hash = '#calc'; } };
+    near: function () { PPNavGo('#near'); },
+    helper: function () { PPNavGo('#helper'); },
+    calc: function () { PPNavGo('#calc'); } };
 
   /* ══ 5. 시작 ═════════════════════════════════════════════ */
   function bindHome() {
-    var parts = $('#hmPartsBtn'), near = $('#nearBtn'), help = $('#helpBtn'), tax = $('#taxBtn'), est = $('#estBtn');
-    if (parts) parts.addEventListener('click', function () {
-      var pk = $('#picker');
-      if (pk) pk.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      $$('#homeMenu .hm').forEach(function (b) { b.classList.toggle('on', b === parts); });
-      track('home-parts');
-    });
-    if (near) near.addEventListener('click', function () { location.hash = '#near'; });
-    if (help) help.addEventListener('click', function () { location.hash = '#helper'; });
-    if (tax) tax.addEventListener('click', function (e) {
-      e.stopPropagation();
-      location.hash = '#calc';
-    });
+    var near = $('#nearBtn'), help = $('#helpBtn'), calc = $('#calcBtn'), est = $('#estBtn');
+    if (near) near.addEventListener('click', function () { PPNavGo('#near'); });
+    if (help) help.addEventListener('click', function () { PPNavGo('#helper'); });
+    if (calc) calc.addEventListener('click', function () { track('taxcalc-open'); PPNavGo('#calc'); });
     if (est) est.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#estimate'; }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); PPNavGo('#estimate'); }
     });
     var back = $('#nearBack');
-    if (back) back.addEventListener('click', function () { location.hash = ''; });
+    if (back) back.addEventListener('click', function () { PPNavBack(); });
   }
 
   function init() {
