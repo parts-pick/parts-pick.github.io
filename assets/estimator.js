@@ -106,13 +106,13 @@
     $('#estModels').innerHTML = list.map(function (m) {
       var img = m.image
         ? '<img src="' + esc(m.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
-        : '<span class="ph">' + CAR_SVG + '<br>' + esc(m.name) + '</span>';
+        : '<span class="ph">' + CAR_SVG + '<br>' + esc(m.brand_name || '') + '</span>';
       var badge = m.config === 'bto' ? '<span class="emc-badge bto">BTO 조합</span>' : '';
       var range = m.price_from
         ? (m.price_to && m.price_to > m.price_from
             ? won(m.price_from) + ' ~ ' + won(m.price_to) + '원'
             : won(m.price_from) + '원~')
-        : '가격 미공개';
+        : '견적 준비 중';
       var meta = [];
       if (m.trims) meta.push('트림 ' + m.trims);
       meta.push(m.options ? '옵션 ' + m.options : '옵션 비공개');
@@ -160,7 +160,7 @@
     $('#emBrand').textContent = entry.brand_name || '';
     $('#emName').textContent = entry.name;
     var to = entry.price_to && entry.price_to > entry.price_from ? ' ~ ' + won(entry.price_to) + '원' : '원~';
-    $('#emPriceFrom').textContent = entry.price_from ? won(entry.price_from) + '원' : '가격 미공개';
+    $('#emPriceFrom').textContent = entry.price_from ? won(entry.price_from) + '원' : '견적 준비 중';
     $('#emPriceTo').textContent = entry.price_from ? to : '';
     $('#emPhoto').innerHTML = entry.image
       ? '<img src="' + esc(entry.image) + '" alt="' + esc(entry.name) + '" referrerpolicy="no-referrer">'
