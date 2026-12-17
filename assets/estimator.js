@@ -52,7 +52,7 @@
     if (!idx) return;
     var tag = $('#estEntryTag'), sub = $('#estEntrySub');
     if (tag) tag.textContent = idx.counts.models + '모델';
-    if (sub) sub.textContent = '시판 국산·수입 ' + idx.counts.brands + '개 브랜드 가격·옵션 계산';
+    if (sub) sub.textContent = '취등록세·자동차세·할부까지';
   }
 
   function paintKpi() {
@@ -482,6 +482,27 @@
   }
 
   /* ── 선택 동작 ─────────────────────────────── */
+  /* 지금 견적(차량 가격)을 취등록세·자동차세·할부 계산기로 넘긴다 */
+  function openTaxCalc() {
+    if (!cur) return;
+    var t = totals(cur);
+    var tr = trimOf(cur, sel.trim) || {};
+    var q = ['car=' + Math.round(t.total)];
+    var fuel = tr.fuel || cur.fuel || guessFuel(cur, tr);
+    if (fuel) q.push('fuel=' + encodeURIComponent(fuel));
+    if (tr.name) q.push('t=' + encodeURIComponent(tr.name));
+    q.push('name=' + encodeURIComponent((cur.brand_name || '') + ' ' + cur.name));
+    track('estimate-tax');
+    location.hash = '#calc?' + q.join('&');
+  }
+  /* 연료 정보가 비어 있는 모델(제네시스 전기차 등)은 이름으로 알아본다 — 계산기 전기차 감면용 */
+  function guessFuel(mod, tr) {
+    var s = ((tr && tr.name) || '') + ' ' + (mod.name || '') + ' ' + (mod.brand_name || '');
+    if (/수소|넥쏘|FCEV/i.test(s)) return '수소';
+    if (/전기|일렉트릭|Electrified|EV[0-9\s]|e-트론|아이오닉|타이칸|리릭|eq[acqrs]/i.test(s)) return '전기';
+    if (/하이브리드|HEV|PHEV/i.test(s)) return '하이브리드';
+    return '';
+  }
   function prune() {
     var mod = cur;
     var ext = colorList(mod, 'ext'), it = colorList(mod, 'int');
@@ -820,6 +841,7 @@
         if (act === 'summary') openSummary();
         else if (act === 'copy') copyQuote();
         else if (act === 'reset') resetAll();
+        else if (act === 'tax') openTaxCalc();
       });
     });
     document.addEventListener('click', function (e) {

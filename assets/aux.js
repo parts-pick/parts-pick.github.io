@@ -1,0 +1,1153 @@
+/* ── 파츠픽 확장 화면 ─────────────────────────────────────────────
+   2026-12-17 4대 메뉴 개편분. index.html 뒤에 붙어 다음 세 영역을 맡는다.
+
+     #nearSec   내 주변 찾기 (공임나라 + 앞으로 세차장·서비스센터를 꽂는 자리)
+     #helperSec 운전자 필수 도우미 — 주행거리 정비 알리미 · 계기판 경고등 도감 ·
+                보험사 긴급출동/사고 대처 · 교통 과태료·범칙금표 · 타이어 DOT·공기압
+     #calcSec   취등록세 · 자동차세 · 월 할부 계산기
+
+   주소(해시)는 기존 화면과 나눠 쓴다.
+     #near · #helper · #helper/{maint|lights|emergency|fines|tire} · #calc[?car=…&fuel=…&t=…]
+   차종 상세의 순정 정비부품 블록(#rpBlock)은 window.PPRepair 가 그린다.
+   데이터: window.CARPARTS(cars.js) · window.CAR_INTERVALS(intervals.json) · data/repair-parts.json
+*/
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function won(n) { return Math.round(n || 0).toLocaleString('ko-KR'); }
+  function wonW(n) { return won(n) + '원'; }
+  function num(v) { var n = Number(String(v == null ? '' : v).replace(/[^0-9.-]/g, '')); return isFinite(n) ? n : 0; }
+  function track(ev) { try { if (window.trackCar) window.trackCar(ev); } catch (e) {} }
+  function copyText(txt, msg) {
+    try {
+      if (navigator.clipboard) { navigator.clipboard.writeText(txt); }
+      else {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      toast(msg || '복사했습니다');
+      return true;
+    } catch (e) { toast('복사가 막혀 있습니다 — 길게 눌러 선택하세요'); return false; }
+  }
+  var toastT;
+  function toast(msg) {
+    var el = $('#auxToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'auxToast'; el.className = 'aux-toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+  function coupang(q) {
+    if (window.PP && window.PP.coupang) return window.PP.coupang(q);
+    return 'https://www.coupang.com/np/search?component=&q=' + encodeURIComponent(q) + '&channel=user&sorter=saleCountDesc';
+  }
+  function coupangLink(q, label, cls) {
+    return '<a class="' + (cls || 'cg') + '" href="' + esc(coupang(q)) + '" target="_blank" ' +
+      'rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">' + esc(label) + '</a>';
+  }
+
+  var NEAR = $('#nearSec'), HE = $('#helperSec'), CA = $('#calcSec');
+  var VIEWS = [NEAR, HE, CA].filter(Boolean);
+  function hideAll() {
+    VIEWS.forEach(function (s) { s.hidden = true; });
+    document.body.classList.remove('aux-open');
+  }
+  function show(sec) {
+    hideAll();
+    sec.hidden = false;
+    document.body.classList.add('aux-open');
+    document.body.classList.remove('est-open');
+    ['#listSec', '#detailSec', '#gongimSec', '#estimateSec'].forEach(function (s) {
+      var el = $(s); if (el) el.hidden = true;
+    });
+    if (window.Est && $('#estBar')) $('#estBar').hidden = true;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* ══ 라우팅 ══════════════════════════════════════════════ */
+  function auxId(id) {
+    id = String(id || '');
+    return /^(near|helper|calc)(\/|\?|$)/.test(id) ? id : '';
+  }
+  function route(id) {
+    var raw = String(id || '');
+    var qs = raw.split('?')[1] || '';
+    var path = raw.split('?')[0];
+    if (path === 'near') { show(NEAR); nearRender(); track('near-open'); return true; }
+    if (path === 'helper' || path.indexOf('helper/') === 0) {
+      show(HE); helperRender(); helperGo(path.split('/')[1] || 'home'); track('helper-open'); return true;
+    }
+    if (path === 'calc') {
+      show(CA); calcRender(); calcFromQuery(qs); track('taxcalc-open'); return true;
+    }
+    return false;
+  }
+  window.addEventListener('hashchange', function () {
+    if (!auxId(location.hash.slice(1))) hideAll();
+  });
+
+  /* ══ 1. 내 주변 찾기 ═════════════════════════════════════
+     지금은 공임나라 하나. 세차장·공식 서비스센터·검사소 데이터가 도착하면
+     AuxNear.add({icon, title, desc, tag, open}) 로 카드를 한 장 붙이면 된다. */
+  var nearExtra = [];
+  function nearRender() {
+    var grid = $('#nearGrid');
+    if (!grid || !nearExtra.length) return;
+    nearExtra.forEach(function (m) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'nearcard';
+      b.innerHTML = '<span class="ic">' + esc(m.icon || '📍') + '</span>' +
+        '<span class="tx"><b>' + esc(m.title) + '</b><em>' + esc(m.desc || '') + '</em></span>' +
+        '<span class="arw">›</span>';
+      b.onclick = function () { m.open && m.open(); };
+      grid.appendChild(b);
+    });
+    nearExtra = [];
+  }
+  window.AuxNear = { add: function (m) { if (m) nearbyPush(m); }, render: nearRender };
+  function nearbyPush(m) { nearExtra.push(m); if (!$('#nearSec').hidden) nearRender(); }
+
+  /* ══ 2. 운전자 필수 도우미 ═══════════════════════════════ */
+  var TOOLS = [
+    { id: 'maint', ic: '🛣️', t: '주행거리 정비 알리미', d: '지금 km 넣으면 이번에 갈 소모품과 남은 거리' },
+    { id: 'lights', ic: '🚨', t: '계기판 경고등 도감', d: '빨강·노랑 경고등 24종 원인과 대처법' },
+    { id: 'emergency', ic: '🛟', t: '보험사 긴급출동 · 사고 대처', d: '보험사 전화 원터치 + 사고 5단계' },
+    { id: 'fines', ic: '📋', t: '교통 과태료 · 범칙금표', d: '속도·신호·주정차 금액과 벌점 비교' },
+    { id: 'tire', ic: '🛞', t: '타이어 DOT · 공기압 가이드', d: '제조년월 계산 + 차종별 적정 공기압' }
+  ];
+
+  function helperRender() {
+    if (!$('#helperHome')) {
+      HE.innerHTML =
+        '<div class="backbar"><button class="back" id="helperBack" type="button">‹ 처음으로</button></div>' +
+        '<div id="helperHome">' +
+        '  <div class="hubhead"><span class="ic">🚨</span><div><h2>운전자 필수 도우미</h2>' +
+        '  <p>차가 이상할 때, 사고가 났을 때, 벌금이 궁금할 때 바로 꺼내 쓰는 5가지.</p></div></div>' +
+        '  <div class="hgrid" id="helperGrid"></div>' +
+        '</div>' +
+        '<div id="toolMaint" hidden></div><div id="toolLights" hidden></div>' +
+        '<div id="toolEmergency" hidden></div><div id="toolFines" hidden></div><div id="toolTire" hidden></div>';
+      $('#helperGrid').innerHTML = TOOLS.map(function (t) {
+        return '<button class="tcard" type="button" data-tool="' + t.id + '">' +
+          '<span class="ic">' + t.ic + '</span>' +
+          '<span class="tx"><b>' + esc(t.t) + '</b><em>' + esc(t.d) + '</em></span>' +
+          '<span class="arw">›</span></button>';
+      }).join('');
+      $('#helperGrid').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-tool]');
+        if (b) location.hash = '#helper/' + b.dataset.tool;
+      });
+      $('#helperBack').addEventListener('click', function () {
+        var h = location.hash.slice(1);
+        if (h.indexOf('helper/') === 0) location.hash = '#helper';
+        else location.hash = '';
+      });
+    }
+  }
+
+  var toolMounted = {};
+  function helperGo(sub) {
+    var map = { maint: '#toolMaint', lights: '#toolLights', emergency: '#toolEmergency', fines: '#toolFines', tire: '#toolTire' };
+    var home = sub === 'home' || !map[sub];
+    $('#helperHome').hidden = !home;
+    Object.keys(map).forEach(function (k) { $(map[k]).hidden = true; });
+    if (home) { $('#helperBack').textContent = '‹ 처음으로'; return; }
+    var box = $(map[sub]);
+    box.hidden = false;
+    $('#helperBack').textContent = '‹ 도우미 목록';
+    if (!toolMounted[sub]) {
+      var fn = { maint: mountMaint, lights: mountLights, emergency: mountEmergency, fines: mountFines, tire: mountTire }[sub];
+      if (fn) fn(box);
+      toolMounted[sub] = true;
+    }
+    if (sub === 'maint' && maintPending) maintCalc();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /* ── 2-1. 주행거리 정비 알리미 ─────────────────────────── */
+  var maintPending = false;
+  var MAINT_ORDER = ['engineOil', 'oilFilter', 'airCleaner', 'cabinFilter', 'sparkPlug', 'brakePad', 'brakeDisc',
+    'brakeFluid', 'transOil', 'coolant', 'driveBelt', 'fuelFilter', 'battery12v', 'wiperBlade'];
+  var MAINT_Q = {
+    engineOil: function (m, t) { return [m.name, (t.oil || {}).visc || '', '엔진오일'].join(' ').replace(/\s+/g, ' '); },
+    oilFilter: function (m, t) { var p = (t.parts || {}).oil || {}; return (p.no || p.am || m.name + ' 오일필터'); },
+    airCleaner: function (m, t) { var p = (t.parts || {}).air || {}; return (p.no || p.am || m.name + ' 에어크리너'); },
+    cabinFilter: function (m, t) { var p = (t.parts || {}).cabin || {}; return (p.no || p.am || m.name + ' 에어컨필터'); },
+    sparkPlug: function (m, t) { var p = (t.extra || {}).spark || {}; return (p.no || m.name + ' 점화플러그'); },
+    brakePad: function (m, t) { var p = (t.extra || {}).pad_f || {}; return (p.no || m.name + ' 브레이크 패드'); },
+    brakeDisc: function (m) { return m.name + ' 브레이크 디스크'; },
+    brakeFluid: function (m) { return '브레이크액 DOT-4'; },
+    transOil: function (m, t) { return m.name + ' 미션오일'; },
+    coolant: function (m) { return m.name + ' 냉각수 부동액'; },
+    driveBelt: function (m) { return m.name + ' 구동벨트'; },
+    fuelFilter: function (m) { return m.name + ' 연료필터'; },
+    battery12v: function (m, t) { return ((t.battery || '') + ' 자동차 배터리').trim(); },
+    wiperBlade: function (m) { var w = m.wiper || {}; return [m.name, w.d, w.p].filter(function (x) { return x != null; }).join(' ') + 'mm 와이퍼'; }
+  };
+
+  function mountMaint(box) {
+    var D = window.CARPARTS;
+    if (!D) { box.innerHTML = '<div class="panel">차종 데이터를 불러오지 못했습니다.</div>'; return; }
+    var favIds = [];
+    try { favIds = JSON.parse(localStorage.getItem('parts_fav_v1') || '[]'); } catch (e) {}
+    var byId = {};
+    D.models.forEach(function (m) { byId[m.id] = m; });
+    var favs = favIds.map(function (i) { return byId[i]; }).filter(Boolean);
+    var opts = function (list) {
+      return list.map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.maker + ' ' + m.name + (m.code ? ' ' + m.code : '')) + '</option>'; }).join('');
+    };
+    var groups = {};
+    D.models.forEach(function (m) { (groups[m.maker] = groups[m.maker] || []).push(m); });
+    var allOpt = Object.keys(groups).map(function (mk) {
+      return '<optgroup label="' + esc(mk) + '">' + opts(groups[mk]) + '</optgroup>';
+    }).join('');
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('parts_maint_v1') || '{}'); } catch (e) {}
+
+    box.innerHTML =
+      '<div class="toolhead"><span class="ic">🛣️</span><div><h2>주행거리 정비 알리미</h2>' +
+      '<p>제조사 공식 교환주기와 지금 주행거리로 이번에 갈 것을 골라 줍니다.</p></div></div>' +
+      '<div class="panel">' +
+      '  <div class="frow">' +
+      '    <div class="fld grow"><label for="mtModel">내 차</label>' +
+      '      <select id="mtModel">' + (favs.length ? '<optgroup label="⭐ 내 차 즐겨찾기">' + opts(favs) + '</optgroup>' : '') + allOpt + '</select>' +
+      '      <span class="hint">' + (favs.length ? '즐겨찾기에 담은 차가 먼저 나옵니다.' : '차종 상세에서 ☆를 누르면 즐겨찾기에 담깁니다.') + '</span></div>' +
+      '    <div class="fld"><label for="mtTrim">엔진·트림</label><select id="mtTrim"></select></div>' +
+      '    <div class="fld"><label for="mtKm">지금 주행거리 (km)</label><input id="mtKm" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 48000" value="' + (saved.km || '') + '"></div>' +
+      '    <div class="fld"><label for="mtYear">1년 주행 (km)</label><input id="mtYear" type="number" inputmode="numeric" min="0" step="1000" value="' + (saved.year || 15000) + '"></div>' +
+      '  </div>' +
+      '  <p class="tip">남은 개월은 1년 주행거리로 나눈 값입니다. 실제 교환은 운행 조건(시내 단거리·적재·정체)에 따라 더 빨라질 수 있습니다.</p>' +
+      '</div>' +
+      '<div id="mtOut"></div>';
+
+    var selM = $('#mtModel'), selT = $('#mtTrim'), inKm = $('#mtKm'), inY = $('#mtYear');
+    if (favs.length) selM.value = saved.model && byId[saved.model] ? saved.model : favs[0].id;
+    else if (saved.model && byId[saved.model]) selM.value = saved.model;
+
+    function fillTrims() {
+      var m = byId[selM.value];
+      if (!m) { selT.innerHTML = ''; return; }
+      selT.innerHTML = m.trims.map(function (t, i) {
+        return '<option value="' + i + '">' + esc(t.name) + '</option>';
+      }).join('');
+      if (saved.trim && m.trims[saved.trim]) selT.value = String(saved.trim);
+      maintCalc();
+    }
+    function save() {
+      try {
+        localStorage.setItem('parts_maint_v1', JSON.stringify({
+          model: selM.value, trim: Number(selT.value) || 0, km: inKm.value, year: inY.value
+        }));
+      } catch (e) {}
+    }
+    selM.addEventListener('change', function () { saved.trim = 0; fillTrims(); save(); });
+    selT.addEventListener('change', function () { maintCalc(); save(); });
+    inKm.addEventListener('input', function () { maintCalc(); save(); });
+    inY.addEventListener('input', function () { maintCalc(); save(); });
+    fillTrims();
+  }
+
+  function maintCalc() {
+    var out = $('#mtOut');
+    if (!out) { maintPending = true; return; }
+    maintPending = false;
+    var D = window.CARPARTS, IV = window.CAR_INTERVALS;
+    var m = D && D.models.filter(function (x) { return x.id === ($('#mtModel') || {}).value; })[0];
+    if (!m) return;
+    var ti = Number(($('#mtTrim') || {}).value) || 0;
+    var t = m.trims[ti] || m.trims[0] || {};
+    var km = num(($('#mtKm') || {}).value);
+    var yearKm = num(($('#mtYear') || {}).value) || 15000;
+    if (!km) {
+      out.innerHTML = '<div class="panel"><p class="psub" style="margin:0">주행거리를 넣으면 이번에 교체할 소모품과 남은 거리를 계산합니다.</p></div>';
+      return;
+    }
+    var prof = null;
+    if (IV && IV.models) {
+      for (var b in IV.models) {
+        var mm = IV.models[b][m.id];
+        if (!mm) continue;
+        var key = (mm.trims || {})[t.name];
+        if (key && IV.profiles[key]) { prof = IV.profiles[key]; break; }
+      }
+    }
+    if (!prof) {
+      out.innerHTML = '<div class="panel"><p class="psub" style="margin:0"><b>' + esc(m.maker + ' ' + m.name + ' ' + t.name) +
+        '</b>은(는) 제조사 공식 교환주기 데이터가 아직 없습니다. 차종 상세 화면의 교환주기와 취급설명서를 확인하세요.</p></div>';
+      return;
+    }
+    var items = prof.items || {};
+    var rows = [];
+    MAINT_ORDER.forEach(function (k) {
+      var it = items[k];
+      if (!it) return;
+      if (!it.km) return;
+      if (/해당 없음/.test(it.action || '')) return;
+      var cycle = it.km;
+      var rem = cycle - (km % cycle);
+      if (km % cycle === 0) rem = 0;
+      var next = km + rem;
+      var months = yearKm > 0 ? rem / yearKm * 12 : null;
+      rows.push({ k: k, it: it, name: (IV.items && IV.items[k]) || k, cycle: cycle, rem: rem, next: next, months: months });
+    });
+    rows.sort(function (a, b) { return a.rem - b.rem; });
+    if (!rows.length) {
+      out.innerHTML = '<div class="panel"><p class="psub" style="margin:0">이 트림은 거리 기준 교환주기가 등록된 소모품이 없습니다(점검 항목만 있음).</p></div>';
+      return;
+    }
+    var soon = rows.filter(function (r) { return r.rem <= 1000; });
+
+    var head = '<div class="panel"><div class="calcsec"><div class="sh"><h3>이번에 갈 것</h3>' +
+      '<span class="bdg ' + (soon.length ? 'red' : 'green') + '">' + (soon.length ? soon.length + '건 교체 시기' : '아직 여유') + '</span></div>' +
+      '<p class="psub" style="margin:0">' + esc(m.maker + ' ' + m.name + ' · ' + t.name) + ' · <b>' + won(km) + 'km</b> 기준 · ' +
+      esc(prof.basis === 'manual' ? '제조사 취급설명서 주기' : '정비 주기표') + '</p></div>' +
+      '<div class="mlist">' +
+      rows.map(function (r) {
+        var pct = Math.max(4, Math.min(100, 100 - (r.rem / r.cycle) * 100));
+        var cls = r.rem === 0 ? 'now' : (r.rem <= 1000 ? 'warn' : '');
+        var bdg = r.rem === 0 ? '<span class="bdg red">지금 교체</span>'
+          : (r.rem <= 1000 ? '<span class="bdg amber">곧 교체</span>' : '<span class="bdg green">여유</span>');
+        var monTxt = r.months != null ? (r.months >= 1.05 ? '약 ' + Math.round(r.months) + '개월 뒤' : '한 달 안') : '';
+        var q = (MAINT_Q[r.k] ? MAINT_Q[r.k](m, t) : m.name + ' ' + r.it.name);
+        return '<div class="mitem' + (r.rem === 0 ? ' done' : '') + '">' +
+          '<div class="top"><span class="nm">' + esc(r.name) + '</span>' +
+          '<span class="cyc">매 ' + won(r.cycle) + 'km</span><span class="stat">' + bdg + '</span></div>' +
+          '<div class="bar ' + cls + '"><i style="width:' + pct.toFixed(0) + '%"></i></div>' +
+          '<div class="foot"><span>다음 <b>' + won(r.next) + 'km</b> · ' + (r.rem === 0 ? '지금이 교체 시점' : won(r.rem) + 'km 남음') +
+          (monTxt ? ' · ' + monTxt : '') + '</span>' + coupangLink(q, '쿠팡 보기 →') + '</div>' +
+          (r.it.note ? '<div class="foot" style="margin-top:5px;color:var(--mute)">' + esc(r.it.note) + '</div>' : '') +
+          '</div>';
+      }).join('') + '</div>';
+
+    /* 이번에 갈 것이 있으면 규격·품번 요약을 함께 */
+    var extra = '';
+    if (soon.length) {
+      var picks = [];
+      soon.forEach(function (r) {
+        if (r.k === 'engineOil') picks.push(['엔진오일', (t.oil || {}).visc || '점도 확인', (t.oil || {}).l ? (t.oil || {}).l + 'L' : '']);
+        if (r.k === 'oilFilter') { var p1 = (t.parts || {}).oil || {}; picks.push(['오일필터', p1.no || p1.am || '품번 확인', '']); }
+        if (r.k === 'airCleaner') { var p2 = (t.parts || {}).air || {}; picks.push(['에어크리너', p2.no || p2.am || '품번 확인', '']); }
+        if (r.k === 'cabinFilter') { var p3 = (t.parts || {}).cabin || {}; picks.push(['에어컨필터', p3.no || p3.am || '품번 확인', '']); }
+        if (r.k === 'sparkPlug') { var p4 = (t.extra || {}).spark || {}; picks.push(['점화플러그', p4.no || '품번 확인', '']); }
+        if (r.k === 'brakePad') { var p5 = (t.extra || {}).pad_f || {}; picks.push(['브레이크 패드(앞)', p5.no || '품번 확인', '']); }
+      });
+      if (picks.length) {
+        extra = '<div class="panel"><div class="calcsec"><div class="sh"><h3>교체할 부품 규격</h3></div></div><div class="rows">' +
+          picks.map(function (p) {
+            return '<div class="rowi"><span class="k">' + esc(p[0]) + '</span><span class="v">' + esc(p[1]) +
+              (p[2] ? ' <small>' + esc(p[2]) + '</small>' : '') + '</span></div>';
+          }).join('') + '</div>' +
+          '<p class="tip">품번은 이 트림 기준입니다. 차대번호(VIN)로 모비스 대리점에 한 번 더 확인하세요.</p></div>';
+      }
+    }
+    out.innerHTML = head + extra +
+      '<div class="panel"><p class="tip" style="margin:0">교환주기는 통상 운행 조건 기준입니다. 짧은 거리 위주·잦은 정체·적재 운행이면 더 짧게 잡으세요. 자세한 규격·품번은 차종 상세에서 확인할 수 있습니다.</p></div>';
+  }
+
+  /* ── 2-2. 계기판 경고등 도감 ───────────────────────────── */
+  var LIGHTS = [
+    {
+      id: 'engine', name: '엔진(체크엔진)', color: 'amber',
+      svg: '<rect x="11" y="21" width="22" height="14" rx="2"/><path d="M16 21v-5h9v5"/><path d="M33 25h4v6h-4"/><path d="M15 25v6M20 25v6"/>',
+      why: '엔진·연료·점화·배기가스 센서(산소센서) 이상, 연료 주입구 캡 미체결, 촉매·인젝터 문제 등. 주행에는 큰 지장이 없어도 배출가스·연비에 영향을 줍니다.',
+      drive: 'care', driveTxt: '계속 켜짐: 저속으로 가까운 정비소 / 깜빡임: 즉시 정차',
+      how: '① 연료 캡이 제대로 잠겼는지 확인 ② 시동을 껐다 켜서 다시 켜지는지 확인 ③ 출력 저하·심한 떨림·매연이 있으면 더 운전하지 말고 견인 ④ 정비소에서 OBD 진단으로 코드 확인.'
+    },
+    {
+      id: 'battery', name: '배터리 충전', color: 'red',
+      svg: '<rect x="9" y="18" width="30" height="16" rx="2.4"/><path d="M15 18v-3h5v3M28 18v-3h5v3"/><path d="M15 24v7M11.5 27.5h7"/><path d="M31 24.5v6M28.5 27.5h5"/>',
+      why: '발전기(제너레이터) 고장, 팬벨트 끊어짐, 배터리 단자 접촉 불량, 배터리 수명 종료. 시동을 걸 때 쓰는 전기를 만들지 못하는 상태입니다.',
+      drive: 'stop', driveTxt: '주행 금지 — 곧 시동이 꺼질 수 있음',
+      how: '① 안전한 곳에 정차하고 시동을 끕니다 ② 팬벨트가 끊어졌는지, 배터리 단자가 헐거운지 눈으로 확인 ③ 임의로 계속 주행하면 ECU·ABS까지 꺼져 위험합니다 ④ 보험사 긴급출동(배터리 충전·견인)을 부르세요.'
+    },
+    {
+      id: 'brake', name: '브레이크', color: 'red',
+      svg: '<circle cx="24" cy="24" r="11.5"/><path d="M24 17.5v7.5"/><circle cx="24" cy="29.5" r="1.6" fill="currentColor" stroke="none"/><path d="M8.5 18c-2.2 3.6-2.2 8.4 0 12M39.5 18c2.2 3.6 2.2 8.4 0 12"/>',
+      why: '주차브레이크(EPB)가 걸린 채 주행, 브레이크액 부족, 패드·디스크 마모, 유압 계통 누유.',
+      drive: 'stop', driveTxt: '페달이 밀리거나 이상 소리 → 즉시 정차 / 그 외 저속 정비',
+      how: '① EPB를 풀었는지 확인 ② 브레이크액 저장통의 액면 확인(누유 흔적) ③ 페달이 바닥까지 들어가거나 한쪽으로 쏠리면 절대 더 운전하지 말고 견인 ④ 패드 두께는 정비소에서 확인.'
+    },
+    {
+      id: 'abs', name: 'ABS', color: 'amber',
+      svg: '<circle cx="24" cy="24" r="12"/><text x="24" y="28.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">ABS</text>',
+      why: 'ABS 휠 속도센서 오염·단선, ABS 모듈 이상. 일반 브레이크는 그대로 작동하지만 급제동 시 바퀴가 잠길 수 있습니다.',
+      drive: 'care', driveTxt: '주행 가능 — 빙판·빗길 급제동 주의',
+      how: '① 평소보다 차간거리를 넓히고 급제동을 피합니다 ② 센서부에 흙·철가루가 끼면 생기기도 합니다 ③ 가까운 정비소에서 센서·배선 점검.'
+    },
+    {
+      id: 'esc', name: '차체자세제어(ESC)', color: 'amber',
+      svg: '<path d="M13 20h6l3-4h4l3 4h6l2 5H11z"/><path d="M11 25h26v5H11z"/><circle cx="16" cy="31" r="2.2"/><circle cx="32" cy="31" r="2.2"/><path d="M8 38c3 1.4 5-1.4 8 0s5-1.4 8 0" stroke-dasharray="2.5 2.5"/>',
+      why: '차체자세제어가 개입했거나(눈길·빗길에서 정상 동작), 버튼을 껐거나 센서·모듈에 문제가 생긴 경우.',
+      drive: 'care', driveTxt: '주행 가능 — 미끄러운 길 주의',
+      how: '① 깜빡이며 잠깐 켜지는 것은 개입 표시로 정상입니다 ② 계속 켜져 있으면 ESC OFF 버튼 상태를 확인 ③ 계속되면 휠센서·요레이트 센서 점검.'
+    },
+    {
+      id: 'tpms', name: '타이어 공기압', color: 'amber',
+      svg: '<path d="M12 35V24c0-4.4 5.4-7 12-7s12 2.6 12 7v11"/><path d="M12 24h3M12 29h3M12 34h3M33 24h3M33 29h3M33 34h3"/><path d="M24 21v5.5"/><circle cx="24" cy="31" r="1.7" fill="currentColor" stroke="none"/>',
+      why: '한쪽 타이어 공기압이 25% 이상 떨어졌거나, 센서 배터리·통신 이상. 겨울철 급감, 못·펑크가 흔한 원인입니다.',
+      drive: 'care', driveTxt: '즉시 공기압 확인 — 급감하면 정차',
+      how: '① 안전한 곳에 정차해 4바퀴 눈으로 확인(못·찌그러짐) ② 가까운 주유소에서 규정 공기압까지 넣습니다(운전석 B필러 라벨) ③ 넣은 뒤에도 계속 켜지면 펑크·센서 점검.'
+    },
+    {
+      id: 'coolant', name: '냉각수 온도', color: 'red',
+      svg: '<path d="M22.5 12a3 3 0 0 1 6 0v13.5a6 6 0 1 1-6 0z"/><path d="M7 36c2.6 0 2.6-2 5.2-2s2.6 2 5.2 2 2.6-2 5.2-2"/>',
+      why: '냉각수 부족(누수), 라디에이터 팬·서모스탯 고장, 장시간 오르막·정체로 인한 과열.',
+      drive: 'stop', driveTxt: '주행 금지 — 즉시 정차 후 냉각',
+      how: '① 에어컨을 끄고 히터를 최대로 틀어 열을 빼며 안전한 곳에 정차 ② 엔진이 완전히 식기 전에 라디에이터 캡을 열지 마세요(화상 위험) ③ 식은 뒤 냉각수 액면 확인, 부족하면 보충 ④ 계속 오르면 견인.'
+    },
+    {
+      id: 'oil', name: '엔진오일 압력', color: 'red',
+      svg: '<path d="M14 30h18v-8h-5.5l-4-4H17l-3 4"/><path d="M14 30v4h18v-4"/><path d="M32 22l5-4v12l-5-3"/><circle cx="20" cy="34" r="0" />',
+      why: '엔진오일 부족·누유, 오일펌프 이상, 오일 계통 막힘. 오일이 돌지 않으면 수십 초 만에 엔진이 손상됩니다.',
+      drive: 'stop', driveTxt: '즉시 정차 — 시동 끄기',
+      how: '① 즉시 안전한 곳에 정차하고 시동을 끕니다 ② 오일 게이지로 양을 확인(부족하면 보충) ③ 보충해도 경고가 사라지지 않으면 절대 운전하지 말고 견인 ④ 누유 흔적이 있는지 바닥을 확인.'
+    },
+    {
+      id: 'airbag', name: '에어백(SRS)', color: 'red',
+      svg: '<circle cx="24" cy="16" r="4.4"/><path d="M24 21v9M24 30l-5 6M24 30l5 6M15 25h8"/><path d="M34 15a8 8 0 0 1 0 12" stroke-dasharray="3 3"/>',
+      why: '에어백·안전띠 프리텐셔너 회로 이상, 충돌센서 단선, 배터리를 분리했다 다시 연결한 직후.',
+      drive: 'care', driveTxt: '주행 가능 — 충돌 시 보호되지 않을 수 있음',
+      how: '① 주행은 가능하지만 사고 시 에어백이 터지지 않을 수 있습니다 ② 배터리 단자를 만졌다면 잠시 뒤 사라지는지 확인 ③ 계속 켜져 있으면 정비소에서 진단(에어백은 임의 정비 금지).'
+    },
+    {
+      id: 'dpf', name: 'DPF(매연여과장치)', color: 'amber',
+      svg: '<rect x="11" y="17" width="22" height="14" rx="2.6"/><path d="M15 21v6M19 21v6M23 21v6M27 21v6"/><path d="M33 21h4v8h-4"/><path d="M37 33c2 0 2-2 4-2"/>',
+      why: '디젤 차량에서 DPF에 그을음이 쌓여 막힌 상태. 시내 단거리 주행이 잦으면 잘 생깁니다.',
+      drive: 'care', driveTxt: '주행 가능 — 고속 주행으로 재생',
+      how: '① 안전한 도로에서 80km/h 이상으로 20~30분 주행(자동 재생) ② 재생 중에는 정차하지 말고 계속 주행 ③ 그래도 켜지면 강제 재생(정비소) 필요 ④ DPF 클리너는 보조 수단일 뿐입니다.'
+    },
+    {
+      id: 'def', name: '요소수(DEF)', color: 'amber',
+      svg: '<path d="M24 10c5.5 7 8.5 11.6 8.5 15.6A8.5 8.5 0 0 1 24 34a8.5 8.5 0 0 1-8.5-8.4C15.5 21.6 18.5 17 24 10z"/><text x="24" y="30" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">DEF</text>',
+      why: '요소수(AdBlue) 잔량 부족 또는 품질 이상. 디젤 SCR 차량에서 배출가스 규제용으로 씁니다.',
+      drive: 'care', driveTxt: '주행 가능 — 잔량 0이면 시동 제한',
+      how: '① 가까운 주유소에서 요소수 보충 ② 잔량이 0이 되면 시동이 걸리지 않거나 출력이 제한됩니다 ③ 겨울철에는 결빙 방지를 위해 주유소에서 바로 보충하세요.'
+    },
+    {
+      id: 'glow', name: '예열플러그(디젤)', color: 'amber',
+      svg: '<path d="M10 24h6l3-4 4 8 4-8 4 8 3-4h6"/>',
+      why: '디젤 차량의 예열 중 표시. 시동 직후 잠깐 켜졌다 꺼지는 것이 정상입니다.',
+      drive: 'care', driveTxt: '정상 표시 — 계속 켜지면 점검',
+      how: '① 겨울철 시동 전 예열 표시이며 곧 꺼집니다 ② 시동 후에도 계속 켜져 있으면 예열플러그·제어모듈 점검 ③ 추울 때 시동이 늦게 걸리면 함께 점검하세요.'
+    },
+    {
+      id: 'key', name: '이모빌라이저/스마트키', color: 'amber',
+      svg: '<circle cx="15.5" cy="19.5" r="4.6"/><path d="M18.8 22.8L34 38"/><path d="M29 33l4.4 4.4M32.4 30l4.2 4.2"/><path d="M13.4 17.4l3 3"/>',
+      why: '키(스마트키) 인식 실패, 스마트키 배터리 방전, 전자파 간섭, 이모빌라이저 통신 이상.',
+      drive: 'care', driveTxt: '시동이 걸리면 주행 가능',
+      how: '① 스마트키를 버튼에 직접 대고 시동 ② 스마트키 배터리(CR2032) 교체 ③ 휴대폰·카드·충전기 등 전자파 원인을 멀리 ④ 계속되면 키 등록·모듈 점검.'
+    },
+    {
+      id: 'steering', name: '파워스티어링', color: 'red',
+      svg: '<circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="3.2"/><path d="M24 27v9M21 24h-9M27 24h9"/>',
+      why: '전동 파워스티어링(EPS) 모터·센서·배선 이상. 핸들이 갑자기 무거워집니다.',
+      drive: 'stop', driveTxt: '핸들이 무거우면 즉시 정차',
+      how: '① 핸들이 무거워지면 비상등을 켜고 안전한 곳에 정차 ② 시동을 껐다 켜서 복구되는지 확인 ③ 복구되지 않으면 견인 ④ 배터리 전압이 낮아도 함께 켜질 수 있습니다.'
+    },
+    {
+      id: 'gearbox', name: '변속기', color: 'red',
+      svg: '<circle cx="24" cy="24" r="12"/><path d="M20 16v16M28 16v16M20 20h8M20 28h8"/><path d="M17 13h6M25 13h6"/>',
+      why: '변속기 오일 과열, 유압·전자제어 이상, 클러치(DCT) 과열. 오르막·정체에서 자주 나타납니다.',
+      drive: 'care', driveTxt: '주행 가능 — 저속으로 정비소',
+      how: '① 저속으로 안전한 곳까지 이동해 식힙니다 ② 변속 충격·미끄러짐이 있으면 더 운전하지 마세요 ③ 변속기 오일 온도·레벨 점검 ④ DCT는 정체 구간에서 크리핑을 줄이세요.'
+    },
+    {
+      id: 'fuel', name: '연료 부족', color: 'amber',
+      svg: '<path d="M14 34V15a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v19"/><path d="M11 34h18"/><path d="M26 20h4v11a3 3 0 0 0 6 0V19l-3-3"/>',
+      why: '연료 탱크 잔량이 경고 수준(보통 6~9L)까지 줄었습니다.',
+      drive: 'care', driveTxt: '가까운 주유소로 이동',
+      how: '① 남은 주행가능거리를 확인하고 가장 가까운 주유소로 ② 연료가 바닥나면 연료펌프에 무리가 갑니다 ③ 디젤 차량은 연료 계통에 공기가 차 시동이 걸리지 않을 수 있습니다.'
+    },
+    {
+      id: 'washer', name: '워셔액', color: 'amber',
+      svg: '<path d="M11 30l6-12h20l6 12"/><path d="M17 18h20"/><path d="M31 24l4-4M33 27l5-2"/>',
+      why: '워셔액 탱크 잔량 부족.',
+      drive: 'care', driveTxt: '주행 가능',
+      how: '① 보닛을 열고 워셔액 캡(파란 뚜껑)에 보충 ② 겨울철에는 -25℃용 부동 워셔액을 쓰세요 ③ 냉각수 캡과 혼동하지 마세요(빨간 뚜껑은 냉각수).'
+    },
+    {
+      id: 'headlamp', name: '등화장치', color: 'green',
+      svg: '<path d="M13 24h10l4-7h6l-2 14h-4l-4-7H13z"/><path d="M34 18l5-4M34 24h6M34 30l5 4"/>',
+      why: '전조등·후미등·번호판등 전구(또는 LED 모듈) 단선, 퓨즈 끊김.',
+      drive: 'care', driveTxt: '야간·터널 주행 전 점검',
+      how: '① 하차해 실제로 꺼진 등이 어디인지 확인 ② 같은 퓨즈·전구가 함께 나갔으면 퓨즈함 점검 ③ LED 일체형은 어셈블리 교체가 필요할 수 있습니다.'
+    },
+    {
+      id: 'door', name: '도어·트렁크 열림', color: 'red',
+      svg: '<path d="M14 32V16h9v16"/><path d="M27 14l11 4v14H27z"/><path d="M30 20h4"/>',
+      why: '도어·트렁크·보닛이 완전히 닫히지 않았거나, 도어 스위치 고장.',
+      drive: 'care', driveTxt: '닫고 출발 — 주행 중이면 안전한 곳에 정차',
+      how: '① 모든 도어와 트렁크를 다시 닫습니다 ② 짐이나 안전벨트가 끼어 있는지 확인 ③ 닫아도 계속 켜지면 도어 스위치 점검.'
+    },
+    {
+      id: 'seatbelt', name: '안전벨트', color: 'red',
+      svg: '<circle cx="20" cy="14" r="3.6"/><path d="M20 18v9"/><path d="M14 35l6-8 6 8"/><path d="M12 20l16 12" stroke-dasharray="3 2"/>',
+      why: '운전자·동승자 안전벨트 미착용, 뒷좌석 승객 감지.',
+      drive: 'care', driveTxt: '착용 후 출발',
+      how: '① 모든 좌석의 안전벨트를 착용 ② 뒷좌석 벨트 미착용도 경고가 뜹니다 ③ 짐을 시트 위에 올려두면 승객으로 인식하기도 합니다.'
+    },
+    {
+      id: 'master', name: '마스터 경고', color: 'amber',
+      svg: '<path d="M24 9L42 38H6z" stroke-linejoin="round"/><path d="M24 19v10"/><circle cx="24" cy="33.4" r="1.7" fill="currentColor" stroke="none"/>',
+      why: '차량이 스스로 점검이 필요하다고 알리는 종합 경고. 보통 다른 경고등·문자 안내가 함께 뜹니다.',
+      drive: 'care', driveTxt: '함께 켜진 경고등·안내문 확인',
+      how: '① 계기판의 다른 경고등과 센터 디스플레이 안내문을 먼저 확인 ② "타이어 공기압을 확인하세요" 같은 문구가 나오면 그 항목부터 ③ 계속 켜져 있으면 정비소 진단.'
+    },
+    {
+      id: 'evbatt', name: 'EV 배터리', color: 'amber',
+      svg: '<rect x="10" y="17" width="26" height="16" rx="2.4"/><path d="M38 22v6"/><path d="M24 19l-5 8h6l-3 6 8-9h-6z" fill="currentColor" stroke="none"/>',
+      why: '고전압 배터리 잔량 부족, 배터리 온도 이상, 충전 계통 이상(전기·플러그인 하이브리드).',
+      drive: 'care', driveTxt: '충전 상태·온도 확인',
+      how: '① 남은 주행가능거리를 확인해 충전소로 이동 ② 한파·폭염에는 배터리 온도 보호로 출력이 제한됩니다 ③ 충전이 되지 않으면 충전기·케이블을 먼저 확인.'
+    },
+    {
+      id: 'powerlimit', name: '출력 제한', color: 'amber',
+      svg: '<circle cx="24" cy="26" r="11"/><path d="M24 26l6-6"/><path d="M13 12l-3-3M35 12l3-3"/><path d="M9 25H4M44 25h-5"/>',
+      why: '전기·수소차에서 배터리 온도가 너무 높거나 낮아, 또는 잔량이 적어 모터 출력을 스스로 줄인 상태.',
+      drive: 'care', driveTxt: '주행 가능 — 출력이 줄어듦',
+      how: '① 가속을 줄이고 천천히 주행하면 곧 회복됩니다 ② 한파에는 배터리 예열 후 정상화 ③ 계속 제한되면 서비스센터 점검.'
+    },
+    {
+      id: 'brakepad', name: '브레이크 패드 마모', color: 'amber',
+      svg: '<circle cx="24" cy="24" r="10.5"/><path d="M34 16l6-4v12l-6-2"/><circle cx="24" cy="24" r="3" stroke-dasharray="2 2"/>',
+      why: '브레이크 패드 마모 센서가 한계에 닿았습니다(일부 차종).',
+      drive: 'care', driveTxt: '주행 가능 — 가까운 정비소',
+      how: '① 급제동을 피하고 가까운 정비소에서 패드 교체 ② 패드가 다 닳으면 디스크(로터)까지 교체해야 합니다 ③ 한쪽만 마모되면 캘리퍼 고착 여부를 함께 점검.'
+    }
+  ];
+
+  function mountLights(box) {
+    var colors = { red: '즉시 정차·점검', amber: '확인 후 주행', green: '안내 표시' };
+    box.innerHTML =
+      '<div class="toolhead"><span class="ic">🚨</span><div><h2>계기판 경고등 도감</h2>' +
+      '<p>켜진 등과 같은 것을 누르면 원인·주행 가능 여부·대처 순서가 나옵니다.</p></div></div>' +
+      '<div class="panel"><div class="fchips" id="lgFilter">' +
+      '<button data-c="all" aria-pressed="true">전체 ' + LIGHTS.length + '</button>' +
+      '<button data-c="red" aria-pressed="false">🔴 빨강</button>' +
+      '<button data-c="amber" aria-pressed="false">🟠 노랑</button>' +
+      '<button data-c="green" aria-pressed="false">🟢 초록</button>' +
+      '</div><div class="lgrid" id="lgrid"></div></div>' +
+      '<div id="lgDetail"></div>' +
+      '<div class="panel"><p class="tip" style="margin:0"><b>빨강</b>은 안전에 직결됩니다. 안전한 곳에 정차한 뒤 대처하세요. ' +
+      '<b>노랑</b>은 확인·점검이 필요하다는 뜻이고, <b>초록</b>은 기능이 켜졌다는 안내입니다. 차종마다 모양이 조금 다르니 취급설명서의 경고등 표도 함께 보세요.</p></div>';
+    var cur = 'all';
+    function paint() {
+      var list = LIGHTS.filter(function (l) { return cur === 'all' || l.color === cur; });
+      $('#lgrid').innerHTML = list.map(function (l) {
+        return '<button class="lcard" type="button" data-l="' + l.id + '" aria-pressed="false">' +
+          '<svg viewBox="0 0 48 48" class="lamp-' + l.color + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">' +
+          l.svg + '</svg><span>' + esc(l.name) + '</span></button>';
+      }).join('');
+    }
+    function detail(id) {
+      var l = LIGHTS.filter(function (x) { return x.id === id; })[0];
+      if (!l) return;
+      $$('#lgrid .lcard').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === id ? 'true' : 'false'); });
+      $('#lgDetail').innerHTML =
+        '<div class="ldetail"><div class="hd">' +
+        '<svg viewBox="0 0 48 48" class="lamp-' + l.color + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">' + l.svg + '</svg>' +
+        '<div><h3>' + esc(l.name) + '</h3><p>' + esc(colors[l.color]) + '</p></div></div>' +
+        '<dl><dt>왜 켜지나요</dt><dd>' + esc(l.why) + '</dd>' +
+        '<dt>주행 가능 여부</dt><dd><span class="drive ' + (l.drive === 'stop' ? 'stop' : l.drive === 'care' ? 'care' : 'ok') + '">' +
+        (l.drive === 'stop' ? '⛔ ' : l.drive === 'care' ? '⚠️ ' : '✅ ') + esc(l.driveTxt) + '</span></dd>' +
+        '<dt>이렇게 하세요</dt><dd>' + esc(l.how) + '</dd></dl>' +
+        '<p class="tip">경고등이 여러 개 함께 켜지거나, 주행 중 떨림·출력 저하·이상 소리가 있으면 운전을 멈추고 보험사 긴급출동(도우미 › 긴급출동)을 부르세요.</p>' +
+        '</div>';
+      $('#lgDetail').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    $('#lgrid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-l]');
+      if (b) { detail(b.dataset.l); track('light-open'); }
+    });
+    $('#lgFilter').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]');
+      if (!b) return;
+      cur = b.dataset.c;
+      $$('#lgFilter button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      paint();
+    });
+    paint();
+  }
+
+  /* ── 2-3. 보험사 긴급출동 · 사고 대처 ─────────────────── */
+  var INSURERS = [
+    { n: '삼성화재', t: '1588-5114', d: '사고 1번 · 고장출동 2번' },
+    { n: '현대해상', t: '1588-5656', d: '고장출동 1번 · 사고 2번' },
+    { n: 'DB손해보험', t: '1588-0100', d: '고장출동 1번 · 사고 2번' },
+    { n: 'KB손해보험', t: '1544-0114', d: '사고·출동 메뉴 선택' },
+    { n: '메리츠화재', t: '1566-7711', d: '사고 1번 · 고장출동 2번' },
+    { n: '한화손해보험', t: '1566-8000', d: '사고·출동 접수' },
+    { n: '롯데손해보험', t: '1588-3344', d: '고장출동 1번 · 사고 2→1번' },
+    { n: '흥국화재', t: '1688-1688', d: '24시간 접수' },
+    { n: '하나손해보험', t: '1566-3000', d: 'ARS 1번 긴급출동' },
+    { n: 'AXA손해보험', t: '1566-1566', d: '2번 고장출동 · 3번 사고' },
+    { n: '캐롯손해보험', t: '1566-0300', d: '앱 접수 병행' },
+    { n: '카카오페이손해보험', t: '1600-9494', d: '앱 접수 병행' },
+    { n: 'NH농협손해보험', t: '1644-9000', d: '24시간 접수' }
+  ];
+  function mountEmergency(box) {
+    box.innerHTML =
+      '<div class="toolhead"><span class="ic">🛟</span><div><h2>보험사 긴급출동 · 사고 대처</h2>' +
+      '<p>가입한 보험사 버튼을 누르면 바로 연결됩니다(24시간).</p></div></div>' +
+      '<div class="panel"><h3>🚨 지금 바로</h3><p class="psub">인명 피해가 있으면 보험사보다 119가 먼저입니다.</p>' +
+      '<div class="insgrid">' +
+      '<div class="inscard hot"><b>119 구급·구조</b><em>부상자·화재</em><a href="tel:119">📞 119</a></div>' +
+      '<div class="inscard hot"><b>112 경찰</b><em>사고 신고·2차 사고</em><a href="tel:112">📞 112</a></div>' +
+      '<div class="inscard"><b>한국도로공사</b><em>고속도로 고장·사고</em><a href="tel:15882504">📞 1588-2504</a></div>' +
+      '</div></div>' +
+      '<div class="panel"><h3>보험사 긴급출동·사고접수</h3>' +
+      '<p class="psub">ARS 번호는 바뀔 수 있습니다. 연결 후 안내에 따라 사고접수 / 고장출동을 고르세요.</p>' +
+      '<div class="insgrid">' +
+      INSURERS.map(function (i) {
+        return '<div class="inscard"><b>' + esc(i.n) + '</b><em>' + esc(i.d) + '</em>' +
+          '<a href="tel:' + i.t.replace(/-/g, '') + '">📞 ' + esc(i.t) + '</a></div>';
+      }).join('') + '</div>' +
+      '<p class="tip">가입하지 않은 보험사는 보험증권·앱에 적힌 번호를 쓰세요. 긴급출동은 특약이라 무료 횟수·견인 거리(보통 10km)가 정해져 있습니다.</p></div>' +
+      '<div class="panel"><h3>교통사고 5단계</h3><p class="psub">당황할 때 순서대로 하면 됩니다.</p>' +
+      '<ol class="steps">' +
+      '<li><b>비상등 켜고 2차 사고 막기</b>비상등을 켜고, 고속도로·터널이면 가드레일 밖 안전한 곳으로 몸을 피합니다. 삼각대는 뒤쪽 100m(일반도로 30m)에 설치합니다.</li>' +
+      '<li><b>인명 확인 · 119</b>본인·동승자·상대방 부상 여부를 확인합니다. 다친 사람이 있으면 즉시 119에 신고하고 함부로 옮기지 않습니다.</li>' +
+      '<li><b>112 신고 · 보험사 접수</b>인적 피해가 있으면 반드시 경찰에 신고해야 합니다. 보험사에는 사고접수(대인·대물)로 연결하고 차량번호·위치·상대 차량을 알립니다.</li>' +
+      '<li><b>현장 증거 남기기</b>차량 위치·파손 부위·번호판·도로 상황을 여러 각도로 사진·영상으로 남깁니다. 블랙박스 영상은 덮어쓰기 전에 보관하세요.</li>' +
+      '<li><b>상대와 연락처 교환 · 함부로 합의하지 않기</b>이름·전화번호·보험사·차량번호를 교환합니다. 현장에서 현금 합의를 하면 나중에 보험 처리가 어려울 수 있습니다.</li>' +
+      '</ol></div>' +
+      '<div class="panel"><h3>사설 렉카 피하는 법</h3>' +
+      '<div class="warnbox"><b>견인차가 먼저 와서 "보험사 부르면 더 비싸다"고 하면 거절하세요.</b>' +
+      '<ul>' +
+      '<li>견인은 보험사 긴급출동(무료 거리 안)이나 한국도로공사(고속도로)를 통해 부릅니다. 사설 견인은 수십만 원을 요구하는 경우가 있습니다.</li>' +
+      '<li>부득이 사설 견인을 써야 하면 <b>요금표와 견적서</b>를 먼저 받고, 차량 상태(파손·주행거리)를 사진으로 남깁니다.</li>' +
+      '<li>현금만 요구하거나 계좌 이체를 재촉하면 거절하고 112 또는 한국도로공사에 확인하세요.</li>' +
+      '<li>견인 후 차를 맡긴 정비소 이름·연락처를 반드시 받아 두세요.</li>' +
+      '</ul></div></div>';
+  }
+
+  /* ── 2-4. 교통 과태료 · 범칙금표 ───────────────────────── */
+  var FINES = [
+    { c: 'speed', g: '속도위반', n: '20km/h 이하 초과', f: 40000, p: 30000, pt: 0 },
+    { c: 'speed', g: '속도위반', n: '20km/h 초과 ~ 40km/h 이하', f: 70000, p: 60000, pt: 15 },
+    { c: 'speed', g: '속도위반', n: '40km/h 초과 ~ 60km/h 이하', f: 100000, p: 90000, pt: 30 },
+    { c: 'speed', g: '속도위반', n: '60km/h 초과', f: 130000, p: 120000, pt: 60 },
+    { c: 'school', g: '어린이보호구역 (08~20시)', n: '20km/h 이하 초과', f: 70000, p: 60000, pt: 15 },
+    { c: 'school', g: '어린이보호구역 (08~20시)', n: '20km/h 초과 ~ 40km/h 이하', f: 100000, p: 90000, pt: 30 },
+    { c: 'school', g: '어린이보호구역 (08~20시)', n: '40km/h 초과 ~ 60km/h 이하', f: 130000, p: 120000, pt: 60 },
+    { c: 'school', g: '어린이보호구역 (08~20시)', n: '60km/h 초과', f: 160000, p: 150000, pt: 120 },
+    { c: 'school', g: '어린이보호구역 (08~20시)', n: '신호·지시 위반', f: 130000, p: 120000, pt: 30 },
+    { c: 'signal', g: '신호·통행', n: '신호·지시 위반', f: 70000, p: 60000, pt: 15 },
+    { c: 'signal', g: '신호·통행', n: '중앙선 침범', f: 90000, p: 60000, pt: 30 },
+    { c: 'signal', g: '신호·통행', n: '통행구분 위반(중앙 우측 통행)', f: 0, p: 60000, pt: 10 },
+    { c: 'signal', g: '신호·통행', n: '고속도로·자동차전용도로 갓길 통행', f: 90000, p: 60000, pt: 30 },
+    { c: 'signal', g: '신호·통행', n: '지정차로 통행 위반', f: 0, p: 30000, pt: 10 },
+    { c: 'signal', g: '신호·통행', n: '앞지르기 금지(시기·장소) 위반', f: 0, p: 60000, pt: 15 },
+    { c: 'signal', g: '신호·통행', n: '횡단보도 보행자 보호 불이행', f: 70000, p: 60000, pt: 10 },
+    { c: 'etc', g: '운전 중', n: '휴대전화 사용', f: 70000, p: 60000, pt: 15 },
+    { c: 'etc', g: '운전 중', n: '좌석안전띠 미착용(운전자)', f: 0, p: 30000, pt: 0, note: '동승자는 운전자에게 과태료' },
+    { c: 'etc', g: '운전 중', n: '동승자 안전띠 미착용(13세 미만)', f: 60000, p: 0, pt: 0, note: '13세 이상은 3만원' },
+    { c: 'etc', g: '운전 중', n: '안전거리 미확보', f: 0, p: 20000, pt: 10 },
+    { c: 'etc', g: '운전 중', n: '안전운전 의무 위반', f: 0, p: 40000, pt: 10 },
+    { c: 'parking', g: '주정차', n: '주차·정차 금지 위반', f: 40000, p: 40000, pt: 0, note: '같은 곳 2시간 이상이면 과태료 5만원' },
+    { c: 'parking', g: '주정차', n: '안전표지 설치장소(어린이보호구역 등) 주정차', f: 80000, p: 80000, pt: 0 },
+    { c: 'parking', g: '주정차', n: '어린이보호구역 주정차', f: 120000, p: 120000, pt: 0 },
+    { c: 'parking', g: '주정차', n: '노인·장애인보호구역 주정차', f: 80000, p: 80000, pt: 0 }
+  ];
+  function mountFines(box) {
+    var cur = 'all';
+    box.innerHTML =
+      '<div class="toolhead"><span class="ic">📋</span><div><h2>교통 과태료 · 범칙금표</h2>' +
+      '<p>승용차 기준 · 2026년 현행 도로교통법 시행령 별표 6(과태료)·별표 8(범칙금)·시행규칙 별표 28(벌점)</p></div></div>' +
+      '<div class="panel">' +
+      '<div class="fchips" id="fnChips">' +
+      '<button data-c="all" aria-pressed="true">전체</button>' +
+      '<button data-c="speed" aria-pressed="false">속도</button>' +
+      '<button data-c="school" aria-pressed="false">어린이보호구역</button>' +
+      '<button data-c="signal" aria-pressed="false">신호·통행</button>' +
+      '<button data-c="etc" aria-pressed="false">운전 중</button>' +
+      '<button data-c="parking" aria-pressed="false">주정차</button>' +
+      '</div>' +
+      '<div class="ftablewrap"><table class="ftable"><thead><tr>' +
+      '<th>위반</th><th style="text-align:right">과태료<br><span class="sm">무인단속</span></th>' +
+      '<th style="text-align:right">범칙금<br><span class="sm">현장단속</span></th><th style="text-align:center">벌점</th>' +
+      '</tr></thead><tbody id="fnBody"></tbody></table></div>' +
+      '<p class="tip"><b>과태료</b>는 카메라·영상으로 적발해 운전자를 특정할 수 없을 때 차 소유자에게, <b>범칙금</b>은 경찰이 현장에서 운전자에게 부과합니다(벌점은 범칙금에만). ' +
+      '보호구역 가중은 오전 8시~오후 8시 위반에 적용되며, 차종(승합·화물)에 따라 금액이 1만원 더 높습니다.</p>' +
+      '</div>' +
+      '<div class="panel"><h3>음주운전 · 무면허</h3><p class="psub">과태료가 아니라 형사처벌입니다. 벌금·징역과 별개로 면허 정지·취소가 따릅니다.</p>' +
+      '<div class="ftablewrap" style="max-height:none"><table class="ftable"><thead><tr><th>혈중알코올농도</th><th>형사처벌</th><th>면허</th></tr></thead><tbody>' +
+      '<tr><td>0.03% 이상 ~ 0.08% 미만</td><td>1년 이하 징역 또는 500만원 이하 벌금</td><td>정지(벌점 100점)</td></tr>' +
+      '<tr><td>0.08% 이상 ~ 0.2% 미만</td><td>1년~2년 징역 또는 500만~1,000만원 벌금</td><td>취소</td></tr>' +
+      '<tr><td>0.2% 이상</td><td>2년~5년 징역 또는 1,000만~2,000만원 벌금</td><td>취소</td></tr>' +
+      '<tr><td>측정 거부</td><td>1년~5년 징역 또는 500만~2,000만원 벌금</td><td>취소</td></tr>' +
+      '<tr><td>무면허 운전</td><td>1년 이하 징역 또는 300만원 이하 벌금</td><td>—</td></tr>' +
+      '</tbody></table></div>' +
+      '<p class="tip">10년 안에 다시 음주운전을 하면 가중처벌됩니다. 음주운전 중 사람을 다치게 하면 특정범죄가중처벌법(위험운전치상)이 적용돼 형량이 크게 높아집니다.</p></div>';
+    function paint() {
+      var list = FINES.filter(function (r) { return cur === 'all' || r.c === cur; });
+      var last = '';
+      var html = '';
+      list.forEach(function (r) {
+        if (r.g !== last) { html += '<tr class="grp"><td colspan="4">' + esc(r.g) + '</td></tr>'; last = r.g; }
+        html += '<tr><td>' + esc(r.n) + (r.note ? '<span class="sm">' + esc(r.note) + '</span>' : '') + '</td>' +
+          '<td class="num">' + (r.f ? wonW(r.f) : '<span class="none">—</span>') + '</td>' +
+          '<td class="num">' + (r.p ? wonW(r.p) : '<span class="none">—</span>') + '</td>' +
+          '<td class="pt">' + (r.pt ? r.pt + '점' : '<span class="none">—</span>') + '</td></tr>';
+      });
+      $('#fnBody').innerHTML = html;
+    }
+    $('#fnChips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-c]');
+      if (!b) return;
+      cur = b.dataset.c;
+      $$('#fnChips button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      paint();
+    });
+    paint();
+  }
+
+  /* ── 2-5. 타이어 DOT · 공기압 가이드 ───────────────────── */
+  var SPEED_RATING = [
+    ['Q', 160], ['R', 170], ['S', 180], ['T', 190], ['H', 210], ['V', 240], ['W', 270], ['Y', 300]
+  ];
+  var LOAD_INDEX = [
+    [75, 387], [80, 450], [85, 515], [88, 560], [91, 615], [94, 670], [95, 690], [97, 730],
+    [100, 800], [103, 875], [105, 925], [110, 1060]
+  ];
+  function mountTire(box) {
+    var D = window.CARPARTS;
+    var groups = {};
+    if (D) D.models.forEach(function (m) { (groups[m.maker] = groups[m.maker] || []).push(m); });
+    var allOpt = D ? Object.keys(groups).map(function (mk) {
+      return '<optgroup label="' + esc(mk) + '">' + groups[mk].map(function (m) {
+        return '<option value="' + esc(m.id) + '">' + esc(m.maker + ' ' + m.name + (m.code ? ' ' + m.code : '')) + '</option>';
+      }).join('') + '</optgroup>';
+    }).join('') : '';
+
+    box.innerHTML =
+      '<div class="toolhead"><span class="ic">🛞</span><div><h2>타이어 DOT · 공기압 가이드</h2>' +
+      '<p>옆면 숫자 읽는 법, 제조년월 계산, 내 차 적정 공기압.</p></div></div>' +
+      '<div class="panel"><h3>타이어 옆면 읽기</h3><p class="psub">예: <b>245/45R18 100W</b></p>' +
+      '<div class="sizeviz">' +
+      '<div class="sz"><b>245</b><span>단면폭</span><em>타이어 폭 245mm. 넓을수록 접지력↑ 연비↓</em></div>' +
+      '<div class="sz"><b>45</b><span>편평비</span><em>단면폭의 45% 높이(약 110mm). 낮을수록 승차감은 단단</em></div>' +
+      '<div class="sz"><b>R</b><span>구조</span><em>R = 래디얼(방사형). 승용차는 거의 전부 R</em></div>' +
+      '<div class="sz"><b>18</b><span>휠 지름</span><em>18인치 휠에 장착</em></div>' +
+      '<div class="sz"><b>100</b><span>하중지수</span><em>바퀴 1개가 견디는 무게. 100 = 800kg</em></div>' +
+      '<div class="sz"><b>W</b><span>속도기호</span><em>최고 허용속도 W = 270km/h</em></div>' +
+      '</div>' +
+      '<p class="tip">규격을 바꾸려면 지름(외경)이 비슷해야 합니다. 휠을 키우면 편평비를 낮춰 외경을 맞추는 방식(예: 225/50R17 → 235/45R18)을 씁니다.</p></div>' +
+      '<div class="panel"><h3>DOT 제조년월 계산</h3><p class="psub">타이어 옆면 <b>DOT</b> 뒤 4자리(예: <b>3225</b>)를 넣으세요. 앞 2자리는 주차(01~53), 뒤 2자리는 연도입니다.</p>' +
+      '<div class="dotbox"><input id="dotIn" inputmode="numeric" maxlength="4" placeholder="3225"><div class="dotres" id="dotOut"></div></div>' +
+      '<p class="tip">권장: 제조 후 <b>5년</b>부터는 매년 상태를 점검하고, <b>6년</b>이 지나면 트레드가 남아 있어도 교체를 권합니다. 여름철·고속 주행이 많거나 갈라짐(크랙)이 보이면 더 이릅니다.</p></div>' +
+      '<div class="panel"><h3>내 차 적정 공기압</h3><p class="psub">제조사 제원표 기준입니다. 최종 기준은 운전석 B필러(문 기둥) 라벨입니다.</p>' +
+      '<div class="frow"><div class="fld grow"><label for="trModel">차종</label><select id="trModel">' + allOpt + '</select></div>' +
+      '<div class="fld"><label for="trTrim">엔진·트림</label><select id="trTrim"></select></div></div>' +
+      '<div id="trOut" style="margin-top:12px"></div></div>' +
+      '<div class="panel"><h3>하중지수 · 속도기호 표</h3>' +
+      '<div class="ftablewrap" style="max-height:none"><table class="ftable"><thead><tr><th>하중지수</th><th>1개당 하중</th><th>속도기호</th><th>최고 속도</th></tr></thead><tbody id="trTable"></tbody></table></div></div>' +
+      '<div class="panel"><h3>계절·상황별 공기압</h3>' +
+      '<div class="warnbox"><b>기온이 10℃ 떨어지면 공기압은 약 1psi 내려갑니다.</b>' +
+      '<ul><li>겨울: 규정보다 2~3psi 높게 넣으면(최대 규정 +10% 이내) 급감을 줄일 수 있습니다.</li>' +
+      '<li>여름·장거리 고속: 규정대로. 부족하면 발열이 커져 파열 위험이 큽니다.</li>' +
+      '<li>짐을 많이 싣거나 뒷좌석이 꽉 차면 뒤 타이어를 규정 상한 쪽으로 올립니다.</li>' +
+      '<li>월 1회, 출발 전 냉간 상태에서 점검하세요. 트레드 마모 한계는 법정 <b>1.6mm</b>(겨울·빗길은 3~4mm 권장).</li></ul></div></div>';
+
+    /* 하중·속도 표 */
+    var maxLen = Math.max(SPEED_RATING.length, LOAD_INDEX.length);
+    var trows = '';
+    for (var i = 0; i < maxLen; i++) {
+      var li = LOAD_INDEX[i], sr = SPEED_RATING[i];
+      trows += '<tr><td>' + (li ? li[0] : '') + '</td><td>' + (li ? li[1] + 'kg' : '') + '</td>' +
+        '<td>' + (sr ? sr[0] : '') + '</td><td>' + (sr ? sr[1] + 'km/h' : '') + '</td></tr>';
+    }
+    $('#trTable').innerHTML = trows;
+
+    /* DOT 계산 */
+    var dotIn = $('#dotIn');
+    function dotCalc() {
+      var v = String(dotIn.value || '').replace(/[^0-9]/g, '');
+      dotIn.value = v.slice(0, 4);
+      if (v.length < 4) {
+        $('#dotOut').innerHTML = '<p style="margin:0;color:var(--sub);font-size:12.5px">4자리를 넣으면 제조년월이 나옵니다.</p>';
+        return;
+      }
+      var wk = parseInt(v.slice(0, 2), 10), yr = 2000 + parseInt(v.slice(2), 10);
+      if (!(wk >= 1 && wk <= 53)) {
+        $('#dotOut').innerHTML = '<p style="margin:0;color:#b91c1c;font-size:12.5px">앞 2자리(주차)는 01~53 사이여야 합니다.</p>';
+        return;
+      }
+      var jan4 = new Date(yr, 0, 4);
+      var dow = jan4.getDay() || 7;
+      var w1 = new Date(yr, 0, 4 - (dow - 1) + (wk - 1) * 7);
+      var ageD = (Date.now() - w1.getTime()) / 86400000 / 365.25;
+      var st, cls;
+      if (ageD >= 6) { st = '교체 권장 — 제조 6년 경과'; cls = 'red'; }
+      else if (ageD >= 5) { st = '점검 필요 — 5년 경과'; cls = 'amber'; }
+      else { st = '사용 가능'; cls = 'green'; }
+      $('#dotOut').innerHTML = '<b>' + w1.getFullYear() + '년 ' + (w1.getMonth() + 1) + '월 ' + w1.getDate() + '일경 제조</b>' +
+        '<p>' + wk + '주차 · ' + yr + '년 생산 · 지금 약 <b>' + ageD.toFixed(1) + '년</b> 경과</p>' +
+        '<p><span class="bdg ' + cls + '">' + st + '</span></p>';
+    }
+    dotIn.addEventListener('input', dotCalc);
+
+    /* 공기압 */
+    if (D) {
+      var byId = {}; D.models.forEach(function (m) { byId[m.id] = m; });
+      var selM = $('#trModel'), selT = $('#trTrim');
+      var savedM = '';
+      try { savedM = localStorage.getItem('parts_maint_v1') ? (JSON.parse(localStorage.getItem('parts_maint_v1')).model || '') : ''; } catch (e) {}
+      if (savedM && byId[savedM]) selM.value = savedM;
+      function paintPsi() {
+        var m = byId[selM.value];
+        if (!m) return;
+        var t = m.trims[Number(selT.value) || 0] || m.trims[0] || {};
+        var psi = t.psi || '';
+        var tires = (t.tires || []).join(' · ');
+        $('#trOut').innerHTML = (psi
+          ? '<div class="psibig"><b>' + esc(psi) + '</b><span>psi (앞 / 뒤)</span></div>'
+          : '<div class="psibig"><b style="font-size:16px">제원 없음</b><span>B필러 라벨을 확인하세요</span></div>') +
+          '<div class="rows">' +
+          '<div class="rowi"><span class="k">차종</span><span class="v">' + esc(m.maker + ' ' + m.name + ' ' + (m.code || '')) + '</span></div>' +
+          '<div class="rowi"><span class="k">트림</span><span class="v">' + esc(t.name || '') + '</span></div>' +
+          (tires ? '<div class="rowi wrapv"><span class="k">순정 타이어 규격<small>휠 인치별</small></span><span class="v" style="font-size:12.5px">' + esc(tires).replace(/ · /g, '<br>') + '</span></div>' : '') +
+          '</div>' +
+          '<p class="tip">공기압은 타이어가 식은 상태(냉간) 기준입니다. 규정은 B필러 라벨과 취급설명서가 최종입니다.</p>';
+      }
+      function fillT() {
+        var m = byId[selM.value];
+        if (!m) return;
+        selT.innerHTML = m.trims.map(function (t, i) { return '<option value="' + i + '">' + esc(t.name) + '</option>'; }).join('');
+        paintPsi();
+      }
+      selM.addEventListener('change', fillT);
+      selT.addEventListener('change', paintPsi);
+      fillT();
+    }
+  }
+
+  /* ══ 3. 취등록세 · 자동차세 · 할부 계산기 ════════════════ */
+  function calcRender() {
+    if ($('#calcBody')) return;
+    CA.innerHTML =
+      '<div class="backbar"><button class="back" id="calcBack" type="button">‹ 처음으로</button></div>' +
+      '<div class="toolhead"><span class="ic">💰</span><div><h2>취등록세 · 자동차세 · 할부</h2>' +
+      '<p>차량 가격과 배기량을 넣으면 등록비용·연 세금·월 납입액을 한 번에 계산합니다.</p></div></div>' +
+      '<div id="calcBody" class="calcgrid">' +
+      '  <div>' +
+      '    <div class="panel calcsec">' +
+      '      <div class="sh"><h3>차량 정보</h3><span class="bdg gray" id="calcSrc" hidden></span></div>' +
+      '      <div class="frow">' +
+      '        <div class="fld grow"><label for="ccPrice">차량 가격 (부가세 포함)</label>' +
+      '          <input id="ccPrice" type="number" inputmode="numeric" step="10000" placeholder="예: 32000000">' +
+      '          <span class="hint">견적서의 총 차량 가격(부가세 포함). 취득세는 부가세를 뺀 금액에 매깁니다.</span></div>' +
+      '        <div class="fld"><label for="ccKind">차종</label><select id="ccKind">' +
+      '          <option value="pass">비영업용 승용</option><option value="small">경차(1,000cc 미만)</option>' +
+      '          <option value="van">승합·화물(비영업용)</option></select></div>' +
+      '      </div>' +
+      '      <div class="frow" style="margin-top:10px">' +
+      '        <div class="fld"><label for="ccFuel">연료</label><select id="ccFuel">' +
+      '          <option value="gas">가솔린·디젤·LPG</option><option value="hybrid">하이브리드</option>' +
+      '          <option value="ev">전기</option><option value="fcev">수소</option></select></div>' +
+      '        <div class="fld"><label for="ccCc">배기량 (cc)</label><input id="ccCc" type="number" inputmode="numeric" step="1" placeholder="예: 1598"><span class="hint" id="ccCcHint">자동차세·공채 계산에 씁니다.</span></div>' +
+      '        <div class="fld"><label for="ccAge">차령 (년)</label><input id="ccAge" type="number" inputmode="numeric" min="0" step="1" value="0"><span class="hint">신차는 0. 3년차부터 자동차세 5%씩 경감</span></div>' +
+      '        <div class="fld"><label for="ccBond">등록지 공채</label><select id="ccBond">' +
+      '          <option value="none">계산 안 함</option><option value="seoul">서울</option><option value="gyeonggi">경기</option></select><span class="hint">지역마다 매입률이 다릅니다</span></div>' +
+      '      </div>' +
+      '    </div>' +
+      '    <div class="panel calcsec">' +
+      '      <div class="sh"><h3>할부 조건</h3><span class="bdg blue">원리금균등</span></div>' +
+      '      <div class="frow">' +
+      '        <div class="fld"><label for="ccDown">선수금 (원)</label><input id="ccDown" type="number" inputmode="numeric" step="100000" value="0"></div>' +
+      '        <div class="fld"><label for="ccMonths">기간</label><select id="ccMonths">' +
+      '          <option value="12">12개월</option><option value="24">24개월</option><option value="36" selected>36개월</option>' +
+      '          <option value="48">48개월</option><option value="60">60개월</option><option value="72">72개월</option></select></div>' +
+      '        <div class="fld"><label for="ccRate">연 금리 (%)</label><input id="ccRate" type="number" inputmode="decimal" step="0.1" value="5.5"></div>' +
+      '      </div>' +
+      '      <p class="tip">선수금을 넣으면 그만큼 빌리는 금액이 줄어 월 납입이 내려갑니다. 실제 할부는 취급수수료·인지대가 붙습니다.</p>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="rescard" id="ccResult"></div>' +
+      '</div>' +
+      '<p class="est-note" style="margin:4px 2px 0">세율·감면은 2026년 현행 지방세법·지방세특례제한법 기준입니다. 전기차 취득세 감면은 2026-12-31 취득분까지, 경차 75만원 감면은 2027-12-31까지입니다. 번호판·인지대·등록대행료는 별도입니다. 실제 고지액은 관할 구청·등록대행사에서 확인하세요.</p>';
+
+    $('#calcBack').addEventListener('click', function () { location.hash = ''; });
+    ['ccPrice', 'ccKind', 'ccFuel', 'ccCc', 'ccAge', 'ccBond', 'ccDown', 'ccMonths', 'ccRate'].forEach(function (id) {
+      $('#' + id).addEventListener('input', calcUpdate);
+      $('#' + id).addEventListener('change', calcUpdate);
+    });
+    calcUpdate();
+  }
+
+  function pct(r) { return String(Math.round(r * 1000) / 10); }
+  function calcUpdate() {
+    var price = num($('#ccPrice').value);
+    var kind = $('#ccKind').value;
+    var fuel = $('#ccFuel').value;
+    var cc = num($('#ccCc').value);
+    var age = num($('#ccAge').value);
+    var bond = $('#ccBond').value;
+    var down = num($('#ccDown').value) || 0;
+    var months = num($('#ccMonths').value) || 36;
+    var rate = num($('#ccRate').value) || 0;
+
+    var out = $('#ccResult');
+    if (!price) {
+      out.innerHTML = '<h3>계산 결과</h3><p class="psub">차량 가격을 넣으면 바로 계산됩니다.</p>' +
+        '<p class="note">취득세 7%(경차 4%) · 자동차세 cc당 80/140/200원 + 지방교육세 30% · 할부 원리금균등.</p>';
+      return;
+    }
+    var base = price / 1.1;                      /* 취득세 과세표준(부가세 제외) */
+    var rateTax = kind === 'van' ? 0.05 : (kind === 'small' ? 0.04 : 0.07);
+    var taxRaw = base * rateTax;
+    var discounts = [];
+    if (fuel === 'ev') discounts.push(['전기차 취득세 감면', Math.min(taxRaw, 1400000)]);
+    if (fuel === 'fcev') discounts.push(['수소차 취득세 감면', Math.min(taxRaw, 1400000)]);
+    if (kind === 'small') discounts.push(['경차 취득세 감면', Math.min(taxRaw, 750000)]);
+    discounts.sort(function (a, b) { return b[1] - a[1]; });
+    var used = discounts[0] || null;             /* 감면은 여러 개면 가장 큰 하나만 */
+    var taxPay = Math.max(0, taxRaw - (used ? used[1] : 0));
+
+    /* 공채(도시철도채권·지역개발채권) */
+    var bondRate = 0, bondBase = '과세표준';
+    if (bond === 'seoul') {
+      if (fuel === 'ev' || fuel === 'fcev') bondRate = 0.12;          /* 크기 미입력 → 중형 가정 */
+      else if (kind === 'small' || cc < 1600) bondRate = 0;
+      else if (cc < 2000) bondRate = 0.12;
+      else bondRate = 0.20;
+    } else if (bond === 'gyeonggi') {
+      if (cc <= 1600) bondRate = 0;
+      else if (cc <= 2000) bondRate = 0.08;
+      else bondRate = 0.12;
+    }
+    var bondAmt = bondRate ? base * bondRate : 0;
+    var bondBurden = bondAmt * 0.035;            /* 즉시 할인 매도 시 부담(참고) */
+
+    /* 자동차세 */
+    var yearly;
+    if (fuel === 'ev' || fuel === 'fcev') yearly = 100000;
+    else if (!cc) yearly = 0;
+    else yearly = cc <= 1000 ? cc * 80 : (cc <= 1600 ? cc * 140 : cc * 200);
+    var ageCut = 0;
+    if (fuel !== 'ev' && fuel !== 'fcev' && age >= 3) ageCut = Math.min(0.5, (Math.floor(age) - 2) * 0.05);
+    var yearlyAfter = yearly * (1 - ageCut);
+    var edu = yearlyAfter * 0.3;
+    var yearlyTotal = yearlyAfter + edu;
+
+    /* 할부 */
+    var loan = Math.max(0, price - down);
+    var mr = rate / 100 / 12;
+    var monthly = loan === 0 ? 0 : (mr === 0 ? loan / months : loan * mr * Math.pow(1 + mr, months) / (Math.pow(1 + mr, months) - 1));
+    var totalPay = monthly * months;
+    var interest = totalPay - loan;
+
+    var rows = [];
+    rows.push('<div class="rowi"><span class="k">취득세 과세표준<small>차량가 ÷ 1.1 (부가세 제외)</small></span><span class="v">' + wonW(base) + '</span></div>');
+    rows.push('<div class="rowi"><span class="k">취득세 ' + pct(rateTax) + '%</span><span class="v">' + wonW(taxRaw) + '</span></div>');
+    if (used) rows.push('<div class="rowi neg"><span class="k">' + esc(used[0]) + '<small>여러 감면은 가장 큰 하나만 적용</small></span><span class="v">−' + wonW(used[1]) + '</span></div>');
+    rows.push('<div class="rowi tot"><span class="k">낼 취득세</span><span class="v">' + wonW(taxPay) + '</span></div>');
+    if (bond !== 'none') {
+      rows.push('<div class="rowi"><span class="k">공채 매입' + (bondRate ? ' (' + pct(bondRate) + '%)' : ' (면제)') +
+        '<small>' + (bond === 'seoul' ? '서울 도시철도채권' : '경기 지역개발채권') + (fuel === 'ev' || fuel === 'fcev' ? ' · 전기차는 크기 기준(중형 가정)' : '') + '</small></span>' +
+        '<span class="v">' + (bondRate ? wonW(bondAmt) : '면제') + '</span></div>');
+      if (bondRate) rows.push('<div class="rowi"><span class="k">공채 즉시 매도 시 실제 부담<small>할인율 3.5% 가정(은행별 상이)</small></span><span class="v">약 ' + wonW(bondBurden) + '</span></div>');
+    }
+
+    var taxRows = [];
+    if (yearly) {
+      taxRows.push('<div class="rowi"><span class="k">' + (fuel === 'ev' || fuel === 'fcev' ? '자동차세 정액' : '자동차세 ' + cc + 'cc × ' + (cc <= 1000 ? 80 : cc <= 1600 ? 140 : 200) + '원') + '</span><span class="v">' + wonW(yearly) + '</span></div>');
+      if (ageCut) taxRows.push('<div class="rowi neg"><span class="k">차령 ' + Math.floor(age) + '년 경감 ' + Math.round(ageCut * 100) + '%</span><span class="v">−' + wonW(yearly - yearlyAfter) + '</span></div>');
+      taxRows.push('<div class="rowi"><span class="k">지방교육세 30%</span><span class="v">' + wonW(edu) + '</span></div>');
+      taxRows.push('<div class="rowi tot"><span class="k">연간 자동차세<small>6월·12월 절반씩</small></span><span class="v">' + wonW(yearlyTotal) + '</span></div>');
+      taxRows.push('<div class="rowi"><span class="k">1월 연납 시<small>연세액의 약 4.58% 공제</small></span><span class="v">' + wonW(yearlyTotal * 0.9542) + '</span></div>');
+    } else {
+      taxRows.push('<div class="rowi"><span class="k">배기량을 넣으면 자동차세가 계산됩니다<small>전기·수소차는 배기량 없이 연 10만원(+교육세 3만원)</small></span><span class="v">—</span></div>');
+    }
+
+    var loanRows = [];
+    if (loan > 0) {
+      loanRows.push('<div class="rowi"><span class="k">빌리는 금액<small>차량가 − 선수금</small></span><span class="v">' + wonW(loan) + '</span></div>');
+      loanRows.push('<div class="rowi"><span class="k">총 이자<small>' + months + '개월 · 연 ' + rate + '%</small></span><span class="v">' + wonW(interest) + '</span></div>');
+      loanRows.push('<div class="rowi tot"><span class="k">월 납입액</span><span class="v">' + wonW(monthly) + '</span></div>');
+    } else {
+      loanRows.push('<div class="rowi"><span class="k">선수금이 차량가와 같습니다</span><span class="v">0원</span></div>');
+    }
+
+    var regTotal = taxPay + bondBurden;
+    out.innerHTML =
+      '<h3>계산 결과</h3><p class="psub">' + wonW(price) + (fuel === 'ev' ? ' · 전기' : fuel === 'fcev' ? ' · 수소' : fuel === 'hybrid' ? ' · 하이브리드' : '') + '</p>' +
+      '<div class="rows" id="ccR1">' + rows.join('') + '</div>' +
+      '<div class="bigtotal"><span>등록비용 합계<small style="display:block;font-weight:400">취득세 + 공채 부담</small></span><b>' + wonW(regTotal) + '</b></div>' +
+      '<div class="rows" style="margin-top:14px">' + loanRows.join('') + '</div>' +
+      '<div class="rows">' + taxRows.join('') + '</div>' +
+      '<div class="rowi tot" style="margin-top:10px"><span class="k">첫해 총 지출<small>차량가 + 등록비용</small></span><span class="v">' + wonW(price + regTotal) + '</span></div>' +
+      '<div class="rowi"><span class="k">월 유지비 참고<small>할부 + 자동차세 1/12</small></span><span class="v">' + wonW(monthly + yearlyTotal / 12) + '</span></div>' +
+      '<p class="note">' + (fuel === 'hybrid' ? '하이브리드 취득세 감면(40만원)은 2023년 12월 31일 신청분까지로 종료되었습니다. ' : '') +
+      '취득세에는 지방교육세가 붙지 않습니다. 감면은 한도까지만 적용되고 초과분은 그대로 냅니다.</p>';
+  }
+
+  function calcFromQuery(qs) {
+    if (!qs) return;
+    var p = {};
+    qs.split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i < 0) return;
+      p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+    });
+    if (p.car) $('#ccPrice').value = Math.round(num(p.car));
+    var f = String(p.fuel || '');
+    if (/전기/.test(f)) $('#ccFuel').value = 'ev';
+    else if (/수소/.test(f)) $('#ccFuel').value = 'fcev';
+    else if (/하이브리드/.test(f)) $('#ccFuel').value = 'hybrid';
+    else $('#ccFuel').value = 'gas';
+    var cc = guessCc(p.t || p.name || '', f);
+    if (cc) $('#ccCc').value = cc;
+    var tag = $('#calcSrc');
+    if (tag && p.name) { tag.hidden = false; tag.textContent = '견적에서 옮김'; tag.title = p.name + ' 견적'; }
+    calcUpdate();
+  }
+  /* 트림 이름의 배기량(예: '1.6 터보')을 참고값으로 옮긴다. 정확한 값은 등록증·제원표 기준. */
+  function guessCc(text, fuel) {
+    if (/전기|수소/.test(fuel || '')) return 0;
+    var m = String(text).match(/(\d\.\d)\s*(T|터보|가솔린|디젤|LPG|HEV|하이브리드)?/);
+    if (!m) return 0;
+    var table = { '1.0': 998, '1.1': 1080, '1.2': 1199, '1.3': 1248, '1.4': 1353, '1.5': 1498, '1.6': 1598,
+      '1.7': 1685, '1.8': 1797, '2.0': 1999, '2.2': 2151, '2.4': 2359, '2.5': 2497, '2.7': 2696,
+      '3.0': 2999, '3.3': 3342, '3.5': 3470, '3.8': 3778, '4.0': 3998, '5.0': 5038 };
+    return table[m[1]] || 0;
+  }
+
+  /* ══ 4. 차종 상세 — 9차종 순정 정비부품 ══════════════════ */
+  var rpData = null, rpState = { code: '', group: '', q: '' }, rpLast = '';
+  function loadRp(cb) {
+    if (rpData) { cb(); return; }
+    fetch('data/repair-parts.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('rp ' + r.status); return r.json(); })
+      .then(function (j) { rpData = j; cb(); })
+      .catch(function () { cb(true); });
+  }
+  function rpRender(model, trim, force) {
+    var box = $('#rpBlock');
+    if (!box) return;
+    var code = String(model.code || '').replace(/\s+/g, '');
+    if (!code) { box.hidden = true; return; }
+    var sig = code + '|' + rpState.group + '|' + rpState.q + '|' + ((model.trims || []).indexOf(trim));
+    if (!force && sig === rpLast && box.innerHTML) return;
+    rpLast = sig;
+    loadRp(function (err) {
+      if (err || !rpData || !rpData.models[code]) { box.hidden = true; return; }
+      var d = rpData.models[code];
+      if (rpState.code !== code) { rpState.group = ''; rpState.q = ''; rpState.code = code; }
+      var groups = [{ id: '', label: '전체 ' + d.parts.reduce(function (n, p) { return n + p.items.length; }, 0) }].concat(
+        rpData.groups.filter(function (g) { return d.parts.some(function (p) { return p.group === g.id; }); })
+          .map(function (g) {
+            var n = d.parts.filter(function (p) { return p.group === g.id; }).reduce(function (k, p) { return k + p.items.length; }, 0);
+            return { id: g.id, label: g.label + ' ' + n };
+          }));
+      var list = d.parts.filter(function (p) {
+        if (rpState.group && p.group !== rpState.group) return false;
+        if (!rpState.q) return true;
+        var q = rpState.q.toLowerCase();
+        return (p.label + ' ' + p.items.map(function (i) { return i.partno + ' ' + i.name; }).join(' ')).toLowerCase().indexOf(q) >= 0;
+      });
+      box.hidden = false;
+      box.innerHTML =
+        '<div class="rp"><div class="hd"><span class="ic">🔩</span><div>' +
+        '<h3>순정 정비부품 · 모비스 공식가</h3>' +
+        '<p>' + esc(d.maker + ' ' + d.label) + ' 기준 · 현대모비스 직영점 판매가(부가세 포함)</p></div>' +
+        '<span class="cnt">' + d.parts.reduce(function (n, p) { return n + p.items.length; }, 0) + '개 품번</span></div>' +
+        '<div class="fchips">' + groups.map(function (g) {
+          return '<button type="button" data-g="' + esc(g.id) + '" aria-pressed="' + (rpState.group === g.id ? 'true' : 'false') + '">' + esc(g.label) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="search"><input type="search" id="rpQ" placeholder="부품명·품번 검색 — 예: 디스크, 58180" value="' + esc(rpState.q) + '"></div>' +
+        '<div class="glist">' + (list.length ? list.map(function (p) {
+          return '<div class="gitem"><div class="gh"><b>' + esc(p.label) + '</b>' +
+            '<span class="bdg gray">' + esc((rpData.groups.filter(function (g) { return g.id === p.group; })[0] || {}).label || '') + '</span>' +
+            '<span class="bdg blue">' + p.items.length + '건</span></div>' +
+            p.items.map(function (i) {
+              var side = (rpData.sides || {})[i.side] || '';
+              var sideShow = side && i.name.indexOf(side) < 0 ? side : '';
+              var q = model.name + ' ' + p.label + (side ? ' ' + side : '');
+              return '<div class="prow"><span class="nm">' + esc(i.name) + (sideShow ? ' · ' + esc(sideShow) : '') + '</span>' +
+                '<code>' + esc(i.partno) + '</code>' +
+                '<span class="pr">' + (i.price ? wonW(i.price) : '가격 확인') + '</span>' +
+                '<button class="cp" type="button" data-no="' + esc(i.partno) + '">복사</button>' +
+                '<a class="cg" href="' + esc(coupang(q)) + '" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">쿠팡</a>' +
+                '</div>';
+            }).join('') + '</div>';
+        }).join('') : '<div class="empty">조건에 맞는 부품이 없습니다. 검색어를 지우거나 다른 분류를 골라 보세요.</div>') + '</div>' +
+        '<p class="note">품번·가격은 2026-12-17 현대모비스 A/S부품 간단검색(직영점 기준)에서 확인한 값입니다. ' + esc(rpData.note || '') +
+        ' 같은 부품이라도 연식·사양(EPB, 캘리퍼 타입)에 따라 품번이 다를 수 있으니 차대번호(VIN)로 한 번 더 확인하세요.</p></div>';
+
+      $$('#rpBlock .fchips button').forEach(function (b) {
+        b.onclick = function () { rpState.group = b.dataset.g; rpRender(model, trim); };
+      });
+      var q = $('#rpQ');
+      q.addEventListener('input', function () {
+        rpState.q = q.value.trim();
+        rpRender(model, trim);
+        var q2 = $('#rpQ'); if (q2) { q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); }
+      });
+      $$('#rpBlock .prow .cp').forEach(function (b) {
+        b.onclick = function () { copyText(b.dataset.no, b.dataset.no + ' 복사 완료'); };
+      });
+      $$('#rpBlock .prow .cg').forEach(function (a) {
+        a.addEventListener('click', function () { track('coupang-click'); });
+      });
+    });
+  }
+  window.PPRepair = { render: rpRender };
+  window.Aux = { handles: auxId, route: route, hideAll: hideAll,
+    near: function () { location.hash = '#near'; },
+    helper: function () { location.hash = '#helper'; },
+    calc: function () { location.hash = '#calc'; } };
+
+  /* ══ 5. 시작 ═════════════════════════════════════════════ */
+  function bindHome() {
+    var parts = $('#hmPartsBtn'), near = $('#nearBtn'), help = $('#helpBtn'), tax = $('#taxBtn'), est = $('#estBtn');
+    if (parts) parts.addEventListener('click', function () {
+      var pk = $('#picker');
+      if (pk) pk.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      $$('#homeMenu .hm').forEach(function (b) { b.classList.toggle('on', b === parts); });
+      track('home-parts');
+    });
+    if (near) near.addEventListener('click', function () { location.hash = '#near'; });
+    if (help) help.addEventListener('click', function () { location.hash = '#helper'; });
+    if (tax) tax.addEventListener('click', function (e) {
+      e.stopPropagation();
+      location.hash = '#calc';
+    });
+    if (est) est.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = '#estimate'; }
+    });
+    var back = $('#nearBack');
+    if (back) back.addEventListener('click', function () { location.hash = ''; });
+  }
+
+  function init() {
+    if (!NEAR && !HE && !CA) return;
+    bindHome();
+    helperRender();
+    var h = location.hash.slice(1);
+    if (auxId(h)) route(h);
+    /* 상세 화면을 새로고침으로 바로 연 경우(aux.js가 늦게 실림) 정비부품 블록을 한 번 그린다 */
+    setTimeout(function () {
+      if (!window.PP || !window.PP.current) return;
+      var cur = window.PP.current();
+      var ds = $('#detailSec');
+      var box = $('#rpBlock');
+      if (cur && cur.model && ds && !ds.hidden && box && !box.innerHTML) rpRender(cur.model, cur.trim, true);
+    }, 300);
+    document.addEventListener('detail-rendered', function (e) {
+      if (e && e.detail) { rpLast = ''; rpRender(e.detail.model, e.detail.trim); }
+    });
+  }
+  init();
+})();
