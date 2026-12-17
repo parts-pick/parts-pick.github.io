@@ -153,6 +153,7 @@
   }
 
   function showModelHead(entry) {
+    hideToast();
     $('#emBrand').textContent = entry.brand_name || '';
     $('#emName').textContent = entry.name;
     var to = entry.price_to && entry.price_to > entry.price_from ? ' ~ ' + won(entry.price_to) + '원' : '원~';
@@ -182,6 +183,7 @@
 
   function freshState(mod) {
     var st = { trim: null, pt: null, dt: null, wh: null, ps: null, it: null, ext: null, int: null, opts: {} };
+    if (mod.powertrains && mod.powertrains.length) st.pt = mod.powertrains[0].id;
     if (mod.trims && mod.trims.length) st.trim = mod.trims[0].id;
     if (mod.axes) {
       AX.forEach(function (p) {
@@ -642,6 +644,10 @@
     document.body.style.overflow = '';
   }
   var toastT = null;
+  function hideToast() {
+    var el = $('#estToast');
+    if (el) el.classList.remove('on');
+  }
   function toast(msg) {
     var el = $('#estToast');
     if (!el) return;
@@ -670,6 +676,7 @@
     if (!others) $('#listSec').hidden = false;
   }
   function showList() {
+    hideToast();
     $('#estList').hidden = false;
     $('#estModel').hidden = true;
     $('#estBar').hidden = true;
