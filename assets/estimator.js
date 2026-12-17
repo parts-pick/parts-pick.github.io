@@ -179,7 +179,8 @@
     if (!objs.length) return true;
     return objs.some(function (c) {
       return Object.keys(c).every(function (k) {
-        var key = CONDMAP[k] || k;
+        var key = CONDMAP[k];
+        if (!key) return true;            /* 화면에서 고르지 않는 축(내장 색상 코드 등)은 통과 */
         var want = c[k] || [];
         return want.indexOf(st[key]) >= 0;
       });
