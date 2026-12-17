@@ -1360,10 +1360,18 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
      검색어가 사라졌다 → 모바일은 m.map.naver.com(모바일 지도 웹) 검색 결과로 바로 보낸다.
      카카오맵도 모바일은 m.map.kakao.com 검색 화면으로 보낸다. PC는 지금 쓰던 주소 그대로. */
   const isMobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  /* 지도 검색어 — 상호만 넣는 게 가장 잘 찾는다. 지번 주소까지 붙이면
+     네이버지도가 '검색결과가 없습니다'를 보여 주었다(2026-12-18 확인).
+     '셀프세차'·'블루핸즈'처럼 흔한 이름만 시·도 + 시·군·구를 덧붙인다. */
+  const MAP_GENERIC = /(세차|주유|정비|카센터|공업사|검사소|블루핸즈|오토큐|서비스)/;
+  const mapClean = s => String(s == null ? '' : s).replace(/[\[\](){}<>"']/g, ' ').replace(/\s+/g, ' ').trim();
   const mapQuery = (name, addr) => {
-    const clean = s => String(s == null ? '' : s).replace(/[\[\](){}<>"']/g, ' ').replace(/\s+/g, ' ').trim();
-    const n = clean(name), a = clean(addr);
-    const q = (a && a.indexOf(n) < 0) ? n + ' ' + a : n;
+    const n = mapClean(name);
+    let q = n;
+    if (MAP_GENERIC.test(n) || n.replace(/\s/g, '').length <= 4) {
+      const region = mapClean(addr).split(' ').filter(t => t && !/^[\d-]+$/.test(t)).slice(0, 2).join(' ');
+      if (region) q = n + ' ' + region;
+    }
     return encodeURIComponent(q);
   };
   window.PPMap = {
@@ -2920,7 +2928,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261218b"></script>
-<script src="assets/aux.js?v=20261218b"></script>
+<script src="assets/estimator.js?v=20261218c"></script>
+<script src="assets/aux.js?v=20261218c"></script>
 </body>
 </html>
