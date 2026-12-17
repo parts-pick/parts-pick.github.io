@@ -107,7 +107,7 @@
       var img = m.image
         ? '<img src="' + esc(m.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
         : '<span class="ph">' + CAR_SVG + '<br>' + esc(m.brand_name || '') + '</span>';
-      var badge = m.config === 'bto' ? '<span class="emc-badge bto">BTO 조합</span>' : '';
+      var badge = m.config === 'bto' ? '<span class="emc-badge bto">자유 조합</span>' : '';
       var range = m.price_from
         ? (m.price_to && m.price_to > m.price_from
             ? won(m.price_from) + ' ~ ' + won(m.price_to) + '원'
@@ -333,10 +333,10 @@
     return h;
   }
 
-  /* 1단계 — 제네시스 BTO 축 */
+  /* 1단계 — 제네시스 자유 조합(파워트레인·구동·사양) 축 */
   function stepAxes(mod) {
     var h = '<div class="em-step"><div class="em-step-h done"><span class="no">1</span><h3>파워트레인 · 구동 · 사양 구성</h3>' +
-      '<span class="cnt">BTO 조합</span></div>';
+      '<span class="cnt">자유 조합</span></div>';
     AX.forEach(function (p) {
       var arr = (mod.axes || {})[p[0]] || [];
       if (!arr.length) return;

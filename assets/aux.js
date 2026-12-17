@@ -84,7 +84,9 @@
     var raw = String(id || '');
     var qs = raw.split('?')[1] || '';
     var path = raw.split('?')[0];
-    if (path === 'near') { show(NEAR); nearRender(); track('near-open'); return true; }
+    if (path === 'near' || path.indexOf('near/') === 0) {
+      show(NEAR); nearGo(path.split('/')[1] || 'hub'); track('near-open'); return true;
+    }
     if (path === 'helper' || path.indexOf('helper/') === 0) {
       show(HE); helperRender(); helperGo(path.split('/')[1] || 'home'); track('helper-open'); return true;
     }
@@ -98,25 +100,682 @@
   });
 
   /* ══ 1. 내 주변 찾기 ═════════════════════════════════════
-     지금은 공임나라 하나. 세차장·공식 서비스센터·검사소 데이터가 도착하면
-     AuxNear.add({icon, title, desc, tag, open}) 로 카드를 한 장 붙이면 된다. */
-  var nearExtra = [];
-  function nearRender() {
-    var grid = $('#nearGrid');
-    if (!grid || !nearExtra.length) return;
-    nearExtra.forEach(function (m) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'nearcard';
-      b.innerHTML = '<span class="ic">' + esc(m.icon || '📍') + '</span>' +
-        '<span class="tx"><b>' + esc(m.title) + '</b><em>' + esc(m.desc || '') + '</em></span>' +
-        '<span class="arw">›</span>';
-      b.onclick = function () { m.open && m.open(); };
-      grid.appendChild(b);
-    });
-    nearExtra = [];
+     한 화면 허브 — 공임나라(index.html #gongim) · 공식 서비스센터 3,489 ·
+     자동차검사소 2,039 · 전국 세차장 14,964 · 세차 시세표.
+     데이터는 data/near/ 에서 그때 받는다(첫 화면 로딩과 무관).
+       index.json            건수·시도·브랜드·시세   6KB
+       centers.json          서비스센터+검사소 압축배열 1.0MB (gzip 90KB)
+       carwash/{slug}.json   시도별 세차장 — 최대 1.4MB (gzip 200KB) */
+  var NI = null, niLoad = null, CEN = null, cenLoad = null;
+  var NSUB = 'hub', nearMounted = '';
+  var GEO = { lat: null, lng: null };
+  var DOM6 = ['제네시스', '현대', '기아', 'KGM', '르노코리아', '쉐보레'];
+  var BRANDS = DOM6.concat(['벤츠', 'BMW', 'MINI', '아우디', '폭스바겐', '볼보', '포르쉐', '렉서스', '토요타',
+    '테슬라', '랜드로버', '지프', '푸조', '캐딜락', '포드', '혼다', '폴스타', 'BYD']);
+  var CV = { q: '', sido: '', sggu: '', brand: '', sort: 'brand', limit: 24, kind: 'centers' };
+  var IV = { q: '', sido: '', sggu: '', kind: '', test: '', limit: 24 };
+  var CW = { sido: '', slug: '', rows: null, load: null, type: '', q: '', sort: 'name', limit: 24, only24: false, priced: false };
+  var NICO = {
+    naver: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.4 8.5L5.8 2H2v12h3.6V7.5L10.2 14H14V2h-3.6z" fill="#fff"/></svg>',
+    kakao: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2C4.1 2 1 4.4 1 7.4c0 1.9 1.2 3.6 3.1 4.5l-.7 2.8c-.1.3.2.5.4.3l3.2-2.1c.3 0 .6.1 1 .1 3.9 0 7-2.4 7-5.6S11.9 2 8 2z" fill="#3C1E1E"/></svg>'
+  };
+
+  function nnum(n) { return n == null || n === '' ? '' : Number(n).toLocaleString('ko-KR'); }
+  function fetchJson(url) {
+    return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
-  window.AuxNear = { add: function (m) { if (m) nearbyPush(m); }, render: nearRender };
-  function nearbyPush(m) { nearExtra.push(m); if (!$('#nearSec').hidden) nearRender(); }
+  function nearIndex() {
+    if (NI) return Promise.resolve(NI);
+    if (niLoad) return niLoad;
+    niLoad = fetchJson('data/near/index.json').then(function (j) { if (j) { NI = j; nearIdxApply(); } niLoad = null; return NI; });
+    return niLoad;
+  }
+  function nearCenters() {
+    if (CEN) return Promise.resolve(CEN);
+    if (cenLoad) return cenLoad;
+    cenLoad = fetchJson('data/near/centers.json').then(function (j) { if (j) CEN = j; cenLoad = null; return CEN; });
+    return cenLoad;
+  }
+  function cenList(kind) {
+    if (!CEN) return [];
+    if (kind === 'inspection') {
+      if (!CEN._s) CEN._s = CEN.s.map(function (r) { return { name: r[0], type: r[1], sido: r[2], sggu: r[3], addr: r[4], tel: r[5], hours: r[6], lat: r[7], lng: r[8], inspect: r[9] ? r[9].split('|') : [], daeyong: !!r[10] }; });
+      return CEN._s;
+    }
+    if (!CEN._c) CEN._c = CEN.c.map(function (r) { return { name: r[0], brand: r[1], type: r[2], sido: r[3], sggu: r[4], addr: r[5], tel: r[6], hours: r[7], lat: r[8], lng: r[9], also: r[10] ? r[10].split('|') : [] }; });
+    return CEN._c;
+  }
+  function nearSidoMeta(name) {
+    if (!NI || !NI.carwash) return null;
+    var out = null;
+    (NI.carwash.sido || []).forEach(function (m) { if (m.n === name) out = m; });
+    return out;
+  }
+  function nearWash(sido) {
+    if (CW.rows && CW.sido === sido) return Promise.resolve(CW.rows);
+    var meta = nearSidoMeta(sido);
+    if (!meta) return Promise.resolve(null);
+    CW.load = fetchJson('data/near/carwash/' + meta.slug + '.json').then(function (j) {
+      var rows = (j && j.rows ? j.rows : []).map(function (r) {
+        return { name: r[0], types: r[1] ? r[1].split('|') : [], sggu: r[2], addr: r[3], tel: r[4], hours: r[5],
+          lat: r[6], lng: r[7], feats: r[8] ? r[8].split('|') : [], price: r[9] || [],
+          pmin: r[10], pmax: r[11], h24: !!r[12], home: r[13] || '' };
+      });
+      CW.rows = rows; CW.sido = sido; CW.slug = meta.slug; CW.load = null;
+      return rows;
+    });
+    return CW.load;
+  }
+  function distKm(la1, lo1, la2, lo2) {
+    if (la1 == null || la2 == null) return null;
+    var R = 6371, d1 = (la2 - la1) * Math.PI / 180, d2 = (lo2 - lo1) * Math.PI / 180;
+    var s = Math.sin(d1 / 2) * Math.sin(d1 / 2) +
+      Math.cos(la1 * Math.PI / 180) * Math.cos(la2 * Math.PI / 180) * Math.sin(d2 / 2) * Math.sin(d2 / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+  function distTxt(km) {
+    if (km == null) return '';
+    return km < 1 ? Math.round(km * 1000) + 'm' : (km < 10 ? km.toFixed(1) : Math.round(km)) + 'km';
+  }
+  function nearKm(r) { return GEO.lat == null ? null : distKm(GEO.lat, GEO.lng, r.lat, r.lng); }
+  function askGeo(cb) {
+    if (GEO.lat != null) { if (cb) cb(); return; }
+    if (!navigator.geolocation) { toast('이 브라우저에서는 위치를 쓸 수 없습니다'); return; }
+    toast('위치를 허용하면 가까운 순서로 보여드립니다');
+    navigator.geolocation.getCurrentPosition(function (p) {
+      GEO.lat = p.coords.latitude; GEO.lng = p.coords.longitude;
+      if (cb) cb();
+    }, function () {
+      toast('위치를 받지 못했습니다 — 시·도에서 골라 주세요');
+    }, { timeout: 9000, maximumAge: 600000 });
+  }
+  function telA(tel) {
+    if (!tel) return '';
+    return '<a href="tel:' + esc(String(tel).replace(/[^0-9+]/g, '')) + '">☎ ' + esc(tel) + '</a>';
+  }
+  function mapLk(name, addr, lat, lng) {
+    var q = encodeURIComponent(name + ' ' + (addr || ''));
+    var h = '<div class="lk">' +
+      '<a class="naver" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">' + NICO.naver + '네이버지도</a>' +
+      '<a class="kakao" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener">' + NICO.kakao + '카카오맵</a>';
+    if (lat != null && lng != null) {
+      h += '<a class="off" href="https://map.kakao.com/link/to/' + encodeURIComponent(name) + ',' + lat + ',' + lng + '" target="_blank" rel="noopener">길찾기</a>';
+    }
+    return h + '</div>';
+  }
+  function hShort(h) {
+    h = String(h == null ? '' : h).trim();
+    if (!h) return '';
+    h = h.replace(/\s*\/\s*/g, ' · ');
+    if (h.length <= 24) return h;
+    var parts = h.split(/\s*,\s*/).filter(Boolean);
+    if (parts.length >= 3) {
+      var times = [];
+      parts.forEach(function (p) {
+        var m = p.match(/(\d{1,2}:\d{2})\s*[~\-]\s*(\d{1,2}:\d{2})/);
+        if (m) times.push(m[1] + '~' + m[2]);
+      });
+      var uniq = {};
+      times.forEach(function (t) { uniq[t] = 1; });
+      var keys = Object.keys(uniq);
+      if (times.length >= 3 && keys.length === 1) {
+        return (parts.length >= 6 ? '매일 ' : '월~' + parts[parts.length - 1].slice(0, 1) + ' ') + keys[0];
+      }
+      if (parts.length >= 3) return parts[0] + ' 외 ' + (parts.length - 1) + '일';
+    }
+    return h.length > 30 ? h.slice(0, 29) + '…' : h;
+  }
+  function nmatch(q, hay) {
+    if (!q) return true;
+    var h = hay.toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(function (w) { return !w || h.indexOf(w) >= 0; });
+  }
+
+  /* ── 허브 ─────────────────────────────────────────────── */
+  function nearRender() {
+    var hub = $('#nearHub'), view = $('#nearView');
+    if (!hub || !view) return;
+    var top = $('#nearTopBar');
+    if (NSUB === 'hub') {
+      hub.hidden = false; view.hidden = true; view.innerHTML = '';
+      if (top) top.hidden = false;
+      return;
+    }
+    hub.hidden = true; view.hidden = false;
+    if (top) top.hidden = true;
+    if (NSUB === 'centers' || NSUB === 'inspection') { mountCenters(NSUB); cenRender(); }
+    else if (NSUB === 'carwash') { mountCarwash(); cwRender(); }
+    else { mountPrices(); prRender(); }
+  }
+  function nearGo(sub) {
+    if (['centers', 'inspection', 'carwash', 'prices'].indexOf(sub) < 0) sub = 'hub';
+    NSUB = sub;
+    sheetClose();
+    nearRender();
+  }
+  function nearShell(active, head, body) {
+    return '<div class="backbar"><button class="back" data-nback="1" type="button">‹ 내 주변 찾기</button>' +
+      '<button class="info" data-ninfo="1" type="button">데이터 출처</button></div>' +
+      nearTabs(active) +
+      '<div class="gmhead"><div class="hd"><span class="ic" aria-hidden="true">' + head.icon + '</span>' +
+      '<div><h2>' + esc(head.title) + '</h2><p>' + head.sub + '</p></div></div></div>' + body;
+  }
+  function nearTabs(active) {
+    var T = [['gongim', '공임나라'], ['centers', '서비스센터'], ['inspection', '검사소'],
+      ['carwash', '세차장'], ['prices', '시세표']];
+    return '<div class="ntabs" role="tablist" aria-label="내 주변 찾기">' + T.map(function (t) {
+      return '<button type="button" role="tab" data-ntab="' + t[0] + '" aria-pressed="' + (t[0] === active) + '">' + t[1] + '</button>';
+    }).join('') + '</div>';
+  }
+  function nearIdxApply() {
+    if (!NI) return;
+    var c = NI.centers, s = NI.stations, w = NI.carwash;
+    function set(id, html) { var el = $('#' + id); if (el) el.innerHTML = html; }
+    set('nearSubCenters', '25개 브랜드 · ' + nnum(c.total) + '곳');
+    set('nearSubInsp', '공단 직영 ' + nnum(s.gukdo) + ' · 민간 ' + nnum(s.min) + '곳');
+    set('nearSubWash', nnum(w.total) + '곳 · 가격표 ' + nnum(w.priced) + '곳');
+    set('nearHubNote', '공임나라 586지점 · 서비스센터 ' + nnum(c.total) + '곳 · 검사소 ' + nnum(s.total) + '곳 · 세차장 ' + nnum(w.total) + '곳을 한 화면에 모았습니다. 가까운 순서로 찾아 전화·지도로 바로 이어집니다.');
+  }
+
+  function bindNearCommon(box) {
+    box.addEventListener('click', function (e) {
+      var t = e.target;
+      var tab = t.closest ? t.closest('[data-ntab]') : null;
+      if (tab) {
+        var k = tab.getAttribute('data-ntab');
+        if (k === 'gongim') location.hash = '#gongim';
+        else if (k !== NSUB) location.hash = '#near/' + k;
+        return;
+      }
+      if (t.closest && t.closest('[data-nback]')) { location.hash = '#near'; return; }
+      if (t.closest && t.closest('[data-ninfo]')) { nearInfoSheet(); return; }
+    });
+  }
+
+  /* ── 공식 서비스센터 · 자동차검사소 ─────────────────────── */
+  function mountCenters(kind) {
+    if (nearMounted === kind) return;
+    nearMounted = kind;
+    var V = $('#nearView');
+    var insp = kind === 'inspection';
+    var st = insp ? IV : CV;
+    st.limit = 24;
+    var head = insp
+      ? { icon: '🧾', title: '자동차 검사소', sub: '<span id="cvSub">전국 <b>2,039</b>곳 · 공단 직영 61 + 민간 1,978</span>' }
+      : { icon: '🏢', title: '공식 서비스센터', sub: '<span id="cvSub">전국 <b>3,489</b>곳 · 국산 6 + 수입 19 브랜드</span>' };
+    var second = insp
+      ? '<select id="cvKind" aria-label="구분"><option value="">구분 전체</option><option value="gukdo">공단 직영</option><option value="min">민간 지정</option></select>'
+      : '<select id="cvBrand" aria-label="브랜드"><option value="">브랜드 전체</option></select>';
+    var third = insp
+      ? '<select id="cvTest" aria-label="검사 종류"><option value="">검사 전체</option><option value="종합검사">종합검사</option><option value="정기검사">정기검사</option><option value="이륜차검사">이륜차검사</option><option value="대형">5.5톤 대형</option></select>'
+      : '';
+    V.innerHTML = nearShell(insp ? 'inspection' : 'centers', head,
+      '<div class="gf">' +
+      '  <div class="schips" id="cvSido" role="group" aria-label="시·도 선택"></div>' +
+      '  <div class="gkw"><input id="cvQ" type="search" autocomplete="off" aria-label="이름·주소 검색" placeholder="' + (insp ? '검사소명·주소 검색 — 예: 서산, 종합검사' : '센터명·주소 검색 — 예: 서산, 하이테크') + '"></div>' +
+      '  <div class="grow2"><select id="cvSggu" aria-label="시·군·구"><option value="">시·군·구 전체</option></select>' +
+      (second ? second : '<span></span>') + '</div>' +
+      (third ? '<div class="grow2">' + third + '<select id="cvSort" aria-label="정렬"><option value="">이름순</option><option value="dist">거리순</option></select></div>'
+        : '<div class="nact"><select id="cvSort" aria-label="정렬"><option value="brand">브랜드순</option><option value="">이름순</option><option value="dist">거리순</option></select>' +
+        '<button class="ngeo" id="cvGeo" type="button">📍 내 위치</button></div>') +
+      '</div>' +
+      '<div class="gcnt" id="cvCnt"></div>' +
+      '<div class="glist" id="cvList"></div>' +
+      '<button class="gmore" id="cvMore" type="button" hidden></button>');
+
+    bindNearCommon(V);
+    var qEl = $('#cvQ'), sgEl = $('#cvSggu'), sortEl = $('#cvSort');
+    if (sortEl) sortEl.value = st.sort || '';
+    qEl.addEventListener('input', function () { st.q = qEl.value.trim(); st.limit = 24; cenRender(); });
+    sgEl.addEventListener('change', function () { st.sggu = sgEl.value; st.limit = 24; cenRender(); });
+    if (sortEl) sortEl.addEventListener('change', function () {
+      st.sort = sortEl.value;
+      if (st.sort === 'dist') askGeo(function () { cenRender(); });
+      cenRender();
+    });
+    if (insp) {
+      $('#cvKind').addEventListener('change', function () { IV.kind = this.value; IV.limit = 24; cenRender(); });
+      $('#cvTest').addEventListener('change', function () { IV.test = this.value; IV.limit = 24; cenRender(); });
+    } else {
+      $('#cvBrand').addEventListener('change', function () { CV.brand = this.value; CV.limit = 24; cenRender(); fillSggu(); });
+      var gb = $('#cvGeo');
+      if (gb) gb.addEventListener('click', function () {
+        askGeo(function () { CV.sort = 'dist'; if (sortEl) sortEl.value = 'dist'; gb.setAttribute('aria-pressed', 'true'); cenRender(); });
+      });
+    }
+    cenFillStatic();
+  }
+
+  function cenFillStatic() {
+    var insp = nearMounted === 'inspection';
+    var st = insp ? IV : CV;
+    var sidoBox = $('#cvSido');
+    if (!sidoBox) return;
+    var all = cenList(nearMounted);
+    var cnt = {};
+    all.forEach(function (r) { cnt[r.sido] = (cnt[r.sido] || 0) + 1; });
+    var order = (NI && NI.sido ? NI.sido : Object.keys(cnt)).filter(function (x) { return cnt[x]; });
+    sidoBox.innerHTML = '<button class="schip" data-sido="" aria-pressed="' + (!st.sido) + '">전체<b>' + nnum(all.length) + '</b></button>' +
+      order.map(function (x) {
+        return '<button class="schip" data-sido="' + esc(x) + '" aria-pressed="' + (st.sido === x) + '">' + esc(x) + '<b>' + nnum(cnt[x] || 0) + '</b></button>';
+      }).join('');
+    $$('#cvSido .schip').forEach(function (b) {
+      b.onclick = function () { st.sido = b.getAttribute('data-sido'); st.sggu = ''; st.limit = 24; cenFillStatic(); cenRender(); };
+    });
+    if (!insp && $('#cvBrand') && NI) {
+      var sel = $('#cvBrand'), cur = CV.brand;
+      var dom = [], imp = [];
+      (NI.centers.brands || []).forEach(function (b) { (DOM6.indexOf(b.n) >= 0 ? dom : imp).push(b); });
+      function og(label, list) {
+        return list.length ? '<optgroup label="' + label + '">' + list.map(function (b) {
+          return '<option value="' + esc(b.n) + '">' + esc(b.n) + ' (' + nnum(b.c) + ')</option>';
+        }).join('') + '</optgroup>' : '';
+      }
+      sel.innerHTML = '<option value="">브랜드 전체</option>' + og('국산', dom) + og('수입', imp);
+      sel.value = cur;
+    }
+    fillSggu();
+  }
+  function fillSggu() {
+    var insp = nearMounted === 'inspection';
+    var st = insp ? IV : CV;
+    var sel = $('#cvSggu');
+    if (!sel || !CEN) return;
+    var map = insp ? CEN.ssggu : CEN.sggu;
+    var names = st.sido ? (map[st.sido] || []) : [];
+    if (!st.sido) {
+      var s = {};
+      Object.keys(map).forEach(function (k) { (map[k] || []).forEach(function (n) { s[n] = 1; }); });
+      names = Object.keys(s).sort(function (a, b) { return a.localeCompare(b, 'ko'); });
+    }
+    sel.innerHTML = '<option value="">시·군·구 전체</option>' + names.map(function (n) {
+      return '<option value="' + esc(n) + '">' + esc(n) + '</option>';
+    }).join('');
+    sel.value = st.sggu || '';
+  }
+
+  function cenFiltered() {
+    var insp = nearMounted === 'inspection';
+    var st = insp ? IV : CV;
+    var arr = cenList(nearMounted).filter(function (r) {
+      if (st.sido && r.sido !== st.sido) return false;
+      if (st.sggu && r.sggu !== st.sggu) return false;
+      if (!insp) {
+        if (CV.brand && r.brand !== CV.brand && r.also.indexOf(CV.brand) < 0) return false;
+      } else {
+        if (IV.kind === 'gukdo' && r.type.indexOf('직영') !== 0) return false;
+        if (IV.kind === 'min' && r.type.indexOf('직영') === 0) return false;
+        if (IV.test === '대형') { if (!r.daeyong) return false; }
+        else if (IV.test && (r.type + '|' + r.inspect.join('|')).indexOf(IV.test) < 0) return false;
+      }
+      return nmatch(st.q, [r.name, r.sggu, r.addr, r.sido, insp ? r.type : r.brand + ' ' + r.type].join(' '));
+    });
+    if (st.sort === 'dist' && GEO.lat != null) {
+      arr = arr.map(function (r) { r._km = nearKm(r); return r; })
+        .sort(function (a, b) { return (a._km == null ? 1e9 : a._km) - (b._km == null ? 1e9 : b._km); });
+    } else if (!insp && st.sort === 'brand') {
+      arr = arr.slice().sort(function (a, b) {
+        var ia = BRANDS.indexOf(a.brand), ib = BRANDS.indexOf(b.brand);
+        if (ia < 0) ia = 90; if (ib < 0) ib = 90;
+        return (ia - ib) || a.name.localeCompare(b.name, 'ko');
+      });
+    } else {
+      arr = arr.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+    }
+    return arr;
+  }
+
+  function cenCard(r) {
+    var insp = nearMounted === 'inspection';
+    var km = r._km;
+    var bds = insp
+      ? '<span class="bd' + (r.type.indexOf('직영') === 0 ? ' day' : '') + '">' + esc(r.type) + '</span>' +
+        (r.daeyong ? '<span class="bd tire">5.5톤 대형</span>' : '')
+      : '<span class="bd">' + esc(r.type) + '</span>' +
+        r.also.map(function (b) { return '<span class="bd imp">' + esc(b) + '</span>'; }).join('');
+    var meta = [telA(r.tel), r.hours ? '<span class="hr">' + esc(hShort(r.hours)) + '</span>' : ''].filter(Boolean).join(' ');
+    return '<article class="gcard">' +
+      '<div class="r1"><span class="nm">' + esc(r.name) + '</span>' +
+      (insp ? '' : '<span class="brd">' + esc(r.brand) + '</span>') + bds +
+      (km != null ? '<span class="dst">' + distTxt(km) + '</span>' : '') + '</div>' +
+      '<p class="ad">' + esc(r.addr) + '</p>' +
+      (meta ? '<div class="mt">' + meta + '</div>' : '') +
+      mapLk(r.name, r.addr, r.lat, r.lng) +
+      '</article>';
+  }
+
+  function cenRender() {
+    if (NSUB !== 'centers' && NSUB !== 'inspection') return;
+    if ($('#nearView').hidden) return;
+    var insp = nearMounted === 'inspection';
+    var st = insp ? IV : CV;
+    var list = $('#cvList'), cntEl = $('#cvCnt'), more = $('#cvMore');
+    if (!list) return;
+    if (!CEN) {
+      cntEl.textContent = '';
+      list.innerHTML = '<div class="gempty">' + (insp ? '검사소' : '센터') + ' 정보를 불러오는 중입니다…</div>';
+      more.hidden = true;
+      Promise.all([nearCenters(), nearIndex()]).then(function () {
+        if (!CEN) { list.innerHTML = '<div class="gempty"><b>데이터를 불러오지 못했습니다</b>잠시 뒤 다시 시도해 주세요.</div>'; return; }
+        cenFillStatic(); cenRender();
+      });
+      return;
+    }
+    var res = cenFiltered();
+    var part = res.slice(0, st.limit);
+    cntEl.innerHTML = '<b>' + nnum(res.length) + '</b>곳' +
+      (st.sido ? ' · ' + esc(st.sido) : '') + (st.sggu ? ' ' + esc(st.sggu) : '') +
+      (!insp && CV.brand ? ' · ' + esc(CV.brand) : '') +
+      (insp && IV.kind ? ' · ' + (IV.kind === 'gukdo' ? '공단 직영' : '민간 지정') : '') +
+      (st.sort === 'dist' && GEO.lat != null ? ' · 가까운 순' : '');
+    list.innerHTML = part.length ? part.map(cenCard).join('')
+      : '<div class="gempty"><b>조건에 맞는 ' + (insp ? '검사소가' : '센터가') + ' 없습니다</b>시·도나 검색어를 바꿔 보세요.</div>';
+    more.hidden = res.length <= part.length;
+    more.textContent = '더 보기 (' + part.length + '/' + nnum(res.length) + ')';
+    more.onclick = function () { st.limit += 30; cenRender(); };
+  }
+
+  /* ── 전국 세차장 ──────────────────────────────────────── */
+  function mountCarwash() {
+    if (nearMounted === 'carwash') return;
+    nearMounted = 'carwash';
+    CW.rows = null; CW.sido = ''; CW.slug = ''; CW.type = ''; CW.q = ''; CW.limit = 24; CW.only24 = false; CW.priced = false;
+    var V = $('#nearView');
+    V.innerHTML = nearShell('carwash',
+      { icon: '🚿', title: '전국 세차장', sub: '<span id="cwSub">전국 <b>14,964</b>곳 · 사장님 가격표 2,298곳</span>' },
+      '<div class="gf" id="cwPickBox">' +
+      '  <div class="nact"><button class="ngeo" id="cwGeo" type="button">📍 내 위치로 가까운 곳</button>' +
+      '  <span class="nhelp">시·도를 고르면 그 지역 세차장을 가격·영업시간까지 보여 줍니다</span></div>' +
+      '  <div class="sido-chips" id="cwPick"></div>' +
+      '</div>' +
+      '<div id="cwBody" hidden>' +
+      '  <div class="gf">' +
+      '    <div class="schips" id="cwSido"></div>' +
+      '    <div class="gkw"><input id="cwQ" type="search" autocomplete="off" aria-label="세차장 이름·주소 검색" placeholder="세차장 이름·주소 검색 — 예: 손세차, 역삼"></div>' +
+      '    <div class="schips cats" id="cwType" style="margin-top:8px"></div>' +
+      '    <div class="nact"><select id="cwSort" aria-label="정렬">' +
+      '      <option value="name">이름순</option><option value="price">가격 낮은순</option><option value="priced">가격 높은순</option><option value="dist">거리순</option></select>' +
+      '      <button class="nflag" id="cwPriced" type="button" aria-pressed="false">가격표 있는 곳</button>' +
+      '      <button class="nflag" id="cw24" type="button" aria-pressed="false">24시간</button></div>' +
+      '  </div>' +
+      '  <div class="gcnt" id="cwCnt"></div>' +
+      '  <div class="glist" id="cwList"></div>' +
+      '  <button class="gmore" id="cwMore" type="button" hidden></button>' +
+      '</div>');
+    bindNearCommon(V);
+    nearIndex().then(function () {
+      if (!NI) return;
+      $('#cwPick').innerHTML = (NI.carwash.sido || []).map(function (m) {
+        return '<button type="button" class="schip big" data-cws="' + esc(m.n) + '">' + esc(m.n) + '<b>' + nnum(m.c) + '</b></button>';
+      }).join('');
+      $$('#cwPick button').forEach(function (b) {
+        b.onclick = function () { cwPickSido(b.getAttribute('data-cws')); };
+      });
+      var sub = $('#cwSub');
+      if (sub) sub.innerHTML = '전국 <b>' + nnum(NI.carwash.total) + '</b>곳 · 사장님 가격표 ' + nnum(NI.carwash.priced) + '곳';
+      var saved = '';
+      try { saved = localStorage.getItem('parts_near_sido') || ''; } catch (e) {}
+      if (saved && nearSidoMeta(saved)) cwPickSido(saved, true);
+    });
+    $('#cwGeo').addEventListener('click', function () {
+      var btn = this;
+      askGeo(function () {
+        var best = null, bestKm = 1e9;
+        (NI && NI.carwash.sido ? NI.carwash.sido : []).forEach(function (m) {
+          var km = distKm(GEO.lat, GEO.lng, m.lat, m.lng);
+          if (km != null && km < bestKm) { bestKm = km; best = m; }
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        if (best) cwPickSido(best.n, true);
+      });
+    });
+    $('#cwQ').addEventListener('input', function () { CW.q = this.value.trim(); CW.limit = 24; cwRender(); });
+    $('#cwSort').addEventListener('change', function () {
+      CW.sort = this.value;
+      if (CW.sort === 'dist') askGeo(function () { cwRender(); });
+      cwRender();
+    });
+    $('#cwPriced').addEventListener('click', function () {
+      CW.priced = !CW.priced; this.setAttribute('aria-pressed', String(CW.priced)); CW.limit = 24; cwRender();
+    });
+    $('#cw24').addEventListener('click', function () {
+      CW.only24 = !CW.only24; this.setAttribute('aria-pressed', String(CW.only24)); CW.limit = 24; cwRender();
+    });
+    $('#cwMore').onclick = function () { CW.limit += 30; cwRender(); };
+  }
+
+  function cwPickSido(sido, keepPick) {
+    CW.sido = sido; CW.type = ''; CW.q = ''; CW.limit = 24;
+    try { localStorage.setItem('parts_near_sido', sido); } catch (e) {}
+    var qEl = $('#cwQ'); if (qEl) qEl.value = '';
+    $('#cwPickBox').hidden = true;
+    $('#cwBody').hidden = false;
+    cwRender();
+  }
+
+  function cwFiltered() {
+    var rows = CW.rows || [];
+    var arr = rows.filter(function (r) {
+      if (CW.type && r.types.indexOf(CW.type) < 0) return false;
+      if (CW.only24 && !r.h24) return false;
+      if (CW.priced && !r.price.length) return false;
+      return nmatch(CW.q, [r.name, r.sggu, r.addr, r.types.join(' ')].join(' '));
+    });
+    if (CW.sort === 'dist' && GEO.lat != null) {
+      arr = arr.map(function (r) { r._km = nearKm(r); return r; })
+        .sort(function (a, b) { return (a._km == null ? 1e9 : a._km) - (b._km == null ? 1e9 : b._km); });
+    } else if (CW.sort === 'price') {
+      arr = arr.slice().sort(function (a, b) {
+        var pa = a.pmin == null ? 1e12 : a.pmin, pb = b.pmin == null ? 1e12 : b.pmin;
+        return (pa - pb) || a.name.localeCompare(b.name, 'ko');
+      });
+    } else if (CW.sort === 'priced') {
+      arr = arr.slice().sort(function (a, b) {
+        var pa = a.pmax == null ? -1 : a.pmax, pb = b.pmax == null ? -1 : b.pmax;
+        return (pb - pa) || a.name.localeCompare(b.name, 'ko');
+      });
+    } else {
+      arr = arr.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ko'); });
+    }
+    return arr;
+  }
+
+  function cwCard(r, i) {
+    var km = r._km;
+    var bds = r.types.map(function (t) { return '<span class="bd">' + esc(t) + '</span>'; }).join('') +
+      (r.h24 ? '<span class="bd day">24시간</span>' : '');
+    var priceLine = '';
+    if (r.price.length) {
+      priceLine = '<div class="cwprice"><span class="pv">' + (r.pmin !== r.pmax ? nnum(r.pmin) + '~' + nnum(r.pmax) : nnum(r.pmin)) + '원</span>' +
+        '<span class="pn">가격표 ' + r.price.length + '개</span>' +
+        '<button type="button" data-cwd="' + i + '">가격표 보기</button></div>';
+    } else {
+      priceLine = '<div class="cwprice"><span class="pn">가격표 미등록</span><button type="button" data-cwd="' + i + '">상세 보기</button></div>';
+    }
+    var meta = [telA(r.tel), r.hours ? '<span class="hr">' + esc(hShort(r.hours)) + '</span>' : ''].filter(Boolean).join(' ');
+    return '<article class="gcard">' +
+      '<div class="r1"><span class="nm">' + esc(r.name) + '</span>' + bds +
+      (km != null ? '<span class="dst">' + distTxt(km) + '</span>' : '') + '</div>' +
+      '<p class="ad">' + esc(r.addr) + '</p>' +
+      (meta ? '<div class="mt">' + meta + '</div>' : '') +
+      priceLine + '</article>';
+  }
+
+  function cwRender() {
+    if (NSUB !== 'carwash' || !CW.sido) return;
+    var list = $('#cwList'), cntEl = $('#cwCnt'), more = $('#cwMore');
+    if (!list) return;
+    if (!CW.rows) {
+      list.innerHTML = '<div class="gempty">' + esc(CW.sido) + ' 세차장을 불러오는 중입니다…</div>';
+      cntEl.textContent = '';
+      more.hidden = true;
+      Promise.all([nearWash(CW.sido), nearIndex()]).then(function (r) {
+        if (!r[0]) { list.innerHTML = '<div class="gempty"><b>데이터를 불러오지 못했습니다</b>잠시 뒤 다시 시도해 주세요.</div>'; return; }
+        cwFillFilters();
+        cwRender();
+      });
+      return;
+    }
+    var res = cwFiltered();
+    var part = res.slice(0, CW.limit);
+    cntEl.innerHTML = esc(CW.sido) + ' <b>' + nnum(res.length) + '</b>곳' +
+      (CW.type ? ' · ' + esc(CW.type) : '') + (CW.priced ? ' · 가격표 있음' : '') +
+      (CW.only24 ? ' · 24시간' : '') + (CW.sort === 'dist' && GEO.lat != null ? ' · 가까운 순' : '');
+    list.innerHTML = part.length ? part.map(function (r, i) { return cwCard(r, i); }).join('')
+      : '<div class="gempty"><b>조건에 맞는 세차장이 없습니다</b>유형·검색어를 바꿔 보세요.</div>';
+    more.hidden = res.length <= part.length;
+    more.textContent = '더 보기 (' + part.length + '/' + nnum(res.length) + ')';
+    $$('#cwList [data-cwd]').forEach(function (b) {
+      b.onclick = function () { cwSheet(Number(b.getAttribute('data-cwd'))); };
+    });
+  }
+
+  function cwFillFilters() {
+    var box = $('#cwSido');
+    if (!box || !NI) return;
+    var rows = CW.rows || [], cnt = {}, total = rows.length;
+    rows.forEach(function (r) { r.types.forEach(function (t) { cnt[t] = (cnt[t] || 0) + 1; }); });
+    box.innerHTML = (NI.carwash.sido || []).map(function (m) {
+      return '<button class="schip" data-sido="' + esc(m.n) + '" aria-pressed="' + (CW.sido === m.n) + '">' + esc(m.n) + '<b>' + nnum(m.c) + '</b></button>';
+    }).join('');
+    $$('#cwSido .schip').forEach(function (b) {
+      b.onclick = function () {
+        if (b.getAttribute('data-sido') === CW.sido) { $('#cwPickBox').hidden = false; $('#cwBody').hidden = true; CW.sido = ''; return; }
+        CW.sido = ''; cwPickSido(b.getAttribute('data-sido'));
+      };
+    });
+    var order = ['셀프', '노터치', '자동', '주유소', '손세차', '디테일링', '스팀', '출장', '일반', '기타'];
+    var tbox = $('#cwType');
+    tbox.innerHTML = '<button class="schip" data-t="" aria-pressed="' + (!CW.type) + '">유형 전체<b>' + nnum(total) + '</b></button>' +
+      order.filter(function (t) { return cnt[t]; }).map(function (t) {
+        return '<button class="schip" data-t="' + esc(t) + '" aria-pressed="' + (CW.type === t) + '">' + esc(t) + '<b>' + nnum(cnt[t]) + '</b></button>';
+      }).join('');
+    $$('#cwType .schip').forEach(function (b) {
+      b.onclick = function () { CW.type = b.getAttribute('data-t'); CW.limit = 24; cwFillFilters(); cwRender(); };
+    });
+  }
+
+  /* ── 세차장 상세 시트 ─────────────────────────────────── */
+  function sheetOpen(html) {
+    var el = $('#nearSheet');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'nearSheet'; el.className = 'nsheet';
+      el.innerHTML = '<div class="nsh-bd" data-x="1"></div><div class="nsh-pnl" role="dialog" aria-modal="true"><div id="nshBody"></div></div>';
+      document.body.appendChild(el);
+      el.addEventListener('click', function (e) {
+        if (e.target.getAttribute && e.target.getAttribute('data-x')) sheetClose();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sheetClose(); });
+    }
+    $('#nshBody').innerHTML = html;
+    el.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function sheetClose() {
+    var el = $('#nearSheet');
+    if (el) el.classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  function cwSheet(i) {
+    var r = (cwFiltered())[i] || (CW.rows || [])[i];
+    if (!r) return;
+    var km = GEO.lat != null ? nearKm(r) : null;
+    var h = '<div class="nsh-h"><div><span class="nsh-k">' + r.types.map(esc).join(' · ') + '</span>' +
+      '<h3>' + esc(r.name) + '</h3></div><button class="nsh-x" type="button" data-x="1" aria-label="닫기">✕</button></div>';
+    h += '<p class="nsh-ad">' + esc(r.addr) + (km != null ? ' <span class="dst">' + distTxt(km) + '</span>' : '') + '</p>';
+    h += '<div class="nsh-mt">' + (r.tel ? telA(r.tel) : '<span class="hr">전화번호 미등록</span>') +
+      (r.hours ? '<span class="hr">' + esc(r.hours) + '</span>' : '') +
+      (r.h24 ? '<span class="bd day">24시간</span>' : '') + '</div>';
+    if (r.feats.length) {
+      h += '<div class="nsh-tags">' + r.feats.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>';
+    }
+    if (r.price.length) {
+      h += '<h4 class="nsh-h4">사장님 등록 가격표<span>' + r.price.length + '개 · 최저 ' + nnum(r.pmin) + '원~</span></h4>' +
+        '<div class="ptb">' + r.price.map(function (p) {
+          return '<div class="ptr"><span>' + esc(p[0]) + '</span><b>' + nnum(p[1]) + '원</b></div>';
+        }).join('') + '</div>';
+    } else {
+      h += '<p class="nsh-no">이 매장은 등록된 가격표가 없습니다. 전화로 문의하세요.</p>';
+    }
+    h += mapLk(r.name, r.addr, r.lat, r.lng);
+    if (r.home) h += '<a class="nsh-home" href="' + esc(r.home) + '" target="_blank" rel="noopener nofollow">매장 홈페이지·SNS 열기 →</a>';
+    h += '<p class="nsh-src">주소·전화·영업시간·가격표는 카카오·네이버 지도 공개 정보(2026-12-17 기준)입니다. 방문 전에 전화로 확인하세요.</p>';
+    sheetOpen(h);
+  }
+
+  /* ── 세차 시세표 ─────────────────────────────────────── */
+  function mountPrices() {
+    if (nearMounted === 'prices') return;
+    nearMounted = 'prices';
+    var V = $('#nearView');
+    V.innerHTML = nearShell('prices',
+      { icon: '💰', title: '세차 시세표', sub: '전국 세차장 가격표 2,298곳을 유형별로 모은 중앙값과 대표 코스' },
+      '<div id="prList"></div>' +
+      '<div class="gnote"><h4>읽는 법</h4><ul>' +
+      '<li>가격은 각 매장이 공개한 <b>가격표의 최저가</b> 기준입니다(코스 구성에 따라 실제 결제 금액은 다릅니다).</li>' +
+      '<li><b>중앙값</b>은 매장을 가격순으로 세웠을 때 한가운데 값 — 평균보다 이상치(초고가 디테일링)에 흔들리지 않습니다.</li>' +
+      '<li><b>가운데 50%</b>는 값이 싼 쪽 25%~75% 구간 — “보통 이 정도”를 보여 줍니다.</li>' +
+      '<li>가격표가 없는 매장은 시세에서 빠져 있고, 지도 앱 가격은 바뀔 수 있습니다.</li>' +
+      '</ul><p class="src">출처 — 카카오·네이버 지도 플레이스 공개 가격표 2,298곳 · 2026-12-17 수집. <b>일반</b>·<b>기타</b> 유형은 성격이 섞여 있어 시세표에서 뺐습니다.</p></div>');
+    bindNearCommon(V);
+  }
+  function prRender() {
+    if (NSUB !== 'prices') return;
+    var box = $('#prList');
+    if (!box) return;
+    if (!NI) {
+      box.innerHTML = '<div class="gempty">시세를 불러오는 중입니다…</div>';
+      nearIndex().then(function () { prRender(); });
+      return;
+    }
+    var P = NI.price || {}, order = ['셀프', '노터치', '자동', '주유소', '손세차', '디테일링', '스팀', '출장'];
+    var maxAll = 0;
+    order.forEach(function (t) { if (P[t] && P[t].max > maxAll) maxAll = P[t].max; });
+    var lg = function (v) { return Math.max(0.02, Math.log10(Math.max(1, v)) / Math.log10(Math.max(10, maxAll))); };
+    box.innerHTML = '<div class="pgrid">' + order.filter(function (t) { return P[t]; }).map(function (t) {
+      var d = P[t];
+      var bandL = lg(d.p25) * 100, bandW = Math.max(1.5, (lg(d.p75) - lg(d.p25)) * 100);
+      var medL = lg(d.median) * 100;
+      return '<div class="pcard">' +
+        '<div class="pc-h"><b>' + esc(t) + '</b><span class="pc-n">가격표 ' + nnum(d.stores) + '곳</span></div>' +
+        '<div class="pc-m"><span>중앙값</span><b>' + nnum(d.median) + '원</b></div>' +
+        '<div class="pc-bar" aria-hidden="true"><i style="left:' + bandL.toFixed(1) + '%;width:' + bandW.toFixed(1) + '%"></i><u style="left:' + medL.toFixed(1) + '%"></u></div>' +
+        '<div class="pc-l"><span>최저 ' + nnum(d.min) + '원</span><span>가운데 50% ' + nnum(d.p25) + '~' + nnum(d.p75) + '원</span><span>최고 ' + nnum(d.max) + '원</span></div>' +
+        (d.courses && d.courses.length ? '<p class="pc-c">많이 쓰는 코스 — ' + d.courses.map(esc).join(' · ') + '</p>' : '') +
+        '</div>';
+    }).join('') + '</div><p class="nearnote">가격표가 있는 세차장 ' + nnum(NI.carwash.priced) + '곳 중 유형별 집계입니다. <a href="#near/carwash">지역 세차장 찾기 →</a></p>';
+  }
+
+  /* ── 데이터 출처 시트 ────────────────────────────────── */
+  function nearInfoSheet() {
+    sheetOpen('<div class="nsh-h"><div><h3>내 주변 찾기 데이터</h3><span class="nsh-k">2026-12-17 수집</span></div>' +
+      '<button class="nsh-x" type="button" data-x="1" aria-label="닫기">✕</button></div>' +
+      '<div class="nsh-info">' +
+      '<h4>공식 서비스센터 3,489곳</h4><p>현대(블루핸즈·하이테크센터), 기아(오토큐) 공식 네트워크 검색과 네이버 지도 브랜드별 지역검색으로 모았습니다. 국산 6 + 수입 19 브랜드. 정비와 무관한 2건(열쇠콜·현대하이카손해사정)은 뺐습니다.</p>' +
+      '<h4>자동차 검사소 2,039곳</h4><p>한국교통안전공단 오시는 길(직영 61곳)과 지정정비사업자 공개 데이터(민간 1,978곳), 전국자동차검사소표준데이터를 합쳤습니다.</p>' +
+      '<h4>전국 세차장 14,964곳</h4><p>카카오 로컬·플레이스와 네이버 지도·플레이스 공개 정보(상호·주소·좌표·전화·영업시간·시설·가격표)를 모은 것입니다. 가격표는 사장님이 공개 등록한 2,298곳만 있습니다.</p>' +
+      '<h4>알아 둘 것</h4><ul>' +
+      '<li>운영시간은 출처에 있는 값만 넣었고, 비어 있으면 표시하지 않습니다.</li>' +
+      '<li>현대·기아 서비스센터의 운영시간은 제조사 네트워크 공통 안내(평일 08:30~17:30)로, 지점별로 다를 수 있습니다.</li>' +
+      '<li>좌표가 없는 곳은 거리 계산에서 뒤로 밀립니다.</li>' +
+      '<li>방문 전에 전화로 확인하세요. 이 사이트는 각 사 공식 자료가 아닙니다.</li>' +
+      '</ul></div>');
+  }
+
+  /* ── 허브 카드 → 화면 ────────────────────────────────── */
+  function bindNearHub() {
+    var info = $('#nearInfoBtn');
+    if (info) info.addEventListener('click', nearInfoSheet);
+    $$('#nearHub [data-near]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-near');
+        track('near-' + k);
+        location.hash = '#near/' + k;
+      });
+    });
+  }
+  window.AuxNear = { add: function (m) { if (m && m.open) m.open(); }, render: nearRender };
 
   /* ══ 2. 운전자 필수 도우미 ═══════════════════════════════ */
   var TOOLS = [
@@ -1157,6 +1816,7 @@
   function init() {
     if (!NEAR && !HE && !CA) return;
     bindHome();
+    bindNearHub();
     helperRender();
     var h = location.hash.slice(1);
     if (auxId(h)) route(h);

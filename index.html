@@ -74,7 +74,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/estimator.css?v=20261217l">
-<link rel="stylesheet" href="assets/aux.css?v=20261217a">
+<link rel="stylesheet" href="assets/aux.css?v=20261217c">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 586개 공임나라 표준공임까지 한 화면에.">
 <meta property="og:type" content="website">
@@ -841,7 +841,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       </div>
       <button class="hm hm-near" id="nearBtn" type="button">
         <span class="ic" aria-hidden="true">📍</span>
-        <span class="tx"><b>내 주변 찾기</b><em>공임나라 586지점·공임표</em></span>
+        <span class="tx"><b>내 주변 찾기</b><em class="keep">공임나라 · 서비스센터 · 검사소 · 세차장</em></span>
       </button>
       <button class="hm hm-help" id="helpBtn" type="button">
         <span class="ic" aria-hidden="true">🚨</span>
@@ -1053,24 +1053,55 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     </div>
   </section>
 
-  <!-- 📍 내 주변 찾기 — 지금은 공임나라. 세차장·서비스센터/검사소 데이터가 도착하면
-       #nearGrid 에 카드를 한 장 더 넣는다(assets/aux.js 의 AuxNear.add). -->
+  <!-- 📍 내 주변 찾기 — 공임나라·서비스센터·검사소·세차장·세차 시세표
+       (assets/aux.js 의 #near 허브가 그린다. 데이터는 data/near/ 에서 그때 받는다) -->
   <section id="nearSec" hidden>
-    <div class="backbar">
+    <div class="backbar" id="nearTopBar">
       <button class="back" id="nearBack" type="button">‹ 처음으로</button>
+      <button class="info" id="nearInfoBtn" type="button">데이터 출처</button>
     </div>
-    <div class="hubhead">
-      <span class="ic" aria-hidden="true">📍</span>
-      <div><h2>내 주변 찾기</h2><p>차를 고치고 손질할 곳을 가까운 순서로 찾습니다.</p></div>
+
+    <div id="nearHub">
+      <div class="hubhead">
+        <span class="ic" aria-hidden="true">📍</span>
+        <div><h2>내 주변 찾기</h2><p>공임나라·서비스센터·검사소·세차장을 가까운 순서로 찾습니다.</p></div>
+      </div>
+      <div class="neargrid">
+        <button class="nearcard" id="gongimBtn" type="button">
+          <span class="ic" aria-hidden="true">🔧</span>
+          <span class="tx"><b>공임나라</b><em id="gongimEntrySub">전국 586개 지점 · 표준공임 정가제(부가세 포함)</em></span>
+          <span class="tag">지점·공임표</span>
+          <span class="arw" aria-hidden="true">›</span>
+        </button>
+        <button class="nearcard" type="button" data-near="centers">
+          <span class="ic" aria-hidden="true">🏢</span>
+          <span class="tx"><b>공식 서비스센터</b><em id="nearSubCenters">25개 브랜드 · 3,489곳</em></span>
+          <span class="tag">브랜드·지역</span>
+          <span class="arw" aria-hidden="true">›</span>
+        </button>
+        <button class="nearcard" type="button" data-near="inspection">
+          <span class="ic" aria-hidden="true">🧾</span>
+          <span class="tx"><b>자동차 검사소</b><em id="nearSubInsp">공단 직영 61 · 민간 1,978곳</em></span>
+          <span class="tag">지역·검사종류</span>
+          <span class="arw" aria-hidden="true">›</span>
+        </button>
+        <button class="nearcard" type="button" data-near="carwash">
+          <span class="ic" aria-hidden="true">🚿</span>
+          <span class="tx"><b>전국 세차장</b><em id="nearSubWash">14,964곳 · 가격표 2,298곳</em></span>
+          <span class="tag">가격·영업시간</span>
+          <span class="arw" aria-hidden="true">›</span>
+        </button>
+        <button class="nearcard wide" type="button" data-near="prices">
+          <span class="ic" aria-hidden="true">💰</span>
+          <span class="tx"><b>세차 시세표</b><em>유형별 중앙값·대표 코스 8종</em></span>
+          <span class="tag">셀프~디테일링</span>
+          <span class="arw" aria-hidden="true">›</span>
+        </button>
+      </div>
+      <p class="nearnote" id="nearHubNote">공임나라 586지점 · 서비스센터 3,489곳 · 검사소 2,039곳 · 세차장 14,964곳을 한 화면에 모았습니다. 가까운 순서로 찾아 전화·지도로 바로 이어집니다.</p>
     </div>
-    <div class="neargrid" id="nearGrid">
-      <button class="nearcard" id="gongimBtn" type="button">
-        <span class="ic" aria-hidden="true">🔧</span>
-        <span class="tx"><b>공임나라</b><em id="gongimEntrySub">전국 586개 지점 · 표준공임 정가제(부가세 포함)</em></span>
-        <span class="tag" style="font-size:11px;color:var(--sub);font-weight:700">지점·공임표</span>
-        <span class="arw" aria-hidden="true">›</span>
-      </button>
-    </div>
+
+    <div id="nearView" hidden></div>
   </section>
 
   <!-- 🚨 운전자 필수 도우미 (assets/aux.js 가 내용을 그린다) -->
@@ -1105,7 +1136,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <li>엔진오일은 점도보다 <b>규격(API SP·ILSAC GF-6·ACEA C2/C3 등)</b>이 우선입니다.</li>
       </ul>
     </details>
-    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-16 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다.</p>
+    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-17 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다.</p>
   </div>
 </main>
 
@@ -2686,6 +2717,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 })();
 </script>
 <script src="assets/estimator.js?v=20261217l"></script>
-<script src="assets/aux.js?v=20261217a"></script>
+<script src="assets/aux.js?v=20261217c"></script>
 </body>
 </html>
