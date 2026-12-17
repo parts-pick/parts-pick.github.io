@@ -12,8 +12,8 @@
 .hm:hover{border-color:#c8d4e6;box-shadow:0 2px 4px rgba(15,37,68,.06),0 12px 28px rgba(15,37,68,.09)}
 .hm:active{transform:translateY(1px)}
 .hm .ic{
-  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;
-  background:var(--blue-soft);margin-bottom:3px;
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:19px;
+  background:var(--blue-soft);margin-bottom:4px;line-height:1;
 }
 .hm b{font-size:13.5px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
 .hm em{font-style:normal;font-size:11.5px;color:var(--sub);line-height:1.3}
