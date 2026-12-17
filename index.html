@@ -443,7 +443,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .up-sub{margin:0 2px 9px;font-size:11px;color:var(--sub);line-height:1.5;word-break:keep-all}
 .up-sub b{color:var(--ink2);font-weight:700}
 .up-rail-wrap{position:relative}
-.up-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,68vw);gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1px 2px 4px}
+.up-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,68vw);gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1px 2px 4px;cursor:grab}
+.up-rail.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .up-rail::-webkit-scrollbar{display:none}
 .up-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.94);color:var(--navy);font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(15,37,68,.2);z-index:4;padding:0;transition:opacity .15s,transform .1s}
 .up-nav.prev{left:6px}
@@ -2366,7 +2367,29 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     document.body.style.overflow = '';
   }
 
+  var dragDown = false, dragMoved = false, dragStartX = 0, dragStartLeft = 0;
+  rail.addEventListener('mousedown', function(e){
+    if (e.button !== 0) return;
+    dragDown = true; dragMoved = false;
+    dragStartX = e.clientX; dragStartLeft = rail.scrollLeft;
+    rail.classList.add('dragging');
+  });
+  window.addEventListener('mousemove', function(e){
+    if (!dragDown) return;
+    var dx = e.clientX - dragStartX;
+    if (Math.abs(dx) > 5) dragMoved = true;
+    if (dragMoved) rail.scrollLeft = dragStartLeft - dx;
+  });
+  window.addEventListener('mouseup', function(){
+    if (!dragDown) return;
+    dragDown = false;
+    rail.classList.remove('dragging');
+    if (dragMoved) setTimeout(function(){ dragMoved = false; }, 60);
+  });
+  rail.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
   rail.addEventListener('click', function(e){
+    if (dragMoved) { e.preventDefault(); e.stopPropagation(); return; }
     var b = e.target.closest ? e.target.closest('.upcard') : null;
     if (!b) return;
     var it = items.filter(function(x){ return x.id === b.dataset.id; })[0];
