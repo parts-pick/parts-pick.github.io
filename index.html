@@ -68,7 +68,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/estimator.css?v=20261217c">
+<link rel="stylesheet" href="assets/estimator.css?v=20261217e">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 586개 공임나라 표준공임까지 한 화면에.">
 <meta property="og:type" content="website">
@@ -1073,18 +1073,18 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     <button class="eb-sum" type="button" data-act="summary">
       <span class="lb">총 차량 가격</span>
       <b id="ebTotal">0원</b>
-      <span class="bd" id="ebBreak"></span>
+      <span class="brk" id="ebBreak"></span>
     </button>
     <button class="eb-ic" type="button" data-act="reset">초기화</button>
     <button class="eb-ic primary" type="button" data-act="copy">견적 복사</button>
   </div>
 </div>
 <div class="est-modal" id="estOptModal" hidden>
-  <div class="bd"></div>
+  <div class="est-bd"></div>
   <div class="pn" role="dialog" aria-modal="true"><button class="x" type="button" aria-label="닫기">✕</button><div id="estOptBody"></div></div>
 </div>
 <div class="est-modal" id="estSumModal" hidden>
-  <div class="bd"></div>
+  <div class="est-bd"></div>
   <div class="pn" role="dialog" aria-modal="true"><button class="x" type="button" aria-label="닫기">✕</button><div id="estSumBody"></div></div>
 </div>
 <div class="est-toast" id="estToast"></div>
@@ -2627,6 +2627,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261217c"></script>
+<script src="assets/estimator.js?v=20261217e"></script>
 </body>
 </html>

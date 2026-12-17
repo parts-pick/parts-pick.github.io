@@ -15,6 +15,9 @@
     });
   }
   function won(n) { return Math.round(n || 0).toLocaleString('ko-KR'); }
+  var CAR_SVG = '<svg viewBox="0 0 64 26" width="86" height="35" aria-hidden="true" fill="none">' +
+    '<path d="M6 19.6v-3.4c0-1.1.8-2 1.8-2.3l6.4-1.6 5.2-5.1c.8-.8 1.9-1.3 3-1.3h9.4c1.2 0 2.3.5 3.1 1.4l4 4.5 7.1 1.6c1.1.3 1.9 1.2 1.9 2.3v4.4h-3.6a3.6 3.6 0 0 0-7.2 0H24.4a3.6 3.6 0 0 0-7.2 0z" fill="#b9c8db"/>' +
+    '<circle cx="20.8" cy="19.9" r="2.4" fill="#8ea3bd"/><circle cx="37.6" cy="19.9" r="2.4" fill="#8ea3bd"/></svg>';
   function track(ev) { try { if (window.trackCar) window.trackCar(ev); } catch (e) {} }
   function num(v) { return typeof v === 'number' ? v : 0; }
 
@@ -102,8 +105,8 @@
     }
     $('#estModels').innerHTML = list.map(function (m) {
       var img = m.image
-        ? '<img src="' + esc(m.image) + '" alt="' + esc(m.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
-        : '<span class="ph">' + esc(m.brand_name || '') + '<br>' + esc(m.name) + '</span>';
+        ? '<img src="' + esc(m.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+        : '<span class="ph">' + CAR_SVG + '<br>' + esc(m.name) + '</span>';
       var badge = m.config === 'bto' ? '<span class="emc-badge bto">BTO 조합</span>' : '';
       var range = m.price_from
         ? (m.price_to && m.price_to > m.price_from
@@ -772,7 +775,7 @@
       });
     });
     document.addEventListener('click', function (e) {
-      if (e.target.classList && e.target.classList.contains('bd') && e.target.closest('.est-modal')) {
+      if (e.target.classList && e.target.classList.contains('est-bd') && e.target.closest('.est-modal')) {
         e.target.closest('.est-modal').hidden = true;
         document.body.style.overflow = '';
       }
