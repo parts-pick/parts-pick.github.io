@@ -68,7 +68,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/estimator.css?v=20261217j">
+<link rel="stylesheet" href="assets/estimator.css?v=20261217k">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 586개 공임나라 표준공임까지 한 화면에.">
 <meta property="og:type" content="website">
@@ -1071,9 +1071,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 <div class="est-bottombar" id="estBar" hidden>
   <div class="eb-in">
     <button class="eb-sum" type="button" data-act="summary">
-      <span class="lb">총 차량 가격</span>
+      <span class="lb">총 차량 가격 <i class="brk" id="ebBreak"></i></span>
       <b id="ebTotal">0원</b>
-      <span class="brk" id="ebBreak"></span>
     </button>
     <button class="eb-ic" type="button" data-act="reset">초기화</button>
     <button class="eb-ic primary" type="button" data-act="copy">견적 복사</button>
@@ -2627,6 +2626,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261217j"></script>
+<script src="assets/estimator.js?v=20261217k"></script>
 </body>
 </html>
