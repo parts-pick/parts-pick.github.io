@@ -215,9 +215,15 @@
 .ftable .none{color:var(--mute)}
 .ftablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff;max-height:560px}
 @media (max-width:560px){
-  .ftable{font-size:12px}
-  .ftable th,.ftable td{padding:8px 6px}
+  .ftable{font-size:11.5px;table-layout:fixed}
+  .ftable th,.ftable td{padding:8px 5px}
+  .ftable th:nth-child(1),.ftable td:nth-child(1){width:46%}
+  .ftable th:nth-child(2),.ftable td:nth-child(2){width:22%}
+  .ftable th:nth-child(3),.ftable td:nth-child(3){width:22%}
+  .ftable th:nth-child(4),.ftable td:nth-child(4){width:10%}
+  .ftable td.num{font-size:11.5px}
 }
+.ftable td,.ftable th{word-break:keep-all}
 
 /* ── 타이어 가이드 ─────────────────────────────────── */
 .sizeviz{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
@@ -285,6 +291,13 @@
 .rp .prow .cg{color:var(--blue);border-color:#cfe0ff;background:#f8fbff;font-weight:700}
 .rp .empty{padding:14px;text-align:center;color:var(--sub);font-size:12.5px}
 .rp .note{margin:11px 0 0;font-size:11.5px;color:var(--sub);line-height:1.55}
+
+/* 차종 상세 타이어 카드 → 타이어 가이드 */
+.tire-guide{
+  display:block;width:100%;margin-top:9px;padding:8px 10px;border:1px solid #cfe0ff;background:#f6faff;
+  color:#1e40af;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer;text-align:center;
+}
+.tire-guide:hover{background:#eaf3ff}
 
 /* 확장 화면에서는 사이트 공통 안내문(main 바로 아래 .foot)만 감춘다.
    목록 안의 .mitem .foot 같은 같은 이름 요소는 건드리지 않는다. */

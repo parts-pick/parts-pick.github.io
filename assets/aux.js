@@ -804,7 +804,9 @@
       var selM = $('#trModel'), selT = $('#trTrim');
       var savedM = '';
       try { savedM = localStorage.getItem('parts_maint_v1') ? (JSON.parse(localStorage.getItem('parts_maint_v1')).model || '') : ''; } catch (e) {}
-      if (savedM && byId[savedM]) selM.value = savedM;
+      var preset = window.AuxTirePreset || savedM;
+      if (preset && byId[preset]) selM.value = preset;
+      window.AuxTirePreset = null;
       function paintPsi() {
         var m = byId[selM.value];
         if (!m) return;
@@ -1103,6 +1105,23 @@
       });
     });
   }
+
+  /* 차종 상세의 타이어 카드에 'DOT·공기압 가이드' 진입 버튼을 붙인다 */
+  function tireGuideLink(model) {
+    var card = document.querySelector('#cardGrid .card.tire');
+    if (!card || card.querySelector('.tire-guide')) return;
+    var body = card.querySelector('.body') || card;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tire-guide';
+    b.textContent = '규격 읽기 · DOT 제조년월 · 공기압 가이드 →';
+    b.onclick = function () {
+      window.AuxTirePreset = model.id;
+      location.hash = '#helper/tire';
+    };
+    body.appendChild(b);
+  }
+
   window.PPRepair = { render: rpRender };
   window.Aux = { handles: auxId, route: route, hideAll: hideAll,
     near: function () { location.hash = '#near'; },
@@ -1143,10 +1162,17 @@
       var cur = window.PP.current();
       var ds = $('#detailSec');
       var box = $('#rpBlock');
-      if (cur && cur.model && ds && !ds.hidden && box && !box.innerHTML) rpRender(cur.model, cur.trim, true);
+      if (cur && cur.model && ds && !ds.hidden) {
+        if (box && !box.innerHTML) rpRender(cur.model, cur.trim, true);
+        tireGuideLink(cur.model);
+      }
     }, 300);
     document.addEventListener('detail-rendered', function (e) {
-      if (e && e.detail) { rpLast = ''; rpRender(e.detail.model, e.detail.trim); }
+      if (e && e.detail) {
+        rpLast = '';
+        rpRender(e.detail.model, e.detail.trim);
+        tireGuideLink(e.detail.model);
+      }
     });
   }
   init();
