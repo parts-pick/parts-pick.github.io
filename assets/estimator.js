@@ -309,10 +309,11 @@
     var list = mod.trims.filter(function (t) { return !pts.length || !t.pt || t.pt === sel.pt; });
     h += '<div class="trlist">' + list.map(function (t) {
       var chips = [];
-      if (t.fuel) chips.push('<span class="chipx ' + (/전기/.test(t.fuel) ? 'ev' : 'fuel') + '">' + esc(t.fuel) + '</span>');
-      if (t.engine) chips.push('<span class="chipx">' + esc(t.engine) + '</span>');
-      if (t.trans) chips.push('<span class="chipx">' + esc(t.trans) + '</span>');
-      if (t.drive) chips.push('<span class="chipx">' + esc(t.drive) + '</span>');
+      var nm = t.name || '';
+      if (t.fuel && nm.indexOf(t.fuel) < 0) chips.push('<span class="chipx ' + (/전기/.test(t.fuel) ? 'ev' : 'fuel') + '">' + esc(t.fuel) + '</span>');
+      if (t.engine && nm.indexOf(t.engine) < 0) chips.push('<span class="chipx">' + esc(t.engine) + '</span>');
+      if (t.trans && nm.indexOf(t.trans) < 0) chips.push('<span class="chipx">' + esc(t.trans) + '</span>');
+      if (t.drive && nm.indexOf(t.drive) < 0) chips.push('<span class="chipx">' + esc(t.drive) + '</span>');
       if (t.seats && typeof t.seats === 'number') chips.push('<span class="chipx">' + t.seats + '인승</span>');
       var disc = t.discount && t.discount.after
         ? '<small>구매조건부 ' + won(t.discount.after) + '</small>' : '';
@@ -422,8 +423,8 @@
         h += '<div class="optmsg">지금 고른 구성(파워트레인·인승)에서는 선택할 수 있는 옵션이 없습니다. 위 구성를 바꾸면 옵션이 나타납니다.</div></div>';
         return h;
       }
-      h += '<div class="optmsg"><b>' + esc(mod.name) + '</b>은(는) 트림·기본사양 견적만 제공됩니다.' +
-        (mod.notice ? ' ' + esc(mod.notice) : ' 제조사 공식 개별 옵션 가격 비공개.') + '</div></div>';
+      h += '<div class="optmsg">이 모델은 트림·기본사양 견적만 제공됩니다. ' +
+        (mod.notice && mod.notice.indexOf('트림·기본사양') < 0 ? esc(mod.notice) : '제조사가 개별 옵션 가격을 공개하지 않습니다.') + '</div></div>';
       return h;
     }
     h += '<div class="optgrid">' + av.map(optionCard).join('') + '</div>';
