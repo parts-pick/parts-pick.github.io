@@ -1012,7 +1012,11 @@
     var cc = guessCc(p.t || p.name || '', f);
     if (cc) $('#ccCc').value = cc;
     var tag = $('#calcSrc');
-    if (tag && p.name) { tag.hidden = false; tag.textContent = '견적에서 옮김'; tag.title = p.name + ' 견적'; }
+    if (tag && p.name) {
+      tag.hidden = false;
+      tag.textContent = p.name.length > 16 ? p.name.slice(0, 16) + '…' : p.name;
+      tag.title = p.name + ' 견적에서 차량 가격·연료를 가져왔습니다';
+    }
     calcUpdate();
   }
   /* 트림 이름의 배기량(예: '1.6 터보')을 참고값으로 옮긴다. 정확한 값은 등록증·제원표 기준. */

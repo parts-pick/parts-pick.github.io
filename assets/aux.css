@@ -249,7 +249,7 @@
 .calcsec{margin-bottom:10px}
 .calcsec .sh{display:flex;align-items:center;gap:7px;margin:0 0 9px}
 .calcsec .sh h3{margin:0;font-size:14.5px;letter-spacing:-.02em}
-.calcsec .sh .bdg{margin-left:auto}
+.calcsec .sh .bdg{margin-left:auto;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rescard{border:1px solid #cfe0ff;background:linear-gradient(170deg,#f7faff,#fff);border-radius:16px;padding:16px;position:sticky;top:10px}
 .rescard h3{margin:0 0 2px;font-size:15px}
 .rescard .psub{margin:0 0 12px;font-size:12px;color:var(--sub)}
