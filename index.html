@@ -442,8 +442,15 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .upf button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,37,68,.16)}
 .up-sub{margin:0 2px 9px;font-size:11px;color:var(--sub);line-height:1.5;word-break:keep-all}
 .up-sub b{color:var(--ink2);font-weight:700}
+.up-rail-wrap{position:relative}
 .up-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,68vw);gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1px 2px 4px}
 .up-rail::-webkit-scrollbar{display:none}
+.up-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.94);color:var(--navy);font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(15,37,68,.2);z-index:4;padding:0;transition:opacity .15s,transform .1s}
+.up-nav.prev{left:6px}
+.up-nav.next{right:6px}
+.up-nav:hover{background:#fff}
+.up-nav:active{transform:translateY(-50%) scale(.94)}
+.up-nav:disabled{opacity:0;pointer-events:none}
 .upcard{scroll-snap-align:start;min-width:0;padding:0;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .08s,border-color .14s}
 .upcard:active{transform:scale(.99)}
 .uph{position:relative;display:block;aspect-ratio:16/10;background:#e9edf3;overflow:hidden}
@@ -882,7 +889,11 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         </div>
       </div>
       <p class="up-sub"><b id="upCount"></b> — 아직 판매를 시작하지 않은 차만 모았습니다. 카드 왼쪽 위 배지는 이미지 성격(<b>공식 공개</b>·<b>예상도</b>), 출시 시기 옆 작은 표시는 <b>제조사 발표</b>와 <b>보도</b> 구분입니다. 카드를 누르면 정면·측면·실내 사진을 넘겨볼 수 있습니다.</p>
-      <div class="up-rail" id="upRail"></div>
+      <div class="up-rail-wrap">
+        <div class="up-rail" id="upRail"></div>
+        <button class="up-nav prev" id="upPrev" type="button" aria-label="이전 출시 예정 신차" disabled>‹</button>
+        <button class="up-nav next" id="upNext" type="button" aria-label="다음 출시 예정 신차">›</button>
+      </div>
     </section>
   </section>
 
@@ -2189,6 +2200,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   var sec = document.getElementById('upcomingSec');
   if (!sec) return;
   var rail = document.getElementById('upRail');
+  var prevBtn = document.getElementById('upPrev');
+  var nextBtn = document.getElementById('upNext');
   var countEl = document.getElementById('upCount');
   var filter = document.getElementById('upFilter');
   var modal = document.getElementById('upModal');
@@ -2291,10 +2304,23 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       '<span class="upfuel">' + fuels + '</span></span></button>';
   }
 
+  function updateNav(){
+    if (!prevBtn || !nextBtn) return;
+    var maxScroll = rail.scrollWidth - rail.clientWidth;
+    if (maxScroll <= 4) {
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      return;
+    }
+    prevBtn.disabled = rail.scrollLeft <= 4;
+    nextBtn.disabled = rail.scrollLeft >= maxScroll - 4;
+  }
+
   function render(){
     var list = items.filter(function(it){ return group === '전체' || it.group === group; });
     rail.innerHTML = list.map(cardHTML).join('');
     countEl.textContent = list.length + '종';
+    requestAnimationFrame(updateNav);
   }
 
   /* 레일 카드 이미지를 화면 밖까지 전부 받아 둔다 — 필터로 다시 그릴 때마다 한 번. */
@@ -2355,9 +2381,20 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     });
     render();
     rail.scrollLeft = 0;
+    updateNav();
     warmImages();
     track('upcoming-filter');
   });
+  if (prevBtn) prevBtn.addEventListener('click', function(){
+    var step = Math.max(240, Math.round(rail.clientWidth * 0.72));
+    rail.scrollBy({ left: -step, behavior: 'smooth' });
+  });
+  if (nextBtn) nextBtn.addEventListener('click', function(){
+    var step = Math.max(240, Math.round(rail.clientWidth * 0.72));
+    rail.scrollBy({ left: step, behavior: 'smooth' });
+  });
+  rail.addEventListener('scroll', updateNav, { passive: true });
+  window.addEventListener('resize', updateNav);
   document.getElementById('upmClose').addEventListener('click', close);
   document.getElementById('upmPrev').addEventListener('click', function(){ goSlide(-1); });
   document.getElementById('upmNext').addEventListener('click', function(){ goSlide(1); });
