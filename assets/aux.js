@@ -738,7 +738,7 @@
     var maxAll = 0;
     order.forEach(function (t) { if (P[t] && P[t].max > maxAll) maxAll = P[t].max; });
     var lg = function (v) { return Math.max(0.02, Math.log10(Math.max(1, v)) / Math.log10(Math.max(10, maxAll))); };
-    box.innerHTML = '<div class="pgrid">' + order.filter(function (t) { return P[t]; }).map(function (t) {
+    box.innerHTML = '<div class="npgrid">' + order.filter(function (t) { return P[t]; }).map(function (t) {
       var d = P[t];
       var bandL = lg(d.p25) * 100, bandW = Math.max(1.5, (lg(d.p75) - lg(d.p25)) * 100);
       var medL = lg(d.median) * 100;

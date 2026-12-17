@@ -81,8 +81,8 @@
 .nearcard .tx{flex:1 1 auto;min-width:0}
 .nearcard .tag{margin-left:auto}
 @media (min-width:720px){.neargrid{grid-template-columns:repeat(2,1fr)}.nearcard.wide{grid-column:span 2}}
-.pgrid{display:grid;gap:9px}
-@media (min-width:720px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pcard{margin-bottom:0}}
+.npgrid{display:grid;gap:9px}
+@media (min-width:720px){.npgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pcard{margin-bottom:0}}
 
 /* ── 내 주변: 탭·필터·거리 ─────────────────────────── */
 .ntabs{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 10px}
