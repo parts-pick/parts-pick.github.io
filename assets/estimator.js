@@ -25,8 +25,9 @@
 
   /* ── 색인 불러오기 ───────────────────────────── */
   function ensureIndex(cb) {
+    if (idx) { if (cb) cb(); return; }
     if (cb) idxWait.push(cb);
-    if (idx || idxState) return;
+    if (idxState) return;
     idxState = 1;
     fetch('data/estimator/index.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
