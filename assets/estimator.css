@@ -29,7 +29,7 @@ body.est-open #estimateSec{padding-bottom:104px}
 .est-kpi b{color:#ffb37a;font-weight:800}
 
 /* 국산/수입 탭 */
-.est-gtabs{display:flex;gap:5px;margin:14px 0 10px;background:#e9eef5;padding:4px;border-radius:13px;border:1px solid #dde5ef}
+.est-gtabs{display:flex;gap:5px;margin:14px 0 10px;background:#e9eef5;padding:4px;border-radius:13px;border:1px solid #dde5ef;max-width:480px}
 .est-gtabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 6px;font-size:13px;font-weight:800;color:#4b5b70;cursor:pointer;transition:background .14s,color .14s}
 .est-gtabs button[aria-pressed="true"]{background:#fff;color:#122c4f;box-shadow:0 2px 7px rgba(15,37,68,.12)}
 
