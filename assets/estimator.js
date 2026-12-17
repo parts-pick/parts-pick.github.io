@@ -175,7 +175,9 @@
 
   function condOk(conds, st) {
     if (!conds || !conds.length) return true;
-    return conds.some(function (c) {
+    var objs = conds.filter(function (c) { return c && typeof c === 'object' && !Array.isArray(c); });
+    if (!objs.length) return true;
+    return objs.some(function (c) {
       return Object.keys(c).every(function (k) {
         var key = CONDMAP[k] || k;
         var want = c[k] || [];
@@ -410,6 +412,7 @@
       '<b class="oc-nm">' + esc(o.name) + '</b>' +
       '<span class="oc-pr">+' + won(o.price) + '원</span>' +
       (o.desc ? '<span class="oc-ds">' + esc(o.desc) + '</span>' : '') +
+      (o.note ? '<span class="oc-inc">' + esc(o.note) + '</span>' : '') +
       (incN ? '<span class="oc-inc">구성 ' + incN + '가지</span>' : '') +
       '</span>' +
       '<button class="oc-more" data-info="' + esc(o.id) + '" aria-label="옵션 사진과 설명 보기">사진·설명</button>' +
@@ -499,6 +502,16 @@
     });
     drop.forEach(function (x) { delete sel.opts[x]; });
     sel.opts[id] = 1;
+    /* 이 옵션이 다른 옵션을 전제로 하면(requires) 그 옵션도 함께 켠다 */
+    var need = [];
+    (o.rq || []).forEach(function (rid) {
+      if (sel.opts[rid]) return;
+      var r = optionsFor(mod).filter(function (y) { return y.id === rid; })[0];
+      if (r) { sel.opts[rid] = 1; need.push(r.name); }
+    });
+    if (need.length) {
+      toast('‘' + o.name + '’을(를) 고르면 함께 선택되는 옵션: ' + need.join(', '));
+    }
     if (drop.length) {
       var names = drop.map(function (x) {
         var t = optionsFor(mod).filter(function (y) { return y.id === x; })[0];
@@ -530,6 +543,7 @@
       '<h3>' + esc(o.name) + '</h3>' +
       '<p class="pr">+' + won(o.price) + '원</p>' +
       (o.desc ? '<p class="ds">' + esc(o.desc) + '</p>' : '<p class="ds">제조사 설명문이 없는 옵션입니다. 이름과 가격, 적용 사양을 확인하세요.</p>') +
+      (o.note ? '<p class="ds" style="color:#8a4b00">' + esc(o.note) + '</p>' : '') +
       (inc ? '<div class="inc">' + inc + '</div>' : '') +
       '<div class="act"><button class="' + (on ? 'on' : 'primary') + '" id="estOptPick">' +
       (on ? '선택 해제' : '이 옵션 선택 (+' + won(o.price) + '원)') + '</button></div>' +
