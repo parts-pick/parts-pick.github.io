@@ -20,7 +20,7 @@
   var st = document.getElementById('st'), fr = document.getElementById('fr');
   st.style.width = w + 'px'; st.style.height = h + 'px';
   fr.style.width = w + 'px'; fr.style.height = h + 'px';
-  fr.src = 'https://parts-pick.github.io/?notrack=1&pv=1#' + target;
+  fr.src = 'https://parts-pick.github.io/?notrack=1&pv=' + Date.now() + '#' + target;
   fr.addEventListener('load', function () {
     setTimeout(function () {
       try {
