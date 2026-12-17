@@ -143,7 +143,7 @@
 .mitem .bar i{display:block;height:100%;border-radius:999px;background:var(--green)}
 .mitem .bar.warn i{background:#f59e0b}
 .mitem .bar.now i{background:#ef4444}
-.mitem .foot{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.mitem .foot{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);flex-wrap:wrap;margin:0;padding:0;max-width:none;line-height:1.45}
 .mitem .foot b{color:var(--ink2)}
 .mitem .foot a{margin-left:auto;color:var(--blue);font-weight:700}
 .mitem.done{border-color:#fecaca;background:#fff7f7}
@@ -167,6 +167,7 @@
 .ldetail .hd svg{width:46px;height:46px;flex:0 0 auto}
 .ldetail h3{margin:0;font-size:17px;letter-spacing:-.02em}
 .ldetail .hd p{margin:2px 0 0;font-size:12px;color:var(--sub)}
+.ldetail dl,.ldetail dd{margin-left:0}
 .ldetail dl{margin:13px 0 0;display:grid;gap:9px}
 .ldetail dt{font-size:11.5px;font-weight:800;color:var(--sub)}
 .ldetail dd{margin:2px 0 0;font-size:13.5px;line-height:1.55}
@@ -285,8 +286,9 @@
 .rp .empty{padding:14px;text-align:center;color:var(--sub);font-size:12.5px}
 .rp .note{margin:11px 0 0;font-size:11.5px;color:var(--sub);line-height:1.55}
 
-/* 확장 화면에서는 사이트 공통 안내문(foot)을 감춘다 */
-body.aux-open .foot{display:none}
+/* 확장 화면에서는 사이트 공통 안내문(main 바로 아래 .foot)만 감춘다.
+   목록 안의 .mitem .foot 같은 같은 이름 요소는 건드리지 않는다. */
+body.aux-open main > .foot{display:none}
 
 /* 공통 토스트(aux) */
 .aux-toast{

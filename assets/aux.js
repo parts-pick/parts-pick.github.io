@@ -318,7 +318,7 @@
         var cls = r.rem === 0 ? 'now' : (r.rem <= 1000 ? 'warn' : '');
         var bdg = r.rem === 0 ? '<span class="bdg red">지금 교체</span>'
           : (r.rem <= 1000 ? '<span class="bdg amber">곧 교체</span>' : '<span class="bdg green">여유</span>');
-        var monTxt = r.months != null ? (r.months >= 1.05 ? '약 ' + Math.round(r.months) + '개월 뒤' : '한 달 안') : '';
+        var monTxt = (r.months != null && r.rem > 0) ? (r.months >= 1.05 ? '약 ' + Math.round(r.months) + '개월 뒤' : '한 달 안') : '';
         var q = (MAINT_Q[r.k] ? MAINT_Q[r.k](m, t) : m.name + ' ' + r.it.name);
         return '<div class="mitem' + (r.rem === 0 ? ' done' : '') + '">' +
           '<div class="top"><span class="nm">' + esc(r.name) + '</span>' +
