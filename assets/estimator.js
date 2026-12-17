@@ -401,17 +401,42 @@
   }
 
   /* 3단계 — 옵션 */
+  function groupOptions(list) {
+    var map = {}, order = [];
+    list.forEach(function (o) {
+      var k = (o.group || '') + '|' + o.name;
+      var g = map[k];
+      if (!g) {
+        g = { key: k, id: o.id, ids: [o.id], name: o.name, group: o.group,
+              price: o.price, min: o.price, max: o.price, desc: o.desc, img: o.img,
+              inc: o.inc, note: o.note, ex: o.ex, rq: o.rq };
+        map[k] = g; order.push(g);
+      } else {
+        g.ids.push(o.id);
+        g.min = Math.min(g.min, o.price);
+        g.max = Math.max(g.max, o.price);
+        if (o.price < g.price) { g.price = o.price; g.id = o.id; }
+        if (!g.img && o.img) g.img = o.img;
+        if (!g.desc && o.desc) g.desc = o.desc;
+      }
+    });
+    return order;
+  }
+
   function optionCard(o) {
     var ph = o.img ? '<span class="oc-ph"><img src="' + esc(o.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'
       : '<span class="oc-ph">🧩</span>';
     var incN = (o.inc || []).length;
-    return '<div class="optcard" role="button" tabindex="0" data-opt="' + esc(o.id) + '" aria-pressed="' +
-      (sel.opts[o.id] ? 'true' : 'false') + '">' +
-      '<span class="oc-chk">' + (sel.opts[o.id] ? '✓' : '') + '</span>' + ph +
+    var on = o.ids.some(function (id) { return sel.opts[id]; });
+    var priceTxt = o.min === o.max ? '+' + won(o.price) + '원'
+      : '+' + won(o.min) + '~' + won(o.max) + '원';
+    return '<div class="optcard" role="button" tabindex="0" data-opt="' + esc(o.id) + '" data-ids="' + esc(o.ids.join(',')) + '" aria-pressed="' +
+      (on ? 'true' : 'false') + '">' +
+      '<span class="oc-chk">' + (on ? '✓' : '') + '</span>' + ph +
       '<span class="oc-body">' +
       (o.group ? '<span class="oc-gr">' + esc(o.group) + '</span>' : '') +
       '<b class="oc-nm">' + esc(o.name) + '</b>' +
-      '<span class="oc-pr">+' + won(o.price) + '원</span>' +
+      '<span class="oc-pr">' + priceTxt + '</span>' +
       (o.desc ? '<span class="oc-ds">' + esc(o.desc) + '</span>' : '') +
       (o.note ? '<span class="oc-inc">' + esc(o.note) + '</span>' : '') +
       (incN ? '<span class="oc-inc">구성 ' + incN + '가지</span>' : '') +
@@ -421,10 +446,14 @@
   }
   function stepOptions(mod) {
     var av = optionsFor(mod);
+    var groups = groupOptions(av);
     var chosen = av.filter(function (o) { return sel.opts[o.id]; });
-    var h = '<div class="em-step"><div class="em-step-h' + (chosen.length ? ' done' : '') + '">' +
+    var chosenGroups = groups.filter(function (g) {
+      return g.ids.some(function (id) { return sel.opts[id]; });
+    });
+    var h = '<div class="em-step"><div class="em-step-h' + (chosenGroups.length ? ' done' : '') + '">' +
       '<span class="no">3</span><h3>선택 옵션</h3><span class="cnt">' +
-      (av.length ? av.length + '개 · ' + chosen.length + '개 선택' : '') + '</span></div>';
+      (groups.length ? groups.length + '개 · ' + chosenGroups.length + '개 선택' : '') + '</span></div>';
     if (!av.length) {
       if (mod.config === 'bto' && (mod.options || []).length) {
         h += '<div class="optmsg">지금 고른 구성(파워트레인·인승)에서는 선택할 수 있는 옵션이 없습니다. 위 구성를 바꾸면 옵션이 나타납니다.</div></div>';
@@ -434,7 +463,7 @@
         (mod.notice && mod.notice.indexOf('트림·기본사양') < 0 ? esc(mod.notice) : '제조사가 개별 옵션 가격을 공개하지 않습니다.') + '</div></div>';
       return h;
     }
-    h += '<div class="optgrid">' + av.map(optionCard).join('') + '</div>';
+    h += '<div class="optgrid">' + groups.map(optionCard).join('') + '</div>';
     h += '</div>';
     return h;
   }
@@ -496,6 +525,10 @@
     var o = optionsFor(mod).filter(function (x) { return x.id === id; })[0];
     if (!o) return;
     if (sel.opts[id]) { delete sel.opts[id]; renderModel(); return; }
+    /* 같은 이름·분류로 갈라진 구성(제네시스 패키지 등)은 하나만 선택되게 */
+    optionsFor(mod).forEach(function (x) {
+      if (x.id !== id && x.name === o.name && (x.group || '') === (o.group || '')) delete sel.opts[x.id];
+    });
     var drop = [];
     (o.ex || []).forEach(function (x) { if (sel.opts[x]) drop.push(x); });
     optionsFor(mod).forEach(function (x) {
