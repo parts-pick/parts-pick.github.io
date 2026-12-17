@@ -971,7 +971,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   <!-- 공임나라 (data/gongim.json — 열 때 지연 로드) -->
   <section id="gongimSec" hidden>
     <div class="backbar">
-      <button class="back" id="gongimBack">‹ 차종 고르기</button>
+      <button class="back" id="gongimBack">‹ 뒤로</button>
       <button class="info" id="gongimInfo">공임표 안내</button>
     </div>
 
@@ -1316,10 +1316,20 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     try{ history.replaceState(ppState(ppCur), '', h); }catch(_){ return; }
     syncRoute(true);
   }
-  /* 화면 안의 '‹ 뒤로' — 한 칸 되돌린다. 첫 칸이면 홈으로 덮어써 사이트가 닫히지 않게 한다. */
+  /* 화면 안의 '‹ 뒤로' — 한 칸 되돌린다. 첫 칸이면 그 화면의 바로 위 화면으로 덮어써 사이트가 닫히지 않게 한다. */
+  function ppParent(id){
+    id = String(id || '');
+    if(id.indexOf('near/') === 0) return 'near';
+    if(id.indexOf('helper/') === 0) return 'helper';
+    if(id.indexOf('estimate/') === 0) return 'estimate';
+    if(id.indexOf('up/') === 0) return '#';
+    return '#';
+  }
   function ppBack(){
     if(ppDepth() > 0){ history.back(); return; }
-    try{ history.replaceState(ppState(0), '', '#'); }catch(_){}
+    const cur = (location.hash || '').replace(/^#/, '');
+    const p = ppParent(cur);
+    try{ history.replaceState(ppState(0), '', p === '#' ? '#' : '#' + p); }catch(_){}
     syncRoute(true);
   }
   function ppOverlay(name){
@@ -2348,7 +2358,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     gimFrom = (from === 'near') ? 'near' : (from === 'home' ? 'home' : gimFrom);
     $('#listSec').hidden = true; $('#detailSec').hidden = true; $('#gongimSec').hidden = false;
     const backBtn = $('#gongimBack');
-    if(backBtn) backBtn.textContent = gimFrom === 'near' ? '‹ 내 주변 찾기' : '‹ 처음으로';
+    if(backBtn) backBtn.textContent = gimFrom === 'near' ? '‹ 내 주변 찾기' : '‹ 뒤로';
     window.scrollTo({top:0, behavior:'instant'});
     gimRender();
     if(window.trackCar) window.trackCar('gongim-open');
@@ -2473,7 +2483,14 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 
     if(view === 'gongim'){ $('#gongimSec').hidden = true; view = 'list'; }
     const m = id ? D.models.find(x => x.id === id) : null;
-    if(m){ if(!curModel || curModel.id !== m.id) openModel(m); return; }
+    if(m){
+      if(!curModel || curModel.id !== m.id) openModel(m);
+      else if($('#detailSec').hidden){        /* 도우미·견적 화면에서 돌아온 경우 상세를 다시 보여 준다 */
+        $('#listSec').hidden = true; $('#detailSec').hidden = false; renderDetail();
+        window.scrollTo({top:0, behavior:'instant'});
+      }
+      return;
+    }
     if(curModel){ const r = jumpTop ? false : undefined; jumpTop = false; closeModel(r); return; }
     $('#detailSec').hidden = true; $('#listSec').hidden = false;
     renderList();
@@ -2903,7 +2920,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261218a"></script>
-<script src="assets/aux.js?v=20261218a"></script>
+<script src="assets/estimator.js?v=20261218b"></script>
+<script src="assets/aux.js?v=20261218b"></script>
 </body>
 </html>

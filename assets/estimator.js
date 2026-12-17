@@ -777,6 +777,7 @@
     if (parts[1]) {
       var key = decodeURIComponent(parts[1]);
       if (!cur || cur.key !== key) openModel(key);
+      else updateBar();          /* 계산기·도우미 갔다 돌아와도 하단 견적 바가 남아 있게 */
     } else {
       showList();
       window.scrollTo(0, 0);

@@ -844,7 +844,7 @@
     if (home) { $('#helperBack').textContent = '‹ 처음으로'; return; }
     var box = $(map[sub]);
     box.hidden = false;
-    $('#helperBack').textContent = '‹ 도우미 목록';
+    $('#helperBack').textContent = '‹ 뒤로';
     if (!toolMounted[sub]) {
       var fn = { maint: mountMaint, lights: mountLights, emergency: mountEmergency, fines: mountFines, tire: mountTire }[sub];
       if (fn) fn(box);
@@ -1517,7 +1517,7 @@
   function calcRender() {
     if ($('#calcBody')) return;
     CA.innerHTML =
-      '<div class="backbar"><button class="back" id="calcBack" type="button">‹ 처음으로</button></div>' +
+      '<div class="backbar"><button class="back" id="calcBack" type="button">‹ 뒤로</button></div>' +
       '<div class="toolhead"><span class="ic">💰</span><div><h2>취등록세 · 자동차세 · 할부</h2>' +
       '<p>차량 가격과 배기량을 넣으면 등록비용·연 세금·월 납입액을 한 번에 계산합니다.</p></div></div>' +
       '<div id="calcBody" class="calcgrid">' +
