@@ -1026,7 +1026,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
                 /[?&](notrack|test)=1/.test(location.search) || location.search.indexOf('notrack') >= 0;
     var bot = /bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|headless/i.test(navigator.userAgent || '');
     if (local || bot) { window.trackCar = noop; return; }
-    var ns = host || 'parts-pick.github.io';
+    var ns = host ? host + '-v2' : 'parts-pick.github.io-v2';
     var base = 'https://abacus.jasoncameron.dev/hit/' + ns + '/';
     var kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
     var ping = function (key) { fetch(base + key, { cache: 'no-store' }).catch(noop); };
