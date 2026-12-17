@@ -1,0 +1,825 @@
+/* ── 파츠픽 신차 견적내기 ────────────────────────────────────────
+   현대차 '내 차 만들기' 스타일 견적 화면.
+   데이터: data/estimator/index.json (경량 색인) + data/estimator/models/{key}.json (모델 하나)
+   주소: #estimate (모델 고르기) · #estimate/{key} (견적 만들기)
+   기존 화면(차종 도감·공임나라)과 해시 라우팅을 나눠 쓴다. */
+(function () {
+  'use strict';
+  if (document.getElementById('estimateSec') == null) return;
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function won(n) { return Math.round(n || 0).toLocaleString('ko-KR'); }
+  function track(ev) { try { if (window.trackCar) window.trackCar(ev); } catch (e) {} }
+  function num(v) { return typeof v === 'number' ? v : 0; }
+
+  var SITE = 'https://parts-pick.github.io/';
+  var idx = null, idxState = 0, idxWait = [];
+  var cache = {}, cur = null, sel = null;
+  var grp = '국산', brandId = '';
+
+  /* ── 색인 불러오기 ───────────────────────────── */
+  function ensureIndex(cb) {
+    if (cb) idxWait.push(cb);
+    if (idx || idxState) return;
+    idxState = 1;
+    fetch('data/estimator/index.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
+      .then(function (j) {
+        idx = j; idxState = 2;
+        paintEntry(); paintKpi();
+        var w = idxWait; idxWait = [];
+        w.forEach(function (f) { try { f(); } catch (e) {} });
+        document.dispatchEvent(new Event('est-ready'));
+      })
+      .catch(function () {
+        idxState = 3; idxWait = [];
+        var box = $('#estModels');
+        if (box) box.innerHTML = '<div class="est-empty">견적 데이터를 불러오지 못했습니다.<br>잠시 뒤 다시 열어 주세요.</div>';
+      });
+  }
+
+  function paintEntry() {
+    if (!idx) return;
+    var tag = $('#estEntryTag'), sub = $('#estEntrySub');
+    if (tag) tag.textContent = idx.counts.models + '모델';
+    if (sub) sub.textContent = '시판 국산·수입 ' + idx.counts.brands + '개 브랜드 가격·옵션 계산';
+  }
+
+  function paintKpi() {
+    var k = $('#estKpi');
+    if (!k || !idx) return;
+    k.innerHTML =
+      '<span><b>' + idx.counts.models + '</b> 모델</span>' +
+      '<span><b>' + won(idx.counts.trims) + '</b> 트림</span>' +
+      '<span><b>' + won(idx.counts.options) + '</b> 옵션</span>' +
+      '<span>제조사 공식 견적 기준</span>';
+  }
+
+  /* ── 목록 ──────────────────────────────────── */
+  function brandsOf(g) {
+    return (idx.brands || []).filter(function (b) { return b.group === g && b.models > 0; });
+  }
+
+  function renderList() {
+    if (!idx) {
+      ensureIndex(renderList);
+      var box0 = $('#estModels');
+      if (box0) box0.innerHTML = '<div class="est-skel"></div><div class="est-skel" style="margin-top:9px"></div>';
+      return;
+    }
+    paintKpi();
+    $$('#estGTabs button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.g === grp ? 'true' : 'false');
+    });
+    var brands = brandsOf(grp);
+    if (brandId && !brands.some(function (b) { return b.id === brandId; })) brandId = '';
+    var chips = ['<button data-brand="" aria-pressed="' + (brandId === '' ? 'true' : 'false') + '">전체 <em>' +
+      brands.reduce(function (n, b) { return n + b.models; }, 0) + '</em></button>'];
+    brands.forEach(function (b) {
+      chips.push('<button data-brand="' + esc(b.id) + '" aria-pressed="' + (brandId === b.id ? 'true' : 'false') + '">' +
+        esc(b.name) + ' <em>' + b.models + '</em></button>');
+    });
+    $('#estBrands').innerHTML = chips.join('');
+
+    var list = idx.models.filter(function (m) {
+      return m.group === grp && (!brandId || m.brand === brandId);
+    });
+    $('#estListTitle').textContent = brandId
+      ? (brands.filter(function (b) { return b.id === brandId; })[0] || {}).name + ' 시판 모델'
+      : (grp === '국산' ? '국산차 시판 모델' : '수입차 시판 모델');
+    $('#estListCount').textContent = list.length + '개';
+
+    if (!list.length) {
+      $('#estModels').innerHTML = '<div class="est-empty">해당 브랜드의 견적 데이터가 없습니다.</div>';
+      return;
+    }
+    $('#estModels').innerHTML = list.map(function (m) {
+      var img = m.image
+        ? '<img src="' + esc(m.image) + '" alt="' + esc(m.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+        : '<span class="ph">' + esc(m.brand_name || '') + '<br>' + esc(m.name) + '</span>';
+      var badge = m.config === 'bto' ? '<span class="emc-badge bto">BTO 조합</span>' : '';
+      var range = m.price_from
+        ? (m.price_to && m.price_to > m.price_from
+            ? won(m.price_from) + ' ~ ' + won(m.price_to) + '원'
+            : won(m.price_from) + '원~')
+        : '가격 미공개';
+      var meta = [];
+      if (m.trims) meta.push('트림 ' + m.trims);
+      meta.push(m.options ? '옵션 ' + m.options : '옵션 비공개');
+      return '<button class="emcard" data-key="' + esc(m.key) + '">' +
+        '<span class="emc-ph">' + badge + img + '</span>' +
+        '<span class="emc-body">' +
+        '<span class="emc-mk">' + esc(m.brand_name || '') + '</span>' +
+        '<b class="emc-nm">' + esc(m.name) + '</b>' +
+        '<span class="emc-pr">' + range + '</span>' +
+        '<span class="emc-meta">' + meta.join(' · ') + '</span>' +
+        '</span></button>';
+    }).join('');
+  }
+
+  /* ── 모델 열기 ─────────────────────────────── */
+  function openModel(key) {
+    ensureIndex(function () {
+      var entry = (idx.models || []).filter(function (m) { return m.key === key; })[0];
+      if (!entry) { location.hash = '#estimate'; return; }
+      $('#estList').hidden = true;
+      $('#estModel').hidden = false;
+      $('#estBar').hidden = true;
+      showModelHead(entry);
+      var steps = $('#emSteps');
+      if (cache[key]) {
+        cur = cache[key]; sel = freshState(cur); renderModel(); return;
+      }
+      steps.innerHTML = '<div class="est-skel" style="margin-top:12px"></div>' +
+        '<div class="est-skel" style="margin-top:10px;height:90px"></div>';
+      fetch('data/estimator/models/' + encodeURIComponent(key) + '.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('model ' + r.status); return r.json(); })
+        .then(function (j) {
+          cache[key] = j;
+          if (location.hash.indexOf('#estimate/' + key) !== 0) return;   /* 그새 다른 차로 이동 */
+          cur = j; sel = freshState(cur); renderModel();
+        })
+        .catch(function () {
+          steps.innerHTML = '<div class="est-empty">이 차의 견적 데이터를 불러오지 못했습니다.</div>';
+        });
+    });
+  }
+
+  function showModelHead(entry) {
+    $('#emBrand').textContent = entry.brand_name || '';
+    $('#emName').textContent = entry.name;
+    var to = entry.price_to && entry.price_to > entry.price_from ? ' ~ ' + won(entry.price_to) + '원' : '원~';
+    $('#emPriceFrom').textContent = entry.price_from ? won(entry.price_from) + '원' : '가격 미공개';
+    $('#emPriceTo').textContent = entry.price_from ? to : '';
+    $('#emPhoto').innerHTML = entry.image
+      ? '<img src="' + esc(entry.image) + '" alt="' + esc(entry.name) + '" referrerpolicy="no-referrer">'
+      : '<span class="em-ph">' + esc(entry.brand_name || '') + ' ' + esc(entry.name) + '</span>';
+    $('#emNote').textContent = '';
+    $('#emNote').hidden = true;
+  }
+
+  /* ── 선택 상태 ─────────────────────────────── */
+  var AX = [['pt', '파워트레인'], ['dt', '구동 방식'], ['wh', '휠'], ['ps', '인승·패키지'], ['it', '내장 디자인']];
+  var CONDMAP = { powertrains: 'pt', drivetrains: 'dt', wheels: 'wh', passengers: 'ps', interiors: 'it' };
+
+  function condOk(conds, st) {
+    if (!conds || !conds.length) return true;
+    return conds.some(function (c) {
+      return Object.keys(c).every(function (k) {
+        var key = CONDMAP[k] || k;
+        var want = c[k] || [];
+        return want.indexOf(st[key]) >= 0;
+      });
+    });
+  }
+
+  function freshState(mod) {
+    var st = { trim: null, pt: null, dt: null, wh: null, ps: null, it: null, ext: null, int: null, opts: {} };
+    if (mod.trims && mod.trims.length) st.trim = mod.trims[0].id;
+    if (mod.axes) {
+      AX.forEach(function (p) {
+        var arr = mod.axes[p[0]] || [];
+        if (!arr.length) return;
+        var first = arr.filter(function (it) { return condOk(it.cond, st); })[0] || arr[0];
+        st[p[0]] = first.code;
+      });
+    }
+    return st;
+  }
+
+  function axisItem(mod, key, code) {
+    return ((mod.axes || {})[key] || []).filter(function (i) { return i.code === code; })[0];
+  }
+  function trimOf(mod, id) {
+    return (mod.trims || []).filter(function (t) { return t.id === id; })[0];
+  }
+  function colorList(mod, kind) {
+    var arr = ((mod.colors || {})[kind]) || [];
+    if (mod.config === 'bto') return arr;
+    return arr.filter(function (c) { return !c.trims || c.trims.indexOf(sel.trim) >= 0; });
+  }
+  function colorOf(mod, kind, id) {
+    return colorList(mod, kind).filter(function (c) { return c.id === id; })[0];
+  }
+  function colorPrice(c) {
+    if (!c) return 0;
+    if (c.prices && sel.trim && c.prices[sel.trim] != null) return num(c.prices[sel.trim]);
+    return num(c.price);
+  }
+  function optionsFor(mod) {
+    var all = mod.options || [];
+    if (mod.config === 'bto') return all.filter(function (o) { return condOk(o.cond, sel); });
+    return all.filter(function (o) { return !o.trims || o.trims.indexOf(sel.trim) >= 0; });
+  }
+  function selectedOptions(mod) {
+    var av = optionsFor(mod);
+    return av.filter(function (o) { return sel.opts[o.id]; });
+  }
+
+  function totals(mod) {
+    var base = 0;
+    if (mod.config === 'bto') base = num(mod.base_price);
+    else { var t = trimOf(mod, sel.trim); base = t ? num(t.price) : 0; }
+    var ax = 0;
+    if (mod.axes) {
+      AX.forEach(function (p) {
+        var it = axisItem(mod, p[0], sel[p[0]]);
+        if (it) ax += num(it.price);
+      });
+    }
+    var col = colorPrice(colorOf(mod, 'ext', sel.ext)) + colorPrice(colorOf(mod, 'int', sel.int));
+    var opts = selectedOptions(mod).reduce(function (n, o) { return n + num(o.price); }, 0);
+    return { base: base, ax: ax, color: col, opt: opts, total: base + ax + col + opts };
+  }
+
+  /* ── 모델 화면 그리기 ───────────────────────── */
+  function renderModel() {
+    if (!cur) return;
+    var y = window.scrollY;
+    var mod = cur, tt = totals(mod);
+    $('#emBrand').textContent = mod.brand_name || '';
+    $('#emName').textContent = mod.name;
+    var lo = mod.config === 'bto' ? num(mod.base_price) : (trimOf(mod, sel.trim) || {}).price;
+    $('#emPriceFrom').textContent = lo ? won(lo) + '원' : (mod.price_from ? won(mod.price_from) + '원' : '가격 미공개');
+    var hi = mod.price_to && mod.price_to > lo ? ' ~ ' + won(mod.price_to) + '원' : '';
+    $('#emPriceTo').textContent = hi;
+    var noteEl = $('#emNote');
+    var note = mod.price_note || '';
+    if (note) { noteEl.textContent = note; noteEl.hidden = false; noteEl.className = 'em-note'; }
+    else noteEl.hidden = true;
+
+    var html = '';
+    html += mod.config === 'bto' ? stepAxes(mod) : stepTrim(mod);
+    html += stepColors(mod);
+    html += stepOptions(mod);
+    if (mod.notice && (mod.options || []).length) {
+      html += '<p class="est-note" style="margin-top:10px">' + esc(mod.notice) + '</p>';
+    }
+    var src = mod.source_url ? '<p class="est-note" style="margin-top:10px">가격·사양 출처: ' +
+      '<a href="' + esc(mod.source_url) + '" target="_blank" rel="noopener noreferrer nofollow">' +
+      esc(mod.brand_name || '') + ' 공식 견적</a> · ' + esc(mod.price_note || '제조사 표시 차량가격') + '</p>' : '';
+    $('#emSteps').innerHTML = html + src;
+
+    renderSpecs(mod);
+    updateBar();
+    window.scrollTo(0, y);
+  }
+
+  function renderSpecs(mod) {
+    var host = $('#emSpecHost');
+    if (!host) return;
+    host.innerHTML = '';
+    if (mod.config === 'bto' || !mod.trims || !mod.trims.length) return;
+    var t = trimOf(mod, sel.trim);
+    if (!t || !t.specs || !t.specs.length) return;
+    var rows = t.specs.map(function (g) {
+      return '<div class="spg"><b>' + esc(g.g) + '</b><p>' + esc((g.items || []).join(', ')) + '</p></div>';
+    }).join('');
+    host.innerHTML = '<details class="specbox"><summary>' + esc(t.name) + ' 기본 사양 보기</summary>' + rows + '</details>';
+  }
+
+  /* 1단계 — 트림 */
+  function stepTrim(mod) {
+    if (!mod.trims || !mod.trims.length) {
+      return '<div class="em-step"><div class="em-step-h"><span class="no">1</span><h3>파워트레인 · 트림</h3></div>' +
+        '<div class="optmsg">' + esc(mod.notice || '제조사가 이 차의 트림·가격을 공개하지 않았습니다.') + '</div></div>';
+    }
+    var pts = mod.powertrains || [];
+    var h = '<div class="em-step"><div class="em-step-h' + (sel.trim ? ' done' : '') + '">' +
+      '<span class="no">1</span><h3>파워트레인 · 트림</h3>' +
+      '<span class="cnt">' + mod.trims.length + '트림</span></div>';
+    if (pts.length > 1) {
+      h += '<div class="ptchips">' + pts.map(function (p) {
+        var n = mod.trims.filter(function (t) { return t.pt === p.id; }).length;
+        return '<button data-pt="' + esc(p.id) + '" aria-pressed="' + (sel.pt === p.id) + '">' +
+          esc(p.name) + (n ? ' <b style="font-weight:800;opacity:.6">' + n + '</b>' : '') + '</button>';
+      }).join('') + '</div>';
+    } else if (pts.length === 1) {
+      sel.pt = pts[0].id;
+    }
+    var list = mod.trims.filter(function (t) { return !pts.length || !t.pt || t.pt === sel.pt; });
+    h += '<div class="trlist">' + list.map(function (t) {
+      var chips = [];
+      if (t.fuel) chips.push('<span class="chipx ' + (/전기/.test(t.fuel) ? 'ev' : 'fuel') + '">' + esc(t.fuel) + '</span>');
+      if (t.engine) chips.push('<span class="chipx">' + esc(t.engine) + '</span>');
+      if (t.trans) chips.push('<span class="chipx">' + esc(t.trans) + '</span>');
+      if (t.drive) chips.push('<span class="chipx">' + esc(t.drive) + '</span>');
+      if (t.seats && typeof t.seats === 'number') chips.push('<span class="chipx">' + t.seats + '인승</span>');
+      var disc = t.discount && t.discount.after
+        ? '<small>구매조건부 ' + won(t.discount.after) + '</small>' : '';
+      return '<button class="trcard" data-trim="' + esc(t.id) + '" aria-pressed="' + (sel.trim === t.id) + '">' +
+        '<span class="rd"></span><span class="tx"><span class="nm">' + esc(t.name) + '</span>' +
+        (chips.length ? '<span class="sub">' + chips.join('') + '</span>' : '') + '</span>' +
+        '<span class="pr">' + won(t.price) + disc + '</span></button>';
+    }).join('') + '</div>';
+    h += '<div id="emSpecHost"></div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* 1단계 — 제네시스 BTO 축 */
+  function stepAxes(mod) {
+    var h = '<div class="em-step"><div class="em-step-h done"><span class="no">1</span><h3>파워트레인 · 구동 · 사양 구성</h3>' +
+      '<span class="cnt">BTO 조합</span></div>';
+    AX.forEach(function (p) {
+      var arr = (mod.axes || {})[p[0]] || [];
+      if (!arr.length) return;
+      var usable = arr.filter(function (it) { return condOk(it.cond, sel); });
+      if (!usable.length) return;
+      var label = ((mod.axes.labels || {})[p[0]]) || p[1];
+      h += '<div class="axis"><div class="axis-h"><b>' + esc(label) + '</b><span>' + usable.length + '가지</span></div>' +
+        '<div class="axis-grid">' + usable.map(function (it) {
+          var ph = it.img ? '<span class="ph"><img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'
+            : '<span class="ph">' + (p[0] === 'dt' ? '🛞' : p[0] === 'ps' ? '💺' : '⚙️') + '</span>';
+          return '<button class="axcard" data-axis="' + esc(p[0]) + '" data-code="' + esc(it.code) + '" aria-pressed="' +
+            (sel[p[0]] === it.code) + '">' + ph + '<span class="tx"><span class="nm">' + esc(it.name) + '</span>' +
+            (num(it.price) ? '<span class="pp">+' + won(it.price) + '원</span>' : '') + '</span></button>';
+        }).join('') + '</div></div>';
+    });
+    h += '<p class="colmsg" style="margin-top:4px">제네시스는 트림 대신 파워트레인·구동·휠·인승을 조합해 가격을 계산합니다. 아래에서 옵션 패키지를 더하면 총액이 바로 바뀝니다.</p>';
+    h += '</div>';
+    return h;
+  }
+
+  /* 2단계 — 색상 */
+  var PALETTE = [['화이트', '#f0f1f3'], ['블랙', '#16191e'], ['그레이', '#6b7280'], ['실버', '#c6ccd3'],
+    ['레드', '#b3261e'], ['블루', '#1e4fa3'], ['네이비', '#1b2a52'], ['그린', '#2f6b4f'],
+    ['브라운', '#6b4a34'], ['베이지', '#d8c8a8'], ['옐로', '#e0b32a'], ['오렌지', '#d9661f'],
+    ['퍼플', '#5b3f8c'], ['코냑', '#a9713f'], ['카키', '#7b7a55']];
+  function colorHex(c) {
+    if (c.hex) return c.hex;
+    var n = c.name || '';
+    for (var i = 0; i < PALETTE.length; i++) { if (n.indexOf(PALETTE[i][0]) >= 0) return PALETTE[i][1]; }
+    return '#dde3ea';
+  }
+  function colorCard(c, kind) {
+    var sw;
+    if (c.chip) sw = '<span class="colsw"><img src="' + esc(c.chip) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>';
+    else sw = '<span class="colsw" style="background:' + colorHex(c) + '"></span>';
+    var p = colorPrice(c);
+    return '<button class="colcard" data-color="' + esc(kind) + '" data-id="' + esc(c.id) + '" aria-pressed="' +
+      (sel[kind] === c.id) + '">' + sw + '<span class="tx"><span class="nm">' + esc(c.name) + '</span>' +
+      (p ? '<span class="pp">+' + won(p) + '원</span>' : '') + '</span></button>';
+  }
+  function stepColors(mod) {
+    var ext = colorList(mod, 'ext'), it = colorList(mod, 'int');
+    var h = '<div class="em-step"><div class="em-step-h' + (sel.ext || sel.int ? ' done' : '') + '">' +
+      '<span class="no">2</span><h3>외장 · 내장 색상</h3>' +
+      '<span class="cnt">' + (ext.length + it.length) + '색</span></div>';
+    if (!ext.length && !it.length) {
+      h += '<div class="colmsg">제조사가 이 차의 색상 정보를 견적 데이터로 공개하지 않아 색상 선택 없이 견적합니다.</div></div>';
+      return h;
+    }
+    h += '<div class="colwrap">';
+    if (ext.length) {
+      h += '<div class="colgrp"><div class="ch"><b>외장 색상</b><em>' + ext.length + '색' +
+        (mod.color_note ? ' · ' + esc(mod.color_note) : '') + '</em></div><div class="colgrid">' +
+        ext.map(function (c) { return colorCard(c, 'ext'); }).join('') + '</div></div>';
+    }
+    if (it.length) {
+      h += '<div class="colgrp"><div class="ch"><b>내장 색상</b><em>' + it.length + '색</em></div><div class="colgrid">' +
+        it.map(function (c) { return colorCard(c, 'int'); }).join('') + '</div></div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  /* 3단계 — 옵션 */
+  function optionCard(o) {
+    var ph = o.img ? '<span class="oc-ph"><img src="' + esc(o.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'
+      : '<span class="oc-ph">🧩</span>';
+    var incN = (o.inc || []).length;
+    return '<div class="optcard" role="button" tabindex="0" data-opt="' + esc(o.id) + '" aria-pressed="' +
+      (sel.opts[o.id] ? 'true' : 'false') + '">' +
+      '<span class="oc-chk">' + (sel.opts[o.id] ? '✓' : '') + '</span>' + ph +
+      '<span class="oc-body">' +
+      (o.group ? '<span class="oc-gr">' + esc(o.group) + '</span>' : '') +
+      '<b class="oc-nm">' + esc(o.name) + '</b>' +
+      '<span class="oc-pr">+' + won(o.price) + '원</span>' +
+      (o.desc ? '<span class="oc-ds">' + esc(o.desc) + '</span>' : '') +
+      (incN ? '<span class="oc-inc">구성 ' + incN + '가지</span>' : '') +
+      '</span>' +
+      '<button class="oc-more" data-info="' + esc(o.id) + '" aria-label="옵션 사진과 설명 보기">사진·설명</button>' +
+      '</div>';
+  }
+  function stepOptions(mod) {
+    var av = optionsFor(mod);
+    var chosen = av.filter(function (o) { return sel.opts[o.id]; });
+    var h = '<div class="em-step"><div class="em-step-h' + (chosen.length ? ' done' : '') + '">' +
+      '<span class="no">3</span><h3>선택 옵션</h3><span class="cnt">' +
+      (av.length ? av.length + '개 · ' + chosen.length + '개 선택' : '') + '</span></div>';
+    if (!av.length) {
+      if (mod.config === 'bto' && (mod.options || []).length) {
+        h += '<div class="optmsg">지금 고른 구성(파워트레인·인승)에서는 선택할 수 있는 옵션이 없습니다. 위 구성를 바꾸면 옵션이 나타납니다.</div></div>';
+        return h;
+      }
+      h += '<div class="optmsg"><b>' + esc(mod.name) + '</b>은(는) 트림·기본사양 견적만 제공됩니다.' +
+        (mod.notice ? ' ' + esc(mod.notice) : ' 제조사 공식 개별 옵션 가격 비공개.') + '</div></div>';
+      return h;
+    }
+    h += '<div class="optgrid">' + av.map(optionCard).join('') + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ── 하단 바 ───────────────────────────────── */
+  function updateBar() {
+    if (!cur) { $('#estBar').hidden = true; return; }
+    var t = totals(cur);
+    $('#estBar').hidden = false;
+    $('#ebTotal').textContent = won(t.total) + '원';
+    var parts = [];
+    if (t.color) parts.push('색상 +' + won(t.color));
+    if (t.opt) parts.push('옵션 +' + won(t.opt));
+    if (t.ax) parts.push('구성 +' + won(t.ax));
+    $('#ebBreak').textContent = '기본 ' + won(t.base) + (parts.length ? ' · ' + parts.join(' · ') : '');
+  }
+
+  /* ── 선택 동작 ─────────────────────────────── */
+  function prune() {
+    var mod = cur;
+    var ext = colorList(mod, 'ext'), it = colorList(mod, 'int');
+    if (sel.ext && !ext.some(function (c) { return c.id === sel.ext; })) sel.ext = null;
+    if (sel.int && !it.some(function (c) { return c.id === sel.int; })) sel.int = null;
+    var ids = {};
+    optionsFor(mod).forEach(function (o) { ids[o.id] = 1; });
+    Object.keys(sel.opts).forEach(function (k) { if (!ids[k]) delete sel.opts[k]; });
+  }
+
+  function pickTrim(id) {
+    sel.trim = id;
+    prune();
+    renderModel();
+    track('est-trim');
+  }
+  function pickAxis(key, code) {
+    sel[key] = code;
+    /* 조건이 걸린 다른 축이 사라지면 첫 항목으로 되돌린다 */
+    AX.forEach(function (p) {
+      if (p[0] === key) return;
+      var arr = (cur.axes || {})[p[0]] || [];
+      if (!arr.length) return;
+      var ok = arr.some(function (it) { return it.code === sel[p[0]] && condOk(it.cond, sel); });
+      if (!ok) {
+        var first = arr.filter(function (it) { return condOk(it.cond, sel); })[0];
+        sel[p[0]] = first ? first.code : null;
+      }
+    });
+    prune();
+    renderModel();
+    track('est-axis');
+  }
+  function pickColor(kind, id) {
+    sel[kind] = (sel[kind] === id) ? null : id;
+    renderModel();
+    track('est-color');
+  }
+  function toggleOption(id) {
+    var mod = cur;
+    var o = optionsFor(mod).filter(function (x) { return x.id === id; })[0];
+    if (!o) return;
+    if (sel.opts[id]) { delete sel.opts[id]; renderModel(); return; }
+    var drop = [];
+    (o.ex || []).forEach(function (x) { if (sel.opts[x]) drop.push(x); });
+    optionsFor(mod).forEach(function (x) {
+      if (sel.opts[x.id] && (x.ex || []).indexOf(id) >= 0 && drop.indexOf(x.id) < 0) drop.push(x.id);
+    });
+    drop.forEach(function (x) { delete sel.opts[x]; });
+    sel.opts[id] = 1;
+    if (drop.length) {
+      var names = drop.map(function (x) {
+        var t = optionsFor(mod).filter(function (y) { return y.id === x; })[0];
+        return t ? t.name : x;
+      });
+      toast('‘' + o.name + '’와(과) 함께 고를 수 없는 ' + names.length + '개 옵션(' + names.slice(0, 2).join(', ') +
+        (names.length > 2 ? ' 외' : '') + ')을 해제했습니다.');
+    }
+    renderModel();
+    track('est-option');
+  }
+
+  /* ── 옵션 상세 모달 ────────────────────────── */
+  function openOpt(id) {
+    var mod = cur;
+    var o = (mod.options || []).filter(function (x) { return x.id === id; })[0];
+    if (!o) return;
+    var host = $('#estOptBody');
+    var hero = o.img
+      ? '<div class="hero"><img src="' + esc(o.img) + '" alt="' + esc(o.name) + '" referrerpolicy="no-referrer"></div>'
+      : '<div class="hero"><span class="ph">사진 없음 — 제조사가 이미지를 제공하지 않는 옵션입니다</span></div>';
+    var inc = (o.inc || []).map(function (i) {
+      return '<div class="row">' + (i.i ? '<img src="' + esc(i.i) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') +
+        '<div><b>' + esc(i.t || '') + '</b>' + (i.d ? '<p>' + esc(i.d) + '</p>' : '') + '</div></div>';
+    }).join('');
+    var on = !!sel.opts[o.id];
+    host.innerHTML = hero + '<div class="body">' +
+      (o.group ? '<span class="k">' + esc(o.group) + '</span>' : '') +
+      '<h3>' + esc(o.name) + '</h3>' +
+      '<p class="pr">+' + won(o.price) + '원</p>' +
+      (o.desc ? '<p class="ds">' + esc(o.desc) + '</p>' : '<p class="ds">제조사 설명문이 없는 옵션입니다. 이름과 가격, 적용 사양을 확인하세요.</p>') +
+      (inc ? '<div class="inc">' + inc + '</div>' : '') +
+      '<div class="act"><button class="' + (on ? 'on' : 'primary') + '" id="estOptPick">' +
+      (on ? '선택 해제' : '이 옵션 선택 (+' + won(o.price) + '원)') + '</button></div>' +
+      '</div>';
+    $('#estOptPick').onclick = function () { toggleOption(o.id); closeModal('estOptModal'); };
+    showModal('estOptModal');
+    track('est-opt-modal');
+  }
+
+  /* ── 요약 모달 ─────────────────────────────── */
+  function openSummary() {
+    if (!cur) return;
+    var mod = cur;
+    var t = totals(mod);
+    var rows = [];
+    rows.push('<div class="row head"><span class="n">구성</span><span class="v">가격</span></div>');
+    if (mod.config === 'bto') {
+      rows.push('<div class="row"><span class="n">기본 차량 가격</span><span class="v">' + won(t.base) + '원</span></div>');
+      AX.forEach(function (p) {
+        var it = axisItem(mod, p[0], sel[p[0]]);
+        if (!it || !num(it.price)) return;
+        rows.push('<div class="row"><span class="n">' + esc(((mod.axes.labels || {})[p[0]]) || p[1]) + ' · ' + esc(it.name) +
+          '</span><span class="v">+' + won(it.price) + '원</span></div>');
+      });
+    } else {
+      var tr = trimOf(mod, sel.trim);
+      rows.push('<div class="row"><span class="n">트림 · ' + esc(tr ? tr.name : '-') + '</span><span class="v">' +
+        won(t.base) + '원</span></div>');
+      if (tr && tr.discount && tr.discount.after) {
+        rows.push('<div class="row"><span class="n">구매조건부 할인가(참고)</span><span class="v">' + won(tr.discount.after) + '원</span></div>');
+      }
+    }
+    var ex = colorOf(mod, 'ext', sel.ext), it = colorOf(mod, 'int', sel.int);
+    if (ex) rows.push('<div class="row"><span class="n">외장 색상 · ' + esc(ex.name) + '</span><span class="v">' +
+      (colorPrice(ex) ? '+' + won(colorPrice(ex)) + '원' : '0원') + '</span></div>');
+    if (it) rows.push('<div class="row"><span class="n">내장 색상 · ' + esc(it.name) + '</span><span class="v">' +
+      (colorPrice(it) ? '+' + won(colorPrice(it)) + '원' : '0원') + '</span></div>');
+    selectedOptions(mod).forEach(function (o) {
+      rows.push('<div class="row"><span class="n">옵션 · ' + esc(o.name) + '</span><span class="v">+' + won(o.price) + '원</span></div>');
+    });
+    if (!selectedOptions(mod).length && (mod.options || []).length) {
+      rows.push('<div class="row"><span class="n">선택 옵션 없음</span><span class="v">0원</span></div>');
+    }
+    rows.push('<div class="row total"><span class="n">총 차량 가격</span><span class="v">' + won(t.total) + '원</span></div>');
+    $('#estSumBody').innerHTML = '<div class="body" style="padding:16px">' +
+      '<span class="k">' + esc(mod.brand_name || '') + '</span>' +
+      '<h3>' + esc(mod.name) + '</h3>' +
+      '<div class="sum">' + rows.join('') + '</div>' +
+      '<p class="summsg">' + esc(mod.price_note || '제조사 표시 차량가격 기준') +
+      ' · 탁송료·등록비·개인소모품(용품)은 별도입니다.</p>' +
+      '<div class="act"><button id="estSumCopy" class="primary">견적 복사</button>' +
+      '<button id="estSumClose">닫기</button></div></div>';
+    $('#estSumCopy').onclick = copyQuote;
+    $('#estSumClose').onclick = function () { closeModal('estSumModal'); };
+    showModal('estSumModal');
+  }
+
+  function quoteText() {
+    var mod = cur, t = totals(mod);
+    var L = ['[파츠픽 신차 견적]', mod.brand_name + ' ' + mod.name];
+    if (mod.config === 'bto') {
+      AX.forEach(function (p) {
+        var it = axisItem(mod, p[0], sel[p[0]]);
+        if (it) L.push('- ' + (((mod.axes.labels || {})[p[0]]) || p[1]) + ': ' + it.name + (num(it.price) ? ' (+' + won(it.price) + '원)' : ''));
+      });
+      L.push('- 기본 차량 가격: ' + won(t.base) + '원');
+    } else {
+      var tr = trimOf(mod, sel.trim);
+      L.push('- 트림: ' + (tr ? tr.name : '-') + ' — ' + won(t.base) + '원');
+    }
+    var ex = colorOf(mod, 'ext', sel.ext), it2 = colorOf(mod, 'int', sel.int);
+    if (ex) L.push('- 외장 색상: ' + ex.name + (colorPrice(ex) ? ' (+' + won(colorPrice(ex)) + '원)' : ''));
+    if (it2) L.push('- 내장 색상: ' + it2.name + (colorPrice(it2) ? ' (+' + won(colorPrice(it2)) + '원)' : ''));
+    var os = selectedOptions(mod);
+    if (os.length) L.push('- 옵션: ' + os.map(function (o) { return o.name + ' (+' + won(o.price) + '원)'; }).join(', '));
+    L.push('총 차량 가격: ' + won(t.total) + '원');
+    L.push('* ' + (mod.price_note || '제조사 표시 차량가격 기준') + ', 탁송료·등록비 별도');
+    L.push(SITE + '#estimate/' + mod.key);
+    return L.join('\n');
+  }
+
+  function copyQuote() {
+    var text = quoteText();
+    var done = function () { toast('견적을 복사했습니다. 카톡·문자에 붙여 넣으세요.'); track('est-copy'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+    } else legacyCopy(text, done);
+  }
+  function legacyCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta); done();
+    } catch (e) { toast('복사가 막혔습니다. 견적 내역을 길게 눌러 복사해 주세요.'); }
+  }
+
+  function resetAll() {
+    if (!cur) return;
+    sel = freshState(cur);
+    renderModel();
+    toast('선택을 처음 상태로 되돌렸습니다.');
+  }
+
+  /* ── 모달/토스트 ───────────────────────────── */
+  function showModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.hidden = true;
+    document.body.style.overflow = '';
+  }
+  var toastT = null;
+  function toast(msg) {
+    var el = $('#estToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('on'); }, 3200);
+  }
+
+  /* ── 화면 전환 ─────────────────────────────── */
+  function showEstimate() {
+    document.body.classList.add('est-open');
+    $('#estimateSec').hidden = false;
+    $('#listSec').hidden = true;
+    $('#detailSec').hidden = true;
+    if ($('#gongimSec')) $('#gongimSec').hidden = true;
+  }
+  function hideEstimate() {
+    var sec = $('#estimateSec');
+    if (!sec || sec.hidden) return;
+    document.body.classList.remove('est-open');
+    sec.hidden = true;
+    $('#estBar').hidden = true;
+    /* 차종 상세·공임나라로 넘어간 경우 그 화면을 건드리지 않는다 */
+    var others = !$('#detailSec').hidden || ($('#gongimSec') && !$('#gongimSec').hidden);
+    if (!others) $('#listSec').hidden = false;
+  }
+  function showList() {
+    $('#estList').hidden = false;
+    $('#estModel').hidden = true;
+    $('#estBar').hidden = true;
+    cur = null;
+    renderList();
+  }
+
+  function route(id) {
+    id = String(id || '');
+    if (id.indexOf('estimate') !== 0) return false;
+    showEstimate();
+    var parts = id.split('/');
+    if (parts[1]) {
+      var key = decodeURIComponent(parts[1]);
+      if (!cur || cur.key !== key) openModel(key);
+    } else {
+      showList();
+      window.scrollTo(0, 0);
+    }
+    return true;
+  }
+
+  /* ── 이벤트 ───────────────────────────────── */
+  function bind() {
+    var entry = $('#estBtn');
+    if (entry) entry.addEventListener('click', function () {
+      track('estimate-open');
+      location.hash = '#estimate';
+    });
+    var back = $('#estBack');
+    if (back) back.addEventListener('click', function () {
+      var id = location.hash.replace(/^#/, '');
+      if (id.indexOf('estimate/') === 0) location.hash = '#estimate';
+      else location.hash = '#';
+    });
+    var tabs = $('#estGTabs');
+    if (tabs) tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-g]');
+      if (!b) return;
+      grp = b.dataset.g; brandId = '';
+      renderList();
+      track('est-group');
+    });
+    var brands = $('#estBrands');
+    if (brands) brands.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-brand]');
+      if (!b) return;
+      brandId = b.dataset.brand || '';
+      renderList();
+      track('est-brand');
+    });
+    var models = $('#estModels');
+    if (models) models.addEventListener('click', function (e) {
+      var c = e.target.closest('.emcard');
+      if (!c) return;
+      location.hash = '#estimate/' + c.dataset.key;
+      track('est-model');
+    });
+    var steps = $('#emSteps');
+    if (steps) {
+      steps.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-trim]');
+        if (t) { pickTrim(t.dataset.trim); return; }
+        var a = e.target.closest('[data-axis]');
+        if (a) { pickAxis(a.dataset.axis, a.dataset.code); return; }
+        var pt = e.target.closest('[data-pt]');
+        if (pt) {
+          sel.pt = pt.dataset.pt;
+          var list = (cur.trims || []).filter(function (x) { return !x.pt || x.pt === sel.pt; });
+          if (list.length && !list.some(function (x) { return x.id === sel.trim; })) sel.trim = list[0].id;
+          prune(); renderModel(); return;
+        }
+        var c = e.target.closest('[data-color]');
+        if (c) { pickColor(c.dataset.color, c.dataset.id); return; }
+        var info = e.target.closest('[data-info]');
+        if (info) { e.stopPropagation(); openOpt(info.dataset.info); return; }
+        var o = e.target.closest('[data-opt]');
+        if (o) { toggleOption(o.dataset.opt); return; }
+      });
+      steps.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var o = e.target.closest('[data-opt]');
+        if (o) { e.preventDefault(); toggleOption(o.dataset.opt); }
+      });
+    }
+    $$('#estBar [data-act]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var act = b.dataset.act;
+        if (act === 'summary') openSummary();
+        else if (act === 'copy') copyQuote();
+        else if (act === 'reset') resetAll();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.classList && e.target.classList.contains('bd') && e.target.closest('.est-modal')) {
+        e.target.closest('.est-modal').hidden = true;
+        document.body.style.overflow = '';
+      }
+      var x = e.target.closest && e.target.closest('.est-modal .x');
+      if (x) {
+        var m = x.closest('.est-modal');
+        if (m) { m.hidden = true; document.body.style.overflow = ''; }
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      $$('.est-modal').forEach(function (m) { if (!m.hidden) m.hidden = true; });
+      document.body.style.overflow = '';
+    });
+    window.addEventListener('hashchange', function () {
+      var h = location.hash.replace(/^#/, '');
+      if (h.indexOf('estimate') !== 0) hideEstimate();
+    });
+  }
+
+  /* 상세 화면(차종 도감)에서 '이 차 신차 견적내기' 버튼 */
+  window.estLinkHook = function (m) {
+    var wrap = document.getElementById('estLinkWrap');
+    if (!wrap) return;
+    var entry = null;
+    if (idx && idx.models && m && m.id) {
+      entry = idx.models.filter(function (x) { return x.model_id && x.model_id === m.id; })[0] || null;
+    }
+    if (!entry) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    var pr = document.getElementById('estLinkPrice');
+    if (pr) pr.textContent = entry.price_from ? won(entry.price_from) + '원부터' : '';
+    var btn = document.getElementById('estLinkBtn');
+    if (btn) btn.onclick = function () {
+      track('estimate-from-detail');
+      location.hash = '#estimate/' + entry.key;
+    };
+  };
+
+  /* ── 시작 ─────────────────────────────────── */
+  function init() {
+    bind();
+    var h = location.hash.replace(/^#/, '');
+    if (h.indexOf('estimate') === 0) {
+      ensureIndex(function () { route(h); });
+    } else {
+      /* 첫 화면을 그린 뒤 색인만 미리 받아 둔다(진입이 빨라진다) */
+      var go = function () { ensureIndex(); };
+      if (window.requestIdleCallback) setTimeout(function () { window.requestIdleCallback(go, { timeout: 4000 }); }, 1200);
+      else setTimeout(go, 2500);
+    }
+    document.addEventListener('est-ready', function () {
+      if (typeof window.__estDetailModel === 'function') window.__estDetailModel();
+    });
+  }
+
+  window.Est = { route: route, open: function () { location.hash = '#estimate'; }, state: function () { return { idx: idx, cur: cur, sel: sel }; } };
+  init();
+})();

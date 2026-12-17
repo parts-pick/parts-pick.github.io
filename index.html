@@ -68,6 +68,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/estimator.css">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 586개 공임나라 표준공임까지 한 화면에.">
 <meta property="og:type" content="website">
@@ -854,6 +855,14 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       <span class="arw" aria-hidden="true">›</span>
     </button>
 
+    <!-- 💰 신차 견적내기 — 현대차 '내 차 만들기' 스타일 -->
+    <button class="gm-entry est-entry" id="estBtn" type="button">
+      <span class="ic" aria-hidden="true">💰</span>
+      <span class="tx"><b>신차 견적내기</b><em id="estEntrySub">시판 국산·수입 전 차종 가격·옵션 계산</em></span>
+      <span class="tag" id="estEntryTag">전 차종</span>
+      <span class="arw" aria-hidden="true">›</span>
+    </button>
+
     <div id="brandPanel" hidden>
       <div class="sec-h"><h3 id="brandTitle">국산 브랜드</h3><span class="cnt" id="brandCount"></span></div>
       <div class="bgrid" id="brandGrid"></div>
@@ -906,6 +915,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       <button class="info" id="infoBtn">품번 확인 안내</button>
     </div>
     <div class="genchips" id="genChips" hidden></div>
+    <div class="est-link-wrap" id="estLinkWrap" hidden>
+      <button class="est-link" id="estLinkBtn" type="button">💰 이 차 신차 견적내기 <span id="estLinkPrice"></span><span class="arw" aria-hidden="true">→</span></button>
+    </div>
 
     <div class="mhead">
       <div class="row1"><span class="mk" id="dMaker">현대</span><span class="yr" id="dYears">2020~</span></div>
@@ -986,6 +998,43 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     </div>
   </section>
 
+  <!-- 💰 신차 견적내기 (data/estimator) — 현대차 '내 차 만들기' 흐름 -->
+  <section id="estimateSec" hidden>
+    <div class="est-top">
+      <button class="est-back" id="estBack" type="button">‹ 뒤로</button>
+      <span class="est-kicker">💰 신차 견적내기</span>
+    </div>
+
+    <div id="estList">
+      <div class="est-hero">
+        <h2>내 차 만들기 · 신차 견적</h2>
+        <p>브랜드 → 모델 → 파워트레인·트림 → 색상 → 옵션 순서로 고르면 차량 가격이 바로 계산됩니다. 가격은 제조사 공식 견적(부가세 포함, 세제혜택 반영 전) 기준입니다.</p>
+        <div class="est-kpi" id="estKpi"></div>
+      </div>
+      <div class="est-gtabs" id="estGTabs" role="group" aria-label="국산·수입 전환">
+        <button type="button" data-g="국산" aria-pressed="true">국산차</button>
+        <button type="button" data-g="수입" aria-pressed="false">수입차</button>
+      </div>
+      <div class="est-brands" id="estBrands" role="group" aria-label="브랜드 선택"></div>
+      <div class="sec-h"><h3 id="estListTitle">국산차 시판 모델</h3><span class="cnt" id="estListCount"></span></div>
+      <div class="est-mgrid" id="estModels"></div>
+      <p class="est-note"><b>가격 기준</b> — 제조사 공식 견적의 차량 가격(부가세 포함, 세제혜택 반영 전)이고 탁송료·등록비·개인소모품(용품)은 별도입니다. 수입차 다수는 제조사가 개별 옵션 가격을 공개하지 않아 트림·색상 견적만 제공합니다.</p>
+    </div>
+
+    <div id="estModel" hidden>
+      <div class="em-hero">
+        <div class="em-photo" id="emPhoto"></div>
+        <div class="em-info">
+          <span class="em-mk" id="emBrand"></span>
+          <h2 class="em-nm" id="emName"></h2>
+          <p class="em-price"><span class="lb">차량 가격</span><b id="emPriceFrom"></b><i id="emPriceTo"></i></p>
+          <p class="em-note" id="emNote" hidden></p>
+        </div>
+      </div>
+      <div id="emSteps"></div>
+    </div>
+  </section>
+
   <div class="foot">
     <details>
       <summary>데이터 출처와 확인 방법</summary>
@@ -1017,6 +1066,28 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 </main>
 
 <div class="toast" id="toast"></div>
+
+<!-- 💰 신차 견적 — 하단 고정 견적 바와 팝업 -->
+<div class="est-bottombar" id="estBar" hidden>
+  <div class="eb-in">
+    <button class="eb-sum" type="button" data-act="summary">
+      <span class="lb">총 차량 가격</span>
+      <b id="ebTotal">0원</b>
+      <span class="bd" id="ebBreak"></span>
+    </button>
+    <button class="eb-ic" type="button" data-act="reset">초기화</button>
+    <button class="eb-ic primary" type="button" data-act="copy">견적 복사</button>
+  </div>
+</div>
+<div class="est-modal" id="estOptModal" hidden>
+  <div class="bd"></div>
+  <div class="pn" role="dialog" aria-modal="true"><button class="x" type="button" aria-label="닫기">✕</button><div id="estOptBody"></div></div>
+</div>
+<div class="est-modal" id="estSumModal" hidden>
+  <div class="bd"></div>
+  <div class="pn" role="dialog" aria-modal="true"><button class="x" type="button" aria-label="닫기">✕</button><div id="estSumBody"></div></div>
+</div>
+<div class="est-toast" id="estToast"></div>
 
 <div class="upm" id="upModal" hidden>
   <div class="upm-sheet" role="dialog" aria-modal="true" aria-labelledby="upmTitle">
@@ -1470,6 +1541,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     $('#copyAllBtn').onclick = ()=>copyText(bulkText(m,t), '이 트림 품번 전체를 복사했습니다');
     $('#prodGrid').innerHTML = products(m,t);
     $('#disclosure').innerHTML = `<b>쿠팡 파트너스 고지</b> — ${esc(D.disclosure)}`;
+    /* 이 차의 현행 신차 견적 데이터가 있으면 '신차 견적내기' 버튼을 띄운다 */
+    if(window.estLinkHook) window.estLinkHook(m);
   }
 
   function partBlock(p, kind, imp){
@@ -2175,6 +2248,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   $('#topCount').textContent = D.models.length;
   function syncHash(){
     const id = location.hash.slice(1);
+    if(id.indexOf('estimate') === 0){ if(window.Est) window.Est.route(id); return; }
     if(id === 'gongim'){ if(view !== 'gongim') openGongim(); return; }
     if(view === 'gongim'){ $('#gongimSec').hidden = true; view = 'list'; $('#listSec').hidden = false; }
     const m = id ? D.models.find(x=>x.id===id) : null;
@@ -2184,6 +2258,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   }
   window.addEventListener('hashchange', syncHash);
   document.addEventListener('intervals-ready', function(){ if(curModel) renderDetail(); });
+  document.addEventListener('est-ready', function(){ if(curModel && window.estLinkHook) window.estLinkHook(curModel); });
   syncHash();
   /* 공임나라는 첫 화면을 그린 뒤 아이들 시간에 미리 받아 둔다 */
   (function(){
@@ -2552,5 +2627,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
+<script src="assets/estimator.js"></script>
 </body>
 </html>
