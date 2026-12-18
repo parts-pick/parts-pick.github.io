@@ -167,7 +167,9 @@
         .then(function (r) { if (!r.ok) throw new Error('model ' + r.status); return r.json(); })
         .then(function (j) {
           cache[key] = j;
-          if (location.hash.indexOf('#estimate/' + key) !== 0) return;   /* 그새 다른 차로 이동 */
+          var curHash = '';
+          try { curHash = decodeURIComponent(location.hash); } catch (e) { curHash = location.hash; }
+          if (curHash.indexOf('#estimate/' + key) !== 0) return;   /* 그새 다른 차로 이동 */
           cur = j; sel = freshState(cur); renderModel();
         })
         .catch(function () {
