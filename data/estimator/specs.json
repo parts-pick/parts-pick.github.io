@@ -679,40 +679,6 @@
   "wheelbase": "2,520",
   "seats": "5인승"
  },
- "hyundai-santafe-mx5": {
-  "segment": "중형 SUV",
-  "fuel": "가솔린",
-  "cc": "2,497cc",
-  "power": "281마력",
-  "torque": "43.0kg·m",
-  "efficiency": "11.0 km/L",
-  "battery": null,
-  "range": null,
-  "drive": "전륜(FF)",
-  "trans": "DCT 8단",
-  "length": "4,830",
-  "width": "1,900",
-  "height": "1,720",
-  "wheelbase": "2,815",
-  "seats": "5~7인승"
- },
- "hyundai-santafe-mx5-싼타페-hybrid": {
-  "segment": "중형 SUV",
-  "fuel": "하이브리드",
-  "cc": "1,598cc",
-  "power": "180마력 + 모터 64.9마력",
-  "torque": "27.0kg·m + 모터 26.9kg·m",
-  "efficiency": "15.5 km/L",
-  "battery": null,
-  "range": null,
-  "drive": "전륜(FF)",
-  "trans": "자동 6단",
-  "length": "4,830",
-  "width": "1,900",
-  "height": "1,720",
-  "wheelbase": "2,815",
-  "seats": "5~7인승"
- },
  "hyundai-sonata-dn8": {
   "segment": "중형",
   "fuel": "가솔린",
@@ -1409,23 +1375,6 @@
   "height": "1,855",
   "wheelbase": "3,270",
   "seats": "2인승"
- },
- "kgm-rexton-new-arena": {
-  "segment": "대형 SUV",
-  "fuel": "디젤",
-  "cc": "2,157cc",
-  "power": "202마력",
-  "torque": "45.0kg·m",
-  "efficiency": "10.8 km/L",
-  "battery": null,
-  "range": null,
-  "drive": "후륜(FR)",
-  "trans": "자동 8단",
-  "length": "4,850",
-  "width": "1,960",
-  "height": "1,825",
-  "wheelbase": "2,865",
-  "seats": "4~7인승"
  },
  "kgm-musso-ev": {
   "segment": "픽업/밴",
@@ -2446,23 +2395,6 @@
   "height": "1,660",
   "wheelbase": "2,865",
   "seats": "5인승"
- },
- "bmw-x5-g05": {
-  "segment": "대형 SUV",
-  "fuel": "디젤",
-  "cc": "2,993cc",
-  "power": "286마력",
-  "torque": "66.3kg·m",
-  "efficiency": "11.6 km/L",
-  "battery": null,
-  "range": null,
-  "drive": "사륜(4WD)",
-  "trans": "자동 8단",
-  "length": "4,935",
-  "width": "1,970",
-  "height": "1,755",
-  "wheelbase": "2,975",
-  "seats": "5~7인승"
  },
  "bmw-model-danawa-4479": {
   "segment": "대형 SUV",
@@ -4197,5 +4129,22 @@
   "height": "1,615",
   "wheelbase": "2,720",
   "seats": "5인승"
+ },
+ "bmw-model-danawa-4819": {
+  "fuel": "디젤",
+  "cc": "2,993cc",
+  "power": "313마력",
+  "torque": "68.3kg·m",
+  "efficiency": "12.3 km/L",
+  "battery": null,
+  "range": null,
+  "drive": "사륜(4WD)",
+  "trans": "자동 8단",
+  "length": "5,020",
+  "width": "2,000",
+  "height": "1,750",
+  "wheelbase": "3,035",
+  "seats": "5인승",
+  "segment": "대형 SUV"
  }
 }
