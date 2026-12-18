@@ -24,6 +24,21 @@
   function PPNavReplace(h) { if (window.PPNav) window.PPNav.replace(h); else location.hash = h; }
   function PPNavBack() { if (window.PPNav) window.PPNav.back(); else location.hash = '#'; }
   function num(v) { return typeof v === 'number' ? v : 0; }
+  function shownCode(m) {
+    var c = m && m.code;
+    if (!c) return '';
+    var n = String(m.name || '').toLowerCase().replace(/\s+/g, '');
+    var cl = String(c).toLowerCase().replace(/\s+/g, '');
+    if (!cl || cl.length < 2 || n.indexOf(cl) >= 0) return '';
+    return c;
+  }
+  function setCode(m) {
+    var el = $('#emCode');
+    if (!el) return;
+    var c = shownCode(m);
+    if (c) { el.textContent = c; el.hidden = false; }
+    else { el.textContent = ''; el.hidden = true; }
+  }
 
   var SITE = 'https://parts-pick.github.io/';
   var idx = null, idxState = 0, idxWait = [];
@@ -120,11 +135,12 @@
       var meta = [];
       if (m.trims) meta.push('트림 ' + m.trims);
       meta.push(m.options ? '옵션 ' + m.options : '옵션 비공개');
+      var cd = shownCode(m);
       return '<button class="emcard" data-key="' + esc(m.key) + '">' +
         '<span class="emc-ph">' + badge + img + '</span>' +
         '<span class="emc-body">' +
         '<span class="emc-mk">' + esc(m.brand_name || '') + '</span>' +
-        '<b class="emc-nm">' + esc(m.name) + '</b>' +
+        '<b class="emc-nm">' + esc(m.name) + (cd ? '<span class="emc-cd">' + esc(cd) + '</span>' : '') + '</b>' +
         '<span class="emc-pr">' + range + '</span>' +
         '<span class="emc-meta">' + meta.join(' · ') + '</span>' +
         '</span></button>';
@@ -164,6 +180,7 @@
     hideToast();
     $('#emBrand').textContent = entry.brand_name || '';
     $('#emName').textContent = entry.name;
+    setCode(entry);
     var to = entry.price_to && entry.price_to > entry.price_from ? ' ~ ' + won(entry.price_to) + '원' : '원~';
     $('#emPriceFrom').textContent = entry.price_from ? won(entry.price_from) + '원' : '견적 준비 중';
     $('#emPriceTo').textContent = entry.price_from ? to : '';
@@ -259,6 +276,7 @@
     var mod = cur, tt = totals(mod);
     $('#emBrand').textContent = mod.brand_name || '';
     $('#emName').textContent = mod.name;
+    setCode(mod);
     var lo = mod.config === 'bto' ? num(mod.base_price) : (trimOf(mod, sel.trim) || {}).price;
     $('#emPriceFrom').textContent = lo ? won(lo) + '원' : (mod.price_from ? won(mod.price_from) + '원' : '가격 미공개');
     var hi = mod.price_to && mod.price_to > lo ? ' ~ ' + won(mod.price_to) + '원' : '';
@@ -378,8 +396,9 @@
     if (c.chip) sw = '<span class="colsw"><img src="' + esc(c.chip) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>';
     else sw = '<span class="colsw" style="background:' + colorHex(c) + '"></span>';
     var p = colorPrice(c);
-    return '<button class="colcard" data-color="' + esc(kind) + '" data-id="' + esc(c.id) + '" aria-pressed="' +
-      (sel[kind] === c.id) + '">' + sw + '<span class="tx"><span class="nm">' + esc(c.name) + '</span>' +
+    return '<button class="colcard' + (c.img ? ' has-photo' : '') + '" data-color="' + esc(kind) + '" data-id="' + esc(c.id) + '" aria-pressed="' +
+      (sel[kind] === c.id) + '"' + (c.img ? ' title="색상 사진 크게 보기"' : '') + '>' + sw +
+      '<span class="tx"><span class="nm">' + (c.img ? '<span class="coltag">사진</span> ' : '') + esc(c.name) + '</span>' +
       (p ? '<span class="pp">+' + won(p) + '원</span>' : '') + '</span></button>';
   }
   function stepColors(mod) {
@@ -390,6 +409,10 @@
     if (!ext.length && !it.length) {
       h += '<div class="colmsg">제조사가 이 차의 색상 정보를 견적 데이터로 공개하지 않아 색상 선택 없이 견적합니다.</div></div>';
       return h;
+    }
+    var photoN = ext.concat(it).filter(function (c) { return !!c.img; }).length;
+    if (photoN) {
+      h += '<p class="coltip">📷 <b>사진</b> 표시가 있는 색상은 누르면 실제 차량 사진을 크게 볼 수 있습니다. 이미 고른 색상도 다시 누르면 사진이 열립니다.</p>';
     }
     h += '<div class="colwrap">';
     if (ext.length) {
@@ -542,8 +565,16 @@
     track('est-axis');
   }
   function pickColor(kind, id) {
-    sel[kind] = (sel[kind] === id) ? null : id;
-    renderModel();
+    var c = colorOf(cur, kind, id);
+    if (c && c.img) {
+      /* 사진이 있는 색상: 고르고 바로 큰 사진 팝업을 띄운다. 이미 고른 색상도 다시 누르면 팝업이 열린다. */
+      sel[kind] = id;
+      renderModel();
+      openColorPhoto(kind, id);
+    } else {
+      sel[kind] = (sel[kind] === id) ? null : id;
+      renderModel();
+    }
     track('est-color');
   }
   function toggleOption(id) {
@@ -611,6 +642,32 @@
     $('#estOptPick').onclick = function () { toggleOption(o.id); closeModal('estOptModal'); };
     showModal('estOptModal');
     track('est-opt-modal');
+  }
+
+  /* ── 색상 사진 팝업 ───────────────────────── */
+  var COLOR_KIND = { ext: '외장 색상', int: '내장 색상' };
+  function openColorPhoto(kind, id) {
+    var mod = cur;
+    if (!mod) return;
+    var c = colorOf(mod, kind, id);
+    if (!c || !c.img) return;
+    var p = colorPrice(c);
+    var label = COLOR_KIND[kind] || '색상';
+    var veh = (mod.brand_name || '') + ' ' + mod.name;
+    $('#estColorBody').innerHTML =
+      '<div class="colph"><img src="' + esc(c.img) + '" alt="' + esc(veh + ' ' + label + ' ' + c.name) + '" referrerpolicy="no-referrer"></div>' +
+      '<div class="body">' +
+        '<span class="k">' + esc(label) + '</span>' +
+        '<h3 id="ecTitle">' + esc(c.name) + '</h3>' +
+        '<p class="est-veh">' + esc(mod.brand_name || '') + ' ' + esc(mod.name) +
+          (shownCode(mod) ? ' <span class="em-cd">' + esc(shownCode(mod)) + '</span>' : '') + '</p>' +
+        '<p class="pr">' + (p ? '+' + won(p) + '원' : '추가금 없음') + '</p>' +
+        '<div class="act"><button class="primary" id="estColorClose" type="button">닫기</button></div>' +
+        '</div>';
+    var cb = $('#estColorClose');
+    if (cb) cb.onclick = function () { closeModal('estColorModal'); };
+    showModal('estColorModal');
+    track('est-color-photo');
   }
 
   /* ── 요약 모달 ─────────────────────────────── */
