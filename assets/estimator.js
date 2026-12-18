@@ -43,7 +43,13 @@
   var SITE = 'https://parts-pick.github.io/';
   var idx = null, idxState = 0, idxWait = [];
   var cache = {}, cur = null, sel = null;
-  var grp = '국산', brandId = '';
+  var grp = '국산', brandId = '', estQ = '';
+  var cmp = [];                       /* 나란히 비교에 담은 모델 key (최대 3대) */
+  var CMP_KEY = 'parts_est_cmp';
+  try {
+    var savedCmp = JSON.parse(localStorage.getItem(CMP_KEY) || '[]');
+    if (Array.isArray(savedCmp)) cmp = savedCmp.filter(function (k) { return typeof k === 'string'; }).slice(0, 3);
+  } catch (e) { cmp = []; }
 
   /* ── 색인 불러오기 ───────────────────────────── */
   function ensureIndex(cb) {
@@ -55,7 +61,13 @@
       .then(function (r) { if (!r.ok) throw new Error('index ' + r.status); return r.json(); })
       .then(function (j) {
         idx = j; idxState = 2;
+        /* 저장해 둔 비교 목록 중 지금 데이터에 없는 모델은 정리한다 */
+        var valid = {};
+        (idx.models || []).forEach(function (m) { valid[m.key] = 1; });
+        var kept = cmp.filter(function (k) { return valid[k]; });
+        if (kept.length !== cmp.length) { cmp = kept; cmpSave(); }
         paintEntry(); paintKpi();
+        paintCmpBar(); updateCmpCards();
         var w = idxWait; idxWait = [];
         w.forEach(function (f) { try { f(); } catch (e) {} });
         document.dispatchEvent(new Event('est-ready'));
@@ -84,6 +96,66 @@
       '<span>제조사 공식 견적 기준</span>';
   }
 
+  /* ── 모델 나란히 비교 ─────────────────────── */
+  function cmpEntry(key) {
+    return ((idx && idx.models) || []).filter(function (m) { return m.key === key; })[0] || null;
+  }
+  function cmpIndex(key) { return cmp.indexOf(key); }
+  function inCmp(key) { return cmpIndex(key) >= 0; }
+  function cmpSave() {
+    try { localStorage.setItem(CMP_KEY, JSON.stringify(cmp)); } catch (e) {}
+  }
+  function toggleCompare(key) {
+    if (!key) return;
+    var i = cmpIndex(key);
+    if (i >= 0) {
+      cmp.splice(i, 1);
+      toast('비교에서 뺐습니다.');
+    } else {
+      if (cmp.length >= 3) { toast('비교는 최대 3대까지 담을 수 있습니다.'); return; }
+      cmp.push(key);
+      toast('비교에 담았습니다. (' + cmp.length + '/3대)');
+      track('est-cmp-add');
+    }
+    cmpSave();
+    updateCmpCards();
+    paintCmpBar();
+  }
+  function clearCompare() {
+    if (!cmp.length) return;
+    cmp = []; cmpSave(); updateCmpCards(); paintCmpBar();
+    toast('비교 목록을 비웠습니다.');
+  }
+  function updateCmpCards() {
+    $$('#estModels .emcard').forEach(function (c) {
+      var on = inCmp(c.dataset.key);
+      c.classList.toggle('in-cmp', on);
+      var b = c.querySelector('[data-cmp]');
+      if (b) {
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? '✓ 담김' : '+ 비교';
+      }
+    });
+  }
+  function paintCmpBar() {
+    var bar = $('#estCmpBar');
+    if (!bar) return;
+    var sec = $('#estimateSec'), list = $('#estList');
+    var show = cmp.length > 0 && sec && !sec.hidden && list && !list.hidden;
+    bar.hidden = !show;
+    if (!show) return;
+    var cnt = $('#estCmpCount'); if (cnt) cnt.textContent = String(cmp.length);
+    var chips = $('#estCmpChips');
+    if (chips) {
+      chips.innerHTML = cmp.map(function (k) {
+        var m = cmpEntry(k); if (!m) return '';
+        return '<button class="ecb-chip" type="button" data-cmp-rm="' + esc(k) + '" aria-label="' + esc(m.name) + ' 비교에서 빼기">' +
+          '<span class="ecb-nm">' + esc(m.name) + '</span> <i aria-hidden="true">×</i></button>';
+      }).join('');
+    }
+    var open = $('#estCmpOpen'); if (open) open.disabled = cmp.length < 2;
+  }
+
   /* ── 목록 ──────────────────────────────────── */
   function brandsOf(g) {
     return (idx.brands || []).filter(function (b) { return b.group === g && b.models > 0; });
@@ -110,8 +182,12 @@
     });
     $('#estBrands').innerHTML = chips.join('');
 
+    var q = String(estQ || '').trim().toLowerCase();
     var list = idx.models.filter(function (m) {
-      return m.group === grp && (!brandId || m.brand === brandId);
+      if (m.group !== grp || (brandId && m.brand !== brandId)) return false;
+      if (!q) return true;
+      var hay = [m.name, m.brand_name, m.code, m.key, m.model_id].join(' ').toLowerCase();
+      return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
     });
     $('#estListTitle').textContent = brandId
       ? (brands.filter(function (b) { return b.id === brandId; })[0] || {}).name + ' 시판 모델'
@@ -119,7 +195,8 @@
     $('#estListCount').textContent = list.length + '개';
 
     if (!list.length) {
-      $('#estModels').innerHTML = '<div class="est-empty">해당 브랜드의 견적 데이터가 없습니다.</div>';
+      $('#estModels').innerHTML = '<div class="est-empty">' + (q ? '검색 결과가 없습니다. 모델명이나 차종 코드를 바꿔 보세요.' : '해당 브랜드의 견적 데이터가 없습니다.') + '</div>';
+      paintCmpBar();
       return;
     }
     $('#estModels').innerHTML = list.map(function (m) {
@@ -136,15 +213,18 @@
       if (m.trims) meta.push('트림 ' + m.trims);
       meta.push(m.options ? '옵션 ' + m.options : '옵션 비공개');
       var cd = shownCode(m);
-      return '<button class="emcard" data-key="' + esc(m.key) + '">' +
+      var on = inCmp(m.key);
+      return '<div class="emcard' + (on ? ' in-cmp' : '') + '" data-key="' + esc(m.key) + '" role="button" tabindex="0">' +
         '<span class="emc-ph">' + badge + img + '</span>' +
         '<span class="emc-body">' +
         '<span class="emc-mk">' + esc(m.brand_name || '') + '</span>' +
         '<b class="emc-nm">' + esc(m.name) + (cd ? '<span class="emc-cd">' + esc(cd) + '</span>' : '') + '</b>' +
         '<span class="emc-pr">' + range + '</span>' +
-        '<span class="emc-meta">' + meta.join(' · ') + '</span>' +
-        '</span></button>';
+        '<span class="emc-foot"><span class="emc-meta">' + meta.join(' · ') + '</span>' +
+        '<button class="emc-cmp" type="button" data-cmp="' + esc(m.key) + '" aria-pressed="' + on + '\">' + (on ? '✓ 담김' : '+ 비교') + '</button></span>' +
+        '</span></div>';
     }).join('');
+    paintCmpBar();
   }
 
   /* ── 모델 열기 ─────────────────────────────── */
@@ -155,6 +235,7 @@
       $('#estList').hidden = true;
       $('#estModel').hidden = false;
       $('#estBar').hidden = true;
+      if ($('#estCmpBar')) $('#estCmpBar').hidden = true;
       window.scrollTo({ top: 0, behavior: 'instant' });   /* 목록 아래에서 차를 눌러도 새 화면은 맨 위부터 */
       showModelHead(entry);
       var steps = $('#emSteps');
@@ -767,6 +848,107 @@
     toast('선택을 처음 상태로 되돌렸습니다.');
   }
 
+  /* ── 나란히 비교 모달 ─────────────────────── */
+  function wonShort(n) {
+    n = Math.round(n || 0);
+    if (!n) return '-';
+    var eok = Math.floor(n / 100000000);
+    var man = Math.round((n % 100000000) / 10000);
+    if (eok && man) return eok.toLocaleString('ko-KR') + '억 ' + man.toLocaleString('ko-KR') + '만원';
+    if (eok) return eok.toLocaleString('ko-KR') + '억원';
+    return Math.round(n / 10000).toLocaleString('ko-KR') + '만원';
+  }
+  function monthly60(price) {
+    var months = 60, mr = 5.5 / 100 / 12;
+    return price * mr * Math.pow(1 + mr, months) / (Math.pow(1 + mr, months) - 1);
+  }
+  function trimInfo(mod) {
+    var ts = (mod.trims || []).slice().sort(function (a, b) { return num(a.price) - num(b.price); });
+    if (mod.config === 'bto' || !ts.length) {
+      var ax = mod.axes || {}, parts = [];
+      if ((ax.pt || []).length) parts.push('파워트레인 ' + ax.pt.length);
+      if ((ax.dt || []).length) parts.push('구동 ' + ax.dt.length);
+      if ((ax.wh || []).length) parts.push('휠 ' + ax.wh.length);
+      if ((ax.ps || []).length) parts.push('인승 ' + ax.ps.length);
+      return { count: '자유 조합', sub: parts.length ? [parts.join(' · ')] : ['기본가부터 구성'] };
+    }
+    var lo = ts[0], hi = ts[ts.length - 1];
+    var sub = ts.length > 1 ? ['최저 ' + lo.name, '최고 ' + hi.name] : [lo.name];
+    return { count: ts.length + '개', sub: sub };
+  }
+  function cmpRow(label, val) {
+    return '<div class="cmp-r"><span class="ck">' + label + '</span><div class="cv">' + val + '</div></div>';
+  }
+  function renderCompare(entries, mods) {
+    var cards = mods.map(function (mod, i) {
+      var e = entries[i] || mod;
+      var rf = num(e.price_from || mod.price_from), rt = num(e.price_to || mod.price_to);
+      var priceTxt = rf ? (rt && rt > rf ? wonShort(rf) + ' ~ ' + wonShort(rt) : wonShort(rf) + '부터') : '견적 준비 중';
+      var ti = trimInfo(mod);
+      var optN = (mod.options || []).length;
+      var extN = ((mod.colors || {}).ext || []).length;
+      var intN = ((mod.colors || {}).int || []).length;
+      var tax = rf ? (rf / 1.1) * 0.07 : 0;
+      var mon = rf ? monthly60(rf) : 0;
+      var img = e.image || mod.image;
+      var code = shownCode(mod) || shownCode(e);
+      var name = e.name || mod.name || '';
+      var brand = e.brand_name || mod.brand_name || '';
+      return '<div class="cmp-card" data-key="' + esc(e.key) + '">' +
+        '<div class="cmp-ph">' + (img
+          ? '<img src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy" referrerpolicy="no-referrer">'
+          : '<span class="cmp-noimg">' + esc(brand) + '</span>') + '</div>' +
+        '<div class="cmp-head"><span class="cmp-mk">' + esc(brand) + '</span>' +
+          '<b class="cmp-nm">' + esc(name) + '</b>' + (code ? '<span class="em-cd">' + esc(code) + '</span>' : '') + '</div>' +
+        '<div class="cmp-rows">' +
+          cmpRow('가격대', '<b>' + esc(priceTxt) + '</b>') +
+          cmpRow('트림', '<b>' + esc(ti.count) + '</b>' + ti.sub.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('')) +
+          cmpRow('옵션', optN ? '<b>' + optN + '개</b>' : '<b class="mute">비공개</b>') +
+          cmpRow('색상', (extN || intN) ? '<b>외장 ' + extN + ' · 내장 ' + intN + '</b>' : '<b class="mute">비공개</b>') +
+          cmpRow('예상 취득세 <em>7% 참고</em>', tax ? '<b>약 ' + wonShort(tax) + '</b><span>차량가÷1.1 · 감면 전</span>' : '<b class="mute">-</b>') +
+          cmpRow('60개월 할부', mon ? '<b>월 약 ' + wonShort(mon) + '</b><span>선수금 0 · 연 5.5% 가정</span>' : '<b class="mute">-</b>') +
+        '</div>' +
+        '<button class="cmp-go" type="button" data-cmp-go="' + esc(e.key) + '">견적 상세 →</button>' +
+      '</div>';
+    }).join('');
+    $('#estCmpBody').innerHTML = '<div class="body cmp-body">' +
+      '<span class="k">나란히 비교</span>' +
+      '<h3 id="cmpTitle">신차 견적 비교 <em>' + mods.length + '대</em></h3>' +
+      '<p class="cmp-lead">가격·트림·옵션·색상과 예상 비용을 한눈에 나란히 비교합니다.</p>' +
+      '<div class="cmp-grid" style="--cols:' + mods.length + '">' + cards + '</div>' +
+      '<p class="summsg cmp-note">가격은 제조사 공식 견적의 차량 가격 기준입니다. 취득세는 부가세를 뺀 차량가의 7%(전기·수소차 감면 전), 할부는 선수금 없이 연 5.5%·60개월 원리금균등으로 계산한 참고값입니다.</p>' +
+      '</div>';
+  }
+  function openCompare() {
+    if (cmp.length < 2) { toast('2대 이상 담으면 나란히 비교할 수 있습니다.'); return; }
+    hideToast();
+    var keys = cmp.slice();
+    var entries = keys.map(cmpEntry);
+    if (entries.filter(Boolean).length < 2) { toast('비교할 모델 정보를 찾지 못했습니다.'); return; }
+    $('#estCmpBody').innerHTML = '<div class="body"><div class="est-skel" style="height:220px"></div></div>';
+    showModal('estCmpModal');
+    track('est-cmp-open');
+    var waits = keys.map(function (k) {
+      if (cache[k] && cache[k].key === k) return Promise.resolve(cache[k]);
+      return fetch('data/estimator/models/' + encodeURIComponent(k) + '.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('model ' + r.status); return r.json(); })
+        .then(function (j) { cache[k] = j; return j; });
+    });
+    Promise.all(waits).then(function (mods) {
+      var modal = document.getElementById('estCmpModal');
+      if (modal && modal.hidden) return;
+      renderCompare(entries, mods);
+    }).catch(function () {
+      $('#estCmpBody').innerHTML = '<div class="body"><div class="est-empty">비교할 모델 데이터를 불러오지 못했습니다.<br>잠시 뒤 다시 시도해 주세요.</div></div>';
+    });
+  }
+  function goCompareDetail(key) {
+    closeAllModals();
+    track('est-cmp-detail');
+    var h = '#estimate/' + key;
+    if (window.PPNav) window.PPNav.replace(h); else location.hash = h;
+  }
+
   /* ── 모달/토스트 ───────────────────────────── */
   /* 모달도 한 칸 기록을 남긴다 — 폰 뒤로가기하면 견적 화면은 그대로 두고 모달만 닫힌다 */
   function showModal(id) {
@@ -815,6 +997,7 @@
     document.body.classList.remove('est-open');
     sec.hidden = true;
     $('#estBar').hidden = true;
+    if ($('#estCmpBar')) $('#estCmpBar').hidden = true;
     /* 차종 상세·공임나라로 넘어간 경우 그 화면을 건드리지 않는다 */
     var others = !$('#detailSec').hidden || ($('#gongimSec') && !$('#gongimSec').hidden);
     if (!others) $('#listSec').hidden = false;
@@ -826,6 +1009,7 @@
     $('#estBar').hidden = true;
     cur = null;
     renderList();
+    paintCmpBar();
   }
 
   function route(id) {
@@ -861,6 +1045,11 @@
       renderList();
       track('est-group');
     });
+    var estQEl = $('#estQ');
+    if (estQEl) estQEl.addEventListener('input', function () {
+      estQ = estQEl.value.trim();
+      renderList();
+    });
     var brands = $('#estBrands');
     if (brands) brands.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-brand]');
@@ -871,10 +1060,33 @@
     });
     var models = $('#estModels');
     if (models) models.addEventListener('click', function (e) {
+      var cb = e.target.closest('[data-cmp]');
+      if (cb) { e.stopPropagation(); toggleCompare(cb.dataset.cmp); return; }
       var c = e.target.closest('.emcard');
       if (!c) return;
       PPNavGo('#estimate/' + c.dataset.key);
       track('est-model');
+    });
+    if (models) models.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest('[data-cmp]')) return;
+      var c = e.target.closest('.emcard');
+      if (!c) return;
+      e.preventDefault();
+      PPNavGo('#estimate/' + c.dataset.key);
+      track('est-model');
+    });
+    var cbar = $('#estCmpBar');
+    if (cbar) cbar.addEventListener('click', function (e) {
+      var rm = e.target.closest('[data-cmp-rm]');
+      if (rm) { toggleCompare(rm.dataset.cmpRm); return; }
+      if (e.target.closest('#estCmpOpen')) { openCompare(); return; }
+      if (e.target.closest('#estCmpClear')) { clearCompare(); return; }
+    });
+    var cmpModal = $('#estCmpModal');
+    if (cmpModal) cmpModal.addEventListener('click', function (e) {
+      var go = e.target.closest('[data-cmp-go]');
+      if (go) goCompareDetail(go.dataset.cmpGo);
     });
     var steps = $('#emSteps');
     if (steps) {

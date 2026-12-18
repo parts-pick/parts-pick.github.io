@@ -33,6 +33,9 @@ body.est-open #estimateSec{padding-bottom:104px}
 .est-gtabs button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 6px;font-size:13px;font-weight:800;color:#4b5b70;cursor:pointer;transition:background .14s,color .14s}
 .est-gtabs button[aria-pressed="true"]{background:#fff;color:#122c4f;box-shadow:0 2px 7px rgba(15,37,68,.12)}
 
+/* 모델 검색 — 상단 검색창·내 주변 검색창과 같은 46px 크기 */
+.est-search{margin:0 0 10px}
+
 /* 브랜드 칩 */
 .est-brands{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none}
 .est-brands::-webkit-scrollbar{display:none}
@@ -57,6 +60,12 @@ body.est-open #estimateSec{padding-bottom:104px}
 .emc-nm{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
 .emc-pr{font-size:11.5px;font-weight:800;color:#c2410c;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .emc-meta{font-size:10.5px;font-weight:600;color:var(--sub)}
+.emcard.in-cmp{border-color:#f97316;box-shadow:0 0 0 1.5px rgba(249,115,22,.18),var(--shadow)}
+.emc-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:2px;min-width:0}
+.emc-foot .emc-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.emc-cmp{flex:0 0 auto;border:1px solid #f2d3b3;background:#fff8f2;color:#a1520f;border-radius:999px;padding:3px 6px;font-size:10px;font-weight:800;line-height:1.3;cursor:pointer;white-space:nowrap}
+.emc-cmp:hover{background:#ffeedd}
+.emc-cmp[aria-pressed="true"]{border-color:#f97316;background:#f97316;color:#fff}
 
 .est-empty{padding:18px 4px;text-align:center;color:var(--sub);font-size:12.5px;line-height:1.6}
 .est-note{margin:14px 2px 0;font-size:11px;line-height:1.6;color:var(--sub);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
@@ -221,6 +230,59 @@ body.est-open #estimateSec{padding-bottom:104px}
 .est-modal .sum .row.total .n{font-weight:800;color:var(--ink)}
 .est-modal .sum .row.total .v{font-size:18px;color:#c2410c}
 .est-modal .summsg{margin:10px 0 0;font-size:11px;line-height:1.6;color:var(--sub)}
+
+/* 나란히 비교 — 하단 플로팅 바 */
+.est-cmp-bar{position:fixed;left:0;right:0;bottom:0;z-index:72;background:rgba(15,37,68,.985);box-shadow:0 -10px 26px rgba(15,37,68,.24);padding:8px 10px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}
+.est-cmp-bar[hidden]{display:none!important}
+.ecb-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:7px;min-width:0}
+.ecb-cnt{flex:0 0 auto;font-size:11px;font-weight:700;color:#c3d4ea;white-space:nowrap}
+.ecb-cnt b{font-size:15px;font-weight:800;color:#ffb37a;font-variant-numeric:tabular-nums}
+.ecb-chips{flex:1 1 auto;min-width:0;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:1px 0}
+.ecb-chips::-webkit-scrollbar{display:none}
+.ecb-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;max-width:130px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecb-chip .ecb-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ecb-chip i{flex:0 0 auto;font-style:normal;font-size:12px;opacity:.75;line-height:1}
+.ecb-act{flex:0 0 auto;display:flex;gap:5px}
+.ecb-clear,.ecb-go{flex:0 0 auto;border-radius:10px;padding:8px 9px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ecb-clear{border:1px solid rgba(255,255,255,.22);background:transparent;color:#dbe7f5}
+.ecb-go{border:0;background:linear-gradient(145deg,#ff9d57,#f97316);color:#fff;box-shadow:0 4px 12px rgba(249,115,22,.3)}
+.ecb-go:disabled{opacity:.45;box-shadow:none;cursor:default}
+
+/* 나란히 비교 — 모달 */
+.cmp-body{padding:14px 14px 16px}
+.est-modal h3 em{font-style:normal;font-size:11px;font-weight:800;color:#c2410c;background:#fff1e2;border-radius:999px;padding:2px 7px;vertical-align:2px;margin-left:4px}
+.cmp-lead{margin:5px 0 10px;font-size:11.5px;color:var(--sub);line-height:1.45}
+.cmp-grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:7px;align-items:stretch}
+.cmp-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:13px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(15,37,68,.04)}
+.cmp-ph{background:linear-gradient(160deg,#eef3fa,#e2eaf4);aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.cmp-ph img{width:100%;height:100%;object-fit:contain;padding:4px;display:block}
+.cmp-noimg{font-size:9.5px;font-weight:800;color:#9fb0c6;text-align:center;padding:0 4px}
+.cmp-head{padding:8px 7px 6px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;border-bottom:1px solid var(--line2)}
+.cmp-mk{font-size:9px;font-weight:800;color:var(--mute);line-height:1.2}
+.cmp-nm{font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.cmp-head .em-cd{font-size:9px;padding:1px 4px;border-radius:5px}
+.cmp-rows{display:flex;flex-direction:column;flex:1}
+.cmp-r{padding:6px 7px;border-bottom:1px solid #f1f4f8;display:flex;flex-direction:column;gap:1px;min-width:0}
+.cmp-r:last-child{border-bottom:0}
+.cmp-r .ck{font-size:9px;font-weight:800;color:var(--mute);line-height:1.3;letter-spacing:-.01em}
+.cmp-r .ck em{font-style:normal;font-size:8.5px;color:#b45309;background:#fff1e2;border-radius:4px;padding:0 3px;margin-left:2px;white-space:nowrap}
+.cmp-r .cv{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cmp-r .cv b{font-size:10.5px;font-weight:800;color:#122c4f;line-height:1.35;letter-spacing:-.01em;overflow-wrap:anywhere}
+.cmp-r .cv b.mute{color:var(--mute);font-weight:700}
+.cmp-r .cv span{font-size:9px;font-weight:600;color:var(--sub);line-height:1.35;overflow-wrap:anywhere;word-break:keep-all}
+.cmp-go{margin:6px 7px 8px;border:1px solid #dbe3ee;background:#f8fafc;color:#122c4f;border-radius:9px;padding:7px 4px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.cmp-go:active{background:#eef2f7}
+.cmp-note{margin-top:10px;font-size:10px;line-height:1.5}
+@media (min-width:600px){
+  .cmp-body{padding:16px 18px 20px}
+  .cmp-grid{gap:10px}
+  .cmp-nm{font-size:13px}
+  .cmp-r{padding:8px 9px}
+  .cmp-r .ck{font-size:10px}
+  .cmp-r .cv b{font-size:12px}
+  .cmp-r .cv span{font-size:10px}
+  .cmp-go{font-size:11.5px;padding:8px}
+}
 
 /* 토스트 */
 .est-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(8px);z-index:95;max-width:86vw;background:rgba(15,37,68,.95);color:#fff;font-size:12.5px;font-weight:700;line-height:1.45;padding:10px 14px;border-radius:11px;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
