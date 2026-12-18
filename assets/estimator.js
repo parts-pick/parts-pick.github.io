@@ -51,6 +51,27 @@
     if (Array.isArray(savedCmp)) cmp = savedCmp.filter(function (k) { return typeof k === 'string'; }).slice(0, 3);
   } catch (e) { cmp = []; }
 
+  /* ── 제원(specs.json) 불러오기 ──────────────── */
+  var specsCache = null, specsState = 0, specsWait = [];
+  function ensureSpecs(cb) {
+    if (specsCache) { if (cb) cb(specsCache); return; }
+    if (cb) specsWait.push(cb);
+    if (specsState) return;
+    specsState = 1;
+    fetch('data/estimator/specs.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('specs ' + r.status); return r.json(); })
+      .then(function (j) {
+        specsCache = j; specsState = 2;
+        var w = specsWait; specsWait = [];
+        w.forEach(function (f) { try { f(j); } catch (e) {} });
+      })
+      .catch(function () {
+        specsState = 0;
+        var w = specsWait; specsWait = [];
+        w.forEach(function (f) { try { f(null); } catch (e) {} });
+      });
+  }
+
   /* ── 색인 불러오기 ───────────────────────────── */
   function ensureIndex(cb) {
     if (idx) { if (cb) cb(); return; }
@@ -66,6 +87,7 @@
         (idx.models || []).forEach(function (m) { valid[m.key] = 1; });
         var kept = cmp.filter(function (k) { return valid[k]; });
         if (kept.length !== cmp.length) { cmp = kept; cmpSave(); }
+        ensureSpecs();                    /* 비교 모달이 열리기 전에 247종 제원을 미리 받아 둔다 */
         paintEntry(); paintKpi();
         paintCmpBar(); updateCmpCards();
         var w = idxWait; idxWait = [];
@@ -862,82 +884,313 @@
     var months = 60, mr = 5.5 / 100 / 12;
     return price * mr * Math.pow(1 + mr, months) / (Math.pow(1 + mr, months) - 1);
   }
-  function trimInfo(mod) {
-    var ts = (mod.trims || []).slice().sort(function (a, b) { return num(a.price) - num(b.price); });
-    if (mod.config === 'bto' || !ts.length) {
-      var ax = mod.axes || {}, parts = [];
-      if ((ax.pt || []).length) parts.push('파워트레인 ' + ax.pt.length);
-      if ((ax.dt || []).length) parts.push('구동 ' + ax.dt.length);
-      if ((ax.wh || []).length) parts.push('휠 ' + ax.wh.length);
-      if ((ax.ps || []).length) parts.push('인승 ' + ax.ps.length);
-      return { count: '자유 조합', sub: parts.length ? [parts.join(' · ')] : ['기본가부터 구성'] };
+  /* ── 비교 모달: 트림 선택·제원·세금·할부 풀스펙 비교 ── */
+  function cmpTrimList(mod) {
+    if (!mod || !mod.trims || !mod.trims.length) return [];
+    return mod.trims.filter(function (t) { return t && num(t.price) > 0; })
+      .slice().sort(function (a, b) { return num(a.price) - num(b.price); });
+  }
+  function cmpDefaultTrim(mod) {
+    var list = cmpTrimList(mod);
+    return list.length ? list[0].id : null;
+  }
+  function cmpSelectedTrim(mod, trimId) {
+    var list = cmpTrimList(mod);
+    for (var i = 0; i < list.length; i++) if (list[i].id === trimId) return list[i];
+    return list.length ? list[0] : null;
+  }
+  function numFromText(s) {
+    if (s == null) return null;
+    var m = String(s).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : null;
+  }
+  function unitFromText(s) {
+    var m = String(s || '').match(/km\/(?:kWh|kg|L)|kWh|kg·m|마력|mm|cc|km|인승/);
+    return m ? m[0] : '';
+  }
+  function cmpFuel(mod, tr, spec) {
+    var f = tr && typeof tr.fuel === 'string' ? tr.fuel.trim() : '';
+    if (!f && tr) {
+      var n = String(tr.name || '');
+      if (/플러그인\s*하이브리드|PHEV/i.test(n)) f = '플러그인 하이브리드';
+      else if (/하이브리드|HEV/i.test(n)) f = '하이브리드';
+      else if (/LPi|LPG/i.test(n)) f = 'LPG';
+      else if (/디젤/i.test(n)) f = '디젤';
+      else if (/수소/i.test(n)) f = '수소';
+      else if (/전기|일렉트릭/.test(n)) f = '전기';
+      else if (/가솔린/.test(n)) f = '가솔린';
     }
-    var lo = ts[0], hi = ts[ts.length - 1];
-    var sub = ts.length > 1 ? ['최저 ' + lo.name, '최고 ' + hi.name] : [lo.name];
-    return { count: ts.length + '개', sub: sub };
+    return f || (spec && spec.fuel) || '-';
   }
-  function cmpRow(label, val) {
-    return '<div class="cmp-r"><span class="ck">' + label + '</span><div class="cv">' + val + '</div></div>';
+  var CMP_NA = { html: '<b class="mute">-</b>', sig: 'na', num: null, unit: '', muted: true };
+  function cmpSpecCell(val) {
+    if (val == null || val === '' || val === '-') return CMP_NA;
+    var n = numFromText(val);
+    var u = unitFromText(val);
+    return {
+      html: '<b>' + esc(val) + '</b>',
+      sig: (n == null ? String(val) : 'n' + n) + (u ? ':' + u : ''),
+      num: n, unit: u
+    };
   }
-  function renderCompare(entries, mods) {
-    var cards = mods.map(function (mod, i) {
+  function cmpCountCell(n, unitTxt) {
+    if (!n) return { html: '<b class="mute">비공개</b>', sig: 'na', num: null, unit: '', muted: true };
+    return { html: '<b>' + n.toLocaleString('ko-KR') + unitTxt + '</b>', sig: 'n' + n, num: n, unit: '' };
+  }
+  var CMP_SECTIONS = [
+    { t: '💰 비용', rows: [
+      { id: 'price', label: '선택 트림 가격', hint: '부가세 포함', dir: 'low', best: '최저가' },
+      { id: 'acq', label: '예상 취득세', hint: '7% 참고', dir: 'low', best: '최저' },
+      { id: 'vtax', label: '연간 자동차세', hint: '참고', dir: 'low', best: '최저' },
+      { id: 'monthly', label: '60개월 할부', hint: '월 납입', dir: 'low', best: '최저' }
+    ] },
+    { t: '⚙️ 파워트레인·성능', rows: [
+      { id: 'segment', label: '차급' },
+      { id: 'fuel', label: '연료' },
+      { id: 'cc', label: '배기량' },
+      { id: 'power', label: '최고출력', dir: 'high', best: '최고' },
+      { id: 'torque', label: '최대토크', dir: 'high', best: '최대' },
+      { id: 'efficiency', label: '복합연비·전비', dir: 'high', best: '최고' },
+      { id: 'drive', label: '구동방식' },
+      { id: 'trans', label: '변속기' },
+      { id: 'battery', label: '배터리 용량', cond: function (ss) { return ss.some(function (s) { return s && s.battery; }); } },
+      { id: 'range', label: '1회 주행거리', dir: 'high', best: '최장', cond: function (ss) { return ss.some(function (s) { return s && s.range; }); } }
+    ] },
+    { t: '📐 차체 크기·실내', rows: [
+      { id: 'length', label: '전장', dir: 'high', best: '최장' },
+      { id: 'width', label: '전폭' },
+      { id: 'height', label: '전고' },
+      { id: 'wheelbase', label: '축거', dir: 'high', best: '최장' },
+      { id: 'seats', label: '승차정원', dir: 'high', best: '최다' },
+      { id: 'extcolors', label: '외장 색상', dir: 'high', best: '최다' },
+      { id: 'intcolors', label: '내장 색상', dir: 'high', best: '최다' },
+      { id: 'options', label: '선택 옵션', dir: 'high', best: '최다' }
+    ] }
+  ];
+  function computeCmpColumn(entry, mod, spec, trimId) {
+    spec = spec || {};
+    var tr = cmpSelectedTrim(mod, trimId);
+    var isBto = mod.config === 'bto' || !(mod.trims && mod.trims.length);
+    var pf = num(entry.price_from || mod.price_from || mod.base_price);
+    var price = tr ? num(tr.price) : pf;
+    var fuel = cmpFuel(mod, tr, spec);
+    var ccTxt = spec.cc || '-';
+    var ccN = (ccTxt && ccTxt !== '-') ? numFromText(ccTxt) : null;
+    var out = {};
+
+    /* 비용 */
+    var priceSub = tr ? tr.name : (isBto ? '자유 조합 시작가' : '');
+    var openRange = isBto && num(entry.price_to || mod.price_to) > price;
+    out.price = price ? {
+      html: '<b>' + won(price) + '원' + (openRange ? '~' : '') + '</b>' +
+        (priceSub ? '<span>' + esc(priceSub) + '</span>' : ''),
+      sig: 'n' + price, num: price, unit: '원'
+    } : { html: '<b class="mute">견적 준비 중</b>', sig: 'na', num: null, unit: '', muted: true };
+    if (price) {
+      var rawTax = (price / 1.1) * 0.07;
+      var cut = 0, taxNote = '차량가÷1.1 × 7%';
+      if (/전기/.test(fuel)) { cut = Math.min(rawTax, 1400000); taxNote = '7% · 전기차 감면 최대 140만원 반영'; }
+      else if (/수소/.test(fuel)) { cut = Math.min(rawTax, 1400000); taxNote = '7% · 수소차 감면 최대 140만원 반영'; }
+      else if (/하이브리드/.test(fuel)) { taxNote = '7% · 하이브리드 감면 종료'; }
+      var pay = Math.round(Math.max(0, rawTax - cut));
+      out.acq = { html: '<b>약 ' + won(pay) + '원</b><span>' + esc(taxNote) + '</span>', sig: 'n' + pay, num: pay, unit: '원' };
+      var mon = Math.round(monthly60(price));
+      out.monthly = { html: '<b>월 ' + won(mon) + '원</b><span>선수금 0 · 연 5.5% · 원리금균등</span>', sig: 'n' + mon, num: mon, unit: '원' };
+    } else {
+      out.acq = CMP_NA;
+      out.monthly = CMP_NA;
+    }
+    if (/전기|수소/.test(fuel)) {
+      out.vtax = { html: '<b>' + won(130000) + '원</b><span>전기·수소 정액 10만 + 지방교육세 30%</span>', sig: 'n130000', num: 130000, unit: '원' };
+    } else if (ccN) {
+      var rate = ccN <= 1000 ? 80 : (ccN <= 1600 ? 140 : 200);
+      var vt = Math.round(ccN * rate * 1.3);
+      out.vtax = { html: '<b>' + won(vt) + '원</b><span>' + esc(ccTxt.replace(/cc$/i, '') + 'cc×' + rate + '원 + 교육세 30%') + '</span>', sig: 'n' + vt, num: vt, unit: '원' };
+    } else out.vtax = CMP_NA;
+
+    /* 파워트레인·성능 */
+    out.segment = (spec.segment && spec.segment !== '-') ? { html: '<b>' + esc(spec.segment) + '</b>', sig: 't' + spec.segment } : CMP_NA;
+    out.fuel = { html: '<b>' + esc(fuel) + '</b>', sig: 't' + fuel };
+    out.cc = ccN ? { html: '<b>' + esc(ccTxt) + '</b>', sig: 'n' + ccN, num: ccN, unit: 'cc' }
+      : { html: '<b class="mute">해당 없음</b>', sig: 'na', num: null, unit: '', muted: true };
+    out.power = cmpSpecCell(spec.power);
+    out.torque = cmpSpecCell(spec.torque);
+    out.efficiency = cmpSpecCell(spec.efficiency);
+    out.drive = (spec.drive && spec.drive !== '-') ? { html: '<b>' + esc(spec.drive) + '</b>', sig: 't' + spec.drive } : CMP_NA;
+    out.trans = (spec.trans && spec.trans !== '-') ? { html: '<b>' + esc(spec.trans) + '</b>', sig: 't' + spec.trans } : CMP_NA;
+    out.battery = spec.battery ? cmpSpecCell(spec.battery) : { html: '<b class="mute">해당 없음</b>', sig: 'na', num: null, unit: '', muted: true };
+    out.range = spec.range ? cmpSpecCell(spec.range) : { html: '<b class="mute">해당 없음</b>', sig: 'na', num: null, unit: '', muted: true };
+
+    /* 차체 크기·실내 */
+    ['length', 'width', 'height', 'wheelbase'].forEach(function (k) {
+      var v = spec[k];
+      if (v == null || v === '' || v === '-') { out[k] = CMP_NA; return; }
+      var n = numFromText(v);
+      out[k] = { html: '<b>' + esc(String(v) + 'mm') + '</b>', sig: 'n' + n, num: n, unit: 'mm' };
+    });
+    var seatN = null;
+    if (tr && tr.seats != null && (typeof tr.seats === 'number' || /^\d+$/.test(String(tr.seats)))) seatN = Number(tr.seats);
+    if (seatN) {
+      out.seats = { html: '<b>' + seatN + '인승</b>', sig: 'n' + seatN, num: seatN, unit: '인승' };
+    } else if (spec.seats && spec.seats !== '-') {
+      var sm = String(spec.seats).match(/\d+/g) || [];
+      var sn = sm.length ? Math.max.apply(null, sm.map(Number)) : null;
+      out.seats = { html: '<b>' + esc(spec.seats) + '</b>', sig: sn != null ? 'n' + sn : 't' + spec.seats, num: sn, unit: '인승' };
+    } else out.seats = CMP_NA;
+    out.extcolors = cmpCountCell(((mod.colors || {}).ext || []).length, '가지');
+    out.intcolors = cmpCountCell(((mod.colors || {}).int || []).length, '가지');
+    out.options = cmpCountCell((mod.options || []).length, '개');
+    return out;
+  }
+
+  var cmpState = null;
+  function updateCompareValues() {
+    if (!cmpState) return;
+    var st = cmpState;
+    var grid = document.querySelector('#estCmpBody .cmp-grid');
+    if (!grid) return;
+    var cols = st.mods.map(function (mod, i) {
+      return computeCmpColumn(st.entries[i] || mod, mod, st.specs[mod.key] || {}, st.sel[i]);
+    });
+    st.rowsFlat.forEach(function (row) {
+      var vals = cols.map(function (c) { return c[row.id] || CMP_NA; });
+      var sigs = vals.map(function (v) { return v.sig == null ? 'na' : v.sig; });
+      var diff = false;
+      for (var i = 1; i < sigs.length; i++) { if (sigs[i] !== sigs[0]) { diff = true; break; } }
+      var best = {};
+      if (diff && row.dir) {
+        var units = vals.map(function (v) { return v.unit || ''; });
+        var sameUnit = true;
+        for (var u = 1; u < units.length; u++) if (units[u] !== units[0]) { sameUnit = false; break; }
+        if (sameUnit) {
+          var nums = vals.map(function (v) { return (v.num == null || isNaN(v.num)) ? null : v.num; });
+          var valid = nums.filter(function (n) { return n != null; });
+          if (valid.length >= 2) {
+            var edge = row.dir === 'low' ? Math.min.apply(null, valid) : Math.max.apply(null, valid);
+            var edgeCount = valid.filter(function (n) { return n === edge; }).length;
+            if (edgeCount < valid.length) {
+              for (var j = 0; j < nums.length; j++) if (nums[j] === edge) best[j] = true;
+            }
+          }
+        }
+      }
+      var lab = grid.querySelector('.cmp-lab[data-lab="' + row.id + '"]');
+      if (lab) {
+        var tag = lab.querySelector('.cmp-difftag');
+        if (tag) tag.hidden = !diff;
+        lab.classList.toggle('is-diff', diff);
+      }
+      for (var k = 0; k < st.mods.length; k++) {
+        var cell = grid.querySelector('.cmp-v[data-row="' + row.id + '"][data-col="' + k + '"]');
+        if (!cell) continue;
+        var v = vals[k] || CMP_NA;
+        cell.innerHTML = (v.html || '') + (best[k] ? '<i class="cmp-besttag">▲ ' + esc(row.best || '유리') + '</i>' : '');
+        cell.classList.toggle('is-best', !!best[k]);
+        cell.setAttribute('data-sig', v.sig || '');
+      }
+    });
+  }
+
+  function renderCompare(entries, mods, specs) {
+    specs = specs || {};
+    var specsArr = mods.map(function (m) { return specs[m.key] || null; });
+    var groups = [], rowsFlat = [];
+    CMP_SECTIONS.forEach(function (sec) {
+      var rr = sec.rows.filter(function (r) { return !r.cond || r.cond(specsArr); });
+      if (!rr.length) return;
+      groups.push({ t: sec.t, rows: rr });
+      rr.forEach(function (r) { rowsFlat.push(r); });
+    });
+    cmpState = {
+      entries: entries, mods: mods, specs: specs, rowsFlat: rowsFlat,
+      sel: mods.map(function (mod) { return cmpDefaultTrim(mod); })
+    };
+    var n = mods.length, h = [];
+    h.push('<div class="cmp-corner" aria-hidden="true"></div>');
+    mods.forEach(function (mod, i) {
       var e = entries[i] || mod;
-      var rf = num(e.price_from || mod.price_from), rt = num(e.price_to || mod.price_to);
-      var priceTxt = rf ? (rt && rt > rf ? wonShort(rf) + ' ~ ' + wonShort(rt) : wonShort(rf) + '부터') : '견적 준비 중';
-      var ti = trimInfo(mod);
-      var optN = (mod.options || []).length;
-      var extN = ((mod.colors || {}).ext || []).length;
-      var intN = ((mod.colors || {}).int || []).length;
-      var tax = rf ? (rf / 1.1) * 0.07 : 0;
-      var mon = rf ? monthly60(rf) : 0;
       var img = e.image || mod.image;
+      var name = e.name || mod.name || '';
+      var brand = e.brand_name || mod.brand_name || '';
+      h.push('<div class="cmp-ph" data-col="' + i + '">' + (img
+        ? '<img src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy" referrerpolicy="no-referrer">'
+        : '<span class="cmp-noimg">' + esc(brand) + '</span>') + '</div>');
+    });
+    h.push('<div class="cmp-corner" aria-hidden="true"></div>');
+    mods.forEach(function (mod, i) {
+      var e = entries[i] || mod;
       var code = shownCode(mod) || shownCode(e);
       var name = e.name || mod.name || '';
       var brand = e.brand_name || mod.brand_name || '';
-      return '<div class="cmp-card" data-key="' + esc(e.key) + '">' +
-        '<div class="cmp-ph">' + (img
-          ? '<img src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy" referrerpolicy="no-referrer">'
-          : '<span class="cmp-noimg">' + esc(brand) + '</span>') + '</div>' +
-        '<div class="cmp-head"><span class="cmp-mk">' + esc(brand) + '</span>' +
-          '<b class="cmp-nm">' + esc(name) + '</b>' + (code ? '<span class="em-cd">' + esc(code) + '</span>' : '') + '</div>' +
-        '<div class="cmp-rows">' +
-          cmpRow('가격대', '<b>' + esc(priceTxt) + '</b>') +
-          cmpRow('트림', '<b>' + esc(ti.count) + '</b>' + ti.sub.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('')) +
-          cmpRow('옵션', optN ? '<b>' + optN + '개</b>' : '<b class="mute">비공개</b>') +
-          cmpRow('색상', (extN || intN) ? '<b>외장 ' + extN + ' · 내장 ' + intN + '</b>' : '<b class="mute">비공개</b>') +
-          cmpRow('예상 취득세 <em>7% 참고</em>', tax ? '<b>약 ' + wonShort(tax) + '</b><span>차량가÷1.1 · 감면 전</span>' : '<b class="mute">-</b>') +
-          cmpRow('60개월 할부', mon ? '<b>월 약 ' + wonShort(mon) + '</b><span>선수금 0 · 연 5.5% 가정</span>' : '<b class="mute">-</b>') +
-        '</div>' +
-        '<button class="cmp-go" type="button" data-cmp-go="' + esc(e.key) + '">견적 상세 →</button>' +
-      '</div>';
-    }).join('');
+      h.push('<div class="cmp-head" data-col="' + i + '"><span class="cmp-mk">' + esc(brand) + '</span>' +
+        '<b class="cmp-nm">' + esc(name) + '</b>' + (code ? '<span class="em-cd">' + esc(code) + '</span>' : '') + '</div>');
+    });
+    h.push('<div class="cmp-corner cmp-corner-lab" aria-hidden="true">트림</div>');
+    mods.forEach(function (mod, i) {
+      var e = entries[i] || mod;
+      var name = e.name || mod.name || '';
+      var list = cmpTrimList(mod);
+      if (list.length) {
+        var def = cmpState.sel[i];
+        h.push('<div class="cmp-trimcell" data-col="' + i + '"><select class="cmp-trimsel" data-cmp-trim="' + i + '" aria-label="' + esc(name) + ' 트림 선택">' +
+          list.map(function (t) {
+            return '<option value="' + esc(t.id) + '"' + (t.id === def ? ' selected' : '') + '>' +
+              esc(t.name) + ' · ' + wonShort(t.price) + '</option>';
+          }).join('') + '</select></div>');
+      } else {
+        var ax = mod.axes || {};
+        var ptName = (ax.pt && ax.pt[0] && ax.pt[0].name) ? ax.pt[0].name : '';
+        h.push('<div class="cmp-trimcell" data-col="' + i + '"><div class="cmp-trimfixed"><b>자유 조합</b><span>' +
+          esc((ptName ? ptName + ' ' : '') + '기본 구성 · 시작가 기준') + '</span></div></div>');
+      }
+    });
+    groups.forEach(function (sec) {
+      h.push('<div class="cmp-sec">' + esc(sec.t) + '</div>');
+      sec.rows.forEach(function (row) {
+        h.push('<div class="cmp-lab" data-lab="' + row.id + '"><span class="ck">' + esc(row.label) +
+          (row.hint ? '<em>' + esc(row.hint) + '</em>' : '') + '</span><i class="cmp-difftag" hidden>다름</i></div>');
+        for (var i = 0; i < mods.length; i++) {
+          h.push('<div class="cmp-v" data-row="' + row.id + '" data-col="' + i + '"></div>');
+        }
+      });
+    });
+    h.push('<div class="cmp-corner" aria-hidden="true"></div>');
+    mods.forEach(function (mod, i) {
+      var e = entries[i] || mod;
+      h.push('<button class="cmp-go" type="button" data-cmp-go="' + esc(e.key) + '">견적 상세 →</button>');
+    });
     $('#estCmpBody').innerHTML = '<div class="body cmp-body">' +
       '<span class="k">나란히 비교</span>' +
       '<h3 id="cmpTitle">신차 견적 비교 <em>' + mods.length + '대</em></h3>' +
-      '<p class="cmp-lead">가격·트림·옵션·색상과 예상 비용을 한눈에 나란히 비교합니다.</p>' +
-      '<div class="cmp-grid" style="--cols:' + mods.length + '">' + cards + '</div>' +
-      '<p class="summsg cmp-note">가격은 제조사 공식 견적의 차량 가격 기준입니다. 취득세는 부가세를 뺀 차량가의 7%(전기·수소차 감면 전), 할부는 선수금 없이 연 5.5%·60개월 원리금균등으로 계산한 참고값입니다.</p>' +
+      '<p class="cmp-lead">트림을 바꾸면 가격·취득세·자동차세·할부가 바로 바뀝니다. 모델별 제원을 나란히 비교해 보세요.</p>' +
+      '<p class="cmp-legend"><span class="lg lg-best">▲ 최저·최고</span> 비교 모델 중 더 유리한 값 <span class="lg lg-diff">다름</span> 값이 다른 항목</p>' +
+      '<div class="cmp-grid" style="--cols:' + n + '">' + h.join('') + '</div>' +
+      '<p class="summsg cmp-note">가격은 제조사 공식 견적의 차량 가격(부가세 포함) 기준입니다. 취득세는 부가세를 뺀 차량가의 7%에 전기·수소차 감면(최대 140만원, 2026-12-31 취득분까지)을 반영했고 하이브리드 감면은 2023년 말 종료되어 적용하지 않았습니다. 자동차세는 배기량 기준(전기·수소차 연 13만 원, 지방교육세 포함)으로 계산한 신차 기준 참고값이고, 할부는 선수금 없이 연 5.5%·60개월 원리금균등 가정입니다. 제원(배기량·출력·연비·크기·자동차세)은 각 모델의 대표(최저가) 트림 기준이라 선택한 트림에 따라 달라질 수 있습니다. 실제 세금은 관할 지자체·등록 상황에 따라 다릅니다.</p>' +
       '</div>';
+    updateCompareValues();
   }
   function openCompare() {
     if (cmp.length < 2) { toast('2대 이상 담으면 나란히 비교할 수 있습니다.'); return; }
     hideToast();
-    var keys = cmp.slice();
-    var entries = keys.map(cmpEntry);
-    if (entries.filter(Boolean).length < 2) { toast('비교할 모델 정보를 찾지 못했습니다.'); return; }
+    var items = cmp.map(function (k) { return { key: k, entry: cmpEntry(k) }; })
+      .filter(function (x) { return !!x.entry; });
+    if (items.length < 2) { toast('비교할 모델 정보를 찾지 못했습니다.'); return; }
+    var entries = items.map(function (x) { return x.entry; });
     $('#estCmpBody').innerHTML = '<div class="body"><div class="est-skel" style="height:220px"></div></div>';
     showModal('estCmpModal');
     track('est-cmp-open');
-    var waits = keys.map(function (k) {
+    var waits = items.map(function (x) {
+      var k = x.key;
       if (cache[k] && cache[k].key === k) return Promise.resolve(cache[k]);
       return fetch('data/estimator/models/' + encodeURIComponent(k) + '.json', { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('model ' + r.status); return r.json(); })
         .then(function (j) { cache[k] = j; return j; });
     });
-    Promise.all(waits).then(function (mods) {
+    var specWait = new Promise(function (res) { ensureSpecs(function (j) { res(j); }); });
+    Promise.all([Promise.all(waits), specWait]).then(function (all) {
       var modal = document.getElementById('estCmpModal');
       if (modal && modal.hidden) return;
-      renderCompare(entries, mods);
+      renderCompare(entries, all[0], all[1] || {});
     }).catch(function () {
       $('#estCmpBody').innerHTML = '<div class="body"><div class="est-empty">비교할 모델 데이터를 불러오지 못했습니다.<br>잠시 뒤 다시 시도해 주세요.</div></div>';
     });
@@ -1084,10 +1337,21 @@
       if (e.target.closest('#estCmpClear')) { clearCompare(); return; }
     });
     var cmpModal = $('#estCmpModal');
-    if (cmpModal) cmpModal.addEventListener('click', function (e) {
-      var go = e.target.closest('[data-cmp-go]');
-      if (go) goCompareDetail(go.dataset.cmpGo);
-    });
+    if (cmpModal) {
+      cmpModal.addEventListener('click', function (e) {
+        var go = e.target.closest('[data-cmp-go]');
+        if (go) goCompareDetail(go.dataset.cmpGo);
+      });
+      cmpModal.addEventListener('change', function (e) {
+        var sl = e.target.closest('select[data-cmp-trim]');
+        if (!sl || !cmpState) return;
+        var ci = parseInt(sl.getAttribute('data-cmp-trim'), 10);
+        if (isNaN(ci) || ci < 0 || ci >= cmpState.sel.length) return;
+        cmpState.sel[ci] = sl.value;
+        updateCompareValues();
+        track('est-cmp-trim');
+      });
+    }
     var steps = $('#emSteps');
     if (steps) {
       steps.addEventListener('click', function (e) {
