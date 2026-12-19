@@ -24,6 +24,7 @@
   function PPNavReplace(h) { if (window.PPNav) window.PPNav.replace(h); else location.hash = h; }
   function PPNavBack() { if (window.PPNav) window.PPNav.back(); else location.hash = '#'; }
   function num(v) { return typeof v === 'number' ? v : 0; }
+  function man(v) { return Math.round(num(v) / 10000).toLocaleString('ko-KR'); }   /* 목록 카드 가격 표기용 만원 단위 */
   function shownCode(m) {
     var c = m && m.code;
     if (!c) return '';
@@ -249,8 +250,8 @@
       var badges = (m.config === 'bto' ? '<span class="emc-badge bto">자유 조합</span>' : '') + fuelBadges(m);
       var range = m.price_from
         ? (m.price_to && m.price_to > m.price_from
-            ? '<span class="emc-pl">' + won(m.price_from) + ' ~</span><span class="emc-pl">' + won(m.price_to) + '원</span>'
-            : '<span class="emc-pl">' + won(m.price_from) + '원</span>')
+            ? man(m.price_from) + ' ~ ' + man(m.price_to) + '만원'
+            : man(m.price_from) + '만원')
         : '견적 준비 중';
       var meta = [];
       if (m.trims) meta.push('트림 ' + m.trims);

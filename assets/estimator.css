@@ -59,14 +59,14 @@ body.est-open #estimateSec{padding-bottom:104px}
 .emc-badge.hev{background:#0e9f6e}
 .emc-badge.phev{background:#7c3aed}
 .emc-badge.ev{background:#0284c7}
-.emc-body{display:flex;flex-direction:column;gap:2px;padding:9px 10px 11px;min-width:0;flex:1}
+.emc-body{display:flex;flex-direction:column;gap:2px;padding:9px 10px 11px;min-width:0}
 .emc-mk{font-size:10.5px;font-weight:700;color:var(--mute)}
 .emc-nm{font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
-.emc-pr{display:flex;flex-direction:column;align-items:flex-start;font-size:11.5px;font-weight:800;color:#c2410c;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.32}
-.emc-pr .emc-pl{display:block;white-space:nowrap}
+.emc-pr{font-size:11.5px;font-weight:800;color:#c2410c;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;max-width:100%}
+@media(max-width:359px){.emc-pr{font-size:10.5px;letter-spacing:-.02em}}
 .emc-meta{font-size:10.5px;font-weight:600;color:var(--sub)}
 .emcard.in-cmp{border-color:#f97316;box-shadow:0 0 0 1.5px rgba(249,115,22,.18),var(--shadow)}
-.emc-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;padding-top:2px;min-width:0}
+.emc-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:2px;min-width:0}
 .emc-foot .emc-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .emc-cmp{flex:0 0 auto;border:1px solid #f2d3b3;background:#fff8f2;color:#a1520f;border-radius:999px;padding:3px 6px;font-size:10px;font-weight:800;line-height:1.3;cursor:pointer;white-space:nowrap}
 .emc-cmp:hover{background:#ffeedd}
