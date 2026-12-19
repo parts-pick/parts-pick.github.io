@@ -249,8 +249,8 @@
       var badges = (m.config === 'bto' ? '<span class="emc-badge bto">자유 조합</span>' : '') + fuelBadges(m);
       var range = m.price_from
         ? (m.price_to && m.price_to > m.price_from
-            ? won(m.price_from) + ' ~ ' + won(m.price_to) + '원'
-            : won(m.price_from) + '원~')
+            ? '<span class="emc-pl">' + won(m.price_from) + ' ~</span><span class="emc-pl">' + won(m.price_to) + '원</span>'
+            : '<span class="emc-pl">' + won(m.price_from) + '원</span>')
         : '견적 준비 중';
       var meta = [];
       if (m.trims) meta.push('트림 ' + m.trims);
