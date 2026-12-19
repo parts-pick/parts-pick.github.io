@@ -187,9 +187,9 @@
     '가솔린': 'gasoline',
     '디젤': 'diesel',
     'LPG': 'lpi',
-    '하이브리드': 'hev hybrid',
-    '플러그인 하이브리드': 'phev plug-in hybrid',
-    '전기': 'ev electric 일렉트릭',
+    '하이브리드': 'hev hybrid 하이브리드차',
+    '플러그인 하이브리드': 'phev plug-in hybrid 플러그인하이브리드',
+    '전기': 'ev electric 일렉트릭 전기차',
     '수소': 'hydrogen'
   };
   function fuelTerms(fs) {
