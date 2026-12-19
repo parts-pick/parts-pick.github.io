@@ -934,11 +934,34 @@
     wiperBlade: function (m) { var w = m.wiper || {}; return [m.name, w.d, w.p].filter(function (x) { return x != null; }).join(' ') + 'mm 와이퍼'; }
   };
 
+  /* 즐겨찾기에 기억해 둔 선택 트림(parts_fav_trim_v1: { model_id: trim_name }) */
+  function favTrimNames() {
+    try {
+      var j = JSON.parse(localStorage.getItem('parts_fav_trim_v1') || '{}');
+      return (j && typeof j === 'object' && !Array.isArray(j)) ? j : {};
+    } catch (e) { return {}; }
+  }
+  function favTrimIndex(m, names) {
+    if (!m || !m.trims || !m.trims.length) return 0;
+    var v = (names || favTrimNames())[m.id];
+    if (typeof v === 'number' && isFinite(v)) return Math.max(0, Math.min(m.trims.length - 1, Math.floor(v)));
+    if (typeof v === 'string' && v) {
+      for (var i = 0; i < m.trims.length; i++) if (m.trims[i].name === v) return i;
+      for (var k = 0; k < m.trims.length; k++) {
+        var nm = String(m.trims[k].name || '');
+        if (nm.indexOf(v) >= 0 || v.indexOf(nm) >= 0) return k;
+      }
+    }
+    return 0;
+  }
+
   function mountMaint(box) {
     var D = window.CARPARTS;
     if (!D) { box.innerHTML = '<div class="panel">차종 데이터를 불러오지 못했습니다.</div>'; return; }
     var favIds = [];
     try { favIds = JSON.parse(localStorage.getItem('parts_fav_v1') || '[]'); } catch (e) {}
+    if (!Array.isArray(favIds)) favIds = [];
+    var favNames = favTrimNames();
     var byId = {};
     D.models.forEach(function (m) { byId[m.id] = m; });
     var favs = favIds.map(function (i) { return byId[i]; }).filter(Boolean);
@@ -979,7 +1002,12 @@
       selT.innerHTML = m.trims.map(function (t, i) {
         return '<option value="' + i + '">' + esc(t.name) + '</option>';
       }).join('');
-      if (saved.trim && m.trims[saved.trim]) selT.value = String(saved.trim);
+      /* 같은 차종을 다시 골랐으면 이 도구에서 마지막에 고른 트림을 유지하고,
+         아니면 즐겨찾기에 저장된 트림(예: 2.0 디젤)을 자동 선택한다. */
+      var idx = -1;
+      if (saved.model === m.id && saved.trim != null && m.trims[saved.trim]) idx = Number(saved.trim);
+      else if (favIds.indexOf(m.id) >= 0) idx = favTrimIndex(m, favNames);
+      if (idx >= 0 && m.trims[idx]) selT.value = String(idx);
       maintCalc();
     }
     function save() {
@@ -989,7 +1017,7 @@
         }));
       } catch (e) {}
     }
-    selM.addEventListener('change', function () { saved.trim = 0; fillTrims(); save(); });
+    selM.addEventListener('change', function () { saved.model = selM.value; saved.trim = null; fillTrims(); save(); });
     selT.addEventListener('change', function () { maintCalc(); save(); });
     inKm.addEventListener('input', function () { maintCalc(); save(); });
     inY.addEventListener('input', function () { maintCalc(); save(); });
@@ -1551,12 +1579,16 @@
       var m = null;
       if (D && D.models && favIds.length) m = D.models.filter(function (x) { return x.id === favIds[0]; })[0];
       if (!m) { toast('차종 상세에서 ☆ 즐겨찾기에 담으면 내 차 기준으로 채웁니다'); return; }
-      var mm = /(\d+(?:\.\d+)?)\s*km\/L/.exec(JSON.stringify(m));
+      var mm = null;
+      var tr = (m.trims && m.trims.length) ? m.trims[favTrimIndex(m, favTrimNames())] : null;
+      if (tr) mm = /(\d+(?:\.\d+)?)\s*km\/L/.exec(JSON.stringify(tr));
+      if (!mm) mm = /(\d+(?:\.\d+)?)\s*km\/L/.exec(JSON.stringify(m));
       if (!mm) { toast(m.maker + ' ' + m.name + ' 차종 데이터에는 공인연비가 없습니다 — 아래 기준 칩에서 골라 주세요'); return; }
-      st.fuel = 'gasoline';
-      st.eff.gasoline = Number(mm[1]);
+      var tf = tr ? String(tr.fuel || '') : '';
+      st.fuel = /디젤/.test(tf) ? 'diesel' : (/LPG/i.test(tf) ? 'lpg' : 'gasoline');
+      st.eff[st.fuel] = Number(mm[1]);
       syncUI(); save(); fuelCalc();
-      toast(m.maker + ' ' + m.name + ' 연비 ' + mm[1] + ' km/L로 채웠습니다');
+      toast(m.maker + ' ' + m.name + (tr ? ' ' + tr.name : '') + ' 연비 ' + mm[1] + ' km/L로 채웠습니다');
     });
     syncUI();
     fuelCalc();

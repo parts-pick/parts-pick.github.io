@@ -617,6 +617,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .favc .nm{font-size:14px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .favc .cd{align-self:flex-start;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:700;color:#7b6428;background:#fdf3d8;border:1px solid #f0e2bd;border-radius:5px;padding:0 5px}
 .favc .yr{font-size:10.5px;font-weight:600;color:#a1906a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favc .tm{align-self:flex-start;max-width:100%;font-size:10.5px;font-weight:700;color:#2f5583;background:#eef4fb;border:1px solid #d7e4f3;border-radius:5px;padding:0 5px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .favc .fx{position:absolute;right:3px;top:3px;width:27px;height:27px;border:0;background:transparent;color:#e0a324;font-size:14px;line-height:1;cursor:pointer;border-radius:50%}
 .favc .fx:active{background:#fdf3d8}
 .favbtn{margin-left:4px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 9px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
@@ -1634,15 +1635,50 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   /* ── ⭐ 내 차 즐겨찾기(localStorage) — 상세에서 담은 차종만 메인에 카드로 ──
      담은 차가 하나도 없으면 섹션을 아예 숨져 메인이 복잡해지지 않는다. */
   const FAV_KEY = 'parts_fav_v1';
+  /* 선택한 엔진·트림 { model_id: trim_name } — 트림 순서가 바뀌어도 이름으로 찾을 수 있게 이름을 저장한다.
+     기존 parts_fav_v1(문자열 id 배열)은 그대로 두고 별도 키로만 더한다(하위호환). */
+  const FAV_TRIM_KEY = 'parts_fav_trim_v1';
   let favIds = (() => {
     try {
       const j = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
       return Array.isArray(j) ? j.filter(x => typeof x === 'string') : [];
     } catch (_) { return []; }
   })();
+  let favTrims = (() => {
+    try {
+      const j = JSON.parse(localStorage.getItem(FAV_TRIM_KEY) || '{}');
+      const o = {};
+      if(j && typeof j === 'object' && !Array.isArray(j)){
+        Object.keys(j).forEach(k => {
+          const v = j[k];
+          if(typeof v === 'string' && v.trim()) o[k] = v.trim();
+          else if(typeof v === 'number' && isFinite(v)) o[k] = v;
+        });
+      }
+      return o;
+    } catch (_) { return {}; }
+  })();
   const isFav = id => favIds.indexOf(id) >= 0;
   const saveFav = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify(favIds)); } catch (_) {} };
+  const saveFavTrim = () => { try { localStorage.setItem(FAV_TRIM_KEY, JSON.stringify(favTrims)); } catch (_) {} };
   const favModels = () => favIds.map(id => D.models.find(m => m.id === id)).filter(Boolean);
+  /* 저장된 트림 이름(또는 예전 인덱스) → 트림 인덱스. 없거나 못 찾으면 0 */
+  const favTrimIndex = m => {
+    if(!m || !m.trims || !m.trims.length) return 0;
+    const v = favTrims[m.id];
+    if(typeof v === 'number') return Math.max(0, Math.min(m.trims.length - 1, Math.floor(v)));
+    if(typeof v === 'string' && v){
+      let i = m.trims.findIndex(t => t.name === v);
+      if(i < 0) i = m.trims.findIndex(t => String(t.name).indexOf(v) >= 0 || v.indexOf(String(t.name)) >= 0);
+      if(i >= 0) return i;
+    }
+    return 0;
+  };
+  const favTrimName = m => {
+    if(!m || !m.trims || !m.trims.length || !(m.id in favTrims)) return '';
+    const t = m.trims[favTrimIndex(m)];
+    return t ? String(t.name || '') : '';
+  };
 
   function renderFav(){
     const sec = $('#favSec'); if(!sec) return;
@@ -1651,16 +1687,20 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     sec.hidden = !show;
     if(!show){ $('#favGrid').innerHTML = ''; return; }
     $('#favCount').textContent = list.length + '차종';
-    $('#favGrid').innerHTML = list.map(m => `
+    $('#favGrid').innerHTML = list.map(m => {
+      const tm = favTrimName(m);
+      return `
       <div class="favc">
         <button class="fo" data-id="${esc(m.id)}" type="button">
           <span class="mk">${esc(m.maker)}</span>
           <span class="nm">${esc(m.name)}</span>
+          ${tm ? `<span class="tm">${esc(tm)}</span>` : ''}
           ${codeDup(m) ? '' : `<span class="cd">${esc(m.code)}</span>`}
           <span class="yr">${esc(shortYears(m))}</span>
         </button>
-        <button class="fx" data-rm="${esc(m.id)}" type="button" aria-label="${esc(m.maker + ' ' + m.name)} 즐겨찾기 해제">★</button>
-      </div>`).join('');
+        <button class="fx" data-rm="${esc(m.id)}" type="button" aria-label="${esc(m.maker + ' ' + m.name + (tm ? ' ' + tm : ''))} 즐겨찾기 해제">★</button>
+      </div>`;
+    }).join('');
     $$('#favGrid .fo').forEach(b=>b.onclick=()=>{
       const m = D.models.find(x=>x.id===b.dataset.id);
       if(m) ppGo('#'+m.id);
@@ -1676,14 +1716,28 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     b.setAttribute('aria-pressed', String(on));
     b.textContent = on ? '★ 즐겨찾기됨' : '☆ 즐겨찾기';
   }
+  /* 지금 보고 있는 차의 선택 트림을 즐겨찾기에 기억한다(같은 차를 다시 열 때 이 트림으로). */
+  function rememberTrim(m){
+    if(!m || !isFav(m.id)) return;
+    const t = (curModel && curModel.id === m.id) ? curModel.trims[curTrim] : m.trims[favTrimIndex(m)];
+    if(t && t.name){ favTrims[m.id] = String(t.name); saveFavTrim(); }
+  }
   function toggleFav(m, quiet){
     const at = favIds.indexOf(m.id);
     let added = false;
-    if(at >= 0) favIds.splice(at, 1);
-    else { favIds.unshift(m.id); added = true; if(favIds.length > 24) favIds.length = 24; }
+    if(at >= 0){
+      favIds.splice(at, 1);
+      if(m.id in favTrims){ delete favTrims[m.id]; saveFavTrim(); }
+    } else {
+      favIds.unshift(m.id); added = true;
+      if(favIds.length > 24){ favIds.slice(24).forEach(id => { delete favTrims[id]; }); favIds.length = 24; saveFavTrim(); }
+      const t = (curModel && curModel.id === m.id) ? curModel.trims[curTrim] : m.trims[favTrimIndex(m)];
+      if(t && t.name){ favTrims[m.id] = String(t.name); saveFavTrim(); }
+    }
     saveFav(); renderFav(); updateFavBtn();
     if(window.trackCar) window.trackCar(added ? 'fav-add' : 'fav-remove');
-    if(!quiet) toast(added ? '메인 화면 ⭐ 내 차 즐겨찾기에 담았습니다' : '즐겨찾기에서 뺐습니다');
+    const tm = added ? favTrimName(m) : '';
+    if(!quiet) toast(added ? '메인 화면 ⭐ 내 차 즐겨찾기에 담았습니다' + (tm ? ' · ' + tm : '') : '즐겨찾기에서 뺐습니다');
   }
 
   function renderList(){
@@ -1786,7 +1840,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     const fm = famOfModel(m);
     if(!fam && fm && family !== fm.name) family = fm.name;
     if(window.trackCar) window.trackCar('detail-view');
-    curTrim = keepTrim ? Math.min(curTrim, m.trims.length-1) : 0;
+    /* 즐겨찾기에 담아 둔 차는 그때 고른 엔진·트림으로 다시 연다 */
+    curTrim = keepTrim ? Math.min(curTrim, m.trims.length-1) : favTrimIndex(m);
     $('#listSec').hidden = true; $('#detailSec').hidden = false;
     if($('#gongimSec')) $('#gongimSec').hidden = true;
     window.scrollTo({top:0,behavior:'instant'});
@@ -1835,7 +1890,10 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       <button class="trim" data-i="${i}" aria-pressed="${i===curTrim}">
         ${FUEL_ICON[tr.fuel]||'•'} ${esc(tr.name)}
       </button>`).join('');
-    $$('#trimRow .trim').forEach(b=>b.onclick=()=>{ curTrim=+b.dataset.i; renderDetail(); });
+    $$('#trimRow .trim').forEach(b=>b.onclick=()=>{
+      curTrim=+b.dataset.i; renderDetail();
+      rememberTrim(m);   /* 이미 즐겨찾기된 차는 트림을 바꾸면 저장된 트림도 따라 바뀐다 */
+    });
 
     $('#cardGrid').innerHTML = cards(m, t, imp);
     const ivs = ivSourceHTML(m, t);
@@ -3056,7 +3114,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 })();
 </script>
 <script src="assets/estimator.js?v=20261219h"></script>
-<script src="assets/aux.js?v=20261219d"></script>
+<script src="assets/aux.js?v=20261219e"></script>
 <script>
 /* ── 상단 고정 탭·필터의 기준선 ─────────────────────────────────
    sticky .searchbar의 실제 높이를 --pp-sticky-top에 넣는다. 견적 화면처럼
