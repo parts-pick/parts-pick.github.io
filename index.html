@@ -286,12 +286,21 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 
 .mhead{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:13px 14px 12px;margin-bottom:10px;position:relative;overflow:hidden}
 .mhead::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--orange),#ffb37a)}
+.mh-top{display:flex;align-items:center;gap:10px}
+.mh-tx{flex:1;min-width:0}
 .mhead .row1{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .mhead .mk{font-size:11px;font-weight:700;color:var(--navy);background:#eef3fa;border-radius:6px;padding:2px 7px}
 .mhead .yr{font-size:11.5px;color:var(--sub);font-weight:600}
 .mhead h2{margin:5px 0 0;font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
 .mhead h2 span{font-family:var(--mono);font-size:13px;color:var(--orange);background:var(--orange-soft);border-radius:7px;padding:2px 7px;margin-left:5px;vertical-align:2px;letter-spacing:0}
-.mhead .hint{margin:7px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
+.mhead .hint{margin:8px 0 0;font-size:11.5px;color:var(--sub);line-height:1.45}
+/* 상단 대표 차량 사진 — estimator 투명 WebP는 파스텔 블루 스테이지에 contain,
+   다나와·위키미디어 일반 사진은 16:9 라운드 프레임에 cover */
+.mh-ph{flex:0 0 136px;width:136px;aspect-ratio:16/9;margin:0;border-radius:12px;overflow:hidden;background:#f1f4f8;border:1px solid #e6ecf3;box-sizing:border-box}
+.mh-ph[hidden]{display:none!important}
+.mh-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mh-ph.is-est{background:#eef4fb;border-color:#dfe9f5}
+.mh-ph.is-est img{object-fit:contain;padding:3px 5px;box-sizing:border-box}
 
 .trims{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;margin-bottom:8px}
 .trims::-webkit-scrollbar{display:none}
@@ -589,6 +598,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   section{padding:0 18px}
   .foot{padding:0 18px 40px}
   .searchbar .in{padding:10px 18px 9px}
+  /* PC: 사진을 오른쪽에 두고 설명까지 왼쪽 칼럼에 묶는다(이름과 설명 사이 빈 공간 방지) */
+  .mhead{display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:18px;align-items:center}
+  .mh-top{display:contents}
+  .mh-tx{grid-column:1;grid-row:1;align-self:end}
+  .mhead .hint{grid-column:1;grid-row:2;align-self:start;margin-top:8px}
+  .mh-ph{grid-column:2;grid-row:1 / span 2;flex:none;width:230px;justify-self:end}
 }
 @media (min-width:1024px){
   .models{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -604,6 +619,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .mhead h2{font-size:24px}
+  .mh-ph{flex:0 0 300px;width:300px}
 }
 
 /* ── ⭐ 즐겨찾기 ─────────────────────────────── */
@@ -951,8 +967,15 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     </div>
 
     <div class="mhead">
-      <div class="row1"><span class="mk" id="dMaker">현대</span><span class="yr" id="dYears">2020~</span></div>
-      <h2 id="dName">아반떼 <span id="dCode">CN7</span></h2>
+      <div class="mh-top">
+        <div class="mh-tx">
+          <div class="row1"><span class="mk" id="dMaker">현대</span><span class="yr" id="dYears">2020~</span></div>
+          <h2 id="dName">아반떼 <span id="dCode">CN7</span></h2>
+        </div>
+        <figure class="mh-ph" id="dPhoto" hidden>
+          <img id="dPhotoImg" alt="" loading="eager" decoding="async" onerror="this.dataset.err=this.dataset.url||'';this.closest('.mh-ph').hidden=true">
+        </figure>
+      </div>
       <p class="hint" id="dHint"></p>
     </div>
 
@@ -1340,6 +1363,29 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let group = null, brand = null, family = null, query = '', curModel = null, curTrim = 0, savedY = 0, view = 'list';
+
+  /* ── 차종 대표 사진 (data/catalog-photos.json) ─────────────────
+     모델 id → 사진 URL 495건. estimator 투명 WebP는 상대 경로(assets/…)라
+     파스텔 블루 위 contain으로, 다나와·위키미디어 사진은 16:9 라운드 프레임 cover로 그린다. */
+  let CAT_PHOTOS = null;
+  fetch('data/catalog-photos.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      if(!j) return;
+      CAT_PHOTOS = j;
+      if(curModel && view === 'detail') applyDetailPhoto(curModel);
+    })
+    .catch(() => {});
+  function applyDetailPhoto(m){
+    const fig = $('#dPhoto'), img = $('#dPhotoImg');
+    if(!fig || !img) return;
+    const url = (m && CAT_PHOTOS && CAT_PHOTOS[m.id]) || '';
+    if(!url){ fig.hidden = true; return; }
+    fig.classList.toggle('is-est', url.indexOf('assets/') === 0);
+    fig.hidden = !!(img.dataset.err && img.dataset.err === url);
+    img.alt = [m.maker, m.name, m.code].filter(Boolean).join(' ') + ' 사진';
+    if(img.dataset.url !== url){ img.dataset.url = url; img.src = url; }
+  }
 
   /* ══ 화면 이동 · 뒤로가기 ═══════════════════════════════
      모든 화면 전환은 history.pushState 로 한 칸씩 쌓고, 폰/브라우저 뒤로가기(popstate)는
@@ -1893,6 +1939,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     $('#dHint').innerHTML = imp
       ? `수입차는 <b>OEM 품번</b>과 <b>만필터(MANN) 표준 품번</b>을 함께 표기합니다. 연식·엔진에 따라 달라지니 차대번호(VIN)로 확인하세요.`
       : `엔진·트림을 고르면 규격과 <b>현대모비스 순정 품번</b>이 바뀝니다. ${m.trims.length>1?'아래 칩에서 연료를 확인하세요.':''}`;
+    applyDetailPhoto(m);
 
     $('#trimRow').innerHTML = m.trims.map((tr,i)=>`
       <button class="trim" data-i="${i}" aria-pressed="${i===curTrim}">
