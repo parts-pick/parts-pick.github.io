@@ -183,6 +183,27 @@
     return (idx.brands || []).filter(function (b) { return b.group === g && b.models > 0; });
   }
 
+  var FUEL_ALIAS = {
+    '가솔린': 'gasoline',
+    '디젤': 'diesel',
+    'LPG': 'lpi',
+    '하이브리드': 'hev hybrid',
+    '플러그인 하이브리드': 'phev plug-in hybrid',
+    '전기': 'ev electric 일렉트릭',
+    '수소': 'hydrogen'
+  };
+  function fuelTerms(fs) {
+    return (fs || []).map(function (f) { return f + ' ' + (FUEL_ALIAS[f] || ''); }).join(' ');
+  }
+  function fuelBadges(m) {
+    var fs = m.fuels || [];
+    var out = [];
+    if (fs.indexOf('하이브리드') >= 0) out.push('<span class="emc-badge hev" title="하이브리드">HEV</span>');
+    if (fs.indexOf('플러그인 하이브리드') >= 0) out.push('<span class="emc-badge phev" title="플러그인 하이브리드">PHEV</span>');
+    if (fs.indexOf('전기') >= 0) out.push('<span class="emc-badge ev" title="전기차">EV</span>');
+    return out.join('');
+  }
+
   function renderList() {
     if (!idx) {
       ensureIndex(renderList);
@@ -208,7 +229,7 @@
     var list = idx.models.filter(function (m) {
       if (m.group !== grp || (brandId && m.brand !== brandId)) return false;
       if (!q) return true;
-      var hay = [m.name, m.brand_name, m.code, m.key, m.model_id].join(' ').toLowerCase();
+      var hay = [m.name, m.brand_name, m.code, m.key, m.model_id, fuelTerms(m.fuels)].join(' ').toLowerCase();
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
     });
     $('#estListTitle').textContent = brandId
@@ -225,7 +246,7 @@
       var img = m.image
         ? '<img src="' + esc(m.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
         : '<span class="ph">' + CAR_SVG + '<br>' + esc(m.brand_name || '') + '</span>';
-      var badge = m.config === 'bto' ? '<span class="emc-badge bto">자유 조합</span>' : '';
+      var badges = (m.config === 'bto' ? '<span class="emc-badge bto">자유 조합</span>' : '') + fuelBadges(m);
       var range = m.price_from
         ? (m.price_to && m.price_to > m.price_from
             ? won(m.price_from) + ' ~ ' + won(m.price_to) + '원'
@@ -237,7 +258,7 @@
       var cd = shownCode(m);
       var on = inCmp(m.key);
       return '<div class="emcard' + (on ? ' in-cmp' : '') + '" data-key="' + esc(m.key) + '" role="button" tabindex="0">' +
-        '<span class="emc-ph">' + badge + img + '</span>' +
+        '<span class="emc-ph">' + (badges ? '<span class="emc-bds">' + badges + '</span>' : '') + img + '</span>' +
         '<span class="emc-body">' +
         '<span class="emc-mk">' + esc(m.brand_name || '') + '</span>' +
         '<b class="emc-nm">' + esc(m.name) + (cd ? '<span class="emc-cd">' + esc(cd) + '</span>' : '') + '</b>' +
