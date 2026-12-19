@@ -197,17 +197,19 @@
   }
   function mapLk(name, addr, lat, lng) {
     var M = window.PPMap;
+    var hasLL = lat != null && lng != null;
     var nv = M ? M.naver(name, addr) : 'https://map.naver.com/p/search/' + encodeURIComponent(name + ' ' + (addr || ''));
     var kk = M ? M.kakao(name, addr, lat, lng) : 'https://map.kakao.com/link/search/' + encodeURIComponent(name + ' ' + (addr || ''));
-    var h = '<div class="lk">' +
+    /* 길찾기 — 좌표가 있으면 카카오맵 길찾기로 바로, 없으면 주소·상호로 검색한 카카오맵으로 보낸다.
+       좌표 없는 매장에도 길찾기 버튼이 빠지지 않게 모든 카드에 노출한다. */
+    var rt = (M && M.route) ? M.route(name, lat, lng, addr)
+      : (hasLL ? 'https://map.kakao.com/link/to/' + encodeURIComponent(name) + ',' + lat + ',' + lng
+               : 'https://map.kakao.com/link/search/' + encodeURIComponent(name + ' ' + (addr || '')));
+    return '<div class="lk">' +
       '<a class="naver" href="' + esc(nv) + '" target="_blank" rel="noopener">' + NICO.naver + '네이버지도</a>' +
-      '<a class="kakao" href="' + esc(kk) + '" target="_blank" rel="noopener">' + NICO.kakao + '카카오맵</a>';
-    if (lat != null && lng != null) {
-      var rt = (M && M.route) ? M.route(name, lat, lng)
-        : 'https://map.kakao.com/link/to/' + encodeURIComponent(name) + ',' + lat + ',' + lng;
-      h += '<a class="off" href="' + esc(rt) + '" target="_blank" rel="noopener">길찾기</a>';
-    }
-    return h + '</div>';
+      '<a class="kakao" href="' + esc(kk) + '" target="_blank" rel="noopener">' + NICO.kakao + '카카오맵</a>' +
+      '<a class="off" href="' + esc(rt) + '" target="_blank" rel="noopener">길찾기</a>' +
+      '</div>';
   }
   function hShort(h) {
     h = String(h == null ? '' : h).trim();
@@ -522,7 +524,7 @@
     CW.rows = null; CW.loadedSido = ''; CW.sido = ''; CW.slug = ''; CW.sggu = ''; CW.type = ''; CW.q = ''; CW.limit = 24; CW.only24 = false; CW.priced = false;
     var V = $('#nearView');
     V.innerHTML = nearShell('carwash',
-      { icon: '🚿', title: '전국 세차장', sub: '<span id="cwSub">전국 <b>17,526</b>곳 · 사장님 가격표 3,432곳</span>' },
+      { icon: '🚿', title: '전국 세차장', sub: '<span id="cwSub">전국 <b>17,526</b>곳 · 사장님 가격표 3,433곳</span>' },
       '<div class="gf">' +
       '  <div class="nrow3">' +
       '    <select id="cwSido" aria-label="시·도"><option value="">전체 시/도</option></select>' +
@@ -785,7 +787,7 @@
     nearMounted = 'prices';
     var V = $('#nearView');
     V.innerHTML = nearShell('prices',
-      { icon: '💰', title: '세차 시세표', sub: '전국 세차장 가격표 3,432곳을 유형별로 모은 절사평균과 대표 코스' },
+      { icon: '💰', title: '세차 시세표', sub: '전국 세차장 가격표 3,433곳을 유형별로 모은 절사평균과 대표 코스' },
       '',
       '<div id="prList"></div>' +
       '<div class="gnote"><h4>읽는 법</h4><ul>' +
@@ -793,7 +795,7 @@
       '<li><b>평균가</b>는 상·하위 10%의 아주 싼·비싼 매장(극단값)을 빼고 계산한 평균입니다 — 초고가 디테일링 같은 값에 덜 흔들립니다.</li>' +
       '<li><b>가운데 50%</b>는 값이 싼 쪽 25%~75% 구간 — “보통 이 정도”를 보여 줍니다.</li>' +
       '<li>가격표가 없는 매장은 시세에서 빠져 있고, 지도 앱 가격은 바뀔 수 있습니다.</li>' +
-      '</ul><p class="src">출처 — 카카오·네이버 지도 플레이스 공개 가격표 3,432곳 · 2026-12-19 수집. <b>일반</b>·<b>기타</b> 유형은 성격이 섞여 있어 시세표에서 뺐습니다.</p></div>');
+      '</ul><p class="src">출처 — 카카오·네이버 지도 플레이스 공개 가격표 3,433곳 · 2026-12-19 수집. <b>일반</b>·<b>기타</b> 유형은 성격이 섞여 있어 시세표에서 뺐습니다.</p></div>');
     bindNearCommon(V);
   }
   function prRender() {
@@ -831,7 +833,7 @@
       '<div class="nsh-info">' +
       '<h4>공식 서비스센터 3,489곳</h4><p>현대(블루핸즈·하이테크센터), 기아(오토큐) 공식 네트워크 검색과 네이버 지도 브랜드별 지역검색으로 모았습니다. 국산 6 + 수입 19 브랜드. 정비와 무관한 2건(열쇠콜·현대하이카손해사정)은 뺐습니다.</p>' +
       '<h4>자동차 검사소 2,039곳</h4><p>한국교통안전공단 오시는 길(직영 61곳)과 지정정비사업자 공개 데이터(민간 1,978곳), 전국자동차검사소표준데이터를 합쳤습니다.</p>' +
-      '<h4>전국 세차장 17,526곳</h4><p>카카오 로컬·플레이스와 네이버 지도·플레이스 공개 정보(상호·주소·좌표·전화·영업시간·시설·가격표)를 모은 것입니다. 가격표는 사장님이 공개 등록한 3,432곳만 있습니다. 문의·안내용 더미 금액과 카페 음식·세차용품 소매·연료 단가 같은 세차 외 품목은 걸러 냈습니다.</p>' +
+      '<h4>전국 세차장 17,526곳</h4><p>카카오 로컬·플레이스와 네이버 지도·플레이스 공개 정보(상호·주소·좌표·전화·영업시간·시설·가격표)를 모은 것입니다. 가격표는 사장님이 공개 등록한 3,433곳만 있습니다. 문의·안내용 더미 금액과 카페 음식·세차용품 소매·연료 단가 같은 세차 외 품목은 걸러 냈습니다.</p>' +
       '<h4>알아 둘 것</h4><ul>' +
       '<li>운영시간은 출처에 있는 값만 넣었고, 비어 있으면 표시하지 않습니다.</li>' +
       '<li>현대·기아 서비스센터의 운영시간은 제조사 네트워크 공통 안내(평일 08:30~17:30)로, 지점별로 다를 수 있습니다.</li>' +
@@ -2449,7 +2451,7 @@
     return table[m[1]] || 0;
   }
 
-  /* ══ 4. 차종 상세 — 12차종 순정 정비부품 ══════════════════ */
+  /* ══ 4. 차종 상세 — 13차종 순정 정비부품 ══════════════════ */
   var rpData = null, rpState = { code: '', group: '', q: '' }, rpLast = '';
   function loadRp(cb) {
     if (rpData) { cb(); return; }
