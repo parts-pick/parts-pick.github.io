@@ -261,12 +261,14 @@
     /* 탭을 옮기면 늘 맨 위부터 — 허브 아래쪽에서 들어와도 목록 처음부터 보인다 */
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  function nearShell(active, head, body) {
+  /* 탭·필터는 스크롤해도 상단에 고정되는 .ppstick 묶음으로 넣는다.
+     제목(.gmhead)과 뒤로가기(.backbar)는 스크롤하면 자연스럽게 올라간다. */
+  function nearShell(active, head, filter, body) {
     return '<div class="backbar"><button class="back" data-nback="1" type="button">‹ 내 주변 찾기</button>' +
       '<button class="info" data-ninfo="1" type="button">데이터 출처</button></div>' +
-      nearTabs(active) +
       '<div class="gmhead"><div class="hd"><span class="ic" aria-hidden="true">' + head.icon + '</span>' +
-      '<div><h2>' + esc(head.title) + '</h2><p>' + head.sub + '</p></div></div></div>' + body;
+      '<div><h2>' + esc(head.title) + '</h2><p>' + head.sub + '</p></div></div></div>' +
+      '<div class="ppstick">' + nearTabs(active) + (filter || '') + '</div>' + body;
   }
   function nearTabs(active) {
     var T = [['gongim', '공임나라'], ['centers', '서비스센터'], ['inspection', '검사소'],
@@ -338,7 +340,7 @@
                '<select id="cvDir" aria-label="직영·지정 구분"><option value="">구분 전체</option><option value="direct">직영·하이테크만</option><option value="designated">지정정비(블루핸즈 등)</option></select>') +
       '  </div>' +
       (insp ? '' : '<div class="nact"><button class="ngeo" id="cvGeo" type="button">📍 내 위치로 가까운 순</button></div>') +
-      '</div>' +
+      '</div>',
       '<div class="gcnt" id="cvCnt"></div>' +
       '<div class="glist" id="cvList"></div>' +
       '<button class="gmore" id="cvMore" type="button" hidden></button>');
@@ -531,7 +533,7 @@
       '  <div class="nact"><button class="ngeo" id="cwGeo" type="button">📍 내 위치로 가까운 곳</button>' +
       '    <button class="nflag" id="cwPriced" type="button" aria-pressed="false">가격표 있는 곳</button>' +
       '    <button class="nflag" id="cw24" type="button" aria-pressed="false">24시간</button></div>' +
-      '</div>' +
+      '</div>',
       '<div class="gcnt" id="cwCnt"></div>' +
       '<div class="glist" id="cwList"></div>' +
       '<button class="gmore" id="cwMore" type="button" hidden></button>');
@@ -783,6 +785,7 @@
     var V = $('#nearView');
     V.innerHTML = nearShell('prices',
       { icon: '💰', title: '세차 시세표', sub: '전국 세차장 가격표 3,432곳을 유형별로 모은 절사평균과 대표 코스' },
+      '',
       '<div id="prList"></div>' +
       '<div class="gnote"><h4>읽는 법</h4><ul>' +
       '<li>가격은 각 매장이 공개한 <b>가격표의 최저가</b> 기준입니다(코스 구성에 따라 실제 결제 금액은 다릅니다).</li>' +

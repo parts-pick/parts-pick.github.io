@@ -347,3 +347,13 @@ body.est-open #estimateSec{padding-bottom:104px}
 /* 로딩 */
 .est-skel{height:120px;border-radius:14px;background:linear-gradient(100deg,#eef2f7 20%,#f7f9fc 40%,#eef2f7 60%);background-size:200% 100%;animation:estSkel 1.1s linear infinite}
 @keyframes estSkel{0%{background-position:120% 0}100%{background-position:-20% 0}}
+
+/* ── 스크롤 시 상단 고정되는 신차 견적 필터 (국산·수입 / 검색 / 브랜드) ──
+   견적 화면은 .searchbar가 숨겨져 있어 --pp-sticky-top: 0px에 붙는다. */
+.ppstick.ppstick-est{border-bottom:1px solid var(--line)}
+.ppstick .est-gtabs{margin:0 0 5px;padding:3px;border-radius:11px;max-width:none}
+.ppstick .est-gtabs button{padding:6px 6px;font-size:12px;border-radius:8px}
+.ppstick .est-search{margin:0 0 5px}
+.ppstick .est-search input{height:38px;border-radius:11px;padding:0 12px;font-size:13.5px}
+.ppstick .est-brands{margin:0;padding:1px 1px 3px}
+.ppstick .est-brands button{padding:5px 10px;font-size:11.5px}

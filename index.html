@@ -73,8 +73,8 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/estimator.css?v=20261218d">
-<link rel="stylesheet" href="assets/aux.css?v=20261219a">
+<link rel="stylesheet" href="assets/estimator.css?v=20261219b">
+<link rel="stylesheet" href="assets/aux.css?v=20261219b">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 공임나라 586지점 표준공임과 서비스센터·검사소·세차장 2만여 곳까지 한 화면에.">
 <meta property="og:type" content="website">
@@ -980,14 +980,6 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       <button class="back" id="gongimBack">‹ 뒤로</button>
       <button class="info" id="gongimInfo">공임표 안내</button>
     </div>
-    <!-- 내 주변 찾기 5개 탭 — 다른 탭(서비스센터·검사소·세차장·시세표)과 같은 상단 바 유지 -->
-    <div class="ntabs" id="gmNearTabs" role="tablist" aria-label="내 주변 찾기">
-      <button type="button" role="tab" data-ntab="gongim" aria-pressed="true">공임나라</button>
-      <button type="button" role="tab" data-ntab="centers" aria-pressed="false">서비스센터</button>
-      <button type="button" role="tab" data-ntab="inspection" aria-pressed="false">검사소</button>
-      <button type="button" role="tab" data-ntab="carwash" aria-pressed="false">세차장</button>
-      <button type="button" role="tab" data-ntab="prices" aria-pressed="false">시세표</button>
-    </div>
 
     <div class="gmhead">
       <div class="hd">
@@ -997,14 +989,23 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
           <p id="gmSub">전국 <b>586</b>개 지점 · 표준공임 정가제(부가세 포함)</p>
         </div>
       </div>
+    </div>
+
+    <!-- 스크롤해도 상단에 고정되는 탭·필터 묶음 (top은 assets의 --pp-sticky-top) -->
+    <div class="ppstick" id="gmStick">
+      <!-- 내 주변 찾기 5개 탭 — 다른 탭(서비스센터·검사소·세차장·시세표)과 같은 상단 바 유지 -->
+      <div class="ntabs" id="gmNearTabs" role="tablist" aria-label="내 주변 찾기">
+        <button type="button" role="tab" data-ntab="gongim" aria-pressed="true">공임나라</button>
+        <button type="button" role="tab" data-ntab="centers" aria-pressed="false">서비스센터</button>
+        <button type="button" role="tab" data-ntab="inspection" aria-pressed="false">검사소</button>
+        <button type="button" role="tab" data-ntab="carwash" aria-pressed="false">세차장</button>
+        <button type="button" role="tab" data-ntab="prices" aria-pressed="false">시세표</button>
+      </div>
       <div class="gtabs" id="gmTabs" role="tablist" aria-label="공임나라 보기">
         <button type="button" data-t="stores" aria-pressed="true" role="tab">지점 찾기</button>
         <button type="button" data-t="labor" aria-pressed="false" role="tab">표준 공임표</button>
       </div>
-    </div>
-
-    <div id="gmStores">
-      <div class="gf">
+      <div class="gf" id="gmStoreFilter">
         <div class="nrow3">
           <select id="gmSido" aria-label="시·도"><option value="">전체 시/도</option></select>
           <select id="gmSigungu" aria-label="시·군·구"><option value="">전체 시/군/구</option></select>
@@ -1018,18 +1019,23 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         </div>
         <div class="gkw"><input id="gmQ" type="search" autocomplete="off" placeholder="지점명·주소 검색 — 예: 강남, 서산" aria-label="지점명·주소 검색"></div>
       </div>
+      <div id="gmLabFilter" hidden>
+        <div class="gtabs sub" id="gmLabTabs" role="tablist" aria-label="공임표 종류">
+          <button type="button" data-t="domestic" aria-pressed="true" role="tab">국산차</button>
+          <button type="button" data-t="imported" aria-pressed="false" role="tab">수입차</button>
+          <button type="button" data-t="tire" aria-pressed="false" role="tab">타이어</button>
+        </div>
+        <div class="schips cats" id="gmCats" role="group" aria-label="공임 카테고리"></div>
+      </div>
+    </div>
+
+    <div id="gmStores">
       <div class="gcnt" id="gmCount" aria-live="polite"></div>
       <div class="glist" id="gmList"></div>
       <button class="gmore" id="gmMore" type="button" hidden>더 보기</button>
     </div>
 
     <div id="gmLabor" hidden>
-      <div class="gtabs sub" id="gmLabTabs" role="tablist" aria-label="공임표 종류">
-        <button type="button" data-t="domestic" aria-pressed="true" role="tab">국산차</button>
-        <button type="button" data-t="imported" aria-pressed="false" role="tab">수입차</button>
-        <button type="button" data-t="tire" aria-pressed="false" role="tab">타이어</button>
-      </div>
-      <div class="schips cats" id="gmCats" role="group" aria-label="공임 카테고리"></div>
       <div class="gtable" id="gmTable"></div>
       <div class="gnote" id="gmNotice"></div>
     </div>
@@ -1048,12 +1054,15 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <p>브랜드 → 모델 → 파워트레인·트림 → 색상 → 옵션 순서로 고르면 차량 가격이 바로 계산됩니다. 가격은 제조사 공식 견적(부가세 포함, 세제혜택 반영 전) 기준입니다.</p>
         <div class="est-kpi" id="estKpi"></div>
       </div>
-      <div class="est-gtabs" id="estGTabs" role="group" aria-label="국산·수입 전환">
-        <button type="button" data-g="국산" aria-pressed="true">국산차</button>
-        <button type="button" data-g="수입" aria-pressed="false">수입차</button>
+      <!-- 스크롤해도 상단에 고정되는 국산·수입 / 검색 / 브랜드 필터 -->
+      <div class="ppstick ppstick-est" id="estStick">
+        <div class="est-gtabs" id="estGTabs" role="group" aria-label="국산·수입 전환">
+          <button type="button" data-g="국산" aria-pressed="true">국산차</button>
+          <button type="button" data-g="수입" aria-pressed="false">수입차</button>
+        </div>
+        <div class="gkw est-search"><input id="estQ" type="search" autocomplete="off" aria-label="신차 견적 모델 검색" placeholder="모델명·차종 코드 검색 — 예: 아반떼, GV80"></div>
+        <div class="est-brands" id="estBrands" role="group" aria-label="브랜드 선택"></div>
       </div>
-      <div class="gkw est-search"><input id="estQ" type="search" autocomplete="off" aria-label="신차 견적 모델 검색" placeholder="모델명·차종 코드 검색 — 예: 아반떼, GV80"></div>
-      <div class="est-brands" id="estBrands" role="group" aria-label="브랜드 선택"></div>
       <div class="sec-h"><h3 id="estListTitle">국산차 시판 모델</h3><span class="cnt" id="estListCount"></span></div>
       <div class="est-mgrid" id="estModels"></div>
       <p class="est-note"><b>가격 기준</b> — 제조사 공식 견적의 차량 가격(부가세 포함, 세제혜택 반영 전)이고 탁송료·등록비·개인소모품(용품)은 별도입니다. 수입차 다수는 제조사가 개별 옵션 가격을 공개하지 않아 트림·색상 견적만 제공합니다.</p>
@@ -2455,6 +2464,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     $$('#gmTabs button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.t === tab)));
     $('#gmStores').hidden = tab !== 'stores';
     $('#gmLabor').hidden = tab !== 'labor';
+    /* 필터도 고정 묶음 안에서 탭에 맞는 것만 보인다 */
+    if($('#gmStoreFilter')) $('#gmStoreFilter').hidden = tab !== 'stores';
+    if($('#gmLabFilter')) $('#gmLabFilter').hidden = tab !== 'labor';
     if(tab === 'stores') gimRenderStores(); else gimRenderLabor();
   }
   function openGongim(tab, from){
@@ -3034,7 +3046,31 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261218i"></script>
-<script src="assets/aux.js?v=20261219a"></script>
+<script src="assets/estimator.js?v=20261219b"></script>
+<script src="assets/aux.js?v=20261219b"></script>
+<script>
+/* ── 상단 고정 탭·필터의 기준선 ─────────────────────────────────
+   sticky .searchbar의 실제 높이를 --pp-sticky-top에 넣는다. 견적 화면처럼
+   검색창이 숨겨지면(display:none) 0px로 돌아간다. */
+(function(){
+  var sb = document.querySelector('.searchbar');
+  function sync(){
+    var h = 0;
+    if(sb && getComputedStyle(sb).display !== 'none'){
+      h = sb.getBoundingClientRect().height || sb.offsetHeight || 0;
+    }
+    document.documentElement.style.setProperty('--pp-sticky-top', h + 'px');
+  }
+  sync();
+  window.addEventListener('resize', sync);
+  window.addEventListener('hashchange', function(){ setTimeout(sync, 0); });
+  window.addEventListener('popstate', function(){ setTimeout(sync, 0); });
+  window.addEventListener('load', sync);
+  if (sb && window.ResizeObserver) { try { new ResizeObserver(sync).observe(sb); } catch(e){} }
+  if (window.MutationObserver) {
+    try { new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch(e){}
+  }
+})();
+</script>
 </body>
 </html>

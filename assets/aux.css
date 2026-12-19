@@ -410,3 +410,40 @@ body.aux-open main > .foot{display:none}
   opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;max-width:88vw;text-align:center;
 }
 .aux-toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 스크롤 시 상단 고정되는 탭·필터 묶음 ─────────────────────────────
+   .searchbar 바로 아래에 붙는다. 기준 top(--pp-sticky-top)은 index.html 스크립트가
+   sticky 검색창의 실제 높이로 갱신한다(견적 화면처럼 검색창이 숨으면 0px).
+   배경은 페이지 바탕색(--bg)과 흰 카드로 완전히 불투명하게 둔다. */
+:root{--pp-sticky-top:0px}
+.ppstick{
+  position:sticky;top:var(--pp-sticky-top,0px);z-index:55;
+  background:var(--bg);
+  margin:0 -14px;padding:6px 14px 7px;
+  border-bottom:1px solid var(--line);
+}
+@media (min-width:720px){.ppstick{margin:0 -18px;padding:7px 18px 8px}}
+/* 5대 탭 바 — 한 줄에 눕히고 좁으면 가로로 밀린다 */
+.ppstick .ntabs{margin:0;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:0 0 1px;scrollbar-width:none}
+.ppstick .ntabs::-webkit-scrollbar{display:none}
+.ppstick .ntabs button{padding:5px 9px;font-size:11.5px}
+/* 공임나라 지점/공임표 전환 탭 */
+.ppstick .gtabs{margin-top:5px;padding:2px}
+.ppstick .gtabs button{padding:5px 6px;font-size:11.5px}
+.ppstick .gtabs.sub{margin:5px 0 0}
+/* 필터 카드 — 여백·컨트롤 높이를 줄여 고정 영역을 컴팩트하게 */
+.ppstick .gf{margin-top:5px;border-radius:12px;padding:6px 7px 7px;box-shadow:none}
+.ppstick .gf .nrow3 select,.ppstick .gf .nrow2 select{height:34px;border-radius:9px;font-size:11.5px;padding:0 4px 0 7px}
+.ppstick .gf .nrow2{margin-top:5px}
+.ppstick .gf .gkw{margin-top:5px}
+.ppstick .gf .gkw input{height:38px;border-radius:11px;padding:0 12px;font-size:13.5px}
+.ppstick .gf .nact{margin-top:5px;gap:5px}
+.ppstick .gf .nact select{height:32px;border-radius:9px;font-size:11.5px}
+.ppstick .gf .ngeo{height:32px;padding:0 9px;font-size:11px}
+.ppstick .gf .nflag{height:30px;padding:0 9px;font-size:11px}
+.ppstick .gf .schips.cats{margin:5px 0 0 !important;padding:0}
+.ppstick .gf .schip{padding:4px 8px;font-size:11px}
+.ppstick .gf .schip b{font-size:9.5px}
+.ppstick #gmCats{margin:5px 0 0;padding:0}
+.ppstick #gmCats .schip{padding:4px 8px;font-size:11px}
+.ppstick #gmCats .schip b{font-size:9.5px}
