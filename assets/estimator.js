@@ -536,6 +536,22 @@
     });
   }
 
+  /* 축 항목의 추가 금액 — 고른 파워트레인 등 조건에 따라 가격이 다른 항목(GV70 스포츠·그래파이트 패키지)은
+     price_by[{cond, price}] 에서 지금 선택에 맞는 가격을 고른다. */
+  function axisPrice(it) {
+    if (!it) return 0;
+    if (it.price_by && it.price_by.length) {
+      for (var i = 0; i < it.price_by.length; i++) {
+        var pb = it.price_by[i];
+        if (pb && pb.cond && condOk([pb.cond], sel)) return num(pb.price);
+      }
+    }
+    return num(it.price);
+  }
+  /* 카드를 누르면 큰 사진·설명 팝업이 열리는 항목인지 (사진·설명·바뀌는 구성·안내 중 하나라도 있으면) */
+  function axisHasInfo(it) {
+    return !!(it && (it.img || it.desc || (it.inc && it.inc.length) || it.note));
+  }
   function freshState(mod) {
     var st = { trim: null, pt: null, dt: null, wh: null, ps: null, it: null, ext: null, int: null, opts: {} };
     if (mod.powertrains && mod.powertrains.length) st.pt = mod.powertrains[0].id;
@@ -588,7 +604,7 @@
     if (mod.axes) {
       AX.forEach(function (p) {
         var it = axisItem(mod, p[0], sel[p[0]]);
-        if (it) ax += num(it.price);
+        if (it) ax += axisPrice(it);
       });
     }
     var col = colorPrice(colorOf(mod, 'ext', sel.ext)) + colorPrice(colorOf(mod, 'int', sel.int));
@@ -757,9 +773,17 @@
   }
 
   /* 1단계 — 제네시스 자유 조합(파워트레인·구동·사양) 축 */
+  var AXIS_EMOJI = { pt: '⚙️', dt: '🛞', wh: '🔘', ps: '💺', it: '🎨' };
   function stepAxes(mod) {
+    var anyInfo = false;
+    AX.forEach(function (p) {
+      ((mod.axes || {})[p[0]] || []).forEach(function (it) { if (axisHasInfo(it)) anyInfo = true; });
+    });
     var h = '<div class="em-step"><div class="em-step-h done"><span class="no">1</span><h3>파워트레인 · 구동 · 사양 구성</h3>' +
       '<span class="cnt">자유 조합</span></div>';
+    if (anyInfo) {
+      h += '<p class="coltip">📷 <b>사진</b>·<b>설명</b> 표시가 있는 구성은 누르면 선택과 함께 큰 사진과 바뀌는 구성을 볼 수 있습니다. 이미 고른 구성도 다시 누르면 다시 열립니다.</p>';
+    }
     AX.forEach(function (p) {
       var arr = (mod.axes || {})[p[0]] || [];
       if (!arr.length) return;
@@ -768,11 +792,22 @@
       var label = ((mod.axes.labels || {})[p[0]]) || p[1];
       h += '<div class="axis"><div class="axis-h"><b>' + esc(label) + '</b><span>' + usable.length + '가지</span></div>' +
         '<div class="axis-grid">' + usable.map(function (it) {
-          var ph = it.img ? '<span class="ph"><img src="' + esc(it.img) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'
-            : '<span class="ph">' + (p[0] === 'dt' ? '🛞' : p[0] === 'ps' ? '💺' : '⚙️') + '</span>';
-          return '<button class="axcard" data-axis="' + esc(p[0]) + '" data-code="' + esc(it.code) + '" aria-pressed="' +
-            (sel[p[0]] === it.code) + '">' + ph + '<span class="tx"><span class="nm">' + esc(it.name) + '</span>' +
-            (num(it.price) ? '<span class="pp">+' + won(it.price) + '원</span>' : '') + '</span></button>';
+          var hasImg = !!it.img;
+          var hasDesc = !!(it.desc || (it.inc && it.inc.length) || it.note);
+          var hasInfo = hasImg || hasDesc;
+          var ph = hasImg
+            ? '<span class="ph"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy" referrerpolicy="no-referrer"></span>'
+            : '<span class="ph">' + (AXIS_EMOJI[p[0]] || '⚙️') + '</span>';
+          var pr = axisPrice(it);
+          var tag = hasImg ? '<span class="coltag">사진</span> ' : (hasDesc ? '<span class="coltag inf">설명</span> ' : '');
+          var cls = 'axcard' + (hasImg ? ' has-photo' : '') + (hasInfo ? ' has-pop' : '') +
+            (p[0] === 'wh' ? ' is-wh' : '') + (p[0] === 'pt' ? ' is-pt' : '') +
+            (p[0] === 'dt' ? ' is-dt' : '') + (p[0] === 'ps' ? ' is-ps' : '');
+          return '<button class="' + cls + '" data-axis="' + esc(p[0]) + '" data-code="' + esc(it.code) + '" aria-pressed="' +
+            (sel[p[0]] === it.code) + '"' + (hasInfo ? ' title="누르면 큰 ' + (hasImg ? '사진' : '설명') + '과 구성을 봅니다"' : '') + '>' +
+            ph + (hasImg ? '<span class="axzoom" aria-hidden="true">⤢</span>' : '') +
+            '<span class="tx"><span class="nm">' + tag + esc(it.name) + '</span>' +
+            (pr ? '<span class="pp">+' + won(pr) + '원</span>' : '') + '</span></button>';
         }).join('') + '</div></div>';
     });
     h += '<p class="colmsg" style="margin-top:4px">제네시스는 트림 대신 파워트레인·구동·휠·인승을 조합해 가격을 계산합니다. 아래에서 옵션 패키지를 더하면 총액이 바로 바뀝니다.</p>';
@@ -965,6 +1000,9 @@
     });
     prune();
     renderModel();
+    /* 사진·설명이 있는 구성 카드는 고르면서 바로 큰 사진·설명 팝업을 띄운다. 이미 고른 카드도 다시 누르면 다시 열린다. */
+    var pick = axisItem(cur, key, code);
+    if (pick && axisHasInfo(pick)) openAxisPhoto(key, code);
     if (favSyncFlag) toast('★ 찜한 견적을 바꾼 구성으로 갱신했습니다.');
     track('est-axis');
   }
@@ -1477,6 +1515,7 @@
         '<p class="est-veh">' + esc(mod.brand_name || '') + ' ' + esc(mod.name) +
           (shownCode(mod) ? ' <span class="em-cd">' + esc(shownCode(mod)) + '</span>' : '') + '</p>' +
         '<p class="pr">' + (p ? '+' + won(p) + '원' : '추가금 없음') + '</p>' +
+        axisDescHtml(c.desc) +
         '<div class="act"><button class="primary" id="estColorClose" type="button">닫기</button></div>' +
         '</div>';
     var host = document.getElementById('ecPhotoHost');
@@ -1492,6 +1531,74 @@
     track('est-color-photo');
   }
 
+  /* ── 자유 조합 축 사진·설명 팝업 ───────────────
+     휠·파워트레인·구동·인승 패키지 카드를 누르면 열린다.
+     큰 원본 사진(1024×576) · 축 라벨 · 항목명 · 차량명 · 추가 금액 · 설명 · 바뀌는 구성 · 안내문. */
+  var AXIS_KIND = { pt: '파워트레인', dt: '구동 방식', wh: '휠', ps: '인승·패키지', it: '내장 디자인' };
+  function axisDescHtml(desc) {
+    if (!desc) return '';
+    var out = '';
+    String(desc).split(/\n+/).forEach(function (raw) {
+      var ln = raw.replace(/^\s+|\s+$/g, '');
+      if (!ln) return;
+      if (/^※/.test(ln)) { out += '<p class="axsub">' + esc(ln) + '</p>'; return; }
+      if (/^\[/.test(ln)) {
+        var m = ln.match(/^\[([^\]]+)\]\s*(.*)$/);
+        if (m) { out += '<p class="axline"><span class="axpill">' + esc(m[1]) + '</span>' + esc(m[2]) + '</p>'; return; }
+      }
+      if (ln.indexOf('·') >= 0) {
+        var parts = ln.replace(/^·\s*/, '').split(/\s+·\s+/).map(function (s) { return s.replace(/^\s+|\s+$/g, ''); }).filter(Boolean);
+        if (parts.length) {
+          out += '<ul class="axul">' + parts.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+          return;
+        }
+      }
+      out += '<p class="axline">' + esc(ln) + '</p>';
+    });
+    return out ? '<div class="ds axds">' + out + '</div>' : '';
+  }
+  function axisIncHtml(inc) {
+    if (!inc || !inc.length) return '';
+    return '<div class="inc axinc"><div class="axinc-h">바뀌는 구성</div>' + inc.map(function (x) {
+      var t = '', d = '';
+      if (typeof x === 'string') d = x;
+      else { t = x.t || ''; d = x.d || ''; }
+      return '<div class="row"><span class="axchk" aria-hidden="true">✓</span><div>' +
+        (t ? '<b>' + esc(t) + '</b>' : '') + (d ? '<p>' + esc(d) + '</p>' : '') + '</div></div>';
+    }).join('') + '</div>';
+  }
+  function openAxisPhoto(key, code) {
+    var mod = cur;
+    if (!mod) return;
+    var it = axisItem(mod, key, code);
+    if (!it || !axisHasInfo(it)) return;
+    var body = $('#estColorBody');
+    if (!body) return;
+    var label = ((mod.axes && mod.axes.labels) || {})[key] || AXIS_KIND[key] || '구성';
+    var pr = axisPrice(it);
+    var veh = (mod.brand_name || '') + ' ' + mod.name;
+    if (modalViewer) { modalViewer.destroy(); modalViewer = null; }
+    body.innerHTML =
+      (it.img
+        ? '<div class="colph axph" id="ecPhotoHost"><img src="' + esc(it.img) + '" alt="' + esc(veh + ' ' + label + ' ' + it.name) + '" referrerpolicy="no-referrer"></div>'
+        : '') +
+      '<div class="body">' +
+        '<span class="k">' + esc(label) + '</span>' +
+        '<h3 id="ecTitle">' + esc(it.name) + '</h3>' +
+        '<p class="est-veh">' + esc(mod.brand_name || '') + ' ' + esc(mod.name) +
+          (shownCode(mod) ? ' <span class="em-cd">' + esc(shownCode(mod)) + '</span>' : '') + '</p>' +
+        '<p class="pr">' + (pr ? '+' + won(pr) + '원' : '추가금 없음') + '</p>' +
+        axisDescHtml(it.desc) +
+        axisIncHtml(it.inc) +
+        (it.note ? '<p class="ds axnote">' + esc(it.note) + '</p>' : '') +
+        '<div class="act"><button class="primary" id="estColorClose" type="button">닫기</button></div>' +
+      '</div>';
+    var cb = $('#estColorClose');
+    if (cb) cb.onclick = function () { closeModal('estColorModal'); };
+    showModal('estColorModal');
+    track('est-axis-photo');
+  }
+
 
   /* ── 요약 모달 ─────────────────────────────── */
   function openSummary() {
@@ -1504,9 +1611,9 @@
       rows.push('<div class="row"><span class="n">기본 차량 가격</span><span class="v">' + won(t.base) + '원</span></div>');
       AX.forEach(function (p) {
         var it = axisItem(mod, p[0], sel[p[0]]);
-        if (!it || !num(it.price)) return;
+        if (!it || !axisPrice(it)) return;
         rows.push('<div class="row"><span class="n">' + esc(((mod.axes.labels || {})[p[0]]) || p[1]) + ' · ' + esc(it.name) +
-          '</span><span class="v">+' + won(it.price) + '원</span></div>');
+          '</span><span class="v">+' + won(axisPrice(it)) + '원</span></div>');
       });
     } else {
       var tr = trimOf(mod, sel.trim);
@@ -1547,7 +1654,7 @@
     if (mod.config === 'bto') {
       AX.forEach(function (p) {
         var it = axisItem(mod, p[0], sel[p[0]]);
-        if (it) L.push('- ' + (((mod.axes.labels || {})[p[0]]) || p[1]) + ': ' + it.name + (num(it.price) ? ' (+' + won(it.price) + '원)' : ''));
+        if (it) L.push('- ' + (((mod.axes.labels || {})[p[0]]) || p[1]) + ': ' + it.name + (axisPrice(it) ? ' (+' + won(axisPrice(it)) + '원)' : ''));
       });
       L.push('- 기본 차량 가격: ' + won(t.base) + '원');
     } else {
