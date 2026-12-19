@@ -112,6 +112,12 @@ body.est-open #estimateSec{padding-bottom:104px}
 .estfavc .efc:hover{background:#ffeedd}
 .estfavc .efc[aria-pressed="true"]{border-color:#f97316;background:#f97316;color:#fff}
 
+/* ── 메인 홈 ⭐ 찜한 신차 견적 — 견적 목록의 컴팩트 카드(.estfavc)를 그대로 재사용 ── */
+.est-home-fav{margin:18px 0 0}
+.est-home-fav[hidden]{display:none!important}
+.est-home-fav .sec-h{margin-top:0}
+.est-home-fav .ef-pr{margin-right:0}
+
 .est-empty{padding:18px 4px;text-align:center;color:var(--sub);font-size:12.5px;line-height:1.6}
 .est-note{margin:14px 2px 0;font-size:11px;line-height:1.6;color:var(--sub);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
 .est-note b{color:var(--ink2)}

@@ -73,7 +73,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/estimator.css?v=20261219i">
+<link rel="stylesheet" href="assets/estimator.css?v=20261219j">
 <link rel="stylesheet" href="assets/aux.css?v=20261219d">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 공임나라 586지점 표준공임과 서비스센터·검사소·세차장 2만여 곳까지 한 화면에.">
@@ -932,6 +932,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     <div class="fav" id="favSec" hidden>
       <div class="sec-h"><h3>⭐ 내 차 즐겨찾기</h3><span class="cnt" id="favCount"></span></div>
       <div class="favg" id="favGrid"></div>
+    </div>
+
+    <!-- ⭐ 찜한 신차 견적 — 찜한 차가 없거나 검색 중이면 숨긴다(localStorage parts_est_fav_v1, assets/estimator.js 가 그린다) -->
+    <div class="est-home-fav" id="estFavHomeSec" hidden>
+      <div class="sec-h"><h3>⭐ 찜한 신차 견적</h3><span class="cnt" id="estFavHomeCount"></span></div>
+      <div class="est-fav-grid" id="estFavHomeGrid"></div>
     </div>
 
     <!-- 출시 예정 신차 (data/upcoming.json) -->
@@ -1804,6 +1810,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if($('#partsHead')) $('#partsHead').hidden = searching;
     if($('#favSec')) $('#favSec').hidden = searching;
     if($('#homeMenu')) $('#homeMenu').hidden = searching;
+    if(searching && $('#estFavHomeSec')) $('#estFavHomeSec').hidden = true;
+    if(window.Est && window.Est.refreshFav) window.Est.refreshFav();   /* ⭐ 찜한 신차 견적 홈 섹션도 검색어에 맞춰 갱신 */
     renderFav();
     $('#brandPanel').hidden = searching || !group;
     $('#familyWrap').hidden = searching || !brand;
@@ -3168,7 +3176,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261219i"></script>
+<script src="assets/estimator.js?v=20261219j"></script>
 <script src="assets/aux.js?v=20261219e"></script>
 <script>
 /* ── 상단 고정 탭·필터의 기준선 ─────────────────────────────────

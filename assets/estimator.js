@@ -225,37 +225,62 @@
   function estFavAria(f) {
     return [f.brand_name, f.name, f.trim_name].filter(Boolean).join(' ');
   }
+  /* 찜한 견적 컴팩트 카드 한 장 — 견적 탭(withCmp=true)과 메인 홈(withCmp=false)이 같은 모양을 쓴다.
+     메인 홈 카드는 비교 버튼만 뺀다(사진 · 브랜드/차명+코드 · 저장 트림 칩 · 총액 · ★ 해제). */
+  function estFavCardHTML(f, withCmp) {
+    var img = f.image
+      ? '<img src="' + esc(f.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+      : '<span class="ph">' + CAR_SVG + '</span>';
+    var on = inCmp(f.key);
+    var price = num(f.total) > 0 ? '<i>총</i> ' + man(f.total) + '만원' : '가격 미공개';
+    return '<div class="estfavc' + (withCmp && on ? ' in-cmp' : '') + '" data-key="' + esc(f.key) + '">' +
+      '<button class="efo" type="button" data-open="' + esc(f.key) + '">' +
+        '<span class="ef-top"><span class="ef-ph">' + img + '</span>' +
+        '<span class="ef-tx"><span class="ef-mk">' + esc(f.brand_name || '') + '</span>' +
+        '<b class="ef-nm"><span class="ef-nm-t">' + esc(f.name || '') + '</span>' + (f.code ? '<span class="ef-cd">' + esc(f.code) + '</span>' : '') + '</b>' +
+        '</span></span>' +
+        (f.trim_name ? '<span class="ef-tr">' + esc(f.trim_name) + '</span>' : '') +
+        '<span class="ef-pr">' + price + '</span>' +
+      '</button>' +
+      '<button class="efx" type="button" data-rm="' + esc(f.key) + '" aria-label="' + esc(estFavAria(f)) + ' 찜 해제">★</button>' +
+      (withCmp ? '<button class="efc" type="button" data-cmp="' + esc(f.key) + '" aria-pressed="' + on + '">' + (on ? '✓ 담김' : '+ 비교') + '</button>' : '') +
+      '</div>';
+  }
   function renderEstFav() {
-    var sec = $('#estFavSec');
-    if (!sec) return;
     var list = estFavList();
-    var q = String(estQ || '').trim();
-    var show = list.length > 0 && !q;      /* 검색 중이 아니고 찜한 차가 1대 이상일 때만 */
+    var sec = $('#estFavSec');
+    if (sec) {
+      var q = String(estQ || '').trim();
+      var show = list.length > 0 && !q;      /* 검색 중이 아니고 찜한 차가 1대 이상일 때만 */
+      sec.hidden = !show;
+      var grid = $('#estFavGrid');
+      if (grid) {
+        if (!show) grid.innerHTML = '';
+        else {
+          var cnt = $('#estFavCount');
+          if (cnt) cnt.textContent = list.length + '대';
+          grid.innerHTML = list.map(function (f) { return estFavCardHTML(f, true); }).join('');
+        }
+      }
+    }
+    renderEstFavHome(list);
+  }
+  /* 메인 홈(#)의 ⭐ 찜한 신차 견적 — 찜한 차가 1대 이상이고 첫 화면 검색어가 비어 있을 때만 보인다.
+     카드를 누르면 #estimate/{key} 로 이동하고 openModel→applyFavState 가 저장한 선택을 되살린다. */
+  function renderEstFavHome(list) {
+    var sec = $('#estFavHomeSec');
+    if (!sec) return;
+    if (!list) list = estFavList();
+    var qEl = document.getElementById('q');
+    var hq = String(qEl && qEl.value || '').trim();
+    var show = list.length > 0 && !hq;
     sec.hidden = !show;
-    var grid = $('#estFavGrid');
+    var grid = $('#estFavHomeGrid');
     if (!grid) return;
     if (!show) { grid.innerHTML = ''; return; }
-    var cnt = $('#estFavCount');
+    var cnt = $('#estFavHomeCount');
     if (cnt) cnt.textContent = list.length + '대';
-    grid.innerHTML = list.map(function (f) {
-      var img = f.image
-        ? '<img src="' + esc(f.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
-        : '<span class="ph">' + CAR_SVG + '</span>';
-      var on = inCmp(f.key);
-      var price = num(f.total) > 0 ? '<i>총</i> ' + man(f.total) + '만원' : '가격 미공개';
-      return '<div class="estfavc' + (on ? ' in-cmp' : '') + '" data-key="' + esc(f.key) + '">' +
-        '<button class="efo" type="button" data-open="' + esc(f.key) + '">' +
-          '<span class="ef-top"><span class="ef-ph">' + img + '</span>' +
-          '<span class="ef-tx"><span class="ef-mk">' + esc(f.brand_name || '') + '</span>' +
-          '<b class="ef-nm"><span class="ef-nm-t">' + esc(f.name || '') + '</span>' + (f.code ? '<span class="ef-cd">' + esc(f.code) + '</span>' : '') + '</b>' +
-          '</span></span>' +
-          (f.trim_name ? '<span class="ef-tr">' + esc(f.trim_name) + '</span>' : '') +
-          '<span class="ef-pr">' + price + '</span>' +
-        '</button>' +
-        '<button class="efx" type="button" data-rm="' + esc(f.key) + '" aria-label="' + esc(estFavAria(f)) + ' 찜 해제">★</button>' +
-        '<button class="efc" type="button" data-cmp="' + esc(f.key) + '" aria-pressed="' + on + '">' + (on ? '✓ 담김' : '+ 비교') + '</button>' +
-        '</div>';
-    }).join('');
+    grid.innerHTML = list.map(function (f) { return estFavCardHTML(f, false); }).join('');
   }
   function estFavRefreshUI() {
     updateEstFavBtn();
@@ -2003,6 +2028,14 @@
       var op = e.target.closest('[data-open]');
       if (op) { PPNavGo('#estimate/' + op.dataset.open); track('est-model'); }
     });
+    /* 메인 홈 ⭐ 찜한 신차 견적 — 카드 열기 · ★ 해제(견적 탭과 같은 저장본을 즉시 갱신) */
+    var favHome = $('#estFavHomeSec');
+    if (favHome) favHome.addEventListener('click', function (e) {
+      var rm = e.target.closest('[data-rm]');
+      if (rm) { e.stopPropagation(); estFavRemove(rm.dataset.rm); return; }
+      var op = e.target.closest('[data-open]');
+      if (op) { PPNavGo('#estimate/' + op.dataset.open); track('est-model'); }
+    });
     var tabs = $('#estGTabs');
     if (tabs) tabs.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-g]');
@@ -2163,6 +2196,7 @@
   /* ── 시작 ─────────────────────────────────── */
   function init() {
     bind();
+    renderEstFavHome();                /* 첫 화면에 찜해 둔 신차 견적이 있으면 바로 보여 준다 */
     var h = location.hash.replace(/^#/, '');
     if (h.indexOf('estimate') === 0) {
       ensureIndex(function () { route(h); });
@@ -2177,6 +2211,6 @@
     });
   }
 
-  window.Est = { route: route, open: function () { PPNavGo('#estimate'); }, hide: hideEstimate, state: function () { return { idx: idx, cur: cur, sel: sel }; } };
+  window.Est = { route: route, open: function () { PPNavGo('#estimate'); }, hide: hideEstimate, refreshFav: renderEstFav, state: function () { return { idx: idx, cur: cur, sel: sel }; } };
   init();
 })();
