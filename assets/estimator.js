@@ -52,6 +52,38 @@
     if (Array.isArray(savedCmp)) cmp = savedCmp.filter(function (k) { return typeof k === 'string'; }).slice(0, 3);
   } catch (e) { cmp = []; }
 
+  /* ── ⭐ 찜한 신차 견적 (localStorage parts_est_fav_v1) ─────────
+     차량 key → { key, name, brand_name, code, image, trim, trim_name, pt, dt, wh, ps, it,
+                 ext, int, opts:[], total, at } — 소모품 도감의 parts_fav_v1과는 별도 키다.
+     이미 찜한 차에서 트림·색상·옵션을 바꾸면 저장본도 그대로 갱신한다. */
+  var EST_FAV_KEY = 'parts_est_fav_v1';
+  var EST_FAV_MAX = 24;
+  var estFavs = {};
+  try {
+    var jf = JSON.parse(localStorage.getItem(EST_FAV_KEY) || '{}');
+    if (jf && typeof jf === 'object' && !Array.isArray(jf)) {
+      Object.keys(jf).forEach(function (k) {
+        var e = jf[k];
+        if (e && typeof e === 'object' && typeof e.key === 'string') estFavs[k] = e;
+      });
+    }
+  } catch (e) { estFavs = {}; }
+  function estFavSave() { try { localStorage.setItem(EST_FAV_KEY, JSON.stringify(estFavs)); } catch (e) {} }
+  function estFavOf(key) { return key && estFavs[key] ? estFavs[key] : null; }
+  function estFavList() {
+    return Object.keys(estFavs).map(function (k) { return estFavs[k]; })
+      .sort(function (a, b) { return num(b.at) - num(a.at); });
+  }
+  function estFavPut(snap) {
+    estFavs[snap.key] = snap;
+    var keys = Object.keys(estFavs);
+    if (keys.length > EST_FAV_MAX) {
+      keys.sort(function (a, b) { return num(estFavs[a].at) - num(estFavs[b].at); });
+      keys.slice(0, keys.length - EST_FAV_MAX).forEach(function (k) { delete estFavs[k]; });
+    }
+    estFavSave();
+  }
+
   /* ── 제원(specs.json) 불러오기 ──────────────── */
   var specsCache = null, specsState = 0, specsWait = [];
   function ensureSpecs(cb) {
@@ -159,6 +191,130 @@
         b.textContent = on ? '✓ 담김' : '+ 비교';
       }
     });
+    $$('#estFavGrid .estfavc').forEach(function (c) {
+      var on = inCmp(c.dataset.key);
+      c.classList.toggle('in-cmp', on);
+      var b = c.querySelector('[data-cmp]');
+      if (b) {
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? '✓ 담김' : '+ 비교';
+      }
+    });
+  }
+
+  /* ── ⭐ 찜한 견적 UI: 상세 버튼 · 목록 카드 별 · 모아보기 ───── */
+  var favSyncFlag = false;
+  function updateEstFavBtn() {
+    var b = $('#estFavBtn');
+    if (!b) return;
+    var on = !!(cur && estFavOf(cur.key));
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? '★ 찜됨' : '☆ 찜하기';
+  }
+  function updateEstFavCards() {
+    $$('#estModels .emcard').forEach(function (c) {
+      var on = !!estFavOf(c.dataset.key);
+      c.classList.toggle('is-fav', on);
+      var b = c.querySelector('[data-fav]');
+      if (b) {
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? '★' : '☆';
+      }
+    });
+  }
+  function estFavAria(f) {
+    return [f.brand_name, f.name, f.trim_name].filter(Boolean).join(' ');
+  }
+  function renderEstFav() {
+    var sec = $('#estFavSec');
+    if (!sec) return;
+    var list = estFavList();
+    var q = String(estQ || '').trim();
+    var show = list.length > 0 && !q;      /* 검색 중이 아니고 찜한 차가 1대 이상일 때만 */
+    sec.hidden = !show;
+    var grid = $('#estFavGrid');
+    if (!grid) return;
+    if (!show) { grid.innerHTML = ''; return; }
+    var cnt = $('#estFavCount');
+    if (cnt) cnt.textContent = list.length + '대';
+    grid.innerHTML = list.map(function (f) {
+      var img = f.image
+        ? '<img src="' + esc(f.image) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+        : '<span class="ph">' + CAR_SVG + '</span>';
+      var on = inCmp(f.key);
+      var price = num(f.total) > 0 ? '<i>총</i> ' + man(f.total) + '만원' : '가격 미공개';
+      return '<div class="estfavc' + (on ? ' in-cmp' : '') + '" data-key="' + esc(f.key) + '">' +
+        '<button class="efo" type="button" data-open="' + esc(f.key) + '">' +
+          '<span class="ef-top"><span class="ef-ph">' + img + '</span>' +
+          '<span class="ef-tx"><span class="ef-mk">' + esc(f.brand_name || '') + '</span>' +
+          '<b class="ef-nm"><span class="ef-nm-t">' + esc(f.name || '') + '</span>' + (f.code ? '<span class="ef-cd">' + esc(f.code) + '</span>' : '') + '</b>' +
+          '</span></span>' +
+          (f.trim_name ? '<span class="ef-tr">' + esc(f.trim_name) + '</span>' : '') +
+          '<span class="ef-pr">' + price + '</span>' +
+        '</button>' +
+        '<button class="efx" type="button" data-rm="' + esc(f.key) + '" aria-label="' + esc(estFavAria(f)) + ' 찜 해제">★</button>' +
+        '<button class="efc" type="button" data-cmp="' + esc(f.key) + '" aria-pressed="' + on + '">' + (on ? '✓ 담김' : '+ 비교') + '</button>' +
+        '</div>';
+    }).join('');
+  }
+  function estFavRefreshUI() {
+    updateEstFavBtn();
+    updateEstFavCards();
+    renderEstFav();
+  }
+  /* 찜한 차에서 트림·색상·옵션을 바꾸면 저장본도 그대로 갱신한다. 바뀐 게 있으면 true */
+  function syncEstFav() {
+    if (!cur || !sel) { updateEstFavBtn(); return false; }
+    var f = estFavOf(cur.key);
+    if (!f) { updateEstFavBtn(); return false; }
+    var snap = favSnapshot(cur);
+    if (favSame(f, snap)) { updateEstFavBtn(); return false; }
+    estFavPut(snap);
+    estFavRefreshUI();
+    return true;
+  }
+  function estFavAdd(mod, quiet) {
+    var snap = favSnapshot(mod);
+    estFavPut(snap);
+    estFavRefreshUI();
+    track('est-fav-add');
+    if (!quiet) toast('⭐ 찜한 견적에 담았습니다' + (snap.trim_name ? ' · ' + snap.trim_name : ''));
+    return snap;
+  }
+  function estFavRemove(key) {
+    if (!estFavOf(key)) return false;
+    delete estFavs[key];
+    estFavSave();
+    estFavRefreshUI();
+    track('est-fav-remove');
+    toast('찜한 견적에서 뺐습니다.');
+    return true;
+  }
+  /* 상세 화면 ☆ 찜하기 / ★ 찜됨 버튼 */
+  function toggleEstFav() {
+    if (!cur) return;
+    if (estFavOf(cur.key)) { estFavRemove(cur.key); return; }
+    estFavAdd(cur, false);
+  }
+  /* 목록 카드의 ☆ — 상세를 열지 않고 이 차의 기본 선택(첫 트림)으로 찜한다 */
+  function toggleEstFavFromList(key) {
+    if (!key) return;
+    if (estFavOf(key)) { estFavRemove(key); return; }
+    if (!cmpEntry(key)) return;
+    if (cache[key]) { estFavAdd(cache[key], false); return; }
+    loadModelData(key, function (mod) {
+      if (estFavOf(key)) return;              /* 응답 사이에 이미 담겼으면 그대로 둔다 */
+      var keep = sel;
+      sel = freshState(mod);                  /* 목록에서는 sel이 비어 있어 잠시 빌려 계산한다 */
+      var snap = favSnapshot(mod);
+      sel = keep;
+      estFavPut(snap);
+      estFavRefreshUI();
+      track('est-fav-add');
+      toast('⭐ 찜한 견적에 담았습니다' + (snap.trim_name ? ' · ' + snap.trim_name : ''));
+    }, function () {
+      toast('찜할 차량 정보를 불러오지 못했습니다.');
+    });
   }
   function paintCmpBar() {
     var bar = $('#estCmpBar');
@@ -208,6 +364,7 @@
   function renderList() {
     if (!idx) {
       ensureIndex(renderList);
+      renderEstFav();
       var box0 = $('#estModels');
       if (box0) box0.innerHTML = '<div class="est-skel"></div><div class="est-skel" style="margin-top:9px"></div>';
       return;
@@ -225,6 +382,7 @@
         esc(b.name) + ' <em>' + b.models + '</em></button>');
     });
     $('#estBrands').innerHTML = chips.join('');
+    renderEstFav();      /* 검색어가 비어 있으면 목록 맨 위에 ⭐ 찜한 견적 */
 
     var q = String(estQ || '').trim().toLowerCase();
     var list = idx.models.filter(function (m) {
@@ -258,8 +416,11 @@
       meta.push(m.options ? '옵션 ' + m.options : '옵션 비공개');
       var cd = shownCode(m);
       var on = inCmp(m.key);
-      return '<div class="emcard' + (on ? ' in-cmp' : '') + '" data-key="' + esc(m.key) + '" role="button" tabindex="0">' +
-        '<span class="emc-ph">' + (badges ? '<span class="emc-bds">' + badges + '</span>' : '') + img + '</span>' +
+      var onF = !!estFavOf(m.key);
+      return '<div class="emcard' + (on ? ' in-cmp' : '') + (onF ? ' is-fav' : '') + '" data-key="' + esc(m.key) + '" role="button" tabindex="0">' +
+        '<span class="emc-ph">' + (badges ? '<span class="emc-bds">' + badges + '</span>' : '') + img +
+        '<button class="emc-fav" type="button" data-fav="' + esc(m.key) + '" aria-pressed="' + onF + '" aria-label="' + esc((m.name || '') + ' 찜하기')
+          + '">' + (onF ? '★' : '☆') + '</button></span>' +
         '<span class="emc-body">' +
         '<span class="emc-mk">' + esc(m.brand_name || '') + '</span>' +
         '<b class="emc-nm">' + esc(m.name) + (cd ? '<span class="emc-cd">' + esc(cd) + '</span>' : '') + '</b>' +
@@ -271,6 +432,15 @@
     paintCmpBar();
   }
 
+  /* 모델 하나의 JSON — 캐시에 있으면 그대로, 없으면 받아서 돌려준다 */
+  function loadModelData(key, ok, fail) {
+    if (cache[key]) { ok(cache[key]); return; }
+    fetch('data/estimator/models/' + encodeURIComponent(key) + '.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('model ' + r.status); return r.json(); })
+      .then(function (j) { cache[key] = j; ok(j); })
+      .catch(function () { if (fail) fail(); });
+  }
+
   /* ── 모델 열기 ─────────────────────────────── */
   function openModel(key) {
     ensureIndex(function () {
@@ -280,28 +450,25 @@
       $('#estModel').hidden = false;
       $('#estBar').hidden = true;
       if ($('#estCmpBar')) $('#estCmpBar').hidden = true;
+      var fb = $('#estFavBtn'); if (fb) fb.hidden = false;
       window.scrollTo({ top: 0, behavior: 'instant' });   /* 목록 아래에서 차를 눌러도 새 화면은 맨 위부터 */
       vTouched = false;
       showModelHead(entry);
       ensureVR(function () { if (cur && cur.key === key) updateViewer(); });
       var steps = $('#emSteps');
       if (cache[key]) {
-        cur = cache[key]; sel = freshState(cur); renderModel(); return;
+        cur = cache[key]; sel = freshState(cur); applyFavState(cur); renderModel(); return;
       }
       steps.innerHTML = '<div class="est-skel" style="margin-top:12px"></div>' +
         '<div class="est-skel" style="margin-top:10px;height:90px"></div>';
-      fetch('data/estimator/models/' + encodeURIComponent(key) + '.json', { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error('model ' + r.status); return r.json(); })
-        .then(function (j) {
-          cache[key] = j;
-          var curHash = '';
-          try { curHash = decodeURIComponent(location.hash); } catch (e) { curHash = location.hash; }
-          if (curHash.indexOf('#estimate/' + key) !== 0) return;   /* 그새 다른 차로 이동 */
-          cur = j; sel = freshState(cur); renderModel();
-        })
-        .catch(function () {
-          steps.innerHTML = '<div class="est-empty">이 차의 견적 데이터를 불러오지 못했습니다.</div>';
-        });
+      loadModelData(key, function (j) {
+        var curHash = '';
+        try { curHash = decodeURIComponent(location.hash); } catch (e) { curHash = location.hash; }
+        if (curHash.indexOf('#estimate/' + key) !== 0) return;   /* 그새 다른 차로 이동 */
+        cur = j; sel = freshState(cur); applyFavState(cur); renderModel();
+      }, function () {
+        steps.innerHTML = '<div class="est-empty">이 차의 견적 데이터를 불러오지 못했습니다.</div>';
+      });
     });
   }
 
@@ -404,6 +571,77 @@
     return { base: base, ax: ax, color: col, opt: opts, total: base + ax + col + opts };
   }
 
+  /* ── 찜한 견적: 현재 선택(트림·색상·옵션)을 한 묶음으로 ───── */
+  function favAxisNames(mod) {
+    var out = [];
+    AX.forEach(function (p) {
+      var it = axisItem(mod, p[0], sel[p[0]]);
+      if (it) out.push(it.name);
+    });
+    return out.join(' · ');
+  }
+  function favSnapshot(mod) {
+    var t = totals(mod);
+    var isBto = mod.config === 'bto';
+    var tr = isBto ? null : trimOf(mod, sel.trim);
+    return {
+      key: mod.key,
+      name: mod.name || '',
+      brand_name: mod.brand_name || '',
+      code: shownCode(mod) || '',
+      image: mod.image || '',
+      trim: isBto ? null : (sel.trim || null),
+      trim_name: isBto ? favAxisNames(mod) : (tr ? (tr.name || '') : ''),
+      pt: sel.pt || null, dt: sel.dt || null, wh: sel.wh || null, ps: sel.ps || null, it: sel.it || null,
+      ext: sel.ext || null, int: sel.int || null,
+      opts: selectedOptions(mod).map(function (o) { return o.id; }),
+      total: t.total,
+      at: Date.now()
+    };
+  }
+  function favSig(f) {
+    return [f.trim || '', f.pt || '', f.dt || '', f.wh || '', f.ps || '', f.it || '',
+      f.ext || '', f.int || '', (f.opts || []).join(','), String(num(f.total))].join('|');
+  }
+  function favSame(a, b) { return !!a && !!b && favSig(a) === favSig(b); }
+  /* 저장해 둔 선택을 방금 불러온 모델에 되살린다(없어진 트림·색상·옵션은 건너뛴다) */
+  function applyFavState(mod) {
+    var f = estFavOf(mod.key);
+    if (!f) return false;
+    if (mod.config === 'bto') {
+      AX.forEach(function (p) {
+        var arr = (mod.axes || {})[p[0]] || [];
+        if (!arr.length) return;
+        var hit = f[p[0]]
+          ? arr.filter(function (it) { return it.code === f[p[0]] && condOk(it.cond, sel); })[0]
+          : null;
+        if (hit) { sel[p[0]] = hit.code; return; }
+        if (!arr.some(function (it) { return it.code === sel[p[0]] && condOk(it.cond, sel); })) {
+          var first = arr.filter(function (it) { return condOk(it.cond, sel); })[0] || arr[0];
+          sel[p[0]] = first ? first.code : null;
+        }
+      });
+    } else if (mod.trims && mod.trims.length) {
+      var tr = f.trim ? trimOf(mod, f.trim) : null;
+      if (!tr && f.trim_name) tr = mod.trims.filter(function (t) { return t.name === f.trim_name; })[0];
+      if (!tr && f.trim_name) tr = mod.trims.filter(function (t) { return String(t.name || '').indexOf(f.trim_name) >= 0; })[0];
+      if (tr) {
+        sel.trim = tr.id;
+        if (tr.pt && (mod.powertrains || []).some(function (p) { return p.id === tr.pt; })) sel.pt = tr.pt;
+      }
+    }
+    if (f.ext && colorList(mod, 'ext').some(function (c) { return c.id === f.ext; })) sel.ext = f.ext;
+    if (f.int && colorList(mod, 'int').some(function (c) { return c.id === f.int; })) sel.int = f.int;
+    prune();
+    var avail = {};
+    optionsFor(mod).forEach(function (o) { avail[o.id] = 1; });
+    sel.opts = {};
+    (f.opts || []).forEach(function (id) { if (avail[id]) sel.opts[id] = 1; });
+    prune();
+    if (sel.ext || sel.int) vTouched = true;
+    return true;
+  }
+
   /* ── 모델 화면 그리기 ───────────────────────── */
   function renderModel() {
     if (!cur) return;
@@ -436,6 +674,7 @@
     renderSpecs(mod);
     updateBar();
     updateViewer();
+    favSyncFlag = syncEstFav();      /* 찜한 차면 바뀐 선택으로 저장본도 갱신 */
     window.scrollTo(0, y);
   }
 
@@ -682,6 +921,7 @@
     vTouched = true;
     prune();
     renderModel();
+    if (favSyncFlag) toast('★ 찜한 견적을 바꾼 트림으로 갱신했습니다.');
     track('est-trim');
   }
   function pickAxis(key, code) {
@@ -700,6 +940,7 @@
     });
     prune();
     renderModel();
+    if (favSyncFlag) toast('★ 찜한 견적을 바꾼 구성으로 갱신했습니다.');
     track('est-axis');
   }
   function pickColor(kind, id) {
@@ -714,6 +955,7 @@
       sel[kind] = (sel[kind] === id) ? null : id;
       renderModel();
     }
+    if (favSyncFlag) toast('★ 찜한 견적을 바꾼 색상으로 갱신했습니다.');
     track('est-color');
   }
   function toggleOption(id) {
@@ -1716,6 +1958,7 @@
     hideToast();
     var mini = $('#emMini');
     if (mini) mini.hidden = true;
+    var fb = $('#estFavBtn'); if (fb) fb.hidden = true;
     $('#estList').hidden = false;
     $('#estModel').hidden = true;
     $('#estBar').hidden = true;
@@ -1749,6 +1992,17 @@
     });
     var back = $('#estBack');
     if (back) back.addEventListener('click', function () { PPNavBack(); });
+    var favBtn = $('#estFavBtn');
+    if (favBtn) favBtn.addEventListener('click', function () { toggleEstFav(); });
+    var favSec = $('#estFavSec');
+    if (favSec) favSec.addEventListener('click', function (e) {
+      var rm = e.target.closest('[data-rm]');
+      if (rm) { e.stopPropagation(); estFavRemove(rm.dataset.rm); return; }
+      var cb = e.target.closest('[data-cmp]');
+      if (cb) { e.stopPropagation(); toggleCompare(cb.dataset.cmp); return; }
+      var op = e.target.closest('[data-open]');
+      if (op) { PPNavGo('#estimate/' + op.dataset.open); track('est-model'); }
+    });
     var tabs = $('#estGTabs');
     if (tabs) tabs.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-g]');
@@ -1785,6 +2039,8 @@
     });
     var models = $('#estModels');
     if (models) models.addEventListener('click', function (e) {
+      var fv = e.target.closest('[data-fav]');
+      if (fv) { e.stopPropagation(); toggleEstFavFromList(fv.dataset.fav); return; }
       var cb = e.target.closest('[data-cmp]');
       if (cb) { e.stopPropagation(); toggleCompare(cb.dataset.cmp); return; }
       var c = e.target.closest('.emcard');
@@ -1794,7 +2050,7 @@
     });
     if (models) models.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
-      if (e.target.closest('[data-cmp]')) return;
+      if (e.target.closest('[data-cmp],[data-fav]')) return;
       var c = e.target.closest('.emcard');
       if (!c) return;
       e.preventDefault();
@@ -1837,7 +2093,9 @@
           vTouched = true;
           var list = (cur.trims || []).filter(function (x) { return !x.pt || x.pt === sel.pt; });
           if (list.length && !list.some(function (x) { return x.id === sel.trim; })) sel.trim = list[0].id;
-          prune(); renderModel(); return;
+          prune(); renderModel();
+          if (favSyncFlag) toast('★ 찜한 견적을 바꾼 트림으로 갱신했습니다.');
+          return;
         }
         var c = e.target.closest('[data-color]');
         if (c) { pickColor(c.dataset.color, c.dataset.id); return; }
