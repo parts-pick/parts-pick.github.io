@@ -452,3 +452,81 @@ body.aux-open main > .foot{display:none}
 .ppstick #gmCats{margin:5px 0 0;padding:0}
 .ppstick #gmCats .schip{padding:4px 8px;font-size:11px}
 .ppstick #gmCats .schip b{font-size:9.5px}
+
+/* ── 도우미: 자동차 검사 기간 · 과태료 계산기 ───────────── */
+.fld.full{flex:1 1 100%}
+.iphero{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-bottom:2px}
+.iphero .k{font-size:11.5px;font-weight:700;color:var(--sub)}
+.iphero b{font-size:23px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums}
+.iphero .bdg{margin-top:5px}
+.ipmsg{border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.5;margin:10px 0 2px;word-break:keep-all}
+.ipmsg.blue{background:#eef4ff;color:#1e40af}
+.ipmsg.green{background:var(--green-soft);color:#0b7a5b}
+.ipmsg.amber{background:#fef3c7;color:#92400e}
+.ipmsg.red{background:#fee2e2;color:#b91c1c}
+.ipul{margin:8px 0 0;padding-left:17px;display:grid;gap:5px}
+.ipul li{font-size:12.5px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.ipul b{color:var(--ink)}
+.ctarow{display:grid;gap:8px;margin:0 0 12px}
+.ctabtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px 14px;border:0;border-radius:13px;background:var(--navy);color:#fff;font-size:14px;font-weight:800;letter-spacing:-.01em;cursor:pointer;text-align:center;line-height:1.35}
+.ctabtn:active{opacity:.88}
+.ctaghost{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;border:1px solid #cfe0ff;border-radius:13px;background:#f8fbff;color:#1d4ed8;font-size:13px;font-weight:700;text-align:center;text-decoration:none}
+.ctaghost:active{background:#eef5ff}
+
+/* ── 도우미: 리콜 · 무상수리 조회 ──────────────────────── */
+.rcdiff{display:grid;gap:8px;margin-top:8px}
+@media (min-width:560px){.rcdiff{grid-template-columns:1fr 1fr}}
+.rcdiff-c{border:1px solid var(--line2);border-radius:12px;padding:11px 12px;background:#fcfdff}
+.rcdiff-c.free{border-color:#fde68a;background:#fffdf5}
+.rcdiff-c > b{display:block;font-size:13.5px;margin-bottom:3px}
+.rcdiff-c p{margin:0;font-size:12px;color:var(--sub);line-height:1.55;word-break:keep-all}
+.rcdiff-c p b{color:var(--ink2);font-weight:800}
+.rclinks{display:grid;gap:7px;margin-top:10px}
+.rclinks a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);text-decoration:none}
+.rclinks a:active{background:#f1f4f8}
+.rclinks .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--blue-soft);flex:0 0 auto}
+.rclinks .tx{min-width:0;flex:1}
+.rclinks .tx b{display:block;font-size:13.5px;letter-spacing:-.01em;line-height:1.3}
+.rclinks .tx em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);margin-top:1px;line-height:1.4;word-break:keep-all}
+.rclinks .arw{color:var(--mute);font-size:16px;flex:0 0 auto;margin-left:4px}
+.rclinks a.tel{background:var(--navy);border-color:var(--navy);color:#fff}
+.rclinks a.tel .ic{background:rgba(255,255,255,.16)}
+.rclinks a.tel .tx em{color:#c7d7ee}
+.rclinks a.tel .arw{color:#b9cbe5}
+.rcstick{margin-bottom:10px}
+.rcstick .fchips{margin:0 0 2px}
+.rcstick .fchips button{padding:5px 11px;font-size:12px}
+.rcgrid{margin-top:2px}
+.rcb-h{display:flex;align-items:center;gap:6px}
+.rcb-h b{display:inline;font-size:13.5px}
+.rc-tag{margin-left:auto;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--line2);color:var(--sub);white-space:nowrap}
+.rc-tag.imp{background:#fdecec;color:#9f1239}
+.rc-empty{grid-column:1/-1;padding:18px;text-align:center;font-size:12.5px;color:var(--sub);border:1px dashed var(--line);border-radius:12px;background:#fff}
+.rcnote{margin:11px 2px 0;font-size:11.5px;color:var(--sub);line-height:1.55;word-break:keep-all}
+
+/* ── 도우미: 유류비 · 출퇴근 기름값 계산기 ─────────────── */
+.frin{display:flex;gap:6px;align-items:stretch}
+.frin .seg{flex:0 0 auto}
+.frin .seg button{padding:0 11px;min-height:40px;display:inline-flex;align-items:center}
+.frin input{flex:1 1 auto;min-width:0}
+.fuh{margin:13px 0 5px;font-size:11.5px;font-weight:800;color:var(--sub)}
+.fchips.fupre{gap:5px;margin-top:0}
+.fupre button{padding:6px 10px;font-size:11.5px}
+.fupre button.my{background:var(--blue-soft);border-color:#cfe0ff;color:#1d4ed8;font-weight:800}
+.fugrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.fustat{border:1px solid var(--line2);border-radius:12px;padding:10px 8px;background:#fcfdff;text-align:center;min-width:0}
+.fustat.m{border-color:#cfe0ff;background:linear-gradient(170deg,#f4f8ff,#fff)}
+.fustat span{display:block;font-size:10.5px;font-weight:700;color:var(--sub)}
+.fustat b{display:block;margin-top:3px;font-size:clamp(13px,3.8vw,18px);font-weight:800;color:var(--navy);letter-spacing:-.02em;font-variant-numeric:tabular-nums;word-break:keep-all;line-height:1.25}
+.fustat em{display:block;font-style:normal;font-size:10.5px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.fucmp{display:grid;gap:8px;margin-top:10px}
+.cmpi{border:1px solid var(--line2);border-radius:12px;padding:10px 11px;background:#fcfdff}
+.cmpi.cur{border-color:#cfe0ff;background:#f7faff}
+.cmph{display:flex;align-items:baseline;gap:6px}
+.cmph b{font-size:13px}
+.cmph .me{font-size:10px;font-weight:800;color:#1d4ed8;background:var(--blue-soft);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.cmph span:last-child{margin-left:auto;font-size:13px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmpbar{height:6px;border-radius:999px;background:var(--line2);margin:6px 0 4px;overflow:hidden}
+.cmpbar i{display:block;height:100%;border-radius:999px;background:#93b4e8}
+.cmpi.cur .cmpbar i{background:var(--navy)}
+.cmpf{font-size:10.5px;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.4}

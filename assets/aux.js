@@ -2,12 +2,13 @@
    2026-12-17 4대 메뉴 개편분. index.html 뒤에 붙어 다음 세 영역을 맡는다.
 
      #nearSec   내 주변 찾기 (공임나라 + 앞으로 세차장·서비스센터를 꽂는 자리)
-     #helperSec 운전자 필수 도우미 — 주행거리 정비 알리미 · 계기판 경고등 도감 ·
-                보험사 긴급출동/사고 대처 · 교통 과태료·범칙금표 · 타이어 DOT·공기압
+     #helperSec 운전자 필수 도우미 — 주행거리 정비 알리미 · 자동차 검사 기간 · 리콜/무상수리 ·
+                유류비 계산 · 계기판 경고등 도감(41종) · 보험사 긴급출동/사고 대처 ·
+                교통 과태료·범칙금표 · 타이어 DOT·공기압
      #calcSec   취등록세 · 자동차세 · 월 할부 계산기
 
    주소(해시)는 기존 화면과 나눠 쓴다.
-     #near · #helper · #helper/{maint|lights|emergency|fines|tire} · #calc[?car=…&fuel=…&t=…]
+     #near · #helper · #helper/{maint|inspect|recall|fuel|lights|emergency|fines|tire} · #calc[?car=…&fuel=…&t=…]
    차종 상세의 순정 정비부품 블록(#rpBlock)은 window.PPRepair 가 그린다.
    데이터: window.CARPARTS(cars.js) · window.CAR_INTERVALS(intervals.json) · data/repair-parts.json
 */
@@ -856,7 +857,10 @@
   /* ══ 2. 운전자 필수 도우미 ═══════════════════════════════ */
   var TOOLS = [
     { id: 'maint', ic: '🛣️', t: '주행거리 정비 알리미', d: '지금 km 넣으면 이번에 갈 소모품과 남은 거리' },
-    { id: 'lights', ic: '🚨', t: '계기판 경고등 도감', d: '빨강·노랑·초록·파랑 경고등 40종 원인과 대처법' },
+    { id: 'inspect', ic: '📅', t: '자동차 검사 기간 · 과태료', d: '최초등록일로 다음 만료일·검사 가능 기간·지연 과태료 계산' },
+    { id: 'fuel', ic: '⛽', t: '유류비 · 출퇴근 기름값', d: '거리·연비로 한 달·1년 유류비와 유종별 비교' },
+    { id: 'recall', ic: '📢', t: '리콜 · 무상수리 조회', d: '리콜 vs 무상수리 차이 + 공식 조회·브랜드 고객센터' },
+    { id: 'lights', ic: '🚨', t: '계기판 경고등 도감', d: '빨강·노랑·초록·파랑 경고등 41종 원인과 대처법' },
     { id: 'emergency', ic: '🛟', t: '보험사 긴급출동 · 사고 대처', d: '보험사 전화 원터치 + 사고 5단계' },
     { id: 'fines', ic: '📋', t: '교통 과태료 · 범칙금표', d: '속도·신호·주정차 금액과 벌점 비교' },
     { id: 'tire', ic: '🛞', t: '타이어 DOT · 공기압 가이드', d: '제조년월 계산 + 차종별 적정 공기압' }
@@ -868,10 +872,11 @@
         '<div class="backbar"><button class="back" id="helperBack" type="button">‹ 처음으로</button></div>' +
         '<div id="helperHome">' +
         '  <div class="hubhead"><span class="ic">🚨</span><div><h2>운전자 필수 도우미</h2>' +
-        '  <p>차가 이상할 때, 사고가 났을 때, 벌금이 궁금할 때 바로 꺼내 쓰는 5가지.</p></div></div>' +
+        '  <p>차가 이상할 때, 사고가 났을 때, 벌금이 궁금할 때 바로 꺼내 쓰는 8가지.</p></div></div>' +
         '  <div class="hgrid" id="helperGrid"></div>' +
         '</div>' +
-        '<div id="toolMaint" hidden></div><div id="toolLights" hidden></div>' +
+        '<div id="toolMaint" hidden></div><div id="toolInspect" hidden></div><div id="toolFuel" hidden></div>' +
+        '<div id="toolRecall" hidden></div><div id="toolLights" hidden></div>' +
         '<div id="toolEmergency" hidden></div><div id="toolFines" hidden></div><div id="toolTire" hidden></div>';
       $('#helperGrid').innerHTML = TOOLS.map(function (t) {
         return '<button class="tcard" type="button" data-tool="' + t.id + '">' +
@@ -889,7 +894,8 @@
 
   var toolMounted = {};
   function helperGo(sub) {
-    var map = { maint: '#toolMaint', lights: '#toolLights', emergency: '#toolEmergency', fines: '#toolFines', tire: '#toolTire' };
+    var map = { maint: '#toolMaint', inspect: '#toolInspect', fuel: '#toolFuel', recall: '#toolRecall',
+      lights: '#toolLights', emergency: '#toolEmergency', fines: '#toolFines', tire: '#toolTire' };
     var home = sub === 'home' || !map[sub];
     $('#helperHome').hidden = !home;
     Object.keys(map).forEach(function (k) { $(map[k]).hidden = true; });
@@ -899,7 +905,8 @@
     box.hidden = false;
     $('#helperBack').textContent = '‹ 뒤로';
     if (!toolMounted[sub]) {
-      var fn = { maint: mountMaint, lights: mountLights, emergency: mountEmergency, fines: mountFines, tire: mountTire }[sub];
+      var fn = { maint: mountMaint, inspect: mountInspect, fuel: mountFuel, recall: mountRecall,
+        lights: mountLights, emergency: mountEmergency, fines: mountFines, tire: mountTire }[sub];
       if (fn) fn(box);
       toolMounted[sub] = true;
     }
@@ -1084,6 +1091,535 @@
     }
     out.innerHTML = head + extra +
       '<div class="panel"><p class="tip" style="margin:0">교환주기는 통상 운행 조건 기준입니다. 짧은 거리 위주·잦은 정체·적재 운행이면 더 짧게 잡으세요. 자세한 규격·품번은 차종 상세에서 확인할 수 있습니다.</p></div>';
+  }
+
+  /* ── 날짜 유틸 (검사 기간 계산용) ──────────────────────── */
+  function ymdParse(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function ymdToday() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function ymdAddDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function ymdAddMonths(d, n) { return new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); }
+  function ymdAddYears(d, n) { return new Date(d.getFullYear() + n, d.getMonth(), d.getDate()); }
+  function ymdDiff(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
+  function ymdPad(n) { return (n < 10 ? '0' : '') + n; }
+  var YMD_WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function fmtDate(d) { return d.getFullYear() + '.' + ymdPad(d.getMonth() + 1) + '.' + ymdPad(d.getDate()) + ' (' + YMD_WD[d.getDay()] + ')'; }
+  function fmtShort(d) { return d.getFullYear() + '.' + ymdPad(d.getMonth() + 1) + '.' + ymdPad(d.getDate()); }
+
+  /* ── 2-1b. 자동차 검사 기간 · 지연 과태료 계산기 ──────────
+     근거: 자동차관리법 시행규칙 별표 15의2(검사 유효기간)·제77조(만료일 전 90일 ~ 후 31일),
+     자동차관리법 시행령 별표 2(과태료). 2026-08-04 TS한국교통안전공단 안내 기준.
+     만료일 = 유효기간이 되는 날의 전날(예: 2021-03-15 등록·4년 → 2025-03-14 만료). */
+  var INSPECT_TYPES = {
+    pp: {
+      label: '비사업용 승용차',
+      hint: '신조차 최초 5년(2025년 1월 1일 전 등록은 4년) → 이후 2년마다',
+      first: function (R) { return R < new Date(2025, 0, 1) ? 4 : 5; },
+      next: function () { return 2; }
+    },
+    pb: {
+      label: '사업용 승용차',
+      hint: '신조차 최초 2년 → 이후 1년마다',
+      first: function () { return 2; },
+      next: function () { return 1; }
+    },
+    vs: {
+      label: '경·소형 승합·화물(비사업용)',
+      hint: '차령 4년 이하 2년 → 4년 초과 1년마다',
+      first: function () { return 2; },
+      next: function (R, start) { return start <= ymdAddYears(R, 4) ? 2 : 1; }
+    },
+    vl: {
+      label: '중·대형 승합(비사업용)',
+      hint: '차령 8년 이하 1년(최초 2년) → 8년 초과 6개월마다',
+      first: function () { return 2; },
+      next: function (R, start) { return start > ymdAddYears(R, 8) ? 0.5 : 1; }
+    },
+    tl: {
+      label: '중·대형 화물·특수',
+      hint: '차령 5년 이하 1년 → 5년 초과 6개월마다',
+      first: function () { return 1; },
+      next: function (R, start) { return start <= ymdAddYears(R, 5) ? 1 : 0.5; }
+    }
+  };
+  function inspectPeriodEnd(d, years) {
+    return years === 0.5 ? ymdAddMonths(d, 6) : ymdAddYears(d, years);
+  }
+  function inspectSchedule(R, T) {
+    var list = [];
+    var e = ymdAddDays(ymdAddYears(R, T.first(R)), -1);
+    for (var i = 0; i < 120; i++) {
+      list.push(e);
+      var start = ymdAddDays(e, 1);
+      var ne = inspectPeriodEnd(e, T.next(R, start));
+      if (ne.getTime() <= e.getTime()) break;
+      e = ne;
+      if (e.getFullYear() > R.getFullYear() + 70) break;
+    }
+    return list;
+  }
+  /* 자동차관리법 시행령 별표 2: 30일 이내 4만원 / 30일 초과 114일 이내 4만원 + 31일째부터 3일 초과 시마다 2만원 /
+     115일 이상 60만원. 지연 일수는 검사 기간 마지막 날의 다음 날을 1일째로 센다. */
+  function inspectFine(days) {
+    if (days <= 0) return 0;
+    if (days <= 30) return 40000;
+    if (days <= 114) return 40000 + 20000 * Math.floor((days - 31) / 3);
+    return 600000;
+  }
+  function inspectPeriodText(R, T, expiry, sched, how, L) {
+    var months = null;
+    if (how === 'last-late' && L) {
+      months = Math.round(T.next(R, ymdAddDays(L, 1)) * 12);
+    } else {
+      var idx = -1;
+      for (var i = 0; i < sched.length; i++) {
+        if (sched[i].getTime() === expiry.getTime()) { idx = i; break; }
+      }
+      if (idx === 0) months = Math.round(T.first(R) * 12);
+      else if (idx > 0) months = (expiry.getFullYear() - sched[idx - 1].getFullYear()) * 12 + (expiry.getMonth() - sched[idx - 1].getMonth());
+    }
+    if (months == null) return '';
+    return months % 12 === 0 ? (months / 12) + '년' : months + '개월';
+  }
+
+  function mountInspect(box) {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('parts_inspect_v1') || '{}'); } catch (e) {}
+    var typeKeys = Object.keys(INSPECT_TYPES);
+    var typeSaved = saved.type && INSPECT_TYPES[saved.type] ? saved.type : 'pp';
+    box.innerHTML =
+      '<div class="toolhead"><span class="ic">📅</span><div><h2>자동차 검사 기간 · 과태료</h2>' +
+      '<p>최초등록일만 넣으면 다음 검사 만료일, 검사 가능 기간, 지연 과태료를 계산합니다.</p></div></div>' +
+      '<div class="panel">' +
+      '  <div class="frow">' +
+      '    <div class="fld full"><label for="ipType">차종</label><select id="ipType">' +
+      typeKeys.map(function (k) {
+        return '<option value="' + k + '"' + (k === typeSaved ? ' selected' : '') + '>' + esc(INSPECT_TYPES[k].label + ' · ' + INSPECT_TYPES[k].hint) + '</option>';
+      }).join('') +
+      '    </select><span class="hint" id="ipTypeHint">' + esc(INSPECT_TYPES[typeSaved].hint) + '</span></div>' +
+      '    <div class="fld"><label for="ipReg">최초등록일</label><input id="ipReg" type="date" value="' + esc(saved.reg || '') + '"></div>' +
+      '    <div class="fld"><label for="ipLast">최근 검사 완료일 (선택)</label><input id="ipLast" type="date" value="' + esc(saved.last || '') + '"><span class="hint">비우면 등록일로 자동 계산</span></div>' +
+      '  </div>' +
+      '  <p class="tip">비사업용 승용차는 2025년 1월 1일 이후 신규등록한 차부터 첫 검사 유효기간이 5년입니다(그 전 등록 차는 4년). 매번 기간 안에 검사했다고 보고 최초등록일로 이어 계산하며, 최근 검사 완료일을 넣으면 그 검사를 기준으로 다시 계산합니다.</p>' +
+      '</div>' +
+      '<div id="ipOut"></div>' +
+      '<div class="panel"><h3>검사 갈 때 준비물</h3>' +
+      '<ul class="ipul">' +
+      '<li><b>자동차등록증</b> — 차량·소유자 정보 확인(필수)</li>' +
+      '<li><b>의무보험(책임보험) 가입 확인</b> — 미가입이면 검사할 수 없습니다</li>' +
+      '<li><b>신분증</b> — 대리인은 위임장과 신분증</li>' +
+      '<li><b>검사 수수료</b> — 차종·검사소마다 다르고 카드 결제가 됩니다</li>' +
+      '</ul></div>' +
+      '<div class="ctarow">' +
+      '<button class="ctabtn" id="ipNearBtn" type="button">📍 내 주변 검사소 2,039곳 찾기 →</button>' +
+      '<a class="ctaghost" href="https://www.cyberts.kr" target="_blank" rel="noopener noreferrer">🖥️ 사이버검사소 바로가기 ↗</a>' +
+      '</div>' +
+      '<div class="panel"><p class="tip" style="margin:0">근거: 자동차관리법 시행규칙 별표 15의2(검사 유효기간)·제77조(만료일 전 90일 ~ 후 31일), 자동차관리법 시행령 별표 2(과태료). 2026-08-04 TS한국교통안전공단 안내 기준입니다. 실제 만료일은 자동차등록증·자동차365 조회가 우선입니다.</p></div>';
+
+    var selT = $('#ipType'), inR = $('#ipReg'), inL = $('#ipLast');
+    function save() {
+      try { localStorage.setItem('parts_inspect_v1', JSON.stringify({ type: selT.value, reg: inR.value, last: inL.value })); } catch (e) {}
+    }
+    selT.addEventListener('change', function () {
+      var T = INSPECT_TYPES[selT.value] || INSPECT_TYPES.pp;
+      $('#ipTypeHint').textContent = T.hint;
+      save(); inspectCalc();
+    });
+    [inR, inL].forEach(function (el) {
+      el.addEventListener('input', function () { save(); inspectCalc(); });
+      el.addEventListener('change', function () { save(); inspectCalc(); });
+    });
+    var nb = $('#ipNearBtn');
+    if (nb) nb.addEventListener('click', function () { track('inspect-near'); PPNavGo('#near/inspection'); });
+    inspectCalc();
+  }
+
+  function inspectCalc() {
+    var out = $('#ipOut');
+    if (!out) return;
+    var sel = $('#ipType'), inR = $('#ipReg'), inL = $('#ipLast');
+    var T = INSPECT_TYPES[sel && sel.value] || INSPECT_TYPES.pp;
+    var R = ymdParse(inR && inR.value);
+    if (!R) {
+      out.innerHTML = '<div class="panel"><p class="psub" style="margin:0">최초등록일을 선택하면 다음 검사 유효기간 만료일과 검사 가능 기간(만료일 전 90일 ~ 후 31일)을 계산합니다.</p></div>';
+      return;
+    }
+    var today = ymdToday();
+    if (R.getTime() > today.getTime()) {
+      out.innerHTML = '<div class="panel"><p class="psub" style="margin:0">최초등록일이 오늘보다 뒤입니다. 날짜를 다시 확인해 주세요.</p></div>';
+      return;
+    }
+    var sched = inspectSchedule(R, T);
+    var L = ymdParse(inL && inL.value);
+    if (L && L.getTime() > today.getTime()) {
+      out.innerHTML = '<div class="panel"><p class="psub" style="margin:0">최근 검사 완료일이 오늘보다 뒤입니다. 날짜를 다시 확인해 주세요.</p></div>';
+      return;
+    }
+    var expiry = null, how = 'auto', k = -1, i;
+    if (L) {
+      for (i = 0; i < sched.length; i++) {
+        if (L >= ymdAddDays(sched[i], -90) && L <= ymdAddDays(sched[i], 31)) { k = i; break; }
+      }
+      if (k >= 0) {
+        expiry = sched[k + 1] || inspectPeriodEnd(sched[k], T.next(R, ymdAddDays(sched[k], 1)));
+        how = 'last-ontime';
+      } else if (L < ymdAddDays(sched[0], -90)) {
+        out.innerHTML = '<div class="panel"><p class="psub" style="margin:0">최근 검사 완료일이 첫 검사 가능 기간(' + fmtShort(ymdAddDays(sched[0], -90)) + ')보다 이릅니다. 날짜를 확인해 주세요.</p></div>';
+        return;
+      } else {
+        expiry = inspectPeriodEnd(L, T.next(R, ymdAddDays(L, 1)));
+        how = 'last-late';
+      }
+    } else {
+      for (i = 0; i < sched.length; i++) {
+        if (ymdDiff(today, ymdAddDays(sched[i], 31)) >= 0) { expiry = sched[i]; k = i; break; }
+      }
+      if (!expiry) { expiry = sched[sched.length - 1]; k = sched.length - 1; }
+    }
+
+    var wStart = ymdAddDays(expiry, -90), wEnd = ymdAddDays(expiry, 31);
+    var daysExp = ymdDiff(today, expiry);
+    var tone, badge, msg, caution = '', fine = 0, fineDetail = '', lateDays = 0;
+    if (today < wStart) {
+      tone = 'blue'; badge = 'D-' + daysExp;
+      msg = '아직 검사 기간 전입니다. ' + ymdDiff(today, wStart) + '일 뒤(' + fmtShort(wStart) + ')부터 검사할 수 있고, 만료일까지 ' + daysExp + '일 남았습니다.';
+      if (how === 'auto' && k > 0) {
+        var prevE = sched[k - 1];
+        if (today > ymdAddDays(prevE, 31)) {
+          caution = '이전 만료일 ' + fmtShort(prevE) + ' 검사분의 검사 기간(' + fmtShort(ymdAddDays(prevE, 31)) + '까지)이 이미 지났습니다. 그 검사를 제때 받았다면 지금은 다음 검사 전이지만, 아직 안 받았다면 바로 지연 과태료 대상입니다. 최근 검사 완료일에 검사일을 넣어 확인하세요.';
+        }
+      }
+    } else if (today <= expiry) {
+      tone = 'green'; badge = daysExp === 0 ? 'D-DAY' : 'D-' + daysExp;
+      msg = daysExp === 0 ? '오늘 유효기간 만료일입니다. 오늘이나 기간 안(' + fmtShort(wEnd) + '까지)에 꼭 검사하세요.' : '지금 검사 가능 기간입니다. 만료일까지 ' + daysExp + '일 남았습니다.';
+    } else if (today <= wEnd) {
+      tone = 'amber'; badge = 'D+' + ymdDiff(expiry, today);
+      msg = '만료일이 지났지만 검사 기간(' + fmtShort(wEnd) + '까지) 안입니다. ' + ymdDiff(today, wEnd) + '일 안에 받으면 과태료가 없습니다.';
+    } else {
+      lateDays = ymdDiff(wEnd, today);
+      tone = 'red'; badge = '지연 ' + lateDays + '일';
+      fine = inspectFine(lateDays);
+      msg = '검사 기간(' + fmtShort(wEnd) + '까지)이 끝나 ' + lateDays + '일 지났습니다. 지금 검사하면 예상 과태료 ' + wonW(fine) + '입니다.';
+      if (lateDays <= 30) fineDetail = '지연 30일 이내 — 기본 4만원';
+      else if (lateDays <= 114) {
+        var n = Math.floor((lateDays - 31) / 3);
+        fineDetail = n > 0 ? '기본 4만원 + 3일 초과 ' + n + '회 × 2만원' : '기본 4만원 (31~33일째는 추가 없음)';
+      } else fineDetail = '지연 115일 이상 — 최고 금액 60만원';
+    }
+    var periodTxt = inspectPeriodText(R, T, expiry, sched, how, L);
+    var howNote = how === 'last-ontime'
+      ? '최근 검사 완료일(' + fmtShort(L) + ')이 검사 기간 안에 있어, 종전 만료일 기준으로 다음 만료일을 계산했습니다.'
+      : (how === 'last-late'
+        ? '최근 검사 완료일(' + fmtShort(L) + ')이 검사 기간을 넘겨 받은 검사라서, 검사일 다음 날부터 새 유효기간을 계산했습니다.'
+        : '매번 검사 기간 안에 검사했다고 보고 최초등록일로 계산했습니다. 이전 검사를 건너뛰었다면 최근 검사 완료일을 넣어 주세요.');
+
+    out.innerHTML =
+      '<div class="panel">' +
+        '<div class="iphero"><span class="k">다음 검사 유효기간 만료일</span><b>' + fmtDate(expiry) + '</b>' +
+        '<span class="bdg ' + tone + '">' + badge + '</span></div>' +
+        '<div class="ipmsg ' + tone + '">' + esc(msg) + '</div>' +
+        (caution ? '<div class="ipmsg amber">' + esc(caution) + '</div>' : '') +
+        '<div class="rows">' +
+          '<div class="rowi wrapv"><span class="k">차종 · 주기</span><span class="v">' + esc(T.label) + (periodTxt ? ' · ' + periodTxt : '') + '</span></div>' +
+          '<div class="rowi wrapv"><span class="k">검사 가능 기간<small>만료일 전 90일 ~ 후 31일 (122일)</small></span><span class="v">' + fmtShort(wStart) + ' ~ ' + fmtShort(wEnd) + '</span></div>' +
+          '<div class="rowi"><span class="k">예상 지연 과태료</span><span class="v"' + (fine ? ' style="color:#b91c1c"' : '') + '>' + (fine ? wonW(fine) : '없음') + '</span></div>' +
+          (fine ? '<div class="rowi wrapv"><span class="k">과태료 계산<small>' + esc(fineDetail) + '</small></span><span class="v">' + wonW(fine) + '</span></div>' : '') +
+        '</div>' +
+        '<p class="tip">' + esc(howNote) + '</p>' +
+        (fine ? '<p class="tip">실제 부과액은 관할 시·군·구 고지서가 기준입니다. 3일 경계일(33→34일째 등)에는 2만원 차이가 날 수 있고, 의견제출 기한 내 자진납부하면 20% 감경될 수 있습니다.</p>' : '') +
+      '</div>';
+  }
+
+  /* ── 2-1c. 리콜 · 무상수리 조회 ──────────────────────────
+     공식 URLs: 자동차리콜센터 리콜대상확인 https://www.car.go.kr/ri/recall/list.do,
+     무상점검·수리 게시판 https://www.car.go.kr/ri/grts/list.do?menuId=0203020000,
+     TS한국교통안전공단 https://main.kotsa.or.kr/portal/contents.do?menuCode=04030400.
+     브랜드 번호 출처: 국토교통부 자동차안전·하자심의위원회 제조사 연락처(adr.katri.or.kr)와 각사 공식 안내. */
+  var RECALL_BRANDS = [
+    { n: '제네시스', g: 'dom', t: '080-700-6000', d: '제네시스 긴급출동·고객센터 (24시간)' },
+    { n: '현대', g: 'dom', t: '080-600-6000', d: '현대자동차 고객센터' },
+    { n: '기아', g: 'dom', t: '080-200-2000', d: '기아 고객센터' },
+    { n: 'KGM', g: 'dom', t: '080-500-5582', d: 'KG모빌리티 고객센터 (ARS 1번 긴급출동)' },
+    { n: '르노코리아', g: 'dom', t: '080-300-3000', d: '르노코리아 엔젤센터 (긴급출동 24시간)' },
+    { n: '쉐보레', g: 'dom', t: '080-3000-5000', d: '쉐보레 고객상담' },
+    { n: '벤츠', g: 'imp', t: '080-001-1886', d: '메르세데스-벤츠 고객 컨택 센터' },
+    { n: 'BMW', g: 'imp', t: '080-269-2200', d: 'BMW 코리아 고객지원센터' },
+    { n: 'MINI', g: 'imp', t: '080-700-8000', d: 'MINI 커뮤니케이션 센터' },
+    { n: '아우디', g: 'imp', t: '080-767-2834', d: '아우디 고객센터' },
+    { n: '폭스바겐', g: 'imp', t: '080-767-0089', d: '폭스바겐 고객센터' },
+    { n: '볼보', g: 'imp', t: '1588-1777', d: '볼보 고객지원센터 (긴급출동 24시간)' },
+    { n: '포르쉐', g: 'imp', t: '080-810-0911', d: '포르쉐코리아 고객센터' },
+    { n: '렉서스', g: 'imp', t: '080-4300-4300', d: '렉서스 고객지원실' },
+    { n: '토요타', g: 'imp', t: '080-525-8255', d: '토요타 고객지원실' },
+    { n: '테슬라', g: 'imp', t: '080-617-1399', d: '테슬라코리아' },
+    { n: '랜드로버', g: 'imp', t: '080-337-9696', d: '랜드로버 24시간 콜센터' },
+    { n: '지프', g: 'imp', t: '080-365-2470', d: '스텔란티스 코리아 고객지원센터 (지프)' },
+    { n: '푸조', g: 'imp', t: '080-365-1200', d: '스텔란티스 고객 지원 센터 (푸조·DS)' },
+    { n: '캐딜락', g: 'imp', t: '080-3000-5000', d: '한국지엠 고객센터 (캐딜락)' },
+    { n: '포드', g: 'imp', t: '1600-6003', d: '에프엘오토코리아 (포드·링컨)' },
+    { n: '혼다', g: 'imp', t: '080-360-0505', d: '혼다코리아 고객센터' },
+    { n: '폴스타', g: 'imp', t: '080-360-0100', d: '폴스타 고객 지원 센터' },
+    { n: 'BYD', g: 'imp', t: '080-808-0008', d: 'BYD 코리아 고객센터' }
+  ];
+  function mountRecall(box) {
+    var domN = RECALL_BRANDS.filter(function (b) { return b.g === 'dom'; }).length;
+    var impN = RECALL_BRANDS.length - domN;
+    box.innerHTML =
+      '<div class="toolhead"><span class="ic">📢</span><div><h2>리콜 · 무상수리 조회</h2>' +
+      '<p>내 차가 리콜·무상수리 대상인지 공식 창구에서 확인하고, 브랜드 고객센터로 바로 전화합니다.</p></div></div>' +
+      '<div class="panel"><h3>리콜 vs 무상수리 — 뭐가 다른가요?</h3>' +
+      '<div class="rcdiff">' +
+      '<div class="rcdiff-c recall"><b>📢 리콜</b><p>안전 결함이 확인돼 제작사가 <b>법에 따라 의무적으로</b> 시정하는 것입니다. 국토교통부에 보고·공개되고 무상으로 수리합니다. 차량번호·차대번호로 <b>자동차리콜센터</b>에서 조회됩니다.</p></div>' +
+      '<div class="rcdiff-c free"><b>🔧 무상수리</b><p>리콜은 아니지만 제작사가 <b>자발적으로</b> 해 주는 무상 점검·수리입니다. <b>자동차리콜센터 차량번호 조회에는 잡히지 않아요.</b> 무상점검·수리 게시판이나 제조사 고객센터에서 확인하세요.</p></div>' +
+      '</div></div>' +
+      '<div class="panel"><h3>공식 조회 바로가기</h3>' +
+      '<p class="psub">모델명이 같아도 생산 시기·차대번호에 따라 대상이 달라집니다. 차량번호나 차대번호로 확인하세요.</p>' +
+      '<div class="rclinks">' +
+      '<a href="https://www.car.go.kr/ri/recall/list.do" target="_blank" rel="noopener noreferrer"><span class="ic">📢</span><span class="tx"><b>자동차리콜센터 · 리콜대상확인</b><em>차량번호·차대번호로 리콜 대상과 조치 여부 조회</em></span><span class="arw">↗</span></a>' +
+      '<a href="https://www.car.go.kr/ri/grts/list.do?menuId=0203020000" target="_blank" rel="noopener noreferrer"><span class="ic">🔧</span><span class="tx"><b>자동차리콜센터 · 무상점검·수리 게시판</b><em>차량번호 조회에 잡히지 않는 무상수리 목록</em></span><span class="arw">↗</span></a>' +
+      '<a href="https://main.kotsa.or.kr/portal/contents.do?menuCode=04030400" target="_blank" rel="noopener noreferrer"><span class="ic">🏛️</span><span class="tx"><b>TS한국교통안전공단 · 리콜/무상수리 정보</b><em>진행 중인 리콜과 무상점검 정비 안내</em></span><span class="arw">↗</span></a>' +
+      '<a class="tel" href="tel:0803572500"><span class="ic">📞</span><span class="tx"><b>자동차리콜센터 080-357-2500</b><em>전화로 내 차 리콜·무상수리 확인</em></span><span class="arw">›</span></a>' +
+      '</div></div>' +
+      '<div class="ppstick rcstick" id="rcStick"><div class="gf">' +
+      '<div class="fchips" id="rcChips" role="group" aria-label="국산·수입 필터">' +
+      '<button type="button" data-g="all" aria-pressed="true">전체 ' + RECALL_BRANDS.length + '</button>' +
+      '<button type="button" data-g="dom" aria-pressed="false">국산 ' + domN + '</button>' +
+      '<button type="button" data-g="imp" aria-pressed="false">수입 ' + impN + '</button>' +
+      '</div>' +
+      '<div class="gkw"><input id="rcQ" type="search" autocomplete="off" aria-label="브랜드 검색" placeholder="브랜드 검색 — 예: 현대, BMW, 제네시스"></div>' +
+      '</div></div>' +
+      '<div class="insgrid rcgrid" id="rcGrid"></div>' +
+      '<p class="tip rcnote">리콜·무상수리 해당 여부는 차량번호·차대번호로 각 브랜드 고객센터나 자동차리콜센터(080-357-2500)에 확인하세요. 수입차도 국내 공식 고객센터에서 조치 여부를 안내합니다. 리콜 조치 기록은 제작사가 분기별로 보고한 기준이라 최근 수리는 반영이 늦을 수 있습니다. 번호는 2026-12-19 확인 기준이며, 연결이 안 되면 브랜드 공식 홈페이지를 확인하세요.</p>';
+
+    var st = { g: 'all', q: '' };
+    function paint() {
+      var q = st.q.toLowerCase();
+      var list = RECALL_BRANDS.filter(function (b) {
+        if (st.g !== 'all' && b.g !== st.g) return false;
+        if (!q) return true;
+        return (b.n + ' ' + b.d).toLowerCase().indexOf(q) >= 0;
+      });
+      var grid = $('#rcGrid');
+      if (!grid) return;
+      grid.innerHTML = list.length ? list.map(function (b) {
+        return '<div class="inscard rcb">' +
+          '<div class="rcb-h"><b>' + esc(b.n) + '</b><span class="rc-tag' + (b.g === 'imp' ? ' imp' : '') + '">' + (b.g === 'dom' ? '국산' : '수입') + '</span></div>' +
+          '<em>' + esc(b.d) + '</em>' +
+          '<a href="tel:' + b.t.replace(/-/g, '') + '" aria-label="' + esc(b.n + ' 고객센터 ' + b.t + ' 전화') + '">📞 ' + esc(b.t) + '</a>' +
+          '</div>';
+      }).join('') : '<div class="rc-empty">검색 결과가 없습니다. 브랜드 이름을 지우거나 국산·수입 필터를 바꿔 보세요.</div>';
+    }
+    var chips = $('#rcChips');
+    if (chips) chips.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-g]');
+      if (!b) return;
+      st.g = b.dataset.g;
+      $$('#rcChips button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      paint();
+    });
+    var q = $('#rcQ');
+    if (q) q.addEventListener('input', function () { st.q = q.value.trim(); paint(); });
+    paint();
+  }
+
+  /* ── 2-1d. 유류비 · 출퇴근 기름값 계산기 ─────────────────
+     유가 기본값: 2026-12-19 오피넷 전국 평균(휘발유 1,817 · 고급휘발유 2,248 · 경유 1,809 · LPG 1,178원/L).
+     전기 324원/kWh은 완속·급속 혼합 기준 기본값(직접 수정). */
+  var FUEL_DEFS = [
+    { id: 'gasoline', n: '휘발유', price: 1817, eff: 14.5, unit: 'L', effUnit: 'km/L' },
+    { id: 'premium', n: '고급휘발유', price: 2248, eff: 13.5, unit: 'L', effUnit: 'km/L' },
+    { id: 'diesel', n: '경유', price: 1809, eff: 17.0, unit: 'L', effUnit: 'km/L' },
+    { id: 'lpg', n: 'LPG', price: 1178, eff: 10.5, unit: 'L', effUnit: 'km/L' },
+    { id: 'ev', n: '전기', price: 324, eff: 5.5, unit: 'kWh', effUnit: 'km/kWh' }
+  ];
+  var FUEL_PRESETS = [
+    { id: 'small', n: '경차', fuel: 'gasoline', eff: 17 },
+    { id: 'semi', n: '준중형', fuel: 'gasoline', eff: 14 },
+    { id: 'mid', n: '중형', fuel: 'gasoline', eff: 11.5 },
+    { id: 'suv', n: '중형 SUV', fuel: 'gasoline', eff: 10.5 },
+    { id: 'hybrid', n: '하이브리드', fuel: 'gasoline', eff: 18 },
+    { id: 'ev', n: '전기차', fuel: 'ev', eff: 5.5 }
+  ];
+  var FUEL_ST = null;
+  function mountFuel(box) {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('parts_fuel_v1') || '{}'); } catch (e) {}
+    var st = {
+      fuel: saved.fuel && FUEL_DEFS.some(function (f) { return f.id === saved.fuel; }) ? saved.fuel : 'gasoline',
+      mode: saved.mode === 'round' ? 'round' : 'one',
+      km: num(saved.km) > 0 ? num(saved.km) : 20,
+      days: num(saved.days) > 0 ? num(saved.days) : 22,
+      eff: {}, price: {}
+    };
+    FUEL_ST = st;
+    FUEL_DEFS.forEach(function (f) {
+      st.eff[f.id] = num(saved.eff && saved.eff[f.id]) > 0 ? num(saved.eff[f.id]) : f.eff;
+      st.price[f.id] = num(saved.price && saved.price[f.id]) > 0 ? num(saved.price[f.id]) : f.price;
+    });
+    function def(id) { return FUEL_DEFS.filter(function (f) { return f.id === id; })[0] || FUEL_DEFS[0]; }
+
+    box.innerHTML =
+      '<div class="toolhead"><span class="ic">⛽</span><div><h2>유류비 · 출퇴근 기름값 계산기</h2>' +
+      '<p>출퇴근 거리와 연비로 1회·한 달·1년 유류비를 계산하고 유종별로 비교합니다.</p></div></div>' +
+      '<div class="panel">' +
+      '<div class="fchips" id="fuFuel" role="group" aria-label="유종 선택">' +
+      FUEL_DEFS.map(function (f) {
+        return '<button type="button" data-f="' + f.id + '" aria-pressed="' + (f.id === st.fuel) + '">' + esc(f.n) + '</button>';
+      }).join('') +
+      '</div>' +
+      '<div class="frow">' +
+      '  <div class="fld full"><label for="fuKm">출퇴근 거리 (km)</label>' +
+      '    <div class="frin"><div class="seg" id="fuMode" role="group" aria-label="편도·왕복">' +
+      '      <button type="button" data-m="one" aria-pressed="' + (st.mode === 'one') + '">편도</button>' +
+      '      <button type="button" data-m="round" aria-pressed="' + (st.mode === 'round') + '">왕복</button></div>' +
+      '      <input id="fuKm" type="number" inputmode="decimal" min="0" step="0.5" value="' + esc(st.km) + '" aria-label="출퇴근 거리 km"></div>' +
+      '    <span class="hint">편도를 고르면 왕복 기준으로 2배 계산합니다.</span></div>' +
+      '  <div class="fld"><label for="fuDays">월 운행 일수</label><input id="fuDays" type="number" inputmode="numeric" min="1" max="31" step="1" value="' + esc(st.days) + '"><span class="hint">평일 출퇴근 기준 22일</span></div>' +
+      '  <div class="fld"><label for="fuEff">연비 (<span id="fuEffUnit">km/L</span>)</label><input id="fuEff" type="number" inputmode="decimal" min="0" step="0.1" value="' + esc(st.eff[st.fuel]) + '"><span class="hint" id="fuEffHint">내 차 평균 연비</span></div>' +
+      '  <div class="fld full"><label for="fuPrice">유가 (<span id="fuPriceUnit">원/L</span>)</label><input id="fuPrice" type="number" inputmode="numeric" min="0" step="1" value="' + esc(st.price[st.fuel]) + '"><span class="hint" id="fuPriceHint">기본값 2026-12-19 오피넷 전국 평균 · 직접 수정할 수 있습니다.</span></div>' +
+      '</div>' +
+      '<div class="fuh">흔한 차급으로 채우기</div>' +
+      '<div class="fchips fupre" id="fuPre">' +
+      FUEL_PRESETS.map(function (p) {
+        return '<button type="button" data-f="' + p.id + '">' + esc(p.n) + ' ' + esc(p.eff) + (p.fuel === 'ev' ? ' km/kWh' : ' km/L') + '</button>';
+      }).join('') +
+      '<button type="button" class="my" id="fuMyCar">🚗 내 차 연비 채우기</button>' +
+      '</div>' +
+      '<p class="tip">유가 기본값: 2026-12-19 오피넷 전국 평균 — 휘발유 1,817원/L · 고급휘발유 2,248원/L · 경유 1,809원/L · LPG 1,178원/L. 전기 324원/kWh은 완속·급속 혼합 기준 기본값입니다(요금제에 따라 다름).</p>' +
+      '</div>' +
+      '<div id="fuOut"></div>';
+
+    var inKm = $('#fuKm'), inDays = $('#fuDays'), inEff = $('#fuEff'), inPrice = $('#fuPrice');
+    function save() {
+      try {
+        localStorage.setItem('parts_fuel_v1', JSON.stringify({ fuel: st.fuel, mode: st.mode, km: st.km, days: st.days, eff: st.eff, price: st.price }));
+      } catch (e) {}
+    }
+    function syncUI() {
+      var f = def(st.fuel);
+      $$('#fuFuel button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === st.fuel ? 'true' : 'false'); });
+      $$('#fuMode button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === st.mode ? 'true' : 'false'); });
+      $('#fuEffUnit').textContent = f.effUnit;
+      $('#fuPriceUnit').textContent = '원/' + f.unit;
+      $('#fuEffHint').textContent = f.id === 'ev' ? '전비(km/kWh)' : '내 차 평균 연비';
+      $('#fuPriceHint').textContent = f.id === 'ev'
+        ? '기본값 324원/kWh (완속·급속 혼합 기준) · 직접 수정할 수 있습니다.'
+        : '기본값 2026-12-19 오피넷 전국 평균 · 직접 수정할 수 있습니다.';
+      inKm.value = st.km;
+      inDays.value = st.days;
+      inEff.value = st.eff[st.fuel];
+      inPrice.value = st.price[st.fuel];
+    }
+    var fuelChips = $('#fuFuel');
+    if (fuelChips) fuelChips.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-f]');
+      if (!b) return;
+      st.fuel = b.dataset.f;
+      syncUI(); save(); fuelCalc();
+    });
+    var modeSeg = $('#fuMode');
+    if (modeSeg) modeSeg.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-m]');
+      if (!b) return;
+      st.mode = b.dataset.m;
+      $$('#fuMode button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      save(); fuelCalc();
+    });
+    inKm.addEventListener('input', function () { st.km = num(inKm.value); save(); fuelCalc(); });
+    inDays.addEventListener('input', function () { st.days = num(inDays.value); save(); fuelCalc(); });
+    inEff.addEventListener('input', function () { st.eff[st.fuel] = num(inEff.value); save(); fuelCalc(); });
+    inPrice.addEventListener('input', function () { st.price[st.fuel] = num(inPrice.value); save(); fuelCalc(); });
+    var pre = $('#fuPre');
+    if (pre) pre.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-f]');
+      if (!b) return;
+      var p = FUEL_PRESETS.filter(function (x) { return x.id === b.dataset.f; })[0];
+      if (!p) return;
+      st.fuel = p.fuel;
+      st.eff[p.fuel] = p.eff;
+      syncUI(); save(); fuelCalc();
+    });
+    var my = $('#fuMyCar');
+    if (my) my.addEventListener('click', function () {
+      var D = window.CARPARTS;
+      var favIds = [];
+      try { favIds = JSON.parse(localStorage.getItem('parts_fav_v1') || '[]'); } catch (e) {}
+      var m = null;
+      if (D && D.models && favIds.length) m = D.models.filter(function (x) { return x.id === favIds[0]; })[0];
+      if (!m) { toast('차종 상세에서 ☆ 즐겨찾기에 담으면 내 차 기준으로 채웁니다'); return; }
+      var mm = /(\d+(?:\.\d+)?)\s*km\/L/.exec(JSON.stringify(m));
+      if (!mm) { toast(m.maker + ' ' + m.name + ' 차종 데이터에는 공인연비가 없습니다 — 아래 기준 칩에서 골라 주세요'); return; }
+      st.fuel = 'gasoline';
+      st.eff.gasoline = Number(mm[1]);
+      syncUI(); save(); fuelCalc();
+      toast(m.maker + ' ' + m.name + ' 연비 ' + mm[1] + ' km/L로 채웠습니다');
+    });
+    syncUI();
+    fuelCalc();
+  }
+
+  function fuelCalc() {
+    var out = $('#fuOut');
+    if (!out) return;
+    var st = FUEL_ST;
+    if (!st) return;
+    var f = FUEL_DEFS.filter(function (x) { return x.id === st.fuel; })[0] || FUEL_DEFS[0];
+    var km = num($('#fuKm').value), days = num($('#fuDays').value), eff = num($('#fuEff').value), price = num($('#fuPrice').value);
+    if (km <= 0 || days <= 0 || eff <= 0 || price <= 0) {
+      out.innerHTML = '<div class="panel"><p class="psub" style="margin:0">거리·운행 일수·연비·유가를 0보다 크게 입력하면 유류비를 계산합니다.</p></div>';
+      return;
+    }
+    var modeRound = st.mode === 'round';
+    var round = modeRound ? km : km * 2;
+    var monthKm = round * days, yearKm = monthKm * 12;
+    var tripFuel = round / eff, monthFuel = monthKm / eff, yearFuel = monthFuel * 12;
+    var tripCost = tripFuel * price, monthCost = monthFuel * price, yearCost = monthCost * 12;
+    function qty(v) {
+      var s = v >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+      return s.toLocaleString('ko-KR') + ' ' + f.unit;
+    }
+    var rows = FUEL_DEFS.map(function (x) {
+      var cur = x.id === f.id;
+      var e = cur ? eff : st.eff[x.id];
+      var p = cur ? price : st.price[x.id];
+      var mc = (monthKm / e) * p;
+      return { x: x, cur: cur, mc: mc, yc: mc * 12, e: e, p: p };
+    });
+    var maxC = Math.max.apply(null, rows.map(function (r) { return r.mc; })) || 1;
+
+    out.innerHTML =
+      '<div class="panel">' +
+        '<div class="calcsec"><div class="sh"><h3>' + esc(f.n) + ' 기준 예상 유류비</h3>' +
+        '<span class="bdg blue">' + (modeRound ? '왕복' : '편도') + ' ' + won(km) + 'km · 월 ' + won(days) + '일</span></div>' +
+        '<div class="fugrid">' +
+          '<div class="fustat"><span>1회 (왕복)</span><b>' + wonW(tripCost) + '</b><em>' + won(round) + 'km</em></div>' +
+          '<div class="fustat m"><span>한 달</span><b>' + wonW(monthCost) + '</b><em>' + won(monthKm) + 'km</em></div>' +
+          '<div class="fustat"><span>1년</span><b>' + wonW(yearCost) + '</b><em>' + won(yearKm) + 'km</em></div>' +
+        '</div>' +
+        '<div class="rows">' +
+          '<div class="rowi"><span class="k">1회 왕복 거리</span><span class="v">' + won(round) + ' km</span></div>' +
+          '<div class="rowi wrapv"><span class="k">필요 연료량<small>1회 ' + qty(tripFuel) + ' · 1년 ' + qty(yearFuel) + '</small></span><span class="v">한 달 ' + qty(monthFuel) + '</span></div>' +
+          '<div class="rowi"><span class="k">연간 주행거리</span><span class="v">' + won(yearKm) + ' km</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="panel"><h3>유종별 참고 비교</h3>' +
+      '<p class="psub">같은 주행거리 기준 한 달 유류비입니다. 내 차 유종은 방금 입력한 연비·유가, 다른 유종은 평균 연비와 기본 유가로 계산했습니다.</p>' +
+      '<div class="fucmp">' +
+      rows.map(function (r) {
+        return '<div class="cmpi' + (r.cur ? ' cur' : '') + '">' +
+          '<div class="cmph"><b>' + esc(r.x.n) + '</b>' + (r.cur ? '<span class="me">내 입력</span>' : '') +
+          '<span>' + wonW(Math.round(r.mc)) + '/월</span></div>' +
+          '<div class="cmpbar"><i style="width:' + Math.max(4, Math.round(r.mc / maxC * 100)) + '%"></i></div>' +
+          '<div class="cmpf">1년 ' + wonW(Math.round(r.yc)) + ' · ' + esc(String(r.e)) + ' ' + r.x.effUnit + ' · ' + won(r.p) + '원/' + r.x.unit + '</div>' +
+          '</div>';
+      }).join('') +
+      '</div>' +
+      '<p class="tip">평균 연비 기준: 휘발유 14.5 · 고급휘발유 13.5 · 경유 17.0 · LPG 10.5 km/L · 전기 5.5 km/kWh. 실제 유류비는 차종·운전 습관·계절·정체·유가 변동에 따라 달라집니다. 출처: 오피넷(2026-12-19 전국 평균).</p>' +
+      '</div>';
   }
 
   /* ── 2-2. 계기판 경고등 도감 ───────────────────────────── */
@@ -1367,6 +1903,13 @@
       why: '하이브리드 시스템(구동모터·인버터·고전압 배터리·제어기)에 점검이 필요하다는 경고. 시동이 걸리지 않거나 출력이 제한될 수 있습니다.',
       drive: 'care', driveTxt: '출력 저하·이상 소리 없으면 저속으로 정비소',
       how: '① 시동을 껐다 켜서 경고가 사라지는지 확인 ② 빨간색으로 바뀌거나 주행 중 멈추면 안전한 곳에 정차해 긴급출동을 부르세요 ③ 고전압 계통은 임의로 만지지 말고 반드시 서비스센터에서 진단하세요.'
+    },
+    {
+      id: 'fog', name: '앞·뒤 안개등', color: 'green',
+      svg: '<path d="M9 19h9a6.5 6.5 0 0 1 0 13H9z"/><path d="M23 22.5l10-4M24 26h12M23 29.5l10 4"/><path d="M31 12c-3 2.5 3 5 0 7.5s3 5 0 7.5 3 5 0 7.5"/>',
+      why: '앞안개등·뒤안개등이 켜져 있다는 초록색 안내등. 안개·폭우·폭설로 시야가 나쁠 때 켜며 고장이 아닙니다. 차종에 따라 앞·뒤 표시가 따로 있기도 합니다.',
+      drive: 'care', driveTxt: '안내 표시 — 안개·폭우 때 사용, 맑을 땐 끄기',
+      how: '① 안개·폭우·폭설로 시야가 나쁠 때 켜세요 ② 뒤안개등은 뒤차에 눈부심을 줄 수 있어 안개가 걷히면 바로 끄세요 ③ 표시가 켜지지 않거나 깜빡이면 전구·스위치를 점검하세요 ④ 맑은 날에는 앞·뒤 안개등을 끄고 주행하세요.'
     }
   ];
 
