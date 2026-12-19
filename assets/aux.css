@@ -3,7 +3,7 @@
 
 /* ── 첫 화면 순서 ─────────────────────────────── */
 /* ① 국산차·수입차 머리 — 첫 화면 맨 위 */
-.hsec-head{margin:2px 2px 8px}
+.hsec-head{margin:0 2px 7px}
 .hsec-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
 .hsec-head p{margin:3px 0 0;font-size:12px;color:var(--sub);line-height:1.45;word-break:keep-all}
 @media (min-width:721px){
@@ -12,10 +12,10 @@
 }
 
 /* ── 첫 화면 상단 4아이콘 메뉴 (토스·카카오T 스타일) ───────── */
-.hmenu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.hmenu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 12px}
 .hm{
   position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  min-width:0;padding:13px 4px 11px;border:1px solid var(--line);border-radius:16px;background:var(--card);
+  min-width:0;padding:11px 4px 9px;border:1px solid var(--line);border-radius:16px;background:var(--card);
   box-shadow:var(--shadow);cursor:pointer;text-align:center;transition:transform .12s,border-color .12s,box-shadow .12s;
 }
 .hm:hover{border-color:#c8d4e6;box-shadow:0 2px 4px rgba(15,37,68,.06),0 10px 24px rgba(15,37,68,.08)}
@@ -31,7 +31,7 @@
 .hm-calc .ic{background:#e6f0ff}
 .hm-help .ic{background:var(--violet-soft)}
 @media (min-width:721px){
-  .hmenu{gap:12px;margin:14px 0 20px}
+  .hmenu{gap:12px;margin:8px 0 14px}
   .hm{flex-direction:row;justify-content:flex-start;gap:11px;text-align:left;padding:14px 16px;border-radius:18px}
   .hm .ic{width:46px;height:46px;border-radius:15px;font-size:22px}
   .hm b{font-size:15px}

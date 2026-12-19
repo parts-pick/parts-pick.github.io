@@ -74,7 +74,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/estimator.css?v=20261218d">
-<link rel="stylesheet" href="assets/aux.css?v=20261218b">
+<link rel="stylesheet" href="assets/aux.css?v=20261219a">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 공임나라 586지점 표준공임과 서비스센터·검사소·세차장 2만여 곳까지 한 화면에.">
 <meta property="og:type" content="website">
@@ -141,7 +141,7 @@ header.top{background:var(--navy);color:#fff}
 
 /* ── 검색 + 제조사 ───────────────────────── */
 .searchbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
-.searchbar .in{max-width:1180px;margin:0 auto;padding:9px 14px 8px}
+.searchbar .in{max-width:1180px;margin:0 auto;padding:7px 14px 7px}
 .search{display:flex;align-items:center;gap:10px;background:#f1f4f8;border:1px solid var(--line);border-radius:14px;padding:0 15px;height:46px}
 .search:focus-within{background:#fff;border-color:#bcd0f5;box-shadow:0 0 0 3px rgba(37,99,235,.10)}
 .search svg{flex:0 0 auto;color:var(--sub)}
@@ -154,7 +154,7 @@ header.top{background:var(--navy);color:#fff}
 .search .clr{border:0;background:#dde3ec;color:#475569;width:24px;height:24px;border-radius:50%;font-size:13px;line-height:1;display:none;place-items:center;cursor:pointer;flex:0 0 auto}
 .search.has .clr{display:grid}
 
-main{padding:12px 0 28px}
+main{padding:6px 0 28px}
 section{max-width:1180px;margin:0 auto;padding:0 14px}
 
 /* ── 첫 화면: 국산/수입 두 갈래 → 브랜드 → 차종 → 연식 ── */
@@ -2742,7 +2742,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 
   /* 카드 이미지 — 가로 스크롤 레일 안에서는 loading="lazy"가 화면 밖 카드를 영영
      늦게 불러와 첫 화면에 회색 빈칸으로 보였다(2026-12-16 지적). 앞 카드 4장은 바로,
-     나머지는 섹션이 뜬 뒤 유휴 시간에 전부 eager로 돌려 11종이 다 그려지게 한다. */
+     나머지는 섹션이 뜬 뒤 유휴 시간에 전부 eager로 돌려 10종이 다 그려지게 한다. */
   function cardHTML(it, idx){
     var fuels = (it.fuel||[]).map(function(f){
       return '<span class="' + (/전기/.test(f)?'ev':'') + '">' + esc(f) + '</span>';
