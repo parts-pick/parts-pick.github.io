@@ -262,6 +262,11 @@
 .lamp-red{color:#dc2626}
 .lamp-amber{color:#c2740a}
 .lamp-green{color:#0f9d76}
+.lamp-blue{color:#2563eb}
+/* 파랑 안내등 카드·항목 — 빨강·노랑과 구분되는 옅은 파랑 바탕 */
+.lcard.lamp-card-blue,.litem.blue{border-color:#bfdbfe;background:#f5f9ff}
+.lcard.lamp-card-blue[aria-pressed="true"]{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.14)}
+.ldetail.blue{border-color:#bfdbfe}
 .ldetail{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);padding:16px;margin-top:12px}
 .ldetail .hd{display:flex;align-items:center;gap:12px}
 .ldetail .hd svg{width:46px;height:46px;flex:0 0 auto}

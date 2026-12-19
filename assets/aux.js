@@ -856,7 +856,7 @@
   /* ══ 2. 운전자 필수 도우미 ═══════════════════════════════ */
   var TOOLS = [
     { id: 'maint', ic: '🛣️', t: '주행거리 정비 알리미', d: '지금 km 넣으면 이번에 갈 소모품과 남은 거리' },
-    { id: 'lights', ic: '🚨', t: '계기판 경고등 도감', d: '빨강·노랑 경고등 24종 원인과 대처법' },
+    { id: 'lights', ic: '🚨', t: '계기판 경고등 도감', d: '빨강·노랑·초록·파랑 경고등 40종 원인과 대처법' },
     { id: 'emergency', ic: '🛟', t: '보험사 긴급출동 · 사고 대처', d: '보험사 전화 원터치 + 사고 5단계' },
     { id: 'fines', ic: '📋', t: '교통 과태료 · 범칙금표', d: '속도·신호·주정차 금액과 벌점 비교' },
     { id: 'tire', ic: '🛞', t: '타이어 DOT · 공기압 가이드', d: '제조년월 계산 + 차종별 적정 공기압' }
@@ -1255,28 +1255,141 @@
       why: '브레이크 패드 마모 센서가 한계에 닿았습니다(일부 차종).',
       drive: 'care', driveTxt: '주행 가능 — 가까운 정비소',
       how: '① 급제동을 피하고 가까운 정비소에서 패드 교체 ② 패드가 다 닳으면 디스크(로터)까지 교체해야 합니다 ③ 한쪽만 마모되면 캘리퍼 고착 여부를 함께 점검.'
+    },
+    {
+      id: 'epb', name: '전자식 주차 브레이크(EPB)', color: 'amber',
+      svg: '<circle cx="24" cy="24" r="10"/><text x="24" y="28.5" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">P</text><path d="M9.5 17c-2 3.6-2 10.4 0 14M38.5 17c2 3.6 2 10.4 0 14"/>',
+      why: '전자식 주차 브레이크가 걸려 있거나, 스위치·모터·케이블 계통에 이상이 생긴 경우. 차를 세워 두면 자동으로 거는 오토 홀드와 달리 EPB는 버튼으로 직접 조작합니다.',
+      drive: 'care', driveTxt: '주차브레이크를 풀었는지 먼저 확인',
+      how: '① 시동을 걸고 브레이크 페달을 밟은 채 EPB 버튼을 눌러 표시가 꺼지는지 확인 ② 깜빡이거나 풀리지 않으면 억지로 주행하지 말고 정비소 점검 ③ 배터리 전압이 낮으면 EPB가 해제되지 않을 수 있습니다.'
+    },
+    {
+      id: 'escoff', name: 'ESC OFF (차체자세제어 해제)', color: 'amber',
+      svg: '<path d="M10 22h5l3-4h12l3 4h5"/><path d="M10 22v7h28v-7"/><circle cx="17" cy="30.5" r="2.2"/><circle cx="31" cy="30.5" r="2.2"/><text x="24" y="42" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">OFF</text>',
+      why: '차체자세제어(ESC) 버튼을 껐거나, ESC가 고장 나 자동으로 해제된 상태. 평소에는 켜 두는 것이 안전합니다.',
+      drive: 'care', driveTxt: '주행 가능 — ESC 버튼을 다시 눌러 켜기',
+      how: '① ESC OFF 버튼을 한 번 눌러 표시가 꺼지는지 확인 ② 눈·빙판에서 미끄러짐 방지 기능이 꺼진 상태이니 천천히 주행 ③ 버튼을 눌러도 계속 켜져 있으면 휠센서·ESC 모듈 점검.'
+    },
+    {
+      id: 'water', name: '디젤 연료필터 수분 감지', color: 'amber',
+      svg: '<path d="M24 8c6 7.6 9.4 12.4 9.4 17a9.4 9.4 0 0 1-18.8 0C14.6 20.4 18 15.6 24 8z"/><path d="M17 27c2.4 0 2.4-2 4.8-2s2.4 2 4.8 2 2.4-2 4.8-2"/>',
+      why: '디젤 차량의 연료필터에 물이 쌓였다는 경고. 연료 계통에 물이 들어가면 연료펌프·인젝터가 손상될 수 있습니다.',
+      drive: 'care', driveTxt: '가까운 정비소에서 연료필터 물 빼기',
+      how: '① 가까운 정비소에서 연료필터의 물을 빼고 필터를 점검 ② 물을 뺀 뒤에도 계속 켜지면 연료필터 교체 ③ 품질이 의심스러운 주유소는 피하세요.'
+    },
+    {
+      id: 'bulb', name: '전구 단선 / 램프 이상', color: 'amber',
+      svg: '<path d="M24 12a8.5 8.5 0 0 0-5 15.4c1 .8 1.6 1.8 1.8 3h6.4c.2-1.2.8-2.2 1.8-3A8.5 8.5 0 0 0 24 12z"/><path d="M19.5 34.5h9M21 38.5h6"/><path d="M8.5 18l3.5 1.6M39.5 18l-3.5 1.6M7 26h3.8M41 26h-3.8"/>',
+      why: '전조등·후미등·제동등·번호판등 등 외부 전구(LED 모듈)가 끊어졌거나 배선·퓨즈에 이상이 있는 상태.',
+      drive: 'care', driveTxt: '야간·터널 주행 전에 꺼진 등 확인',
+      how: '① 하차해 전조등·미등·제동등·방향지시등 중 어디가 꺼졌는지 확인 ② 같은 퓨즈가 함께 나갔으면 퓨즈함 점검 ③ LED 일체형은 어셈블리 교체가 필요할 수 있습니다.'
+    },
+    {
+      id: 'fca', name: '전방 충돌방지 보조(FCA) 이상', color: 'amber',
+      svg: '<path d="M14 36v-7l3-5h14l3 5v7"/><path d="M14 29h20"/><circle cx="18.5" cy="31.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="29.5" cy="31.5" r="1.5" fill="currentColor" stroke="none"/><path d="M10 40h28"/><path d="M24 8v5M15 10l3 4M33 10l-3 4"/>',
+      why: '전방 충돌방지 보조(FCA)의 레이더·카메라 센서가 가려졌거나(눈·비·먼지·김서림), 고장으로 기능이 꺼진 상태.',
+      drive: 'care', driveTxt: '주행 가능 — 자동 급제동이 작동하지 않음',
+      how: '① 앞 범퍼 레이더와 앞 유리 카메라(룸미러 뒤) 주변의 눈·먼지를 닦아냅니다 ② 그래도 계속 켜지면 시동을 껐다 켜서 다시 확인 ③ 비상 자동제동은 보조 기능일 뿐이니 평소처럼 브레이크를 직접 밟아야 합니다.'
+    },
+    {
+      id: 'lka', name: '차선 유지·이탈 방지(LKA) 이상', color: 'amber',
+      svg: '<path d="M13 10c2 9 2 19 0 28M35 10c-2 9-2 19 0 28"/><path d="M24 15l4.4 6.4h-2.6v7.6h-3.6v-7.6H19.6z"/>',
+      why: '차선 유지 보조(LKA/LFA)의 앞 유리 카메라가 가려졌거나, 차선을 인식하지 못하거나, 기능을 꺼 둔 상태.',
+      drive: 'care', driveTxt: '주행 가능 — 차선 유지 보조가 작동하지 않음',
+      how: '① 앞 유리 카메라(룸미러 뒤) 주변의 김서림·먼지를 닦고 에어컨 제습을 켜세요 ② 차선이 흐린 구간이나 공사 구간에서는 기능이 일시 중지될 수 있습니다 ③ 핸들을 놓지 말고 직접 조향하세요.'
+    },
+    {
+      id: 'bcw', name: '후측방 충돌 경고(BCW) 이상', color: 'amber',
+      svg: '<path d="M8 21h10l2-3h6l2 3v5H8z"/><circle cx="12" cy="27" r="1.8"/><circle cx="24" cy="27" r="1.8"/><path d="M31 18a7 7 0 0 1 0 10M35.5 14.5a12 12 0 0 1 0 17"/>',
+      why: '후측방 충돌 경고(사각지대 경고)의 후면 레이더가 범퍼에 붙은 먼지·눈·빗물에 가려졌거나, 센서·모듈에 이상이 있는 상태.',
+      drive: 'care', driveTxt: '주행 가능 — 사각지대 경고가 작동하지 않음',
+      how: '① 뒤 범퍼 양쪽 모서리의 먼지·눈을 닦아냅니다 ② 그래도 계속 켜지면 시동을 껐다 켜서 확인 ③ 경고가 없더라도 차선 변경 전에는 반드시 목과 거울로 사각지대를 직접 확인하세요.'
+    },
+    {
+      id: 'awd', name: '사륜구동(AWD / 4WD) 이상', color: 'amber',
+      svg: '<circle cx="24" cy="24" r="4"/><path d="M24 20v-6M24 28v5M20.5 21.5l-6-4M27.5 21.5l6-4M20.5 26.5l-6 4M27.5 26.5l6 4"/><rect x="11" y="7" width="5" height="5" rx="1"/><rect x="32" y="7" width="5" height="5" rx="1"/><rect x="11" y="36" width="5" height="5" rx="1"/><rect x="32" y="36" width="5" height="5" rx="1"/>',
+      why: '사륜구동(AWD/4WD) 시스템의 과열·고장, 또는 구동력 배분 장치에 이상이 생긴 상태. 오프로드·눈길에서 오래 주행하면 과열로 켜질 수 있습니다.',
+      drive: 'care', driveTxt: '주행 가능 — 험로·고속 장기 주행은 피하세요',
+      how: '① 안전한 곳에 정차해 몇 분간 엔진을 끄면 과열 경고는 식으면서 꺼질 수 있습니다 ② 타이어 4개 공기압·마모가 비슷한지 확인(편차가 크면 AWD에 무리가 갑니다) ③ 계속 켜져 있으면 구동계 점검.'
+    },
+    {
+      id: 'dbc', name: '경사로 저속주행(DBC)', color: 'green',
+      svg: '<path d="M7 17l34 17"/><path d="M14 22l1.5-3.2 5.5 2.8-1.1 3z"/><circle cx="16.5" cy="24.5" r="1.5"/><circle cx="24" cy="28" r="1.5"/><path d="M29 16l3 3M35 22l2.4 2.4"/>',
+      why: '경사로 저속주행 제어(DBC)가 켜졌거나 작동 중이라는 안내. 내리막에서 브레이크를 잡지 않아도 저속으로 내려가게 도와줍니다.',
+      drive: 'care', driveTxt: '안내 표시 — 내리막에서 저절로 감속',
+      how: '① 내리막에서 버튼을 누르면 켜지는 기능 표시입니다 ② 보통 5~25km/h 저속 내리막에서 작동하며, 그 이상 속도에서는 켜지지 않습니다 ③ 깜빡이거나 계속 켜져 있으면 브레이크 계통 점검.'
+    },
+    {
+      id: 'isg', name: '오토 스탑(ISG) 이상/해제', color: 'amber',
+      svg: '<path d="M35 17A13 13 0 1 0 37 28"/><path d="M35 12v5h-5"/><text x="24" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">A</text>',
+      why: '오토 스탑(ISG, 정차 시 시동 자동 정지)이 해제됐거나, 배터리 상태·에어컨 부하 때문에 작동하지 않는 상태.',
+      drive: 'care', driveTxt: '주행 가능 — 연료 절감 기능만 꺼진 상태',
+      how: '① ISG OFF 버튼이 눌렸는지 확인 ② 배터리 충전량이 낮거나 에어컨·히터를 세게 켜면 자동으로 멈춥니다 ③ 계속 점등되면 배터리 상태와 ISG 제어모듈 점검.'
+    },
+    {
+      id: 'charge', name: 'EV 충전 연결됨', color: 'amber',
+      svg: '<path d="M17 10v7M31 10v7"/><path d="M13 17h22v7a11 11 0 0 1-22 0z"/><path d="M24 21l-3.2 5.4h4.4L23 31l6-6.4h-4.4z" fill="currentColor" stroke="none"/><path d="M24 35v5"/>',
+      why: '전기차·플러그인 하이브리드에 충전 케이블이 연결되어 있는 상태. 충전 중이거나 충전기가 연결됐다는 안내입니다.',
+      drive: 'care', driveTxt: '출발 전 충전 케이블 분리 필수',
+      how: '① 시동을 걸기 전에 충전 케이블을 반드시 뽑으세요 ② 케이블을 꽂은 채 출발하면 차가 움직이지 않게 막히거나 충전구가 손상될 수 있습니다 ③ 충전 중에는 사람이 차에 타지 않는 것이 안전합니다.'
+    },
+    {
+      id: 'highbeam', name: '상향등(하이빔)', color: 'blue',
+      svg: '<path d="M10 18h6c5 0 9 2.7 9 6s-4 6-9 6h-6z"/><path d="M28 20h12M28 24h14M28 28h12"/>',
+      why: '상향등(하이빔)이 켜져 있다는 파란 안내등. 고장이 아니라 조명 상태 표시입니다.',
+      drive: 'care', driveTxt: '마주 오거나 앞차가 있으면 하향등으로 전환',
+      how: '① 마주 오는 차나 앞차가 있으면 즉시 하향등으로 바꾸세요 ② 상대 운전자의 시야를 가려 사고 위험이 커집니다 ③ 레버를 앞으로 밀면 상향등 고정, 당기면 짧게 번쩍입니다.'
+    },
+    {
+      id: 'coolant_cold', name: '냉각수 저온 표시등', color: 'blue',
+      svg: '<path d="M22.5 12a3 3 0 0 1 6 0v13.5a6 6 0 1 1-6 0z"/><path d="M8 36c2.6 0 2.6-2 5.2-2s2.6 2 5.2 2 2.6-2 5.2-2 2.6 2 5.2 2 2.6-2 5.2-2 2.6 2 5.2 2"/>',
+      why: '냉각수 온도가 아직 충분히 데워지지 않았다는 파란 안내등. 겨울철 아침 시동 직후에 흔히 켜지며, 고장이 아닙니다.',
+      drive: 'care', driveTxt: '서서히 주행하며 엔진 예열',
+      how: '① 시동 직후에는 제자리 공회전보다 천천히 주행하며 예열하세요 ② 파란 등이 꺼질 때까지는 급가속·고회전을 피하세요 ③ 시동 후 오래 지나도 꺼지지 않거나 물결 표시가 빨갛게 바뀌면 냉각수·서모스탯 점검.'
+    },
+    {
+      id: 'autohold', name: '오토 홀드(AUTO HOLD)', color: 'green',
+      svg: '<circle cx="24" cy="19" r="10"/><text x="24" y="23.5" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">A</text><text x="24" y="43" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">HOLD</text>',
+      why: '오토 홀드가 켜져 있어 정차하면 브레이크를 밟지 않아도 차가 멈춰 있는 상태. 고장이 아니라 기능 안내 표시입니다.',
+      drive: 'care', driveTxt: '안내 표시 — 정차 중 자동으로 브레이크 유지',
+      how: '① 정차 후 가속페달을 밟으면 저절로 풀립니다 ② 후진·주차 시에는 페달을 천천히 밟아 풀림을 확인하세요 ③ 표시가 흰색·주황색으로 바뀌거나 깜빡이면 버튼 상태나 브레이크 계통 점검.'
+    },
+    {
+      id: 'cruise', name: '크루즈 컨트롤 / 스마트 크루즈(SCC)', color: 'green',
+      svg: '<path d="M10 31a14 14 0 0 1 28 0"/><path d="M24 31l7-8"/><circle cx="24" cy="31" r="2" fill="currentColor" stroke="none"/><path d="M9 31h4M35 31h4"/>',
+      why: '크루즈 컨트롤(정속주행) 또는 스마트 크루즈(SCC)가 켜져 있다는 초록 안내등.',
+      drive: 'care', driveTxt: '안내 표시 — 브레이크를 밟으면 해제',
+      how: '① 브레이크를 밟거나 취소 버튼을 누르면 해제됩니다 ② 비·눈·안개로 앞차 인식이 어려우면 SCC가 자동으로 꺼질 수 있습니다 ③ 스마트 크루즈도 앞차 감속을 보조할 뿐이므로 항상 직접 제동할 준비를 하세요.'
+    },
+    {
+      id: 'hevcheck', name: '하이브리드 시스템 점검', color: 'amber',
+      svg: '<rect x="8" y="17" width="32" height="16" rx="3"/><path d="M40 21v8"/><text x="24" y="28.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="currentColor" stroke="none" font-family="Pretendard,sans-serif">HEV</text>',
+      why: '하이브리드 시스템(구동모터·인버터·고전압 배터리·제어기)에 점검이 필요하다는 경고. 시동이 걸리지 않거나 출력이 제한될 수 있습니다.',
+      drive: 'care', driveTxt: '출력 저하·이상 소리 없으면 저속으로 정비소',
+      how: '① 시동을 껐다 켜서 경고가 사라지는지 확인 ② 빨간색으로 바뀌거나 주행 중 멈추면 안전한 곳에 정차해 긴급출동을 부르세요 ③ 고전압 계통은 임의로 만지지 말고 반드시 서비스센터에서 진단하세요.'
     }
   ];
 
   function mountLights(box) {
-    var colors = { red: '즉시 정차·점검', amber: '확인 후 주행', green: '안내 표시' };
+    var colors = { red: '즉시 정차·점검', amber: '확인 후 주행', green: '안내 표시', blue: '참고 안내 표시' };
     box.innerHTML =
       '<div class="toolhead"><span class="ic">🚨</span><div><h2>계기판 경고등 도감</h2>' +
       '<p>켜진 등과 같은 것을 누르면 원인·주행 가능 여부·대처 순서가 나옵니다.</p></div></div>' +
       '<div class="panel"><div class="fchips" id="lgFilter">' +
       '<button data-c="all" aria-pressed="true">전체 ' + LIGHTS.length + '</button>' +
       '<button data-c="red" aria-pressed="false">🔴 빨강</button>' +
-      '<button data-c="amber" aria-pressed="false">🟠 노랑</button>' +
+      '<button data-c="amber" aria-pressed="false">🟡 노랑</button>' +
       '<button data-c="green" aria-pressed="false">🟢 초록</button>' +
+      '<button data-c="blue" aria-pressed="false">🔵 파랑</button>' +
       '</div><div class="lgrid" id="lgrid"></div></div>' +
       '<div id="lgDetail"></div>' +
       '<div class="panel"><p class="tip" style="margin:0"><b>빨강</b>은 안전에 직결됩니다. 안전한 곳에 정차한 뒤 대처하세요. ' +
-      '<b>노랑</b>은 확인·점검이 필요하다는 뜻이고, <b>초록</b>은 기능이 켜졌다는 안내입니다. 차종마다 모양이 조금 다르니 취급설명서의 경고등 표도 함께 보세요.</p></div>';
+      '<b>노랑</b>은 확인·점검이 필요하다는 뜻이고, <b>초록</b>·<b>파랑</b>은 기능이 켜졌거나 참고하라는 안내입니다. 차종마다 모양이 조금 다르니 취급설명서의 경고등 표도 함께 보세요.</p></div>';
     var cur = 'all';
     function paint() {
       var list = LIGHTS.filter(function (l) { return cur === 'all' || l.color === cur; });
       $('#lgrid').innerHTML = list.map(function (l) {
-        return '<button class="lcard" type="button" data-l="' + l.id + '" aria-pressed="false">' +
+        return '<button class="lcard lamp-card-' + l.color + '" type="button" data-l="' + l.id + '" aria-pressed="false">' +
           '<svg viewBox="0 0 48 48" class="lamp-' + l.color + '" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">' +
           l.svg + '</svg><span>' + esc(l.name) + '</span></button>';
       }).join('');
@@ -1286,7 +1399,7 @@
       if (!l) return;
       $$('#lgrid .lcard').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === id ? 'true' : 'false'); });
       $('#lgDetail').innerHTML =
-        '<div class="ldetail"><div class="hd">' +
+        '<div class="ldetail ' + l.color + '"><div class="hd">' +
         '<svg viewBox="0 0 48 48" class="lamp-' + l.color + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">' + l.svg + '</svg>' +
         '<div><h3>' + esc(l.name) + '</h3><p>' + esc(colors[l.color]) + '</p></div></div>' +
         '<dl><dt>왜 켜지나요</dt><dd>' + esc(l.why) + '</dd>' +
