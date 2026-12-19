@@ -610,15 +610,19 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .fav{margin:18px 0 0}
 .fav .sec-h{margin-top:0}
 .favg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* 3줄 컴팩트: 1 현대 · 2015~2020 / 2 투싼 [TL] / 3 [2.0 디젤] */
 .favc{position:relative;display:flex;min-width:0;border:1px solid #e8dcc0;background:linear-gradient(180deg,#fffdf8,#fff8ea);border-radius:13px;box-shadow:0 1px 2px rgba(15,37,68,.03)}
-.favc .fo{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:10px 30px 10px 11px;cursor:pointer;display:flex;flex-direction:column;gap:1px;border-radius:13px}
+.favc .fo{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:8px 28px 8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;border-radius:13px}
 .favc .fo:active{background:#fdf3d8}
-.favc .mk{font-size:10px;font-weight:700;color:#a1791f;letter-spacing:.01em}
-.favc .nm{font-size:14px;font-weight:700;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.favc .cd{align-self:flex-start;margin-top:2px;font-family:var(--mono);font-size:10.5px;font-weight:700;color:#7b6428;background:#fdf3d8;border:1px solid #f0e2bd;border-radius:5px;padding:0 5px}
-.favc .yr{font-size:10.5px;font-weight:600;color:#a1906a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.favc .tm{align-self:flex-start;max-width:100%;font-size:10.5px;font-weight:700;color:#2f5583;background:#eef4fb;border:1px solid #d7e4f3;border-radius:5px;padding:0 5px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.favc .fx{position:absolute;right:3px;top:3px;width:27px;height:27px;border:0;background:transparent;color:#e0a324;font-size:14px;line-height:1;cursor:pointer;border-radius:50%}
+.favc .fr{display:flex;align-items:baseline;gap:3px;min-width:0;line-height:1.2}
+.favc .mk{flex:0 0 auto;font-size:10px;font-weight:700;color:#a89263;letter-spacing:.01em}
+.favc .dot{flex:0 0 auto;font-size:10px;font-weight:700;color:#c0b28f}
+.favc .yr{min-width:0;font-size:10px;font-weight:600;color:#ab9a76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favc .fn{display:flex;align-items:center;gap:5px;min-width:0}
+.favc .nm{flex:0 1 auto;min-width:0;font-size:14px;font-weight:700;letter-spacing:-.015em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favc .cd{flex-shrink:0;max-width:48%;min-width:0;font-family:var(--mono);font-size:10.5px;font-weight:700;line-height:1.35;color:#7b6428;background:#fdf3d8;border:1px solid #f0e2bd;border-radius:5px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favc .tm{align-self:flex-start;max-width:100%;font-size:10.5px;font-weight:700;line-height:1.35;color:#2f5583;background:#eef4fb;border:1px solid #d7e4f3;border-radius:5px;padding:0 5px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.favc .fx{position:absolute;right:2px;top:2px;width:24px;height:24px;border:0;background:transparent;color:#e0a324;font-size:14px;line-height:1;cursor:pointer;border-radius:50%}
 .favc .fx:active{background:#fdf3d8}
 .favbtn{margin-left:4px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 9px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .favbtn:active{background:#f1f4f8}
@@ -1692,11 +1696,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       return `
       <div class="favc">
         <button class="fo" data-id="${esc(m.id)}" type="button">
-          <span class="mk">${esc(m.maker)}</span>
-          <span class="nm">${esc(m.name)}</span>
+          <span class="fr"><span class="mk">${esc(m.maker)}</span><span class="dot" aria-hidden="true">·</span><span class="yr">${esc(shortYears(m))}</span></span>
+          <span class="fn"><span class="nm">${esc(m.name)}</span>${codeDup(m) ? '' : `<span class="cd">${esc(m.code)}</span>`}</span>
           ${tm ? `<span class="tm">${esc(tm)}</span>` : ''}
-          ${codeDup(m) ? '' : `<span class="cd">${esc(m.code)}</span>`}
-          <span class="yr">${esc(shortYears(m))}</span>
         </button>
         <button class="fx" data-rm="${esc(m.id)}" type="button" aria-label="${esc(m.maker + ' ' + m.name + (tm ? ' ' + tm : ''))} 즐겨찾기 해제">★</button>
       </div>`;
