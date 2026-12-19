@@ -73,7 +73,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/estimator.css?v=20261219g">
+<link rel="stylesheet" href="assets/estimator.css?v=20261219h">
 <link rel="stylesheet" href="assets/aux.css?v=20261219d">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 공임나라 586지점 표준공임과 서비스센터·검사소·세차장 2만여 곳까지 한 화면에.">
@@ -1069,11 +1069,20 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     </div>
 
     <div id="estModel" hidden>
+      <!-- 스크롤해도 상단에 남는 컴팩트 미니 뷰 — 현재 차 사진·트림·색상이 바로 바뀐다 -->
+      <div class="em-mini" id="emMini" hidden role="button" tabindex="0" aria-label="차량 사진 — 위로 이동">
+        <div class="em-mini-in">
+          <span class="em-mini-ph"><img id="emMiniImg" alt="" referrerpolicy="no-referrer"></span>
+          <span class="em-mini-tx"><small id="emMiniMk"></small><b id="emMiniNm"></b><em id="emMiniSel"></em></span>
+          <span class="em-mini-tag" id="emMiniTag" hidden></span>
+        </div>
+      </div>
       <div class="em-hero">
         <div class="em-photo" id="emPhoto"></div>
         <div class="em-info">
           <span class="em-mk" id="emBrand"></span>
           <div class="em-titlerow"><h2 class="em-nm" id="emName"></h2><span class="em-cd" id="emCode" hidden></span></div>
+          <p class="em-sel" id="emSel" hidden></p>
           <p class="em-price"><span class="lb">차량 가격</span><b id="emPriceFrom"></b><i id="emPriceTo"></i></p>
           <p class="em-note" id="emNote" hidden></p>
         </div>
@@ -3046,7 +3055,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261219g"></script>
+<script src="assets/estimator.js?v=20261219h"></script>
 <script src="assets/aux.js?v=20261219d"></script>
 <script>
 /* ── 상단 고정 탭·필터의 기준선 ─────────────────────────────────

@@ -281,7 +281,9 @@
       $('#estBar').hidden = true;
       if ($('#estCmpBar')) $('#estCmpBar').hidden = true;
       window.scrollTo({ top: 0, behavior: 'instant' });   /* 목록 아래에서 차를 눌러도 새 화면은 맨 위부터 */
+      vTouched = false;
       showModelHead(entry);
+      ensureVR(function () { if (cur && cur.key === key) updateViewer(); });
       var steps = $('#emSteps');
       if (cache[key]) {
         cur = cache[key]; sel = freshState(cur); renderModel(); return;
@@ -311,9 +313,15 @@
     var to = entry.price_to && entry.price_to > entry.price_from ? ' ~ ' + won(entry.price_to) + '원' : '원~';
     $('#emPriceFrom').textContent = entry.price_from ? won(entry.price_from) + '원' : '견적 준비 중';
     $('#emPriceTo').textContent = entry.price_from ? to : '';
-    $('#emPhoto').innerHTML = entry.image
-      ? '<img src="' + esc(entry.image) + '" alt="' + esc(entry.name) + '" referrerpolicy="no-referrer">'
-      : '<span class="em-ph">' + esc(entry.brand_name || '') + ' ' + esc(entry.name) + '</span>';
+    if (!heroViewer || !$('#emPhoto').contains(heroViewer.el)) {
+      if (heroViewer) heroViewer.destroy();
+      heroViewer = createViewer($('#emPhoto'), { onChange: onViewerChange });
+    }
+    heroViewer.showStatic(entry.image || '', (entry.brand_name || '') + ' ' + (entry.name || ''));
+    var miniImg = $('#emMiniImg');
+    if (miniImg) miniImg.setAttribute('src', entry.image || '');
+    var miniNm = $('#emMiniNm');
+    if (miniNm) miniNm.textContent = entry.name || '';
     $('#emNote').textContent = '';
     $('#emNote').hidden = true;
   }
@@ -427,6 +435,7 @@
 
     renderSpecs(mod);
     updateBar();
+    updateViewer();
     window.scrollTo(0, y);
   }
 
@@ -670,12 +679,14 @@
 
   function pickTrim(id) {
     sel.trim = id;
+    vTouched = true;
     prune();
     renderModel();
     track('est-trim');
   }
   function pickAxis(key, code) {
     sel[key] = code;
+    vTouched = true;
     /* 조건이 걸린 다른 축이 사라지면 첫 항목으로 되돌린다 */
     AX.forEach(function (p) {
       if (p[0] === key) return;
@@ -693,6 +704,7 @@
   }
   function pickColor(kind, id) {
     var c = colorOf(cur, kind, id);
+    vTouched = true;
     if (c && c.img) {
       /* 사진이 있는 색상: 고르고 바로 큰 사진 팝업을 띄운다. 이미 고른 색상도 다시 누르면 팝업이 열린다. */
       sel[kind] = id;
@@ -771,6 +783,411 @@
     track('est-opt-modal');
   }
 
+  /* ── 상세 차량 이미지 뷰어 ─────────────────────
+     360° 드래그(프레임 지연 로딩) · 다각도 갤러리(앞 3/4·측면·뒤 3/4) · 단일 대표 컷.
+     데이터: data/estimator/vr360.json — 제조사 공식 CDN URL을 직접 참조한다. */
+  var vrData = null, vrState = 0, vrWait = [];
+  function ensureVR(cb) {
+    if (vrData) { if (cb) cb(vrData); return; }
+    if (cb) vrWait.push(cb);
+    if (vrState) return;
+    vrState = 1;
+    fetch('data/estimator/vr360.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('vr ' + r.status); return r.json(); })
+      .then(function (j) {
+        vrData = (j && j.models) || {};
+        vrState = 2;
+        var w = vrWait; vrWait = [];
+        w.forEach(function (f) { try { f(vrData); } catch (e) {} });
+      })
+      .catch(function () {
+        vrData = {}; vrState = 3;   /* 매핑이 없어도 단일 대표 컷으로 그대로 동작 */
+        var w = vrWait; vrWait = [];
+        w.forEach(function (f) { try { f(vrData); } catch (e) {} });
+      });
+  }
+  function padNum(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
+  function extColorId(mod, want) {
+    var list = colorList(mod, 'ext');
+    if (want && list.some(function (c) { return c.id === want; })) return want;
+    return list.length ? list[0].id : null;
+  }
+  function extColorImg(mod, cid) {
+    var c = colorOf(mod, 'ext', cid);
+    if (c && c.img && !/_chip\.jpg(\?|$)/.test(c.img)) return c.img;
+    return '';
+  }
+  /* 견적 트림 id(t1…) 대신 제조사 트림 코드(SALE CODE)를 뷰 매핑 키로 쓴다 */
+  function trimCodeOf(mod, trimId) {
+    if (!mod || !mod.trims || !trimId) return trimId || '';
+    for (var i = 0; i < mod.trims.length; i++) {
+      if (mod.trims[i].id === trimId) return mod.trims[i].code || trimId;
+    }
+    return trimId;
+  }
+  /* 현재 트림·색상에 맞는 뷰 설정을 고른다. 없으면 null(단일 대표 컷 폴백) */
+  function resolveVR(mod, cfg, colorId, trimId) {
+    if (!mod || !cfg) return null;
+    if (cfg.mode === '360') {
+      if (cfg.kind === 'seq') {
+        var base = cfg.colors && cfg.colors[colorId];
+        if (!base) return null;
+        var prev = extColorImg(mod, colorId) || (base + padNum(1, cfg.pad) + (cfg.ext || '.png'));
+        return { mode: '360', kind: 'seq', base: base, frames: cfg.frames, pad: cfg.pad, ext: cfg.ext || '.png',
+                 colorId: colorId, preview: prev };
+      }
+      if (cfg.kind === 'kia') {
+        var ent = (cfg.trims && trimId && cfg.trims[trimId] && cfg.trims[trimId][colorId]) || (cfg.colors && cfg.colors[colorId]);
+        if (!ent) return null;
+        var vrPath = ent[0] || '';
+        var still = ent[1] ? (cfg.host + ent[1]) : '';
+        if (!vrPath) return { mode: 'single', preview: still || extColorImg(mod, colorId) || (mod && mod.image) || '' };
+        return { mode: '360', kind: 'kia', base: cfg.host + vrPath, colorId: colorId, frames: cfg.frames,
+                 pad: cfg.pad, ext: cfg.ext || '.png', preview: still || extColorImg(mod, colorId) || '' };
+      }
+      if (cfg.kind === 'list') {
+        var ent2 = (cfg.trims && trimId && cfg.trims[trimId] && cfg.trims[trimId][colorId]) || (cfg.colors && cfg.colors[colorId]);
+        if (!ent2) return null;
+        var vi = ent2[0];
+        var still2 = ent2[1] || '';
+        if (vi == null || vi < 0) return { mode: 'single', preview: still2 || extColorImg(mod, colorId) || (mod && mod.image) || '' };
+        var v = cfg.variants[vi];
+        return { mode: '360', kind: 'list', base: v.base, files: v.files, colorId: colorId, frames: v.files.length,
+                 preview: still2 || extColorImg(mod, colorId) || '' };
+      }
+      return null;
+    }
+    if (cfg.mode === 'multi') {
+      var b = (cfg.trims && trimId && cfg.trims[trimId] && cfg.trims[trimId][colorId]) || (cfg.colors && cfg.colors[colorId]);
+      if (!b) return null;
+      return { mode: 'multi', base: b, views: cfg.views || [], colorId: colorId, preview: extColorImg(mod, colorId) || '' };
+    }
+    return null;
+  }
+
+  function createViewer(host, opt) {
+    opt = opt || {};
+    var el = document.createElement('div');
+    el.className = 'emv' + (opt.modal ? ' emv-modal' : '');
+    el.setAttribute('data-mode', 'single');
+    el.setAttribute('tabindex', '0');
+    el.innerHTML =
+      '<img class="emv-img" alt="" decoding="async" referrerpolicy="no-referrer">' +
+      '<div class="emv-prog" aria-hidden="true"><i></i></div>' +
+      '<button class="emv-badge" type="button" hidden></button>' +
+      '<div class="emv-hint" hidden></div>' +
+      '<div class="emv-chips" role="group" aria-label="사진 각도" hidden></div>' +
+      '<button class="emv-nav prev" type="button" aria-label="이전 사진" hidden>‹</button>' +
+      '<button class="emv-nav next" type="button" aria-label="다음 사진" hidden>›</button>';
+    host.innerHTML = '';
+    host.appendChild(el);
+    var img = el.querySelector('.emv-img');
+    var prog = el.querySelector('.emv-prog');
+    var progBar = prog.querySelector('i');
+    var badge = el.querySelector('.emv-badge');
+    var hint = el.querySelector('.emv-hint');
+    var chips = el.querySelector('.emv-chips');
+    var prevBtn = el.querySelector('.emv-nav.prev');
+    var nextBtn = el.querySelector('.emv-nav.next');
+
+    var st = {
+      mod: null, cfg: null, res: null, touched: false,
+      baseKey: '', mode: 'single',
+      active: false, loaded: 0, total: 0, frames: null, urls: null, idx: 0, token: 0, shown: false,
+      mIdx: 0, mShown: false, hintDone: false,
+      drag: null
+    };
+    function emit() { if (opt.onChange) { try { opt.onChange(st.mode, img.getAttribute('src') || '', st); } catch (e) {} } }
+    function setSrc(src) {
+      if (!src) return;
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      emit();
+    }
+    function url360(res, i) {
+      if (res.kind === 'seq') return res.base + padNum(i + 1, res.pad) + res.ext;
+      if (res.kind === 'kia') return res.base + '/' + String(res.colorId).toLowerCase() + '_' + padNum(i + 1, res.pad) + res.ext;
+      if (res.kind === 'list') return res.base + res.files[i];
+      return '';
+    }
+    function paintChrome() {
+      var m = st.mode, res = st.res;
+      el.setAttribute('data-mode', m);
+      var is360 = m === '360', isMulti = m === 'multi';
+      badge.hidden = !is360;
+      hint.hidden = !is360;
+      chips.hidden = !isMulti;
+      prevBtn.hidden = !isMulti;
+      nextBtn.hidden = !isMulti;
+      if (is360) {
+        var loading = st.active && st.loaded < st.total;
+        badge.textContent = st.active ? (loading ? '360° ' + st.loaded + '/' + st.total : '360°') : '360° 돌려보기';
+        badge.classList.toggle('is-on', st.active);
+        if (loading) { hint.textContent = '360° 불러오는 중… ' + st.loaded + '/' + st.total; hint.hidden = false; }
+        else if (st.hintDone) hint.hidden = true;
+        else hint.textContent = '↔ 좌우로 드래그하세요';
+        prog.style.display = loading ? 'block' : 'none';
+        progBar.style.width = st.total ? Math.round(st.loaded / st.total * 100) + '%' : '0%';
+      } else {
+        prog.style.display = 'none';
+      }
+      if (isMulti && res) {
+        var vs = res.views || [];
+        var sig = vs.map(function (v) { return v.label; }).join('|');
+        if (chips.getAttribute('data-sig') !== sig) {
+          chips.setAttribute('data-sig', sig);
+          chips.innerHTML = vs.map(function (v, i) {
+            return '<button type="button" data-mi="' + i + '">' + esc(v.label) + '</button>';
+          }).join('');
+        }
+        Array.prototype.forEach.call(chips.querySelectorAll('button'), function (b) {
+          b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-mi'), 10) === st.mIdx));
+        });
+      }
+    }
+    function showIndex() {
+      if (!st.frames) return;
+      var n = st.total || 0; if (!n) return;
+      for (var d = 0; d < n; d++) {
+        var a = ((st.idx - d) % n + n) % n, b = (st.idx + d) % n;
+        if (st.frames[a]) { st.shown = true; setSrc(st.frames[a].src); return; }
+        if (st.frames[b]) { st.shown = true; setSrc(st.frames[b].src); return; }
+      }
+    }
+    function loadFrames() {
+      var res = st.res;
+      if (!res || res.mode !== '360') return;
+      var token = ++st.token;
+      st.total = res.frames || 0;
+      st.loaded = 0; st.frames = new Array(st.total); st.urls = [];
+      for (var i = 0; i < st.total; i++) st.urls.push(url360(res, i));
+      st.any = false;
+      paintChrome();
+      var CONC = 4, next = 0, inflight = 0, done = 0;
+      function pump() {
+        if (token !== st.token) return;
+        while (inflight < CONC && next < st.total) {
+          (function (ix) {
+            inflight++;
+            var im = new Image();
+            im.referrerPolicy = 'no-referrer';
+            im.onload = function () {
+              if (token !== st.token) return;
+              inflight--; done++; st.loaded = done; st.frames[ix] = im;
+              if (!st.any || ix === st.idx) { st.any = true; showIndex(); }
+              paintChrome();
+              pump();
+            };
+            im.onerror = function () {
+              if (token !== st.token) return;
+              inflight--; done++; st.loaded = done; pump(); paintChrome();
+            };
+            im.src = st.urls[ix];
+          })(next++);
+        }
+      }
+      pump();
+    }
+    function start360() {
+      var res = st.res;
+      if (!res || res.mode !== '360') return;
+      if (!st.active) { st.active = true; st.idx = 0; loadFrames(); }
+      paintChrome();
+    }
+    function multiShow(i) {
+      var res = st.res;
+      if (!res || res.mode !== 'multi' || !res.views.length) return;
+      var n = res.views.length;
+      st.mIdx = ((i % n) + n) % n;
+      st.mShown = true;
+      setSrc(res.base + '_' + res.views[st.mIdx].suffix + '.png');
+      paintChrome();
+      res.views.forEach(function (v, k) {
+        if (k === st.mIdx) return;
+        var im = new Image(); im.referrerPolicy = 'no-referrer';
+        im.src = res.base + '_' + v.suffix + '.png';
+      });
+    }
+    function set(mod, cfg, sel, o) {
+      o = o || {};
+      st.mod = mod; st.cfg = cfg; st.touched = !!o.touched;
+      var cid = extColorId(mod, sel && sel.ext);
+      var res = resolveVR(mod, cfg, cid, trimCodeOf(mod, sel && sel.trim));
+      var key = res ? [res.mode, res.kind || '', res.base || '', res.colorId || ''].join('|') : '';
+      var changed = key !== st.baseKey;
+      st.res = res; st.baseKey = key;
+      if (!res || res.mode === 'single') {
+        st.mode = 'single'; st.active = false; st.token++; st.frames = null; st.total = 0; st.loaded = 0;
+        st.idx = 0; st.mShown = false; st.hintDone = false;
+        var pv = res && res.preview ? res.preview : '';
+        if (!pv) pv = o.touched ? (extColorImg(mod, cid) || (mod && mod.image) || '') : ((mod && mod.image) || '');
+        if (!pv) pv = (mod && mod.image) || '';
+        setSrc(pv);
+        paintChrome();
+        return;
+      }
+      if (res.mode === '360') {
+        st.mode = '360';
+        if (changed) {
+          st.token++;
+          st.frames = null; st.total = 0; st.loaded = 0; st.idx = 0; st.hintDone = false; st.active = false;
+        }
+        if (o.auto) {
+          if (!st.active) { st.active = true; loadFrames(); }
+          else if (changed) loadFrames();
+        } else if (!st.active) {
+          var pv2 = o.touched ? (res.preview || extColorImg(mod, cid) || (mod && mod.image) || '') : ((mod && mod.image) || res.preview || '');
+          setSrc(pv2);
+        } else if (changed) {
+          loadFrames();
+        }
+        paintChrome();
+        return;
+      }
+      if (res.mode === 'multi') {
+        st.mode = 'multi';
+        if (changed) st.mIdx = 0;
+        if (o.touched && res.base) {
+          st.mShown = true;
+          setSrc(res.base + '_' + res.views[st.mIdx].suffix + '.png');
+        } else {
+          st.mShown = false;
+          setSrc((mod && mod.image) || '');
+        }
+        paintChrome();
+        return;
+      }
+    }
+    function showStatic(src, alt) {
+      st.mode = 'single'; st.cfg = null; st.res = null; st.baseKey = ''; st.active = false; st.token++;
+      st.frames = null; st.total = 0; st.loaded = 0; st.mShown = false; st.hintDone = false;
+      img.alt = alt || '';
+      setSrc(src || '');
+      paintChrome();
+    }
+    function destroy() { st.token++; host.innerHTML = ''; }
+
+    /* 포인터 드래그: 360° 회전 · 다각도 좌우 스와이프 (세로 스크롤은 touch-action: pan-y로 양보) */
+    el.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('button')) return;
+      if (st.mode === 'single') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      st.drag = { x: e.clientX, y: e.clientY, idx: st.idx, mIdx: st.mIdx, id: e.pointerId, horiz: false };
+    });
+    el.addEventListener('pointermove', function (e) {
+      var d = st.drag;
+      if (!d || d.id !== e.pointerId) return;
+      var dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.horiz) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx) * 1.15) { st.drag = null; return; }
+        d.horiz = true;
+        if (st.mode === '360') { if (!st.active) start360(); d.idx = st.idx; }
+      }
+      if (st.mode === '360') {
+        var res = st.res; if (!res || !res.frames) return;
+        var n = res.frames;
+        var px = Math.max(4, Math.round(360 / n));
+        st.idx = ((d.idx + Math.round(dx / px)) % n + n) % n;
+        st.hintDone = true;
+        showIndex();
+        paintChrome();
+      }
+    });
+    function endDrag(e) {
+      var d = st.drag;
+      if (!d || (e && d.id !== e.pointerId)) return;
+      st.drag = null;
+      if (st.mode === 'multi' && d.horiz && e) {
+        var dx = e.clientX - d.x;
+        if (Math.abs(dx) >= 36) multiShow(d.mIdx + (dx < 0 ? 1 : -1));
+      }
+    }
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', function () { st.drag = null; });
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button');
+      if (!b) return;
+      if (b === badge) { start360(); return; }
+      var mi = b.getAttribute('data-mi');
+      if (mi != null) { multiShow(parseInt(mi, 10)); track('est-view-angle'); return; }
+      if (b === prevBtn) { multiShow(st.mIdx - 1); track('est-view-angle'); return; }
+      if (b === nextBtn) { multiShow(st.mIdx + 1); track('est-view-angle'); return; }
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var dir = e.key === 'ArrowRight' ? 1 : -1;
+      if (st.mode === '360') {
+        if (!st.active) start360();
+        var n = (st.res && st.res.frames) || 0; if (!n) return;
+        st.idx = ((st.idx + dir) % n + n) % n; st.hintDone = true; showIndex(); paintChrome();
+      } else if (st.mode === 'multi') multiShow(st.mIdx + dir);
+    });
+
+    return { el: el, set: set, showStatic: showStatic, destroy: destroy, state: function () { return st; } };
+  }
+
+  var vTouched = false;
+  var heroViewer = null, modalViewer = null;
+  var miniRaf = 0;
+
+  function selLineText() {
+    if (!cur) return '';
+    var parts = [];
+    if (cur.config === 'bto') {
+      var pt = axisItem(cur, 'pt', sel.pt); if (pt) parts.push(pt.name);
+      var wh = axisItem(cur, 'wh', sel.wh); if (wh) parts.push(wh.name);
+    } else {
+      var tr = trimOf(cur, sel.trim); if (tr) parts.push(tr.name);
+    }
+    var ex = colorOf(cur, 'ext', sel.ext); if (ex) parts.push(ex.name);
+    return parts.join(' · ');
+  }
+  function updateSelLine() {
+    var txt = selLineText();
+    var el = $('#emSel');
+    if (el) { el.textContent = txt; el.hidden = !txt; }
+    var ms = $('#emMiniSel');
+    if (ms) ms.textContent = txt;
+  }
+  function onViewerChange(mode, src) {
+    var mimg = $('#emMiniImg');
+    if (mimg && src && mimg.getAttribute('src') !== src) mimg.setAttribute('src', src);
+    var tag = $('#emMiniTag');
+    if (tag) {
+      tag.hidden = mode === 'single';
+      tag.textContent = mode === '360' ? '360°' : '다각도';
+    }
+  }
+  /* 스크롤로 히어로가 화면 위로 지나가면 상단에 컴팩트 미니 뷰를 붙인다 */
+  function updateMini() {
+    var mini = $('#emMini'), modelEl = $('#estModel');
+    if (!mini || !modelEl) return;
+    var hero = modelEl.querySelector('.em-hero');
+    var show = !!(cur && !modelEl.hidden && hero && hero.getBoundingClientRect().bottom <= 8);
+    mini.hidden = !show;
+    if (!show || !cur) return;
+    var mk = $('#emMiniMk'), nm = $('#emMiniNm');
+    if (mk) mk.textContent = cur.brand_name || '';
+    if (nm) nm.textContent = cur.name || '';
+    updateSelLine();
+  }
+  function updateViewer() {
+    if (!cur) return;
+    var host = $('#emPhoto');
+    if (!host) return;
+    if (!heroViewer || !host.contains(heroViewer.el)) {
+      if (heroViewer) heroViewer.destroy();
+      heroViewer = createViewer(host, { onChange: onViewerChange });
+    }
+    var cfg = (vrData && vrData[cur.key]) || null;
+    heroViewer.set(cur, cfg, sel, { touched: vTouched });
+    var im = $('#emMiniImg');
+    if (im && !im.getAttribute('src') && cur.image) im.setAttribute('src', cur.image);
+    updateSelLine();
+    updateMini();
+  }
+
   /* ── 색상 사진 팝업 ───────────────────────── */
   var COLOR_KIND = { ext: '외장 색상', int: '내장 색상' };
   function openColorPhoto(kind, id) {
@@ -781,8 +1198,12 @@
     var p = colorPrice(c);
     var label = COLOR_KIND[kind] || '색상';
     var veh = (mod.brand_name || '') + ' ' + mod.name;
+    if (modalViewer) { modalViewer.destroy(); modalViewer = null; }
+    var cfg = (vrData && vrData[mod.key]) || null;
+    var vres = (kind === 'ext' && cfg) ? resolveVR(mod, cfg, id, trimCodeOf(mod, sel.trim)) : null;
+    var useViewer = !!(vres && (vres.mode === '360' || vres.mode === 'multi'));
     $('#estColorBody').innerHTML =
-      '<div class="colph"><img src="' + esc(c.img) + '" alt="' + esc(veh + ' ' + label + ' ' + c.name) + '" referrerpolicy="no-referrer"></div>' +
+      '<div class="colph" id="ecPhotoHost"></div>' +
       '<div class="body">' +
         '<span class="k">' + esc(label) + '</span>' +
         '<h3 id="ecTitle">' + esc(c.name) + '</h3>' +
@@ -791,11 +1212,19 @@
         '<p class="pr">' + (p ? '+' + won(p) + '원' : '추가금 없음') + '</p>' +
         '<div class="act"><button class="primary" id="estColorClose" type="button">닫기</button></div>' +
         '</div>';
+    var host = document.getElementById('ecPhotoHost');
+    if (useViewer && host) {
+      modalViewer = createViewer(host, { modal: true });
+      modalViewer.set(mod, cfg, sel, { touched: true });
+    } else if (host) {
+      host.innerHTML = '<img src="' + esc(c.img) + '" alt="' + esc(veh + ' ' + label + ' ' + c.name) + '" referrerpolicy="no-referrer">';
+    }
     var cb = $('#estColorClose');
     if (cb) cb.onclick = function () { closeModal('estColorModal'); };
     showModal('estColorModal');
     track('est-color-photo');
   }
+
 
   /* ── 요약 모달 ─────────────────────────────── */
   function openSummary() {
@@ -888,6 +1317,7 @@
   function resetAll() {
     if (!cur) return;
     sel = freshState(cur);
+    vTouched = false;
     renderModel();
     toast('선택을 처음 상태로 되돌렸습니다.');
   }
@@ -1231,17 +1661,22 @@
     if (!m) return;
     m.hidden = false;
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('est-modal-open');
     if (window.PPNav) window.PPNav.overlay('estmodal');
   }
   function closeModal(id) {
+    if (id === 'estColorModal' && modalViewer) { modalViewer.destroy(); modalViewer = null; }
     var m = document.getElementById(id);
     if (m) m.hidden = true;
     document.body.style.overflow = '';
+    if (!$$('.est-modal').some(function (x) { return !x.hidden; })) document.body.classList.remove('est-modal-open');
     if (window.PPNav && window.PPNav.closeOverlay('estmodal')) return;
   }
   function closeAllModals() {
+    if (modalViewer) { modalViewer.destroy(); modalViewer = null; }
     $$('.est-modal').forEach(function (m) { m.hidden = true; });
     document.body.style.overflow = '';
+    document.body.classList.remove('est-modal-open');
   }
   window.EstOverlay = { closeQuiet: closeAllModals };
   var toastT = null;
@@ -1279,6 +1714,8 @@
   }
   function showList() {
     hideToast();
+    var mini = $('#emMini');
+    if (mini) mini.hidden = true;
     $('#estList').hidden = false;
     $('#estModel').hidden = true;
     $('#estBar').hidden = true;
@@ -1325,6 +1762,19 @@
       estQ = estQEl.value.trim();
       renderList();
     });
+    var mini = $('#emMini');
+    if (mini) {
+      var toTop = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      mini.addEventListener('click', toTop);
+      mini.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toTop(); }
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (miniRaf) return;
+      miniRaf = window.requestAnimationFrame(function () { miniRaf = 0; updateMini(); });
+    }, { passive: true });
+    window.addEventListener('resize', function () { updateMini(); });
     var brands = $('#estBrands');
     if (brands) brands.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-brand]');
@@ -1384,6 +1834,7 @@
         var pt = e.target.closest('[data-pt]');
         if (pt) {
           sel.pt = pt.dataset.pt;
+          vTouched = true;
           var list = (cur.trims || []).filter(function (x) { return !x.pt || x.pt === sel.pt; });
           if (list.length && !list.some(function (x) { return x.id === sel.trim; })) sel.trim = list[0].id;
           prune(); renderModel(); return;

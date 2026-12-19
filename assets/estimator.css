@@ -362,3 +362,51 @@ body.est-open #estimateSec{padding-bottom:104px}
 .ppstick .est-search input{height:38px;border-radius:11px;padding:0 12px;font-size:13.5px}
 .ppstick .est-brands{margin:0;padding:1px 1px 3px}
 .ppstick .est-brands button{padding:5px 10px;font-size:11.5px}
+
+/* ── 상세 차량 이미지 뷰어: 360° 드래그 · 다각도 갤러리 · 단일 대표 컷 ── */
+.emv{position:absolute;inset:0;display:block;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;outline:none}
+.emv:active{cursor:grabbing}
+.emv[data-mode="single"]{cursor:default;touch-action:auto}
+.emv [hidden]{display:none!important}
+.em-photo .emv .emv-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;padding:6px 6px 8px;display:block;pointer-events:none;background:transparent}
+.em-photo .emv[data-mode="360"] .emv-img,
+.em-photo .emv[data-mode="multi"] .emv-img{padding:6px 6px 28px}
+.est-modal .colph .emv .emv-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;padding:6px;display:block;pointer-events:none;background:transparent}
+.est-modal .colph .emv[data-mode="360"] .emv-img,
+.est-modal .colph .emv[data-mode="multi"] .emv-img{padding:6px 6px 30px}
+.emv-badge{position:absolute;left:8px;top:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:rgba(15,37,68,.82);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.01em;padding:5px 10px;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 2px 8px rgba(15,37,68,.22);white-space:nowrap}
+.emv-badge::before{content:"↻";font-size:11.5px;line-height:1}
+.emv-badge.is-on{background:rgba(249,115,22,.94)}
+.emv-badge:active{transform:scale(.97)}
+.emv-hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;max-width:94%;background:rgba(15,37,68,.78);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:-.01em;border-radius:999px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.emv-prog{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(15,37,68,.08);z-index:4;display:none;overflow:hidden}
+.emv-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fb923c,#f97316);transition:width .12s linear}
+.emv-chips{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);z-index:3;display:flex;gap:3px;max-width:94%;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.9);border:1px solid rgba(15,37,68,.09);border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(15,37,68,.16);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.emv-chips::-webkit-scrollbar{display:none}
+.emv-chips button{border:0;background:transparent;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;color:#41546d;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
+.emv-chips button[aria-pressed="true"]{background:#0f2544;color:#fff}
+.emv-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:30px;height:30px;padding:0 0 3px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#122c4f;font-size:20px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(15,37,68,.2)}
+.emv-nav.prev{left:7px}
+.emv-nav.next{right:7px}
+.emv-nav:active{background:#fff}
+/* 단계 카드 안의 트림·색상 선택 줄 */
+.em-sel{margin:4px 0 0;font-size:11.5px;font-weight:800;color:#c2410c;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+.em-sel[hidden]{display:none!important}
+/* 스크롤 시 상단에 남는 컴팩트 미니 뷰 */
+.em-mini{position:fixed;left:0;right:0;top:0;z-index:60;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(15,37,68,.13);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-top:env(safe-area-inset-top)}
+.em-mini[hidden]{display:none!important}
+.em-mini-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:6px 12px;cursor:pointer}
+.em-mini-ph{flex:0 0 96px;height:56px;border-radius:10px;background:linear-gradient(160deg,#eef3fa,#dfe8f4);display:grid;place-items:center;overflow:hidden;border:1px solid #e3ebf5}
+.em-mini-ph img{width:100%;height:100%;object-fit:contain;display:block}
+.em-mini-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.em-mini-tx small{font-size:9.5px;font-weight:800;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.em-mini-tx b{font-size:13px;font-weight:800;letter-spacing:-.02em;color:#122c4f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.em-mini-tx em{font-style:normal;font-size:10.5px;font-weight:700;color:#c2410c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.em-mini-tag{flex:0 0 auto;font-size:10px;font-weight:800;color:#fff;background:#0f2544;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.em-mini-tag[hidden]{display:none!important}
+@media(min-width:760px){
+  .em-mini-ph{flex-basis:116px;height:64px}
+  .em-mini-tx b{font-size:15px}
+  .em-mini-in{padding:7px 18px}
+}
+body.est-modal-open .em-mini{display:none!important}
