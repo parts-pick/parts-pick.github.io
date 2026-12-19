@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16",
- "note": "2026년 12월 16일 기준, 아직 판매를 시작하지 않은 신차만 모았습니다. 출시 시기는 제조사가 직접 밝힌 것과 언론 보도만 있는 것을 구분해 표시했고, 카드 이미지는 공식 공개 사진과 언론 예상도를 구분해 배지로 표기했습니다. 확정되지 않은 제원은 비워 두었습니다.",
+ "updated": "2026-12-20",
+ "note": "2026년 12월 20일 기준, 아직 국내 판매를 시작하지 않은 신차만 모았습니다. 출시 시기는 제조사가 직접 밝힌 것과 언론 보도만 있는 것을 구분해 표시했고, 카드 이미지는 공식 공개 사진과 언론 예상도를 구분해 배지로 표기했습니다. 확정되지 않은 제원은 비워 두었습니다.",
  "items": [
   {
    "id": "g90-2027",
@@ -115,12 +115,12 @@
    "srcName": "KGM 공식 블로그 Allways",
    "srcUrl": "https://allways.kg-mobility.com/",
    "srcDate": "2026-12-01",
-   "summary": "KGM 첫 플러그인 하이브리드이자 차세대 플래그십. 32.4kWh 모델은 전기만으로 141km, 충전·주유 합산 1,191km를 제시했습니다.",
+   "summary": "KGM 첫 플러그인 하이브리드이자 차세대 플래그십. 32.4kWh 모델은 전기만으로 141km, 충전·주유 합산 1,191km를 제시했습니다. 12월 19일 실물이 공개됐고 12월 23일 런칭 행사에서 가격과 인증 연비를 밝힙니다.",
    "points": [
     "두 줄 블록 타입 램프 + 그릴 일체형 프레임",
     "DC 급속 30→80% 15분 이내(32.4kWh), 시스템 합산 464마력",
     "EV·HEV·EREV·CHARGE 4가지 에너지 모드",
-    "전장 4,800mm, 2-3-2 7인승 선택 가능"
+    "5인승·2-3-2 7인승 선택, 12월 23일 런칭 행사에서 가격·인증 연비 발표 예정"
    ],
    "partsNote": "PHEV도 엔진오일·오일필터·에어크리너는 정기 교환 대상입니다. 다만 1.5 터보 신형 엔진이라 기존 렉스턴 규격과 다를 수 있으니 출시 후 취급설명서 확인이 필요합니다.",
    "sameAsId": "rexton-g4",
@@ -365,7 +365,7 @@
    "name": "iX5 60 xDrive",
    "sub": "5세대 X5 순수전기",
    "body": "준대형 전기 SUV",
-   "launch": "2027년 2분기",
+   "launch": "2027년 상반기",
    "launchConf": "보도 기준",
    "fuel": [
     "전기"
@@ -406,16 +406,274 @@
    "srcName": "BMW Group PressClub",
    "srcUrl": "https://www.press.bmwgroup.com/usa/article/detail/T0458814EN_US/the-new-bmw-x5-and-ix5",
    "srcDate": "2026-06-30",
-   "summary": "5세대 X5의 순수전기 버전. X5 한 차종에 내연기관·PHEV·전기·디젤·수소까지 다섯 가지 구동계를 얹는 BMW의 '기술 개방' 전략의 중심입니다.",
+   "summary": "5세대 X5의 순수전기 버전. X5 한 차종에 내연기관·PHEV·전기·디젤·수소까지 다섯 가지 구동계를 얹는 BMW의 '기술 개방' 전략의 중심입니다. 국내에는 i3·iX4와 함께 2027년 투입이 예고됐고, 12월 8일 인증을 마쳤습니다.",
    "points": [
     "노이어 클라쎄 디자인 — 세로형 키드니와 X자 주간주행등",
     "파노라믹 iDrive(17.9인치) + 앞유리 하단 파노라믹 비전",
     "미국 스파르탄버그 생산, iX5는 BMW 첫 미국산 전기차",
-    "국내는 X5 가솔린·디젤이 2026년 12월 먼저 출시, iX5는 2027년 2분기"
+    "국내는 X5 가솔린·디젤이 2026년 12월 먼저 출시, iX5는 2027년 상반기 예정 — 12월 8일 국내 인증(상온 612km·저온 575km)"
    ],
    "partsNote": "전기라 엔진오일·필터류가 없습니다. 타이어·브레이크 패드 마모가 무거운 차체 탓에 빨라, 공기압과 패드 두께 점검이 핵심입니다.",
    "sameAsId": "bmw-x5-g05",
    "sameAsName": "현행 X5 G05 (2019~)"
+  },
+  {
+   "id": "bmw-i3-2027",
+   "group": "수입",
+   "brand": "BMW",
+   "name": "i3 50 xDrive",
+   "sub": "노이어 클라쎄 · 40 xDrive 병행",
+   "body": "중형 전기 세단",
+   "launch": "2027년 상반기",
+   "launchConf": "보도 기준",
+   "fuel": [
+    "전기"
+   ],
+   "powertrain": "50 xDrive 345kW(469마력)·108.7kWh · 40 xDrive 82.8kWh · 800V",
+   "image": "assets/upcoming/bmw-i3-2027.jpg",
+   "caption": "전측면 공식 이미지",
+   "imgBadge": "공식 공개",
+   "imgKind": "official",
+   "imgNote": "BMW가 2026년 3월 18일 공개한 더 뉴 i3 50 xDrive 공식 이미지(스튜디오). 국내 인증은 2026년 11~12월 완료.",
+   "images": [
+    {
+     "src": "assets/upcoming/bmw-i3-2027-2.jpg",
+     "caption": "후측면 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/bmw-i3-2027-3.jpg",
+     "caption": "측면 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/bmw-i3-2027-4.jpg",
+     "caption": "전측면 주행 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/bmw-i3-2027-5.jpg",
+     "caption": "실내 1열 — 파노라믹 iDrive",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/bmw-i3-2027-6.jpg",
+     "caption": "실내 2열",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    }
+   ],
+   "credit": "BMW Group PressClub",
+   "srcName": "BMW PressClub — The new BMW i3",
+   "srcUrl": "https://www.press.bmwgroup.com/global/article/detail/T0456164EN/the-new-bmw-i3-second-model-of-the-neue-klasse",
+   "srcDate": "2026-03-18",
+   "summary": "iX3에 이은 노이어 클라쎄 2번째 모델이자 BMW의 첫 순수전기 3시리즈입니다. 국내에는 50 xDrive와 40 xDrive 두 사양이 인증을 마쳤고, BMW코리아가 2027년 국내 투입을 공식화했습니다(세부 일정·가격 미발표).",
+   "points": [
+    "키드니 그릴과 헤드램프를 하나의 그래픽으로 묶은 노이어 클라쎄 패밀리룩",
+    "50 xDrive 345kW·469마력·645Nm, 800V·최대 400kW 급속충전",
+    "국내 인증: 50 xDrive 상온 702km·저온 652km / 40 xDrive 546km·477km",
+    "뮌헨 공장 생산(2026년 8월~), 17.9인치 센터 + 파노라믹 비전, 출시일·가격 미정"
+   ],
+   "partsNote": "전기차라 엔진오일·필터류가 없습니다. 2.2~2.3톤 무게와 20인치 이상 휠을 감안해 타이어 마모·공기압, 브레이크 패드 점검이 핵심이고, 전용 전기 플랫폼이라 와이퍼·에어컨필터 규격은 출시 후 취급설명서로 확정됩니다.",
+   "sameAsId": "bmw-3-g20",
+   "sameAsName": "현행 3시리즈 G20 (2019~)"
+  },
+  {
+   "id": "bmw-ix4-2027",
+   "group": "수입",
+   "brand": "BMW",
+   "name": "iX4 50 xDrive",
+   "sub": "노이어 클라쎄 전기 쿠페 SUV",
+   "body": "중형 전기 쿠페 SUV",
+   "launch": "2027년 3월 글로벌 판매 · 국내 상반기",
+   "launchConf": "제조사 발표 + 보도",
+   "fuel": [
+    "전기"
+   ],
+   "powertrain": "50 xDrive 345kW(469마력)·108.7kWh · 40 xDrive 275kW(374마력) · 800V",
+   "image": "assets/upcoming/bmw-ix4-2027.jpg",
+   "caption": "전측면 공식 이미지",
+   "imgBadge": "공식 공개",
+   "imgKind": "official",
+   "imgNote": "BMW가 2026년 10월 8일 공개한 더 뉴 iX4 50 xDrive 공식 이미지. 국내 인증은 2026년 12월 7~8일 완료.",
+   "images": [
+    {
+     "src": "assets/upcoming/bmw-ix4-2027-2.jpg",
+     "caption": "후측면 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/bmw-ix4-2027-3.jpg",
+     "caption": "후면 주행 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/bmw-ix4-2027-4.jpg",
+     "caption": "측면 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/bmw-ix4-2027-5.jpg",
+     "caption": "실내 1열 — 파노라믹 iDrive",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/bmw-ix4-2027-6.jpg",
+     "caption": "실내 2열",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    }
+   ],
+   "credit": "BMW Group PressClub",
+   "srcName": "BMW PressClub — THE NEW BMW iX4",
+   "srcUrl": "https://www.press.bmwgroup.com/global/article/detail/T0461402EN?language=en",
+   "srcDate": "2026-10-08",
+   "summary": "iX3의 쿠페형 형제이자 노이어 클라쎄 3번째 모델. WLTP 최대 828km와 최대 400kW 급속충전을 내세웠고, 국내에는 40·50 xDrive 두 사양이 인증을 마쳤습니다. BMW코리아는 2027년 국내 출시를 예고했습니다.",
+   "points": [
+    "iX3와 휠베이스 2,897mm 공유, 지붕 40mm 낮춘 쿠페 실루엣 — 공력계수 0.23",
+    "50 xDrive 345kW·469마력, 0→100km/h 4.9초, WLTP 828km·400kW 충전",
+    "국내 인증: 50 xDrive 상온 646km·저온 583km / 40 xDrive 493km·445km",
+    "M 스포츠 패키지 기본, 17.9인치 센터 + 파노라믹 iDrive, 헝가리 데브레첸 생산"
+   ],
+   "partsNote": "전기라 엔진오일·필터류가 없습니다. 무거운 차체 탓에 타이어·브레이크 패드 마모가 빨라 공기압과 패드 두께 점검이 핵심이고, 규격은 출시 후 국내 취급설명서로 확정됩니다.",
+   "sameAsId": "bmw-x4-g02",
+   "sameAsName": "현행 X4 G02 (2018~)"
+  },
+  {
+   "id": "audi-q9-2027",
+   "group": "수입",
+   "brand": "아우디",
+   "name": "Q9",
+   "sub": "브랜드 첫 풀사이즈 SUV",
+   "body": "대형 SUV (6·7인승)",
+   "launch": "2027년 상반기",
+   "launchConf": "보도 기준",
+   "fuel": [
+    "가솔린"
+   ],
+   "powertrain": "2.9 V6 가솔린 트윈터보 320kW(435마력) 콰트로 (국내 인증)",
+   "image": "assets/upcoming/audi-q9-2027.jpg",
+   "caption": "전측면 공식 이미지",
+   "imgBadge": "공식 공개",
+   "imgKind": "official",
+   "imgNote": "아우디가 2026년 7월 29일 세계 최초 공개 때 배포한 공식 이미지(와이토모 블루). 국내 인증은 2026년 12월 8일 완료.",
+   "images": [
+    {
+     "src": "assets/upcoming/audi-q9-2027-2.jpg",
+     "caption": "전측면 — 산악 배경 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/audi-q9-2027-3.jpg",
+     "caption": "후측면 주행 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/audi-q9-2027-4.jpg",
+     "caption": "측면 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/audi-q9-2027-5.jpg",
+     "caption": "실내 1열 — 운전석·센터 디스플레이",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/audi-q9-2027-6.jpg",
+     "caption": "실내 2열 — 독립 전동 시트",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    }
+   ],
+   "credit": "Audi AG",
+   "srcName": "Audi MediaCenter — Q9",
+   "srcUrl": "https://www.audi.com/en/media-releases/new-portfolio-flagship-the-audi-q9-redefines-space-and-comfort-as-the-first-of-its-kind-18145",
+   "srcDate": "2026-07-29",
+   "summary": "아우디 첫 풀사이즈 SUV이자 새 플래그십. 3세대 곡면 디지털 OLED 리어램프와 2열 독립 전동 시트, 전동 도어를 갖췄습니다. 국내에는 Q7 3세대와 함께 12월 8일 2.9 V6 터보 사양으로 인증을 마쳤습니다.",
+   "points": [
+    "전장 5,310mm·휠베이스 3,140mm·전폭 2,010mm, 6인승(2열 독립 전동 시트)·7인승",
+    "세계 최초 3세대 곡면 디지털 OLED 리어램프, 선택형 발광 싱글프레임",
+    "전동 자동 도어, 22스피커 B&O, 핸즈프리 주행 가능한 어댑티브 드라이빙 어시스턴트 플러스",
+    "국내 인증 2.9 V6 트윈터보 320kW(435마력) 콰트로 — 출시일·가격 미정"
+   ],
+   "partsNote": "V6 가솔린 대형 SUV라 엔진오일·오일필터·에어크리너·점화플러그(6기통) 규격이 출시 후 확정됩니다. 전폭 2,010mm 대형 차체라 타이어·브레이크 패드 마모와 공기압 점검이 중요합니다."
+  },
+  {
+   "id": "audi-q7-2027",
+   "group": "수입",
+   "brand": "아우디",
+   "name": "Q7 3세대",
+   "sub": "완전변경 · 4N",
+   "body": "대형 SUV (5·6·7인승)",
+   "launch": "2027년 상반기",
+   "launchConf": "보도 기준",
+   "fuel": [
+    "가솔린"
+   ],
+   "powertrain": "2.9 V6 가솔린 트윈터보 320kW(435마력) 콰트로 (국내 인증) · 유럽 3.0 V6 TDI",
+   "image": "assets/upcoming/audi-q7-2027.jpg",
+   "caption": "전측면 공식 이미지",
+   "imgBadge": "공식 공개",
+   "imgKind": "official",
+   "imgNote": "아우디가 2026년 6월 9일 세계 최초 공개 때 배포한 공식 이미지(알로피아스 블루). 국내 인증은 2026년 12월 8일 완료.",
+   "images": [
+    {
+     "src": "assets/upcoming/audi-q7-2027-2.jpg",
+     "caption": "후측면 주행 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/audi-q7-2027-3.jpg",
+     "caption": "측면 공식 이미지 (아가베 그린)",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/audi-q7-2027-4.jpg",
+     "caption": "실내 1열 — 트리플 스크린 MMI",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/audi-q7-2027-5.jpg",
+     "caption": "실내 1열 — 시트·도어 트림",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    },
+    {
+     "src": "assets/upcoming/audi-q7-2027-6.jpg",
+     "caption": "정면 주행 공식 이미지",
+     "kind": "공식 디자인",
+     "kindCode": "official"
+    }
+   ],
+   "credit": "Audi AG",
+   "srcName": "Audi MediaCenter — new Audi Q7",
+   "srcUrl": "https://www.audi.com/en/media-releases/third-generation-of-the-successful-suv-new-audi-q7-combines-versatility-and-performance-18004",
+   "srcDate": "2026-06-09",
+   "summary": "약 10년 만의 3세대 완전변경. 전폭 2,010mm에 3열까지 트리플 스크린과 투명도 전환 파노라마 글라스 루프를 넣었습니다. 국내에는 Q9과 함께 12월 8일 2.9 V6 터보 사양으로 인증을 마쳤습니다.",
+   "points": [
+    "전장 5,056mm·전폭 2,010mm·휠베이스 약 3,000mm, 5·6·7인승",
+    "디지털 매트릭스 LED 헤드램프 + 3세대 디지털 OLED 리어램프·연속 라이트 스트립",
+    "운전석·센터·동승석 트리플 스크린 MMI, 9구간 투명도 전환 파노라마 글라스 루프",
+    "국내 인증 2.9 V6 트윈터보 320kW(435마력) 콰트로 — 출시일·가격 미정"
+   ],
+   "partsNote": "V6 가솔린 대형 SUV라 엔진오일·오일필터·에어크리너·점화플러그(6기통) 규격이 출시 후 확정됩니다. 현행 Q7 4M 규격은 TDI·가솔린 모두 3.0 V6 기준이라 참고할 수 있지만, 신형 2.9 V6와는 배터리·와이퍼 포함 세부 규격이 달라질 수 있습니다.",
+   "sameAsId": "audi-q7-4m",
+   "sameAsName": "현행 Q7 4M (2015~)"
   },
   {
    "id": "polestar-5-2027",
