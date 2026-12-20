@@ -1163,6 +1163,9 @@
       return null;
     }
     if (cfg.mode === 'multi') {
+      if (cfg.views && cfg.views.length && cfg.views[0].url) {
+        return { mode: 'multi', base: '', views: cfg.views, colorId: colorId, preview: extColorImg(mod, colorId) || '' };
+      }
       var b = (cfg.trims && trimId && cfg.trims[trimId] && cfg.trims[trimId][colorId]) || (cfg.colors && cfg.colors[colorId]);
       if (!b) return null;
       return { mode: 'multi', base: b, views: cfg.views || [], colorId: colorId, preview: extColorImg(mod, colorId) || '' };
@@ -1304,12 +1307,13 @@
       var n = res.views.length;
       st.mIdx = ((i % n) + n) % n;
       st.mShown = true;
-      setSrc(res.base + '_' + res.views[st.mIdx].suffix + '.png');
+      var v = res.views[st.mIdx];
+      setSrc(v.url || (res.base + '_' + v.suffix + '.png'));
       paintChrome();
       res.views.forEach(function (v, k) {
         if (k === st.mIdx) return;
         var im = new Image(); im.referrerPolicy = 'no-referrer';
-        im.src = res.base + '_' + v.suffix + '.png';
+        im.src = v.url || (res.base + '_' + v.suffix + '.png');
       });
     }
     function set(mod, cfg, sel, o) {
@@ -1317,7 +1321,7 @@
       st.mod = mod; st.cfg = cfg; st.touched = !!o.touched;
       var cid = extColorId(mod, sel && sel.ext);
       var res = resolveVR(mod, cfg, cid, trimCodeOf(mod, sel && sel.trim));
-      var key = res ? [res.mode, res.kind || '', res.base || '', res.colorId || ''].join('|') : '';
+      var key = res ? [res.mode, res.kind || '', res.base || (res.views && res.views[0] && res.views[0].url) || '', res.colorId || ''].join('|') : '';
       var changed = key !== st.baseKey;
       st.res = res; st.baseKey = key;
       if (!res || res.mode === 'single') {
@@ -1351,9 +1355,10 @@
       if (res.mode === 'multi') {
         st.mode = 'multi';
         if (changed) st.mIdx = 0;
-        if (o.touched && res.base) {
+        if (o.touched && res.views.length) {
           st.mShown = true;
-          setSrc(res.base + '_' + res.views[st.mIdx].suffix + '.png');
+          var v0 = res.views[st.mIdx];
+          setSrc(v0.url || (res.base + '_' + v0.suffix + '.png'));
         } else {
           st.mShown = false;
           setSrc((mod && mod.image) || '');
