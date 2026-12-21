@@ -73,7 +73,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/estimator.css?v=20261221a">
+<link rel="stylesheet" href="assets/estimator.css?v=20261221b">
 <link rel="stylesheet" href="assets/aux.css?v=20261219d">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 공임나라 586지점 표준공임과 서비스센터·검사소·세차장 2만여 곳까지 한 화면에.">
@@ -3142,12 +3142,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     navigator.serviceWorker.addEventListener('controllerchange', function(){
       if (!hadController) return;
       try {
-        if (sessionStorage.getItem('pp_sw_reloaded_20261221d') === '1') return;
-        sessionStorage.setItem('pp_sw_reloaded_20261221d', '1');
+        if (sessionStorage.getItem('pp_sw_reloaded_20261221e') === '1') return;
+        sessionStorage.setItem('pp_sw_reloaded_20261221e', '1');
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261221-d', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261221-e', { updateViaCache: 'none' })
       .then(function(reg){ reg.update().catch(function(){}); })
       .catch(function(){});
   }
