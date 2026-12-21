@@ -141,20 +141,20 @@
    ],
    "powertrain": "1.6 하이브리드 154마력(2WD) · 178마력(AWD) 전망",
    "image": "assets/upcoming/kona-2027-2.jpg",
-   "caption": "전측면 예상도 (Kolesa.ru)",
+   "caption": "전측면 예상도 (Kolesa.ru·워터마크)",
    "imgBadge": "예상도",
    "imgKind": "render",
    "imgNote": "Kolesa.ru가 2026년 8월 4일 공개한 예상도(합성 이미지). 제조사 공식 이미지가 아닙니다.",
    "images": [
     {
      "src": "assets/upcoming/kona-2027-3.jpg",
-     "caption": "후측면 예상도 (Kolesa.ru)",
+     "caption": "후측면 예상도 (Kolesa.ru·워터마크)",
      "kind": "예상도",
      "kindCode": "render"
     },
     {
      "src": "assets/upcoming/kona-2027-4.jpg",
-     "caption": "전측면 예상도 (Carscoops)",
+     "caption": "전측면 예상도 (Carscoops·워터마크)",
      "kind": "예상도",
      "kindCode": "render"
     },
@@ -195,32 +195,32 @@
    ],
    "powertrain": "1.6 터보 하이브리드 중심 (HEV·PHEV, 가솔린 단독 제외 보도)",
    "image": "assets/upcoming/sportage-2027.jpg",
-   "caption": "전측면 예상도 (M포스트)",
+   "caption": "전측면 예상도 (M포스트·워터마크)",
    "imgBadge": "예상도",
    "imgKind": "render",
    "imgNote": "M포스트(구기성스튜디오)가 2026년 12월 9일 공개한 예상도. 제조사 공식 이미지가 아닙니다.",
    "images": [
     {
      "src": "assets/upcoming/sportage-2027-2.jpg",
-     "caption": "전측면 예상도 (Kolesa.ru)",
+     "caption": "전측면 예상도 (Kolesa.ru·워터마크)",
      "kind": "예상도",
      "kindCode": "render"
     },
     {
      "src": "assets/upcoming/sportage-2027-3.jpg",
-     "caption": "후측면 예상도 (Kolesa.ru)",
+     "caption": "후측면 예상도 (Kolesa.ru·워터마크)",
      "kind": "예상도",
      "kindCode": "render"
     },
     {
      "src": "assets/upcoming/sportage-2027-4.jpg",
-     "caption": "전측면 예상도 (M포스트·구기성스튜디오)",
+     "caption": "전측면 예상도 (M포스트·구기성스튜디오·워터마크)",
      "kind": "예상도",
      "kindCode": "render"
     },
     {
      "src": "assets/upcoming/sportage-2027-5.jpg",
-     "caption": "전측면 예상도 — 스튜디오 컷",
+     "caption": "전측면 예상도 — 스튜디오 컷 (M포스트·워터마크)",
      "kind": "예상도",
      "kindCode": "render"
     }

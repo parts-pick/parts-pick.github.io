@@ -3133,9 +3133,20 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     if (persist) { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
   }
 
-  /* 서비스워커: 설치 프롬프트 요건 + 오프라인 캐시용(자체 sw.js는 캐시하지 않음) */
+  /* 서비스워커: 설치 프롬프트 요건 + HTML 최신본 유지(버전 갱신 시 1회만 새로고침) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (!hadController) return;
+      try {
+        if (sessionStorage.getItem('pp_sw_reloaded_20261221a') === '1') return;
+        sessionStorage.setItem('pp_sw_reloaded_20261221a', '1');
+      } catch (e) { return; }
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('sw.js?v=20261221-a', { updateViaCache: 'none' })
+      .then(function(reg){ reg.update().catch(function(){}); })
+      .catch(function(){});
   }
 
   var promptEvent = null;
