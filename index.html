@@ -1005,6 +1005,9 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     <!-- 🔩 34차종 순정 정비부품 · 모비스 공식가 (assets/aux.js 가 data/repair-parts.json 으로 그린다) -->
     <div id="rpBlock" hidden></div>
 
+    <!-- 🚨 차종별 공공 리콜 이력 (assets/recalls.js 가 data/recalls.json 으로 그린다) -->
+    <div id="recallBlock"></div>
+
     <div class="disclosure" id="disclosure"></div>
   </section>
 
@@ -3139,12 +3142,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     navigator.serviceWorker.addEventListener('controllerchange', function(){
       if (!hadController) return;
       try {
-        if (sessionStorage.getItem('pp_sw_reloaded_20261221a') === '1') return;
-        sessionStorage.setItem('pp_sw_reloaded_20261221a', '1');
+        if (sessionStorage.getItem('pp_sw_reloaded_20261221b') === '1') return;
+        sessionStorage.setItem('pp_sw_reloaded_20261221b', '1');
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261221-a', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261221-b', { updateViaCache: 'none' })
       .then(function(reg){ reg.update().catch(function(){}); })
       .catch(function(){});
   }
@@ -3198,6 +3201,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 </script>
 <script src="assets/estimator.js?v=20261220b"></script>
 <script src="assets/aux.js?v=20261221a"></script>
+<script src="assets/recalls.js?v=20261221-b" defer></script>
 <script>
 /* ── 상단 고정 탭·필터의 기준선 ─────────────────────────────────
    sticky .searchbar의 실제 높이를 --pp-sticky-top에 넣는다. 견적 화면처럼
