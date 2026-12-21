@@ -24,6 +24,7 @@
   var lastModelId = null;
   var sectionOpen = true; // 섹션 접기/펼치기
   var showAll = false;    // 5건 초과분 더 보기
+  var hlTimer = null;     // 상단 배지 클릭 시 하이라이트 타이머
 
   /* ── 스타일 (한 번만 주입) ─────────────────────────────────
      index.html 기존 변수(--card·--line·--line2·--bg·--shadow·--blue 등)를 그대로 쓴다. */
@@ -32,6 +33,13 @@
     var st = document.createElement('style');
     st.id = 'rcCss';
     st.textContent =
+      '#recallBlock{scroll-margin-top:calc(var(--pp-sticky-top,0px) + 10px)}' +
+      '.rc-top{display:flex;align-items:center;justify-content:center;gap:5px;width:calc(100% - 4px);height:34px;margin:0 2px 8px;padding:0 12px;box-sizing:border-box;border:1px solid rgba(249,115,22,.34);border-radius:999px;background:var(--orange-soft);color:#b45309;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgba(15,37,68,.04);-webkit-tap-highlight-color:transparent}' +
+      '.rc-top:hover{border-color:rgba(249,115,22,.55)}' +
+      '.rc-top:active{filter:brightness(.97)}' +
+      '.rc-top:focus-visible{outline:2px solid var(--orange);outline-offset:2px}' +
+      '@keyframes rcFlash{0%{box-shadow:0 0 0 0 rgba(249,115,22,.55),var(--shadow)}70%{box-shadow:0 0 0 6px rgba(249,115,22,0),var(--shadow)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0),var(--shadow)}}' +
+      '.rc-hl{animation:rcFlash 1.4s ease-out}' +
       '.rc{margin:14px 2px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}' +
       '.rc-empty{box-shadow:0 1px 2px rgba(15,37,68,.04)}' +
       '.rc-hd{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;color:inherit}' +
@@ -155,9 +163,58 @@
       '</div></div>';
   }
 
+  /* ── 상단 1줄 리콜 배지 (제목 카드 .mhead 바로 아래) ─────────
+     리콜이 있는 차종(N>0)에만 표시하고, 없으면 공간도 차지하지 않게 제거한다. */
+  function removeBadge() {
+    var old = document.getElementById('rcTopBadge');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+
+  function scrollToRecall() {
+    var box = $('#recallBlock');
+    if (!box) return;
+    /* 접혀 있으면 먼저 펼친다 */
+    if (!sectionOpen) {
+      sectionOpen = true;
+      var bd = $('#rcBd', box), tg = $('#rcToggle', box);
+      if (bd) bd.hidden = false;
+      if (tg) tg.setAttribute('aria-expanded', 'true');
+    }
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var card = $('.rc', box) || box;
+    card.classList.remove('rc-hl');
+    void card.offsetWidth; /* 애니메이션 재시작 */
+    card.classList.add('rc-hl');
+    clearTimeout(hlTimer);
+    hlTimer = setTimeout(function () { card.classList.remove('rc-hl'); }, 1600);
+    track('recall-top-badge');
+  }
+
+  function renderBadge(model) {
+    var sec = $('#detailSec');
+    var n = (DATA && !loadFailed && model) ? recordsOf(model).length : 0;
+    if (!n || !sec) { removeBadge(); return; }
+    var btn = document.getElementById('rcTopBadge');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.id = 'rcTopBadge';
+      btn.type = 'button';
+      btn.className = 'rc-top';
+      btn.setAttribute('aria-controls', 'recallBlock');
+      var mhead = $('.mhead', sec);
+      var trims = $('#trimRow', sec);
+      if (mhead && mhead.parentNode) mhead.parentNode.insertBefore(btn, mhead.nextSibling);
+      else if (trims && trims.parentNode) trims.parentNode.insertBefore(btn, trims);
+      else sec.insertBefore(btn, sec.firstChild);
+    }
+    btn.textContent = '🚨 리콜 ' + n + '건 · 확인하기 ↓';
+    btn.onclick = scrollToRecall;
+  }
+
   function paint(model) {
     var box = $('#recallBlock');
     if (!box || !model) return;
+    renderBadge(model);
     if (loadFailed) { box.innerHTML = errorHTML(); box.hidden = false; return; }
     if (!DATA) { box.innerHTML = loadingHTML(); box.hidden = false; return; }
     box.innerHTML = fullHTML(model);
@@ -189,6 +246,7 @@
       lastModelId = model.id;
       sectionOpen = true;
       showAll = false;
+      removeBadge(); /* 차종 전환 시 이전 차종 배지 잔류 방지 */
     }
     if (DATA) { paint(model); return; }
     paint(model); // 로딩 표시
