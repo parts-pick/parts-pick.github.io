@@ -2438,7 +2438,7 @@
     return table[m[1]] || 0;
   }
 
-  /* ══ 4. 차종 상세 — 42차종 순정 정비부품 ══════════════════ */
+  /* ══ 4. 차종 상세 — 43차종 순정 정비부품 ══════════════════ */
   var rpData = null, rpState = { code: '', group: '', q: '' }, rpLast = '';
   function loadRp(cb) {
     if (rpData) { cb(); return; }
