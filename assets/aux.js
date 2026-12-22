@@ -546,7 +546,8 @@
       '</div>',
       '<div class="gcnt" id="cwCnt"></div>' +
       '<div class="glist" id="cwList"></div>' +
-      '<button class="gmore" id="cwMore" type="button" hidden></button>');
+      '<button class="gmore" id="cwMore" type="button" hidden></button>' +
+      '<p class="nearnote">지역별 세차장 주소·전화번호·가격표·영업시간을 시·군·구별로 정리한 페이지 — <a href="/carwash/">전국 세차장 가격표·영업시간 →</a></p>');
     bindNearCommon(V);
     nearIndex().then(function () {
       if (!NI) return;
