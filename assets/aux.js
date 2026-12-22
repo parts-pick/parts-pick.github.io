@@ -87,7 +87,14 @@
     var qs = raw.split('?')[1] || '';
     var path = raw.split('?')[0];
     if (path === 'near' || path.indexOf('near/') === 0) {
-      show(NEAR); nearGo(path.split('/')[1] || 'hub'); track('near-open'); return true;
+      var sub = path.split('/')[1] || 'hub';
+      /* 세차장 SEO 페이지의 ‘파츠픽 지도에서 보기’ — #near/carwash?sido=충남&sggu=서산시&q=상호명 */
+      cwPendingQuery = (sub === 'carwash' && qs) ? parseCWQuery(qs) : null;
+      var cwWasMounted = (sub === 'carwash' && nearMounted === 'carwash');
+      show(NEAR); nearGo(sub); track('near-open');
+      /* 이미 세차장 화면이 떠 있으면 mountCarwash 가 다시 돌지 않으므로(해시만 바뀐 이동) 여기서 바로 적용 */
+      if (cwWasMounted && cwPendingQuery) { var pq0 = cwPendingQuery; cwPendingQuery = null; applyCWQuery(pq0); }
+      return true;
     }
     if (path === 'helper' || path.indexOf('helper/') === 0) {
       show(HE); helperRender(); helperGo(path.split('/')[1] || 'home'); track('helper-open'); return true;
@@ -103,13 +110,14 @@
 
   /* ══ 1. 내 주변 찾기 ═════════════════════════════════════
      한 화면 허브 — 공임나라(index.html #gongim) · 공식 서비스센터 3,489 ·
-     자동차검사소 2,039 · 전국 세차장 17,526 · 세차 시세표.
+     자동차검사소 2,039 · 전국 세차장 19,383.
      데이터는 data/near/ 에서 그때 받는다(첫 화면 로딩과 무관).
-       index.json            건수·시도·브랜드·시세   6KB
+       index.json            건수·시도·브랜드         6KB
        centers.json          서비스센터+검사소 압축배열 1.0MB (gzip 90KB)
        carwash/{slug}.json   시도별 세차장 — 최대 1.4MB (gzip 200KB) */
   var NI = null, niLoad = null, CEN = null, cenLoad = null;
   var NSUB = 'hub', nearMounted = '';
+  var cwPendingQuery = null;
   var GEO = { lat: null, lng: null };
   var DOM6 = ['제네시스', '현대', '기아', 'KGM', '르노코리아', '쉐보레'];
   var BRANDS = DOM6.concat(['벤츠', 'BMW', 'MINI', '아우디', '폭스바겐', '볼보', '포르쉐', '렉서스', '토요타',
@@ -254,10 +262,9 @@
     if (top) top.hidden = true;
     if (NSUB === 'centers' || NSUB === 'inspection') { mountCenters(NSUB); cenRender(); }
     else if (NSUB === 'carwash') { mountCarwash(); cwRender(); }
-    else { mountPrices(); prRender(); }
   }
   function nearGo(sub) {
-    if (['centers', 'inspection', 'carwash', 'prices'].indexOf(sub) < 0) sub = 'hub';
+    if (['centers', 'inspection', 'carwash'].indexOf(sub) < 0) sub = 'hub';
     NSUB = sub;
     sheetClose(true);   /* 화면을 옮길 때는 기록을 건드리지 않고 시트만 닫는다 */
     nearRender();
@@ -275,7 +282,7 @@
   }
   function nearTabs(active) {
     var T = [['gongim', '공임나라'], ['centers', '서비스센터'], ['inspection', '검사소'],
-      ['carwash', '세차장'], ['prices', '시세표']];
+      ['carwash', '세차장']];
     return '<div class="ntabs" role="tablist" aria-label="내 주변 찾기">' + T.map(function (t) {
       return '<button type="button" role="tab" data-ntab="' + t[0] + '" aria-pressed="' + (t[0] === active) + '">' + t[1] + '</button>';
     }).join('') + '</div>';
@@ -552,6 +559,9 @@
       }
       var sub = $('#cwSub');
       if (sub) sub.innerHTML = '전국 <b>' + nnum(NI.carwash.total) + '</b>곳 · 사장님 가격표 ' + nnum(NI.carwash.priced) + '곳';
+      var pq = cwPendingQuery;
+      cwPendingQuery = null;
+      if (pq && pq.sido) { applyCWQuery(pq); return; }
       var saved = '';
       try { saved = localStorage.getItem('parts_near_sido') || ''; } catch (e) {}
       if (!CW.sido && saved && nearSidoMeta(saved)) cwPickSido(saved, true);
@@ -781,49 +791,25 @@
     sheetOpen(h);
   }
 
-  /* ── 세차 시세표 ─────────────────────────────────────── */
-  function mountPrices() {
-    if (nearMounted === 'prices') return;
-    nearMounted = 'prices';
-    var V = $('#nearView');
-    V.innerHTML = nearShell('prices',
-      { icon: '💰', title: '세차 시세표', sub: '전국 세차장 가격표 3,748곳을 유형별로 모은 절사평균과 대표 코스' },
-      '',
-      '<div id="prList"></div>' +
-      '<div class="gnote"><h4>읽는 법</h4><ul>' +
-      '<li>가격은 각 매장이 공개한 <b>가격표의 최저가</b> 기준입니다(코스 구성에 따라 실제 결제 금액은 다릅니다).</li>' +
-      '<li><b>평균가</b>는 상·하위 10%의 아주 싼·비싼 매장(극단값)을 빼고 계산한 평균입니다 — 초고가 디테일링 같은 값에 덜 흔들립니다.</li>' +
-      '<li><b>가운데 50%</b>는 값이 싼 쪽 25%~75% 구간 — “보통 이 정도”를 보여 줍니다.</li>' +
-      '<li>가격표가 없는 매장은 시세에서 빠져 있고, 지도 앱 가격은 바뀔 수 있습니다.</li>' +
-      '</ul><p class="src">출처 — 카카오·네이버 지도 플레이스 공개 가격표 3,748곳 · 2026-12-21 수집. <b>일반</b>·<b>기타</b> 유형은 성격이 섞여 있어 시세표에서 뺐습니다.</p></div>');
-    bindNearCommon(V);
+  /* ── 세차장 SEO 페이지 → 파츠픽 내 주변 찾기 (시·도·시군구·상호명으로 걸러 열기) ── */
+  function parseCWQuery(qs) {
+    try {
+      var p = new URLSearchParams(qs);
+      var sd = p.get('sido') || '';
+      if (!sd) return null;
+      return { sido: sd, sggu: p.get('sggu') || '', q: (p.get('q') || '').trim() };
+    } catch (e) { return null; }
   }
-  function prRender() {
-    if (NSUB !== 'prices') return;
-    var box = $('#prList');
-    if (!box) return;
-    if (!NI) {
-      box.innerHTML = '<div class="gempty">시세를 불러오는 중입니다…</div>';
-      nearIndex().then(function () { prRender(); });
-      return;
-    }
-    var P = NI.price || {}, order = ['셀프', '노터치', '자동', '주유소', '손세차', '디테일링', '스팀', '출장'];
-    var maxAll = 0;
-    order.forEach(function (t) { if (P[t] && P[t].max > maxAll) maxAll = P[t].max; });
-    var lg = function (v) { return Math.max(0.02, Math.log10(Math.max(1, v)) / Math.log10(Math.max(10, maxAll))); };
-    box.innerHTML = '<div class="npgrid">' + order.filter(function (t) { return P[t]; }).map(function (t) {
-      var d = P[t];
-      var avgVal = d.avg != null ? d.avg : d.median;
-      var bandL = lg(d.p25) * 100, bandW = Math.max(1.5, (lg(d.p75) - lg(d.p25)) * 100);
-      var avgL = lg(avgVal) * 100;
-      return '<div class="pcard">' +
-        '<div class="pc-h"><b>' + esc(t) + '</b><span class="pc-n">가격표 ' + nnum(d.stores) + '곳</span></div>' +
-        '<div class="pc-m"><span>평균가<small>극단값 제외</small></span><b>' + nnum(avgVal) + '원</b></div>' +
-        '<div class="pc-bar" aria-hidden="true"><i style="left:' + bandL.toFixed(1) + '%;width:' + bandW.toFixed(1) + '%"></i><u style="left:' + avgL.toFixed(1) + '%"></u></div>' +
-        '<div class="pc-l"><span>최저 ' + nnum(d.min) + '원</span><span>가운데 50% ' + nnum(d.p25) + '~' + nnum(d.p75) + '원</span><span>최고 ' + nnum(d.max) + '원</span></div>' +
-        (d.courses && d.courses.length ? '<p class="pc-c">많이 쓰는 코스 — ' + d.courses.map(esc).join(' · ') + '</p>' : '') +
-        '</div>';
-    }).join('') + '</div><p class="nearnote">가격표가 있는 세차장 ' + nnum(NI.carwash.priced) + '곳 중 유형별 집계입니다. <a href="#near/carwash">지역 세차장 찾기 →</a></p>';
+  function applyCWQuery(pq) {
+    if (!pq || !pq.sido || NSUB !== 'carwash') return;
+    CW.sido = pq.sido; CW.sggu = pq.sggu; CW.q = pq.q; CW.type = ''; CW.limit = 24;
+    if (CW.loadedSido !== pq.sido) { CW.rows = null; CW.loadedSido = ''; }
+    var sel = $('#cwSido'); if (sel) sel.value = pq.sido;
+    var qEl = $('#cwQ'); if (qEl) qEl.value = pq.q;
+    nearWash(pq.sido).then(function (rows) {
+      if (NSUB !== 'carwash' || !rows) return;
+      cwFillFilters(); cwRender();
+    });
   }
 
   /* ── 데이터 출처 시트 ────────────────────────────────── */
