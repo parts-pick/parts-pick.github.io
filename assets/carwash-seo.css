@@ -1,0 +1,84 @@
+/* 파츠픽 — 전국 세차장 SEO 페이지 보조 스타일 (assets/seo.css 위에 얹는다) */
+.cwpage .lead{margin:0 0 12px;font-size:13px;color:var(--ink2);line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 14px}
+.stat{background:rgba(7,19,33,.55);border:1px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0}
+.stat .k{font-size:11.5px;color:var(--sub);font-weight:700}
+.stat .v{margin-top:3px;font-size:16px;font-weight:800;color:#fff;line-height:1.3;overflow-wrap:anywhere}
+.stat .s{margin-top:2px;font-size:11px;color:var(--mute);overflow-wrap:anywhere}
+
+.sido-grid,.sg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.sidocard,.sgcard{display:block;background:rgba(15,37,68,.72);border:1px solid var(--line);border-radius:14px;padding:12px 13px;color:inherit;text-decoration:none;min-width:0;transition:border-color .14s,background .14s}
+.sidocard:hover,.sgcard:hover{border-color:var(--accent);background:rgba(19,45,84,.8);text-decoration:none}
+.sidocard b,.sgcard b{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:16px;color:#fff;font-weight:800;letter-spacing:-.01em}
+.sidocard b em,.sgcard b em{font-style:normal;font-size:13px;color:var(--blue);font-weight:800;white-space:nowrap}
+.sidocard>span,.sgcard>span{display:block;margin-top:4px;font-size:11.5px;color:var(--sub);overflow-wrap:anywhere}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 11px}
+.cwchip{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
+.cwchip b{margin-left:4px;color:var(--sub);font-weight:800}
+.cwchip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#fff}
+.cwchip[aria-pressed="true"] b{color:#dbeafe}
+.cwcount{margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap}
+.cwcount b{color:#fff}
+
+.cwlist{display:grid;gap:10px}
+.cwcard{background:rgba(15,37,68,.72);border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-width:0;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.cwcard[hidden]{display:none}
+.cwh{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;min-width:0}
+.cwh h3{margin:0;font-size:15.5px;font-weight:800;color:#fff;letter-spacing:-.01em;overflow-wrap:anywhere;min-width:0}
+.cwb{display:flex;flex-wrap:wrap;gap:4px}
+.cwt{display:inline-block;font-size:10.5px;font-weight:700;color:#bfe0ff;background:var(--blue-soft);border:1px solid rgba(59,130,246,.3);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.cwt.day{color:#9ff0d0;background:var(--green-soft);border-color:rgba(47,211,155,.3)}
+.cwa{margin:6px 0 0;font-size:12.5px;color:var(--sub);overflow-wrap:anywhere;line-height:1.5}
+.cwm{display:flex;flex-wrap:wrap;gap:4px 11px;align-items:center;margin-top:5px;font-size:12.5px;color:var(--ink2);min-width:0}
+.cwtel{color:#9ecbff;font-weight:700;white-space:nowrap}
+.cwtel:hover{color:#fff}
+.cwno{color:var(--mute);font-size:12px}
+.cwhours{color:var(--ink2);overflow-wrap:anywhere;min-width:0}
+.cwp{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px solid var(--line2);font-size:12.5px;min-width:0}
+.cwpmin{color:var(--ink2)}
+.cwpmin b{color:#ffd6b0;font-size:14.5px;font-weight:800}
+.cwprange{color:var(--sub);font-size:12px}
+.cwdet{flex:1 0 100%;font-size:12px;color:var(--sub);min-width:0;margin-top:6px}
+.cwdet summary{cursor:pointer;color:#9ecbff;font-weight:700;font-size:12px;padding:4px 0}
+.cwplist{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.cwplist li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line2);font-size:12px;min-width:0}
+.cwplist li:last-child{border-bottom:0}
+.cwplist span{min-width:0;overflow-wrap:anywhere;color:var(--ink2)}
+.cwplist b{color:#fff;white-space:nowrap;font-weight:700}
+.cwl{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.cwl a{font-size:11.5px;font-weight:700;border-radius:999px;padding:8px 11px;text-decoration:none;border:1px solid var(--line);color:var(--ink2);background:rgba(255,255,255,.04);white-space:nowrap;line-height:1}
+.cwl a:hover{text-decoration:none;filter:brightness(1.08)}
+.cwl a.cwsite{color:#fff;background:var(--blue-soft);border-color:rgba(59,130,246,.45)}
+.cwl a.cwnv{color:#fff;background:#03c75a;border-color:#03c75a}
+.cwl a.cwkk{color:#3c1e1e;background:#fee500;border-color:#fee500}
+.cwl a.cwhome{color:#ffe1c4;background:var(--orange-soft);border-color:rgba(251,146,60,.32)}
+
+.toprank{display:grid;gap:6px}
+.trrow{display:flex;align-items:center;gap:10px;background:rgba(15,37,68,.62);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+.trrow .rk{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#0b1e36;background:#8fd0ff}
+.trrow:nth-child(-n+3) .rk{background:#ffd166}
+.trm{flex:1 1 auto;min-width:0}
+.trm b{display:block;font-size:13.5px;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.trm b a{color:#fff}
+.trm em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);overflow-wrap:anywhere}
+.trrow .pr{flex:0 0 auto;font-size:13px;font-weight:800;color:#ffd6b0;white-space:nowrap}
+
+.gempty{background:rgba(15,37,68,.62);border:1px dashed var(--line);border-radius:14px;padding:22px 14px;text-align:center;color:var(--sub);font-size:13px;margin:10px 0 0}
+
+@media (max-width:900px){
+  .sido-grid,.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .sido-grid,.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .sidocard,.sgcard{padding:10px 11px;border-radius:12px}
+  .sidocard b,.sgcard b{font-size:14.5px}
+  .sidocard b em,.sgcard b em{font-size:12px}
+  .sidocard>span,.sgcard>span{font-size:11px}
+  .stat .v{font-size:14.5px}
+  .cwcard{padding:11px 11px 10px}
+  .cwcount{flex:1 0 100%;margin-left:0}
+  .cwchip{font-size:12px;padding:7px 10px}
+  .cwl a{padding:8px 10px}
+}
