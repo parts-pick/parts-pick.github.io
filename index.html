@@ -763,6 +763,33 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   .glist{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
+<!-- GA4 (통키픽) — 검증·자동화·봇·로컬 접속은 스크립트 자체를 불러오지 않음
+     제외: URL ?notrack / ?noview=1(→ localStorage pick_notrack='1'), localStorage pick_notrack==='1',
+           navigator.webdriver, 봇 UA, localhost·127.0.0.1·file: -->
+<script>
+(function () {
+  try {
+    var id = 'G-HVQRCSSXV3';
+    if (location.search.indexOf('notrack') !== -1 || location.search.indexOf('noview=1') !== -1) {
+      try { localStorage.setItem('pick_notrack', '1'); } catch (_) {}
+      return;
+    }
+    try { if (localStorage.getItem('pick_notrack') === '1') return; } catch (_) {}
+    if (navigator.webdriver === true) return;
+    if (/bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|headless/i.test(navigator.userAgent || '')) return;
+    var host = location.hostname;
+    if (location.protocol === 'file:' || !host || host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]') return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(s);
+  } catch (_) {}
+})();
+</script>
 </head>
 <body>
 <noscript>
@@ -3147,7 +3174,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261223-c', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261223-d', { updateViaCache: 'none' })
       .then(function(reg){ reg.update().catch(function(){}); })
       .catch(function(){});
   }
