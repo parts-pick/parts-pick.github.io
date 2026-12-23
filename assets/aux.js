@@ -79,7 +79,7 @@
   /* ══ 라우팅 ══════════════════════════════════════════════ */
   function auxId(id) {
     id = String(id || '');
-    if (id === 'near/gongim') return '';          /* 공임나라는 index.html 화면이 맡는다 */
+    if (id === 'near/gongim' || id.indexOf('near/gongim?') === 0) return '';   /* 공임나라는 index.html 화면이 맡는다 */
     return /^(near|helper|calc)(\/|\?|$)/.test(id) ? id : '';
   }
   function route(id) {
@@ -91,9 +91,17 @@
       /* 세차장 SEO 페이지의 ‘파츠픽 지도에서 보기’ — #near/carwash?sido=충남&sggu=서산시&q=상호명 */
       cwPendingQuery = (sub === 'carwash' && qs) ? parseCWQuery(qs) : null;
       var cwWasMounted = (sub === 'carwash' && nearMounted === 'carwash');
+      /* 서비스센터·검사소 SEO 페이지의 ‘파츠픽 지도에서 보기’ — #near/centers?sido=충남&sggu=서산시&q=상호명&brand=현대 */
+      var cenQ = (sub === 'centers' || sub === 'inspection') ? (qs ? parseCenQuery(qs) : null) : null;
+      if (sub === 'centers' || sub === 'inspection') {
+        cenPendingQuery = cenQ;
+        if (cenQ) setCenQueryState(sub, cenQ);
+      }
       show(NEAR); nearGo(sub); track('near-open');
       /* 이미 세차장 화면이 떠 있으면 mountCarwash 가 다시 돌지 않으므로(해시만 바뀐 이동) 여기서 바로 적용 */
       if (cwWasMounted && cwPendingQuery) { var pq0 = cwPendingQuery; cwPendingQuery = null; applyCWQuery(pq0); }
+      /* 서비스센터·검사소도 대상 데이터가 이미 있으면 해시 이동만으로 다시 걸러 준다(없으면 로딩 콜백이 적용) */
+      if (cenPendingQuery && nearMounted === sub && CEN) { var cpq0 = cenPendingQuery; cenPendingQuery = null; applyCenQueryUI(cpq0); }
       return true;
     }
     if (path === 'helper' || path.indexOf('helper/') === 0) {
@@ -118,6 +126,7 @@
   var NI = null, niLoad = null, CEN = null, cenLoad = null;
   var NSUB = 'hub', nearMounted = '';
   var cwPendingQuery = null;
+  var cenPendingQuery = null;
   var GEO = { lat: null, lng: null };
   var DOM6 = ['제네시스', '현대', '기아', 'KGM', '르노코리아', '쉐보레'];
   var BRANDS = DOM6.concat(['벤츠', 'BMW', 'MINI', '아우디', '폭스바겐', '볼보', '포르쉐', '렉서스', '토요타',
@@ -492,6 +501,38 @@
       '</article>';
   }
 
+  /* ── 서비스센터·검사소 SEO 페이지 → 파츠픽 내 주변 찾기 (시·도·시군구·검색어·브랜드로 걸러 열기) ── */
+  function parseCenQuery(qs) {
+    try {
+      var p = new URLSearchParams(qs);
+      var o = { sido: p.get('sido') || '', sggu: p.get('sggu') || '', q: (p.get('q') || '').trim(),
+        brand: p.get('brand') || '', dir: p.get('dir') || '', kind: p.get('kind') || '', test: p.get('test') || '' };
+      if (!o.sido && !o.q && !o.brand && !o.dir && !o.kind && !o.test) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function setCenQueryState(sub, pq) {
+    var insp = sub === 'inspection';
+    var st = insp ? IV : CV;
+    st.sido = pq.sido || ''; st.sggu = pq.sggu || ''; st.q = pq.q || ''; st.limit = 24;
+    if (insp) { IV.kind = pq.kind || ''; IV.test = pq.test || ''; }
+    else { CV.brand = pq.brand || ''; CV.dir = pq.dir || ''; }
+  }
+  function applyCenQueryUI(pq) {
+    if (!CEN) return;
+    if (pq) setCenQueryState(nearMounted, pq);
+    var insp = nearMounted === 'inspection';
+    if (nearMounted !== 'centers' && !insp) return;
+    var st = insp ? IV : CV;
+    cenFillStatic();
+    var qEl = $('#cvQ'); if (qEl) qEl.value = st.q || '';
+    var kEl = $('#cvKind'); if (kEl && insp) kEl.value = IV.kind || '';
+    var tEl = $('#cvTest'); if (tEl && insp) tEl.value = IV.test || '';
+    var bEl = $('#cvBrand'); if (bEl && !insp) bEl.value = CV.brand || '';
+    var dEl = $('#cvDir'); if (dEl && !insp) dEl.value = CV.dir || '';
+    cenRender();
+  }
+
   function cenRender() {
     if (NSUB !== 'centers' && NSUB !== 'inspection') return;
     if ($('#nearView').hidden) return;
@@ -506,6 +547,7 @@
       Promise.all([nearCenters(), nearIndex()]).then(function () {
         if (!CEN) { list.innerHTML = '<div class="gempty"><b>데이터를 불러오지 못했습니다</b>잠시 뒤 다시 시도해 주세요.</div>'; return; }
         cenFillStatic(); cenRender();
+        if (cenPendingQuery) { var pq = cenPendingQuery; cenPendingQuery = null; applyCenQueryUI(pq); }
       });
       return;
     }

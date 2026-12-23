@@ -1244,7 +1244,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <li>엔진오일은 점도보다 <b>규격(API SP·ILSAC GF-6·ACEA C2/C3 등)</b>이 우선입니다.</li>
       </ul>
     </details>
-    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-19 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다. · <a href="/carwash/">지역별 세차장 가격표·영업시간</a></p>
+    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-19 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다. · <a href="/carwash/">지역별 세차장 가격표·영업시간</a> · <a href="/gongim/">공임나라 지점·표준공임표</a> · <a href="/service/">공식 서비스센터</a> · <a href="/inspection/">자동차검사소</a> · <a href="/newcar/">신차 가격표</a> · <a href="/recalls/">자동차 리콜 조회</a> · <a href="/repair-parts/">순정 정비부품 품번</a></p>
   </div>
 </main>
 
@@ -2769,8 +2769,17 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       return;
     }
     if(window.Est && window.Est.hide) window.Est.hide();   /* 견적 화면을 벗어나면 견적 화면을 닫는다 */
-    if(id === 'gongim' || id === 'near/gongim'){
-      openGongim(null, id === 'near/gongim' ? 'near' : 'home');
+    if(id === 'gongim' || id.indexOf('near/gongim') === 0){
+      /* 지점 SEO 페이지의 ‘파츠픽 지도에서 보기’ — #near/gongim?sido=충남&sggu=서산시&q=상호명 */
+      const gq = id.indexOf('?');
+      if(gq >= 0){
+        try{
+          const p = new URLSearchParams(id.slice(gq + 1));
+          gm.sido = p.get('sido') || ''; gm.sggu = p.get('sggu') || ''; gm.q = (p.get('q') || '').trim(); gm.svc = ''; gm.limit = 24;
+          if($('#gmQ')) $('#gmQ').value = gm.q;
+        }catch(_){}
+      }
+      openGongim(null, id.indexOf('near/gongim') === 0 ? 'near' : 'home');
       return;
     }
     if(window.Aux && window.Aux.handles(id)){ window.Aux.route(id); return; }
@@ -3227,7 +3236,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 })();
 </script>
 <script src="assets/estimator.js?v=20261220b"></script>
-<script src="assets/aux.js?v=20261223c"></script>
+<script src="assets/aux.js?v=20261224a"></script>
 <script src="assets/recalls.js?v=20261221-c" defer></script>
 <script>
 /* ── 상단 고정 탭·필터의 기준선 ─────────────────────────────────
