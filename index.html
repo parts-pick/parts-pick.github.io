@@ -73,8 +73,8 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/estimator.css?v=20261222a">
-<link rel="stylesheet" href="assets/aux.css?v=20261224b">
+<link rel="stylesheet" href="assets/estimator.css?v=20261224a">
+<link rel="stylesheet" href="assets/aux.css?v=20261224c">
 <meta property="og:title" content="파츠픽 — 차종별 소모품·순정 품번 & 공임나라">
 <meta property="og:description" content="국산·수입 495모델 와이퍼·엔진오일·필터·타이어 규격과 순정 품번, 전국 공임나라 586지점 표준공임과 서비스센터·검사소·세차장 2만여 곳까지 한 화면에.">
 <meta property="og:type" content="website">
@@ -709,6 +709,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
 .gcard .lk{margin-top:8px;display:flex;gap:5px;flex-wrap:wrap}
 .gcard .lk a{flex:1 1 0;text-align:center;border:1px solid #dbe3ee;background:#fff;border-radius:9px;padding:6px 6px;font-size:11px;font-weight:700;color:var(--blue);white-space:nowrap}
 .gcard .lk a:active{background:#f4f8ff}
+.gcard .lk .gshare{flex:1 1 100%;min-height:34px;border:1px solid #dbe3ee;background:#f8fafc;border-radius:9px;font-size:11px;font-weight:700;color:#334155;padding:6px 6px}
 .gcard .lk a.off{color:#334155;border-color:#e6ecf4;background:#f8fafc}
 .gcard .lk a.naver,.gcard .lk a.kakao{display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .gcard .lk a.naver svg,.gcard .lk a.kakao svg{width:12px;height:12px;display:block;flex-shrink:0}
@@ -804,6 +805,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   <h3>주요 소모품 및 기능</h3>
   <p>와이퍼 규격, 엔진오일 점도와 용량, 오일필터·에어크리너·에어컨필터 순정 품번, 배터리 규격, 타이어 공기압, 점화플러그, 브레이크 패드·브레이크액, 미션오일, 냉각수, 구동벨트, 연료필터, 제조사 공식 교환주기, 전국 586개 공임나라 지점과 표준공임표(정가제), 출시 예정 신차 정보를 제공합니다.</p>
   <p>이 밖에 신차 견적과 취등록세·자동차세·월 할부 계산기, 인기 44차종 순정 정비부품(모비스 공식가·일부 품번 선등록), 주행거리 정비 알리미, 계기판 경고등 도감, 보험사 긴급출동 번호와 교통 과태료·범칙금표, 타이어 DOT 제조년월·공기압 가이드를 함께 제공합니다.</p>
+  <h3>운전자 도우미 · 계산기 정적 페이지</h3>
+  <p><a href="helper/warning-lights/">계기판 경고등 도감 41종</a> · <a href="helper/fines/">교통 과태료·범칙금표</a> · <a href="helper/emergency/">보험사 긴급출동 번호 13곳</a> · <a href="helper/tire/">타이어 DOT·적정 공기압 가이드</a> · <a href="calc/">자동차 취등록세·자동차세·할부 계산기</a> · <a href="recalls/">차종별 리콜 이력 190차종</a> · <a href="repair-parts/">차종별 순정 정비부품 44차종</a></p>
   <p>이 사이트는 JavaScript를 사용합니다. 브라우저에서 JavaScript를 켜면 차종별 소모품 규격과 순정 품번을 바로 조회할 수 있습니다.</p>
 <!-- nsAllModels:start -->
   <h3>전체 차종별 소모품 규격·순정 품번 페이지 (495개 모델)</h3>
@@ -999,6 +1002,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       <button class="back" id="backBtn">‹ 차종 고르기</button>
       <button class="favbtn" id="favBtn" type="button" aria-pressed="false">☆ 즐겨찾기</button>
       <button class="info" id="infoBtn">품번 확인 안내</button>
+      <button class="shbtn" id="detailShareBtn" type="button" aria-label="이 차종 페이지 공유">📤 공유</button>
     </div>
     <div class="genchips" id="genChips" hidden></div>
     <div class="est-link-wrap" id="estLinkWrap" hidden>
@@ -1116,6 +1120,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       <button class="est-back" id="estBack" type="button">‹ 뒤로</button>
       <button class="est-favbtn" id="estFavBtn" type="button" aria-pressed="false" hidden>☆ 찜하기</button>
       <span class="est-kicker">💰 신차 견적내기</span>
+      <button class="shbtn est-share" id="estShareBtn" type="button" hidden aria-label="이 신차 견적 공유">📤 공유</button>
     </div>
 
     <div id="estList">
@@ -1244,7 +1249,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <li>엔진오일은 점도보다 <b>규격(API SP·ILSAC GF-6·ACEA C2/C3 등)</b>이 우선입니다.</li>
       </ul>
     </details>
-    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-19 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다. · <a href="/carwash/">지역별 세차장 가격표·영업시간</a> · <a href="/gongim/">공임나라 지점·표준공임표</a> · <a href="/service/">공식 서비스센터</a> · <a href="/inspection/">자동차검사소</a> · <a href="/newcar/">신차 가격표</a> · <a href="/recalls/">자동차 리콜 조회</a> · <a href="/repair-parts/">순정 정비부품 품번</a></p>
+    <p class="copy-note">파츠픽(parts-pick.github.io) · 2026-12-24 기준 정리 · 이 페이지는 차주를 위한 참고 자료이며 제조사 공식 자료가 아닙니다. · <a href="/carwash/">지역별 세차장 가격표·영업시간</a> · <a href="/gongim/">공임나라 지점·표준공임표</a> · <a href="/service/">공식 서비스센터</a> · <a href="/inspection/">자동차검사소</a> · <a href="/newcar/">신차 가격표</a> · <a href="/recalls/">자동차 리콜 조회</a> · <a href="/repair-parts/">순정 정비부품 품번</a> · <a href="/helper/warning-lights/">계기판 경고등 도감</a> · <a href="/helper/fines/">교통 과태료·범칙금표</a> · <a href="/helper/emergency/">보험사 긴급출동</a> · <a href="/helper/tire/">타이어 DOT·공기압</a> · <a href="/calc/">취등록세·자동차세·할부 계산기</a></p>
   </div>
 </main>
 
@@ -1385,6 +1390,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       else if (t.closest('a.sbtn')) { window.trackCar('coupang-click'); window.trackCar('oil-set-click'); }
       else if (t.closest('.tire-chip')) window.trackCar('tire-size-pick');
       else if (t.closest('a.ghost-link') || t.closest('a.prod')) window.trackCar('coupang-click');
+      else if (t.closest('a[data-coupang], a[href*="link.coupang.com"]')) window.trackCar('coupang-click');
       else if (t.closest('#copyAllBtn') || t.closest('.copy')) window.trackCar('copy-click');
     });
   } catch (_) { window.trackCar = noop; }
@@ -1986,6 +1992,8 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       ? `수입차는 <b>OEM 품번</b>과 <b>만필터(MANN) 표준 품번</b>을 함께 표기합니다. 연식·엔진에 따라 달라지니 차대번호(VIN)로 확인하세요.`
       : `엔진·트림을 고르면 규격과 <b>현대모비스 순정 품번</b>이 바뀝니다. ${m.trims.length>1?'아래 칩에서 연료를 확인하세요.':''}`;
     applyDetailPhoto(m);
+    const dshare = $('#detailShareBtn');
+    if (dshare) dshare.onclick = () => { if (window.PPShare) window.PPShare({ url: location.origin + '/cars/' + m.id + '.html', title: m.maker + ' ' + m.name + (codeDup(m) ? '' : ' ' + m.code) + ' 소모품 규격·순정 품번 | 파츠픽', text: m.name + ' 와이퍼·엔진오일·필터 규격과 순정 품번 — 파츠픽' }); };
 
     $('#trimRow').innerHTML = m.trims.map((tr,i)=>`
       <button class="trim" data-i="${i}" aria-pressed="${i===curTrim}">
@@ -2564,6 +2572,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
         <a href="${esc(s.url || ('https://www.gongim.com/location/' + s.id))}" target="_blank" rel="noopener">공식 지점·예약</a>
         <a class="naver" href="${nv}" target="_blank" rel="noopener">${N_BTN_ICO.naver}네이버지도</a>
         <a class="kakao" href="${kk}" target="_blank" rel="noopener">${N_BTN_ICO.kakao}카카오맵</a>
+        <button type="button" class="shbtn gshare" data-share-gim="${esc(s.name)}" aria-label="${esc(s.name)} 지점 공유">📤 공유</button>
       </div>
     </article>`;
   }
@@ -2583,6 +2592,17 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       (gm.sggu ? ` ${esc(gm.sggu)}` : '') + (gm.svc ? ` · ${esc(gm.svc)}` : '');
     list.innerHTML = part.length ? part.map(gimCard).join('')
       : '<div class="gempty"><b>조건에 맞는 지점이 없습니다</b>시·도나 서비스 필터를 바꿔 보세요.</div>';
+    $$('#gmList .gshare').forEach(b=>{
+      b.onclick = ()=>{
+        if (!window.PPShare) return;
+        const nm = b.dataset.shareGim || '';
+        window.PPShare({
+          url: location.origin + '/#near/gongim?sido=' + encodeURIComponent(gm.sido || '') + '&sggu=' + encodeURIComponent(gm.sggu || '') + '&q=' + encodeURIComponent(nm),
+          title: nm + ' 공임나라 지점 — 파츠픽',
+          text: '공임나라 지점 위치·전화·표준공임 — 파츠픽'
+        });
+      };
+    });
     const more = $('#gmMore');
     more.hidden = res.length <= part.length;
     more.textContent = `더 보기 (${part.length}/${res.length}곳)`;
@@ -3178,12 +3198,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     navigator.serviceWorker.addEventListener('controllerchange', function(){
       if (!hadController) return;
       try {
-        if (sessionStorage.getItem('pp_sw_reloaded_20261221e') === '1') return;
-        sessionStorage.setItem('pp_sw_reloaded_20261221e', '1');
+        if (sessionStorage.getItem('pp_sw_reloaded_20261224seo2') === '1') return;
+        sessionStorage.setItem('pp_sw_reloaded_20261224seo2', '1');
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261224-b', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261224-seo2', { updateViaCache: 'none' })
       .then(function(reg){ reg.update().catch(function(){}); })
       .catch(function(){});
   }
@@ -3235,9 +3255,45 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') modal.classList.remove('open'); });
 })();
 </script>
-<script src="assets/estimator.js?v=20261220b"></script>
-<script src="assets/aux.js?v=20261224b"></script>
+<script src="assets/estimator.js?v=20261224a"></script>
+<script src="assets/aux.js?v=20261224c"></script>
 <script src="assets/recalls.js?v=20261221-c" defer></script>
+<script>
+/* ── 공유하기 (네이티브 공유 시트 → 미지원/PC는 링크 복사 + 토스트) ── */
+window.PPShare = function (opts) {
+  opts = opts || {};
+  var url = opts.url || location.href;
+  var title = opts.title || document.title;
+  var text = opts.text || '';
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) { alert(msg); return; }
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { t.classList.remove('on'); }, 2200);
+  }
+  function fallbackCopy() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy'); ta.remove();
+      showToast(ok ? '링크가 복사됐어요' : '복사가 막혀 있습니다 — 주소창의 링크를 복사하세요');
+    } catch (e) { showToast('복사가 막혀 있습니다 — 주소창의 링크를 복사하세요'); }
+  }
+  try { if (window.trackCar) window.trackCar('share-click'); } catch (e) {}
+  if (navigator.share) {
+    navigator.share({ title: title, text: text, url: url }).catch(function () {});
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () { showToast('링크가 복사됐어요'); }).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+};
+</script>
 <script>
 /* ── 상단 고정 탭·필터의 기준선 ─────────────────────────────────
    sticky .searchbar의 실제 높이를 --pp-sticky-top에 넣는다. 견적 화면처럼

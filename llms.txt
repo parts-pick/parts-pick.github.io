@@ -1,0 +1,72 @@
+# 파츠픽 (Parts-Pick)
+
+> 국산·수입 25개 브랜드 495개 차종의 소모품 규격·순정 품번·제조사 공식 교환주기, 신차 가격표, 공임나라·서비스센터·검사소·세차장 찾기, 자동차 리콜·순정 정비부품, 계기판 경고등·교통 과태료·긴급출동·타이어 가이드와 취등록세·자동차세·할부 계산기를 한 곳에 모은 무료 자동차 생활 정보 사이트.
+
+사이트: https://parts-pick.github.io/ · 언어: 한국어(ko-KR) · 갱신 기준일: 2026-12-24 · 전체 사이트맵: https://parts-pick.github.io/sitemap.xml (2,024 URL)
+
+## 공식 데이터 범위 (2026-12-24 기준)
+
+- 차종 소모품 도감: 25개 브랜드(국산 6 · 수입 19) · 495개 모델 · 트림별 와이퍼/엔진오일/오일필터/에어크리너/에어컨필터/배터리/타이어·공기압/점화플러그/브레이크/변속기·냉각수/구동벨트/연료필터 규격과 순정(OEM) 품번, 제조사 공식 취급설명서·정비 주기표 기준 교환주기
+- 차종별 정적 페이지: `/cars/{차종id}.html` 495장 (예: /cars/avante-cn7.html)
+- 신차 가격표·견적: 256개 모델 (`/newcar/`, `/newcar/{slug}/`) — 제조사 공식 견적의 차량 가격(부가세 포함, 세제혜택 반영 전)
+- 공임나라: 전국 586개 지점 + 표준공임표 3종 448행 (`/gongim/`, `/gongim/labor/`)
+- 공식 서비스센터: 3,489곳 (`/service/`)
+- 자동차검사소: 2,039곳 (`/inspection/`)
+- 세차장: 전국 19,383곳, 지역별 286개 SEO 페이지 (`/carwash/`)
+- 자동차 리콜: 190차종 · 724건 (`/recalls/`, 차종별 `/recalls/{차종id}.html`) — 한국교통안전공단 자동차결함 리콜현황 공공데이터(기준일 2025-12-31, 공개 기간 2025-01-02 ~ 2025-12-22)
+- 순정 정비부품: 현대모비스 A/S부품 간단검색 기준 44차종 · 453개 부품군 · 747개 항목 (`/repair-parts/`, 차종별 `/repair-parts/{차종id}.html`) — 이 중 33개 항목은 해외 카탈로그(SoloCatalog) 선등록으로 가격 예정
+- 운전자 도우미 정적 페이지:
+  - 계기판 경고등 도감 41종 (`/helper/warning-lights/`, 개별 `/helper/warning-lights/{id}.html`) — 빨강 9 · 노랑 25 · 초록 5 · 파랑 2
+  - 교통 과태료·범칙금표 25개 항목 (`/helper/fines/`) — 승용차 기준, 도로교통법 시행령 별표 6·별표 8·시행규칙 별표 28
+  - 보험사 긴급출동·사고접수 번호 13곳 (`/helper/emergency/`) — 119·112·한국도로공사 포함
+  - 타이어 DOT 제조년월·적정 공기압 가이드 (`/helper/tire/`) — 495개 모델 공기압 링크
+- 계산기 정적 페이지: `/calc/`, `/calc/acquisition-tax/`(취득세), `/calc/car-tax/`(자동차세), `/calc/installment/`(할부) — 2026년 현행 지방세법·지방세특례제한법 기준
+- 출시 예정 신차: `/` 첫 화면(매주 일요일 갱신) · 주행거리 정비 알리미·유류비·검사 기간 계산은 `/#helper`
+
+## 주요 허브 URL
+
+- 첫 화면(차종 검색·4대 메뉴): https://parts-pick.github.io/
+- 차종 소모품 예시: https://parts-pick.github.io/cars/avante-cn7.html
+- 신차 가격표: https://parts-pick.github.io/newcar/
+- 세차장: https://parts-pick.github.io/carwash/
+- 공임나라: https://parts-pick.github.io/gongim/ · 표준공임표: https://parts-pick.github.io/gongim/labor/
+- 공식 서비스센터: https://parts-pick.github.io/service/
+- 자동차검사소: https://parts-pick.github.io/inspection/
+- 자동차 리콜 조회: https://parts-pick.github.io/recalls/
+- 순정 정비부품: https://parts-pick.github.io/repair-parts/
+- 계기판 경고등 도감: https://parts-pick.github.io/helper/warning-lights/
+- 교통 과태료·범칙금표: https://parts-pick.github.io/helper/fines/
+- 보험사 긴급출동 번호: https://parts-pick.github.io/helper/emergency/
+- 타이어 DOT·공기압 가이드: https://parts-pick.github.io/helper/tire/
+- 계산기 허브: https://parts-pick.github.io/calc/
+  - 취득세: https://parts-pick.github.io/calc/acquisition-tax/
+  - 자동차세: https://parts-pick.github.io/calc/car-tax/
+  - 할부: https://parts-pick.github.io/calc/installment/
+
+## 대표 차종 (소모품 규격 페이지)
+
+현대 아반떼 CN7(/cars/avante-cn7.html) · 쏘나타 DN8(/cars/sonata-dn8.html) · 그랜저 GN7(/cars/grandeur-gn7.html) · 싼타페 MX5(/cars/santafe-mx5.html) · 투싼 NX4(/cars/tucson-nx4.html) · 팰리세이드 LX2(/cars/palisade-lx2.html) · 코나 SX2(/cars/kona-sx2.html) · 아이오닉 5 NE1(/cars/ioniq5-ne1.html) · 아이오닉 6 CE1(/cars/ioniq6-ce1.html) · 캐스퍼 일렉트릭(/cars/casper-ev.html)
+기아 쏘렌토 MQ4(/cars/sorento-mq4.html) · 스포티지 NQ5(/cars/sportage-nq5.html) · K5 DL3(/cars/k5-dl3.html) · K8 GL3(/cars/k8-gl3.html) · 카니발 KA4(/cars/carnival-ka4.html) · 셀토스 SP2(/cars/seltos-sp2.html) · EV6 CV1(/cars/ev6-cv1.html) · EV9 MV1(/cars/ev9-mv1.html)
+제네시스 G80 RG3(/cars/g80-rg3.html) · GV70 JK1(/cars/gv70-jk1.html) · GV80 JX1(/cars/gv80-jx1.html) · GV90(/cars/gv90.html)
+수입: BMW 5시리즈 G30(/cars/bmw-5-g30.html) · 벤츠 E클래스 W213(/cars/benz-e-w213.html) · 아우디 A6 C8(/cars/audi-a6-c8.html) · 테슬라 모델 3(/cars/tesla-model3.html) · 모델 Y(/cars/tesla-modely.html) · 볼보 XC60(/cars/volvo-xc60.html) · 토요타 캠리 XV70(/cars/toyota-camry.html) · BYD 아토 3(/cars/byd-atto3.html)
+
+## 데이터 출처
+
+- 순정 품번·정비부품: 현대모비스 A/S부품 간단검색(mobis-as.com, 직영점 기준 판매가·부가세 포함) + SoloCatalog(solocatalog.com) 선등록 품번 · 수입차는 MANN-FILTER 공식 카탈로그·제조사 부품 카탈로그 교차 확인
+- 교환주기: 각 제조사 공식 취급설명서·정비 주기표(통상 조건) — `data/intervals.json`
+- 와이퍼: 와이퍼 제조사(KBWS) 차량 조견표 · 배터리: 한국아트라스BX AGM 적용차종표
+- 리콜: 한국교통안전공단 자동차결함 리콜현황 공공데이터포털(data.go.kr) · 실제 대상 확인은 자동차리콜센터(car.go.kr) 차대번호(VIN) 조회
+- 세차장·서비스센터·검사소: 카카오·네이버 지도 공개 정보, 현대·기아 공식 네트워크 검색, 한국교통안전공단 지정정비사업자 공개 데이터
+- 경고등·과태료·긴급출동·타이어 가이드: 각 차종 취급설명서 경고등 표, 도로교통법 시행령 별표 6·별표 8·시행규칙 별표 28, 보험사 공개 ARS 번호
+- 세율·감면: 2026년 현행 지방세법·지방세특례제한법
+
+## 주의사항
+
+- 이 사이트의 모든 정보는 차주를 위한 참고 자료이며 제조사·정부·보험사의 공식 자료가 아닙니다.
+- 순정 품번·규격·가격은 연식·엔진·트림·사양에 따라 달라질 수 있으니 차대번호(VIN)로 한 번 더 확인하세요.
+- 순정 정비부품 가격은 현대모비스 직영점 기준 판매가(부가세 포함)이며 구입처·시점에 따라 다릅니다. "가격 예정"으로 표시된 항목은 품번만 선등록된 상태로 원화 가격이 아직 확인되지 않았습니다. 지어낸 가격은 어디에도 없습니다.
+- 확인되지 않은 값은 추측하지 않고 "확인 필요"로 표시합니다.
+- 공기압은 운전석 B필러(문 기둥) 라벨과 취급설명서가 최종 기준입니다.
+- 리콜 대상 여부는 자동차리콜센터(car.go.kr)에서 차대번호(VIN)로 확인하는 것이 정확합니다.
+- 경고등·과태료·세금·할부 수치는 참고용이며, 실제 부과·고지·견적은 관할 기관·판매사 안내를 따릅니다.
+- 쿠팡 링크가 있는 페이지는 쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있습니다.

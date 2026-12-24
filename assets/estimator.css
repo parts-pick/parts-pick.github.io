@@ -491,3 +491,7 @@ body.est-modal-open .em-mini{display:none!important}
 .est-modal .axinc b{display:block;font-size:12px;font-weight:800;color:var(--ink);line-height:1.4}
 .est-modal .axinc p{margin:1px 0 0;font-size:11.5px;line-height:1.55;color:var(--sub)}
 .est-modal .axnote{margin:11px 0 0;font-size:10.5px;line-height:1.5;color:var(--mute)}
+
+/* ── 신차 견적 공유 버튼 (2026-12-24) ───────────────────── */
+#estShareBtn{flex:0 0 auto;min-height:36px;margin-left:2px}
+@media (max-width:380px){ #estShareBtn{padding:6px 9px;font-size:11.5px} }

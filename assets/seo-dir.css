@@ -297,3 +297,143 @@ footer.foot p{margin:4px 0}
   header.top,.topnav,.seo-cta,.searchbox,.filters{display:none}
   .hero,.dcard,.sidocard,.sgcard,.tw{box-shadow:none}
 }
+
+/* ── 2026-12-24 추가: 공유·토스트·경고등·계산기·교차 링크 ── */
+.top-share{
+  font:inherit; font-size:12.5px; font-weight:700; min-height:44px; min-width:44px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:0 12px;
+  border-radius:999px; white-space:nowrap; line-height:1; cursor:pointer; text-decoration:none;
+  color:#dbe7f7; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22);
+}
+.top-share:hover{background:rgba(255,255,255,.16); text-decoration:none}
+.top-share svg{width:14px; height:14px; flex:0 0 auto}
+.seo-toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%, 14px); z-index:200;
+  background:rgba(15,23,42,.94); color:#fff; font-size:13px; font-weight:700;
+  padding:11px 16px; border-radius:999px; box-shadow:0 8px 24px rgba(15,37,68,.3);
+  opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; max-width:88vw; text-align:center;
+}
+.seo-toast.on{opacity:1; transform:translate(-50%, 0)}
+.sharebtn{
+  font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; min-height:40px;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:8px 14px;
+  border-radius:999px; color:var(--blue-dark); background:var(--blue-soft); border:1px solid var(--blue-line);
+  white-space:nowrap; line-height:1; text-decoration:none;
+}
+.sharebtn:hover{background:#dbe8fe; text-decoration:none}
+.sharebtn svg{width:15px; height:15px; flex:0 0 auto}
+.share-row{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:10px}
+.xref{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.xref a{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
+  border-radius:12px; padding:11px 12px; text-decoration:none; color:inherit; min-width:0; box-shadow:var(--shadow-sm)}
+.xref a:hover{border-color:#bcd0f5; background:#fbfdff; text-decoration:none}
+.xref .ic{width:32px; height:32px; border-radius:9px; background:var(--blue-soft); display:grid; place-items:center; font-size:16px; flex:0 0 auto}
+.xref b{display:block; font-size:13px; font-weight:800; color:var(--ink); overflow-wrap:anywhere}
+.xref span{display:block; font-size:11px; color:var(--sub); margin-top:1px; overflow-wrap:anywhere}
+.xref .arw{margin-left:auto; color:var(--mute); font-size:16px; flex:0 0 auto}
+
+/* 계기판 경고등 도감 */
+.lmgrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.lampcard{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 6px 9px;
+  color:var(--ink); text-decoration:none; min-width:0; min-height:104px; box-shadow:var(--shadow-sm);
+  transition:border-color .14s, box-shadow .14s, background .14s; text-align:center}
+.lampcard:hover{border-color:#bcd0f5; background:#fbfdff; box-shadow:var(--shadow); text-decoration:none}
+.lampcard svg{width:40px; height:40px; flex:0 0 auto}
+.lampcard span{font-size:11.5px; font-weight:700; line-height:1.3; color:var(--ink2); overflow-wrap:anywhere}
+.lamp-red{color:#dc2626}
+.lamp-amber{color:#d97706}
+.lamp-green{color:#0f9d76}
+.lamp-blue{color:#2563eb}
+.lm-hero{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.lm-hero .lamp-svg{width:76px; height:76px; flex:0 0 auto; padding:12px; border-radius:16px; background:var(--card2); border:1px solid var(--line)}
+.lm-hero h1{margin:0}
+.lm-hero .lm-col{min-width:0; flex:1 1 220px}
+.lm-dl{display:grid; gap:8px; margin:0}
+.lm-dl .row{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 13px; box-shadow:var(--shadow-sm)}
+.lm-dl dt{font-size:11.5px; font-weight:800; color:var(--blue-dark); letter-spacing:.01em}
+.lm-dl dd{margin:4px 0 0; font-size:13.5px; color:var(--ink2); line-height:1.65; overflow-wrap:anywhere}
+.drive{display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:800; padding:4px 10px; border-radius:999px}
+.drive.stop{color:#b91c1c; background:var(--red-soft); border:1px solid var(--red-line)}
+.drive.care{color:#9a3412; background:var(--orange-soft); border:1px solid var(--orange-line)}
+.drive.ok{color:#0f766e; background:var(--green-soft); border:1px solid var(--green-line)}
+.bdg{display:inline-block; font-size:10.5px; font-weight:800; border-radius:999px; padding:2px 8px; white-space:nowrap}
+.bdg.red{color:#b91c1c; background:var(--red-soft); border:1px solid var(--red-line)}
+.bdg.amber{color:#9a3412; background:var(--orange-soft); border:1px solid var(--orange-line)}
+.bdg.green{color:#0f766e; background:var(--green-soft); border:1px solid var(--green-line)}
+.bdg.blue{color:var(--blue-dark); background:var(--blue-soft); border:1px solid var(--blue-line)}
+.bdg.gray{color:var(--ink2); background:#f1f4f8; border:1px solid var(--line)}
+
+/* 타이어 DOT · 공기압 */
+.dotbox{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-start; margin-top:10px}
+.dotbox input{font:inherit; font-size:20px; font-weight:800; letter-spacing:.12em; width:128px; min-height:48px; text-align:center;
+  border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); padding:6px 10px}
+.dotres{flex:1 1 220px; min-width:0; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; color:var(--ink2); line-height:1.6}
+.dotres b{color:var(--ink); font-size:14.5px}
+.dotres p{margin:3px 0 0}
+
+/* 긴급출동 */
+.insgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:10px}
+.inscard{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 12px; min-width:0; box-shadow:var(--shadow-sm)}
+.inscard b{display:block; font-size:13.5px; font-weight:800; color:var(--ink); overflow-wrap:anywhere}
+.inscard em{display:block; font-style:normal; font-size:11.5px; color:var(--sub); margin-top:2px; overflow-wrap:anywhere}
+.inscard a{display:inline-flex; align-items:center; justify-content:center; margin-top:8px; width:100%; min-height:40px;
+  border-radius:10px; background:var(--blue-soft); border:1px solid var(--blue-line); color:var(--blue-dark);
+  font-weight:800; font-size:13.5px; text-decoration:none; white-space:nowrap}
+.inscard a:hover{background:#dbe8fe; text-decoration:none}
+.inscard.hot{border-color:var(--red-line); background:#fff8f8}
+.inscard.hot a{background:var(--red-soft); border-color:var(--red-line); color:#b91c1c}
+.steps{margin:8px 0 0; padding:0; list-style:none; display:grid; gap:8px; counter-reset:st}
+.steps li{position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 13px 11px 44px; font-size:12.5px; color:var(--ink2); line-height:1.65; box-shadow:var(--shadow-sm)}
+.steps li::before{counter-increment:st; content:counter(st); position:absolute; left:12px; top:10px; width:24px; height:24px; border-radius:50%;
+  background:var(--navy); color:#fff; font-size:12px; font-weight:800; display:grid; place-items:center}
+.steps li b{display:block; color:var(--ink); font-size:13.5px; margin-bottom:2px}
+.warnbox{background:var(--orange-soft); border:1px solid var(--orange-line); border-radius:12px; padding:11px 13px; font-size:12.5px; color:#9a3412; line-height:1.65}
+.warnbox b{color:#7c2d12}
+.warnbox ul{margin:5px 0 0; padding-left:17px}
+
+/* 계산기 랜딩 */
+.calcgrid2{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px}
+.calccard{display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px; text-decoration:none; color:inherit; min-width:0; box-shadow:var(--shadow-sm)}
+.calccard:hover{border-color:#bcd0f5; box-shadow:var(--shadow); text-decoration:none}
+.calccard .ic{font-size:22px}
+.calccard b{display:block; margin-top:5px; font-size:14.5px; font-weight:800; color:var(--ink)}
+.calccard span{display:block; margin-top:3px; font-size:11.5px; color:var(--sub); line-height:1.5}
+.calccard em{display:inline-block; margin-top:8px; font-style:normal; font-size:12px; font-weight:800; color:var(--blue-dark)}
+.exbox{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 13px; box-shadow:var(--shadow-sm); margin-top:9px}
+.exbox h3{margin:0 0 6px; font-size:13.5px; font-weight:800; color:var(--ink)}
+.exrow{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12.5px; color:var(--ink2)}
+.exrow:last-child{border-bottom:0}
+.exrow b{color:var(--ink); font-weight:800; white-space:nowrap}
+.exrow.tot{border-top:2px solid var(--line); margin-top:3px; padding-top:8px; font-weight:800; color:var(--ink)}
+.formula{font-family:var(--mono); font-size:12px; background:#f1f4f8; border:1px solid var(--line); border-radius:10px; padding:9px 11px; color:var(--ink2); overflow-x:auto; white-space:nowrap; margin-top:8px}
+.tblnote{margin:7px 2px 0; font-size:11.5px; color:var(--sub); line-height:1.55}
+
+/* 정비부품 개별 페이지 */
+.rpitem{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:11px 12px; min-width:0; box-shadow:var(--shadow-sm)}
+.rpitem .nm{display:block; font-size:13px; font-weight:700; color:var(--ink); overflow-wrap:anywhere}
+.rpitem .sq{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px}
+.rpitem code{font-family:var(--mono); font-size:13px; font-weight:800; color:var(--blue-dark); background:var(--blue-soft); border:1px solid var(--blue-line); border-radius:7px; padding:3px 7px; letter-spacing:.01em}
+.rpitem .pr{font-size:13px; font-weight:800; color:var(--ink)}
+.rpitem .cp{font:inherit; font-size:12px; font-weight:800; cursor:pointer; min-height:34px; padding:6px 11px; border-radius:999px;
+  border:1px solid var(--line); background:#f8fafc; color:var(--ink2)}
+.rpitem .cp:active{background:#eef2f7}
+.pending{display:inline-block; font-size:11px; font-weight:800; color:#9a3412; background:var(--orange-soft); border:1px solid var(--orange-line); border-radius:999px; padding:3px 9px}
+.rphd{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px}
+.rphd h1{margin:6px 0 2px}
+
+@media (max-width:900px){
+  .lmgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .insgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calcgrid2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .lmgrid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+  .lampcard{padding:9px 4px 8px; min-height:92px}
+  .lampcard svg{width:34px; height:34px}
+  .lampcard span{font-size:10.5px}
+  .xref{grid-template-columns:minmax(0,1fr)}
+  .insgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lm-hero .lamp-svg{width:64px; height:64px; padding:10px}
+  .top-share{padding:0 10px; font-size:12px}
+}

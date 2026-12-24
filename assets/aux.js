@@ -57,6 +57,22 @@
     return '<a class="' + (cls || 'cg') + '" href="' + esc(coupang(q)) + '" target="_blank" ' +
       'rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">' + esc(label) + '</a>';
   }
+  /* 공유하기 — 본 사이트 window.PPShare(네이티브 공유 시트 → 링크 복사 토스트)를 쓰고,
+     없으면 직접 처리한다. 추적 이벤트는 window.trackCar('share-click'). */
+  function sharePage(url, title, text) {
+    function done(msg) { toast(msg || '링크가 복사됐어요'); }
+    try { if (window.trackCar) window.trackCar('share-click'); } catch (e) {}
+    if (window.PPShare) { window.PPShare({ url: url, title: title, text: text || '' }); return; }
+    if (navigator.share) {
+      navigator.share({ title: title || document.title, text: text || '', url: url }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done('링크가 복사됐어요'); }, function () { copyText(url, '링크가 복사됐어요'); });
+    } else {
+      copyText(url, '링크가 복사됐어요');
+    }
+  }
 
   var NEAR = $('#nearSec'), HE = $('#helperSec'), CA = $('#calcSec');
   var VIEWS = [NEAR, HE, CA].filter(Boolean);
@@ -831,7 +847,14 @@
     h += mapLk(r.name, r.addr, r.lat, r.lng);
     if (r.home) h += '<a class="nsh-home" href="' + esc(r.home) + '" target="_blank" rel="noopener nofollow">매장 홈페이지·SNS 열기 →</a>';
     h += '<p class="nsh-src">주소·전화·영업시간·가격표는 카카오·네이버 지도 공개 정보(2026-12-21 기준)입니다. 방문 전에 전화로 확인하세요.</p>';
+    h += '<div class="nsh-share-row"><button class="shbtn" type="button" id="cwShareBtn" aria-label="이 세차장 공유">📤 공유</button></div>';
     sheetOpen(h);
+    var csb = $('#cwShareBtn');
+    if (csb) csb.onclick = function () {
+      sharePage(location.origin + '/#near/carwash?sido=' + encodeURIComponent(CW.sido || '') +
+        '&sggu=' + encodeURIComponent(CW.sggu || '') + '&q=' + encodeURIComponent(r.name),
+        r.name + ' 세차장 — 파츠픽', '세차장 위치·전화·가격표 — 파츠픽');
+    };
   }
 
   /* ── 세차장 SEO 페이지 → 파츠픽 내 주변 찾기 (시·도·시군구·상호명으로 걸러 열기) ── */
@@ -903,7 +926,8 @@
         '<div class="backbar"><button class="back" id="helperBack" type="button">‹ 처음으로</button></div>' +
         '<div id="helperHome">' +
         '  <div class="hubhead"><span class="ic">🚨</span><div><h2>운전자 필수 도우미</h2>' +
-        '  <p>차가 이상할 때, 사고가 났을 때, 벌금이 궁금할 때 바로 꺼내 쓰는 8가지.</p></div></div>' +
+        '  <p>차가 이상할 때, 사고가 났을 때, 벌금이 궁금할 때 바로 꺼내 쓰는 8가지.</p></div>' +
+        '  <button type="button" class="shbtn hub-share" id="helperShareBtn" aria-label="운전자 도우미 공유">📤 공유</button></div>' +
         '  <div class="hgrid" id="helperGrid"></div>' +
         '</div>' +
         '<div id="toolMaint" hidden></div><div id="toolInspect" hidden></div><div id="toolFuel" hidden></div>' +
@@ -920,6 +944,10 @@
         if (b) PPNavGo('#helper/' + b.dataset.tool);
       });
       $('#helperBack').addEventListener('click', function () { PPNavBack(); });
+      var hsb = $('#helperShareBtn');
+      if (hsb) hsb.addEventListener('click', function () {
+        sharePage(location.origin + '/#helper', '파츠픽 운전자 필수 도우미', '정비 알리미·경고등·과태료·긴급출동·타이어 가이드 — 파츠픽');
+      });
     }
   }
 
@@ -2526,7 +2554,8 @@
         '<div class="rp"><div class="hd"><span class="ic">🔩</span><div>' +
         '<h3>' + (rpAllPending ? '순정 정비부품 · 품번 선등록' : '순정 정비부품 · 모비스 공식가') + '</h3>' +
         '<p>' + esc(d.maker + ' ' + d.label) + ' 기준 · ' + rpSub + '</p></div>' +
-        '<span class="cnt">' + rpAllItems + '개 품번' + (rpHasPending ? ' (가격 예정 ' + rpPending + ')' : '') + '</span></div>' +
+        '<span class="cnt">' + rpAllItems + '개 품번' + (rpHasPending ? ' (가격 예정 ' + rpPending + ')' : '') + '</span>' +
+        '<button class="shbtn rp-share" type="button" data-rp-share="1" aria-label="순정 정비부품 공유">📤 공유</button></div>' +
         '<div class="fchips">' + groups.map(function (g) {
           return '<button type="button" data-g="' + esc(g.id) + '" aria-pressed="' + (rpState.group === g.id ? 'true' : 'false') + '">' + esc(g.label) + '</button>';
         }).join('') + '</div>' +
@@ -2561,6 +2590,11 @@
         rpRender(model, trim);
         var q2 = $('#rpQ'); if (q2) { q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); }
       });
+      var rpsb = box.querySelector('[data-rp-share]');
+      if (rpsb) rpsb.onclick = function () {
+        sharePage(location.origin + '/repair-parts/' + encodeURIComponent(model.id) + '.html',
+          model.maker + ' ' + model.name + ' 순정 정비부품 — 파츠픽', '순정 정비부품 품번·가격 — 파츠픽');
+      };
       $$('#rpBlock .prow .cp').forEach(function (b) {
         b.onclick = function () { copyText(b.dataset.no, b.dataset.no + ' 복사 완료'); };
       });

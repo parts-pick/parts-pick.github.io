@@ -476,6 +476,7 @@
       $('#estBar').hidden = true;
       if ($('#estCmpBar')) $('#estCmpBar').hidden = true;
       var fb = $('#estFavBtn'); if (fb) fb.hidden = false;
+      var esb = $('#estShareBtn'); if (esb) esb.hidden = false;
       window.scrollTo({ top: 0, behavior: 'instant' });   /* 목록 아래에서 차를 눌러도 새 화면은 맨 위부터 */
       vTouched = false;
       showModelHead(entry);
@@ -2096,6 +2097,7 @@
     var mini = $('#emMini');
     if (mini) mini.hidden = true;
     var fb = $('#estFavBtn'); if (fb) fb.hidden = true;
+    var esb = $('#estShareBtn'); if (esb) esb.hidden = true;
     $('#estList').hidden = false;
     $('#estModel').hidden = true;
     $('#estBar').hidden = true;
@@ -2131,6 +2133,13 @@
     if (back) back.addEventListener('click', function () { PPNavBack(); });
     var favBtn = $('#estFavBtn');
     if (favBtn) favBtn.addEventListener('click', function () { toggleEstFav(); });
+    var shareBtn = $('#estShareBtn');
+    if (shareBtn) shareBtn.addEventListener('click', function () {
+      if (!cur) return;
+      var url = location.origin + '/#estimate/' + encodeURIComponent(cur.key);
+      var title = (cur.brand_name || '') + ' ' + (cur.name || '') + ' 신차 견적 — 파츠픽';
+      if (window.PPShare) window.PPShare({ url: url, title: title, text: '트림·색상·옵션별 신차 가격 — 파츠픽' });
+    });
     var favSec = $('#estFavSec');
     if (favSec) favSec.addEventListener('click', function (e) {
       var rm = e.target.closest('[data-rm]');

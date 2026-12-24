@@ -512,3 +512,17 @@ body.aux-open main > .foot{display:none}
 .cmpbar i{display:block;height:100%;border-radius:999px;background:#93b4e8}
 .cmpi.cur .cmpbar i{background:var(--navy)}
 .cmpf{font-size:10.5px;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.4}
+
+/* ── 공유 버튼 (2026-12-24) ─────────────────────────────── */
+.shbtn{font:inherit;font-size:12px;font-weight:800;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  padding:6px 11px;border-radius:999px;border:1px solid var(--blue-line,#bfd5fb);background:var(--blue-soft,#e8f0fe);color:var(--blue-dark,#1d4ed8);
+  cursor:pointer;white-space:nowrap;line-height:1;text-decoration:none;flex:0 0 auto}
+.shbtn:active{background:#dbe8fe}
+.hubhead .shbtn,.hub-share{margin-left:auto}
+.nsh-h .nsh-share{margin-left:auto}
+.nsh-share-row{display:flex;justify-content:flex-end;margin-top:10px}
+.rp .hd .shbtn{margin-left:4px}
+@media (max-width:420px){
+  .hubhead{flex-wrap:wrap}
+  .hubhead .shbtn{margin-left:0}
+}
