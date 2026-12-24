@@ -1,5 +1,5 @@
 /* 파츠픽 서비스워커 — 배포 시 SW_VERSION만 올리면 구버전 캐시가 정리된다 */
-const SW_VERSION = '20261224-cg1';
+const SW_VERSION = '20261225-g1';
 
 self.addEventListener('install', () => self.skipWaiting());
 
