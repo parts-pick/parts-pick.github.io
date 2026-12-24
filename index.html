@@ -1672,10 +1672,36 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => s.includes(w));
   }
   /* 쿠팡 검색 — 버튼마다 그 차종·품번·규격·3종 세트 검색어 그대로 판매량순 검색 결과로 간다.
-     검색 URL 뒤에 lptag를 억지로 붙이지 않는다(파트너스 표기는 단축 링크 방식). */
+     검색 URL 뒤에 lptag를 억지로 붙이지 않는다(파트너스 표기는 단축 링크 방식).
+     data/coupang-links.json 의 정적 매핑(검색어 → link.coupang.com 단축링크)이 있으면 그 링크를 쓰고,
+     아직 불러오지 못했거나 매핑에 없는 검색어는 기존 검색 URL(coupangWeb)로 폴백한다. */
   const COUPANG_SORT = 'sorter=saleCountDesc';
+  window.PP_COUPANG_LINKS = null;
   const coupangWeb = q => 'https://www.coupang.com/np/search?component=&q=' + encodeURIComponent(q) + '&channel=user&' + COUPANG_SORT;
-  const coupang = q => coupangWeb(q);
+  const coupangLinkUrl = q => {
+    const m = window.PP_COUPANG_LINKS;
+    const u = m && Object.prototype.hasOwnProperty.call(m, q) ? m[q] : '';
+    return (typeof u === 'string' && u.indexOf('https://link.coupang.com/') === 0) ? u : '';
+  };
+  const coupang = q => coupangLinkUrl(q) || coupangWeb(q);
+  /* 매핑을 불러온 뒤 이미 그려진 쿠팡 검색 링크도 단축링크로 바꿔 둔다 */
+  function refreshCoupangLinks(){
+    if(!window.PP_COUPANG_LINKS) return;
+    $$('a[href*="coupang.com/np/search"]').forEach(a => {
+      let q = '';
+      try { q = new URL(a.href, location.href).searchParams.get('q') || ''; } catch (_) { return; }
+      const u = q && coupangLinkUrl(q);
+      if(u) a.href = u;
+    });
+  }
+  fetch('data/coupang-links.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      if(!j || typeof j !== 'object') return;
+      window.PP_COUPANG_LINKS = j;
+      try { refreshCoupangLinks(); } catch (_) {}
+    })
+    .catch(() => {});
   /* 폰 인앱 브라우저(카톡·네이버·크롬 커스텀탭)에서 쿠팡 웹을 열면 403(사용권한 없음)이라
      링크 기본값은 웹 URL로 두고, 클릭할 때 폰이면 쿠팡 앱 딥링크로 넘긴다.
      Android: intent:// → 쿠팡 앱(coupang://search) 검색 결과. 앱이 없으면 browser_fallback_url(웹)로.
@@ -1705,8 +1731,12 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
   /* 폰(Android·iOS)에서만 가로챈다 — PC는 링크 그대로 새 탭에 쿠팡 검색 결과 */
   document.addEventListener('click', e => {
     if(!isAndroid && !isIOS) return;
-    const a = e.target && e.target.closest ? e.target.closest('a[href*="coupang.com/np/search"]') : null;
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if(!a) return;
+    const href = a.getAttribute('href') || '';
+    /* 파트너스 단축링크(link.coupang.com)는 가로채지 않는다 — 그대로 열어야 lptag가 유지된다 */
+    if(href.indexOf('link.coupang.com') >= 0) return;
+    if(href.indexOf('coupang.com/np/search') < 0) return;
     let q = a.dataset.q || '';
     if(!q){ try { q = new URL(a.href, location.href).searchParams.get('q') || ''; } catch (_) { return; } }
     if(!q) return;
@@ -3203,7 +3233,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261224-seo2', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261224-cg1', { updateViaCache: 'none' })
       .then(function(reg){ reg.update().catch(function(){}); })
       .catch(function(){});
   }
