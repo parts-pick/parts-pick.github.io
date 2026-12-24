@@ -2480,7 +2480,7 @@
     return table[m[1]] || 0;
   }
 
-  /* ══ 4. 차종 상세 — 43차종 순정 정비부품 ══════════════════ */
+  /* ══ 4. 차종 상세 — 44차종 순정 정비부품 ══════════════════ */
   var rpData = null, rpState = { code: '', group: '', q: '' }, rpLast = '';
   function loadRp(cb) {
     if (rpData) { cb(); return; }
@@ -2501,7 +2501,15 @@
       if (err || !rpData || !rpData.models[code]) { box.hidden = true; return; }
       var d = rpData.models[code];
       if (rpState.code !== code) { rpState.group = ''; rpState.q = ''; rpState.code = code; }
-      var groups = [{ id: '', label: '전체 ' + d.parts.reduce(function (n, p) { return n + p.items.length; }, 0) }].concat(
+      /* SoloCatalog 품번 선등록 항목(price null)은 '가격 예정'으로 표시한다 */
+      var rpAllItems = d.parts.reduce(function (n, p) { return n + p.items.length; }, 0);
+      var rpPending = d.parts.reduce(function (n, p) { return n + p.items.filter(function (i) { return !i.price; }).length; }, 0);
+      var rpAllPending = rpAllItems > 0 && rpPending === rpAllItems;
+      var rpHasPending = rpPending > 0;
+      var rpSub = rpAllPending
+        ? '해외 카탈로그(SoloCatalog) 품번 선등록 · 원화 가격 추후 반영(VIN 확인 권장)'
+        : '현대모비스 직영점 판매가(부가세 포함)' + (rpHasPending ? ' · 일부 품번은 해외 카탈로그(SoloCatalog) 선등록 · 원화 가격 추후 반영(VIN 확인 권장)' : '');
+      var groups = [{ id: '', label: '전체 ' + rpAllItems }].concat(
         rpData.groups.filter(function (g) { return d.parts.some(function (p) { return p.group === g.id; }); })
           .map(function (g) {
             var n = d.parts.filter(function (p) { return p.group === g.id; }).reduce(function (k, p) { return k + p.items.length; }, 0);
@@ -2516,9 +2524,9 @@
       box.hidden = false;
       box.innerHTML =
         '<div class="rp"><div class="hd"><span class="ic">🔩</span><div>' +
-        '<h3>순정 정비부품 · 모비스 공식가</h3>' +
-        '<p>' + esc(d.maker + ' ' + d.label) + ' 기준 · 현대모비스 직영점 판매가(부가세 포함)</p></div>' +
-        '<span class="cnt">' + d.parts.reduce(function (n, p) { return n + p.items.length; }, 0) + '개 품번</span></div>' +
+        '<h3>' + (rpAllPending ? '순정 정비부품 · 품번 선등록' : '순정 정비부품 · 모비스 공식가') + '</h3>' +
+        '<p>' + esc(d.maker + ' ' + d.label) + ' 기준 · ' + rpSub + '</p></div>' +
+        '<span class="cnt">' + rpAllItems + '개 품번' + (rpHasPending ? ' (가격 예정 ' + rpPending + ')' : '') + '</span></div>' +
         '<div class="fchips">' + groups.map(function (g) {
           return '<button type="button" data-g="' + esc(g.id) + '" aria-pressed="' + (rpState.group === g.id ? 'true' : 'false') + '">' + esc(g.label) + '</button>';
         }).join('') + '</div>' +
@@ -2533,13 +2541,15 @@
               var q = model.name + ' ' + p.label + (side ? ' ' + side : '');
               return '<div class="prow"><span class="nm">' + esc(i.name) + (sideShow ? ' · ' + esc(sideShow) : '') + '</span>' +
                 '<code>' + esc(i.partno) + '</code>' +
-                '<span class="pr">' + (i.price ? wonW(i.price) : '가격 확인') + '</span>' +
+                '<span class="pr">' + (i.price ? wonW(i.price) : '<span class="pr-pending">가격 예정</span>') + '</span>' +
                 '<button class="cp" type="button" data-no="' + esc(i.partno) + '">복사</button>' +
                 '<a class="cg" href="' + esc(coupang(q)) + '" target="_blank" rel="noopener noreferrer nofollow sponsored" referrerpolicy="no-referrer">쿠팡</a>' +
                 '</div>';
             }).join('') + '</div>';
         }).join('') : '<div class="empty">조건에 맞는 부품이 없습니다. 검색어를 지우거나 다른 분류를 골라 보세요.</div>') + '</div>' +
-        '<p class="note">품번·가격은 2026-12-17 현대모비스 A/S부품 간단검색(직영점 기준)에서 확인한 값입니다. ' + esc(rpData.note || '') +
+        '<p class="note">' +
+        (rpHasPending ? '일부 품번은 해외 카탈로그(SoloCatalog) 선등록 · 원화 가격 추후 반영(VIN 확인 권장). ' : '') +
+        '품번·가격은 2026-12-17 현대모비스 A/S부품 간단검색(직영점 기준)에서 확인한 값입니다. ' + esc(rpData.note || '') +
         ' 같은 부품이라도 연식·사양(EPB, 캘리퍼 타입)에 따라 품번이 다를 수 있으니 차대번호(VIN)로 한 번 더 확인하세요.</p></div>';
 
       $$('#rpBlock .fchips button').forEach(function (b) {

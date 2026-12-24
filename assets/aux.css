@@ -370,6 +370,7 @@
   border-radius:6px;padding:2px 6px;letter-spacing:.01em;user-select:all;
 }
 .rp .prow .pr{font-size:12.5px;font-weight:700;color:var(--navy);white-space:nowrap;text-align:right;margin-left:auto}
+.rp .prow .pr .pr-pending{display:inline-block;font-size:11px;font-weight:700;color:var(--sub);background:var(--line2);border-radius:6px;padding:1px 6px;line-height:1.5}
 .rp .prow .cp,.rp .prow .cg{
   border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font-size:11.5px;cursor:pointer;
   color:var(--sub);white-space:nowrap;
