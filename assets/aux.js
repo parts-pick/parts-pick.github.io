@@ -2508,7 +2508,7 @@
     return table[m[1]] || 0;
   }
 
-  /* ══ 4. 차종 상세 — 44차종 순정 정비부품 ══════════════════ */
+  /* ══ 4. 차종 상세 — 45차종 순정 정비부품 ══════════════════ */
   var rpData = null, rpState = { code: '', group: '', q: '' }, rpLast = '';
   function loadRp(cb) {
     if (rpData) { cb(); return; }
@@ -2528,6 +2528,19 @@
     loadRp(function (err) {
       if (err || !rpData || !rpData.models[code]) { box.hidden = true; return; }
       var d = rpData.models[code];
+      /* cars.js 에 한 모델로 묶여 있는 같은 세대 페이스리프트 선등록분을 함께 보여준다.
+         (그랜저 IG 2016~2022 = IG 그랜저 17 + IG PE 그랜저 20 / G70 은 g70-2017·g70-2020 모델이 따로 있어 제외) */
+      var RP_SIBLING = { IG: 'IGPE' };
+      var sib = RP_SIBLING[code] && rpData.models[RP_SIBLING[code]];
+      if (sib) {
+        var merged = d.parts.map(function (p) { return { key: p.key, label: p.label, group: p.group, items: p.items.slice() }; });
+        sib.parts.forEach(function (p) {
+          var hit = merged.filter(function (x) { return x.key === p.key; })[0];
+          if (hit) hit.items = hit.items.concat(p.items);
+          else merged.push({ key: p.key, label: p.label, group: p.group, items: p.items.slice() });
+        });
+        d = { maker: d.maker, name: d.name, label: d.label + ' · ' + sib.label, parts: merged };
+      }
       if (rpState.code !== code) { rpState.group = ''; rpState.q = ''; rpState.code = code; }
       /* SoloCatalog 품번 선등록 항목(price null)은 '가격 예정'으로 표시한다 */
       var rpAllItems = d.parts.reduce(function (n, p) { return n + p.items.length; }, 0);
