@@ -90,7 +90,8 @@
         var tags = '|' + (items[i].getAttribute('data-tags') || '') + '|';
         var ok = (f === 'all' || f === '') || tags.indexOf('|' + f + '|') >= 0;
         items[i].hidden = !ok;
-        if (ok) shown++;
+        /* 그룹 헤더 행(data-group)은 표시/숨김만 하고 표시 개수에는 넣지 않는다 */
+        if (ok && !items[i].hasAttribute('data-group')) shown++;
       }
       if (cnt) cnt.textContent = shown.toLocaleString('ko-KR');
       if (emp) emp.hidden = shown > 0;
