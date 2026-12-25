@@ -2,9 +2,9 @@
 
 > 국산·수입 25개 브랜드 495개 차종의 소모품 규격·순정 품번·제조사 공식 교환주기, 신차 가격표, 공임나라·서비스센터·검사소·세차장 찾기, 자동차 리콜·순정 정비부품, 계기판 경고등·교통 과태료·긴급출동·타이어 가이드, 자동차 관리·소모품 구매 가이드(/guide/)와 취등록세·자동차세·할부 계산기를 한 곳에 모은 무료 자동차 생활 정보 사이트.
 
-사이트: https://parts-pick.github.io/ · 언어: 한국어(ko-KR) · 갱신 기준일: 2026-12-25 · 전체 사이트맵: https://parts-pick.github.io/sitemap.xml (2,036 URL)
+사이트: https://parts-pick.github.io/ · 언어: 한국어(ko-KR) · 갱신 기준일: 2026-12-26 · 전체 사이트맵: https://parts-pick.github.io/sitemap.xml (2,037 URL)
 
-## 공식 데이터 범위 (2026-12-25 기준)
+## 공식 데이터 범위 (2026-12-26 기준)
 
 - 차종 소모품 도감: 25개 브랜드(국산 6 · 수입 19) · 495개 모델 · 트림별 와이퍼/엔진오일/오일필터/에어크리너/에어컨필터/배터리/타이어·공기압/점화플러그/브레이크/변속기·냉각수/구동벨트/연료필터 규격과 순정(OEM) 품번, 제조사 공식 취급설명서·정비 주기표 기준 교환주기
 - 차종별 정적 페이지: `/cars/{차종id}.html` 495장 (예: /cars/avante-cn7.html)
@@ -14,7 +14,7 @@
 - 자동차검사소: 2,039곳 (`/inspection/`)
 - 세차장: 전국 19,383곳, 지역별 286개 SEO 페이지 (`/carwash/`)
 - 자동차 리콜: 190차종 · 724건 (`/recalls/`, 차종별 `/recalls/{차종id}.html`) — 한국교통안전공단 자동차결함 리콜현황 공공데이터(기준일 2025-12-31, 공개 기간 2025-01-02 ~ 2025-12-22)
-- 순정 정비부품: 현대모비스 A/S부품 간단검색 기준 46차종 · 478개 부품군 · 813개 항목 (`/repair-parts/`, 차종별 `/repair-parts/{차종id}.html`) — 이 중 99개 항목은 해외 카탈로그(SoloCatalog) 선등록으로 가격 예정(그랜저 20 IG PE = `/repair-parts/grandeur-ig-pe.html`, 싼타페 20 TM PE = `/repair-parts/santafe-tm-pe.html`)
+- 순정 정비부품: 현대모비스 A/S부품 간단검색 기준 47차종 · 490개 부품군 · 838개 항목 (`/repair-parts/`, 차종별 `/repair-parts/{차종id}.html`) — 이 중 124개 항목은 해외 카탈로그(SoloCatalog) 선등록으로 가격 예정(그랜저 20 IG PE = `/repair-parts/grandeur-ig-pe.html`, 싼타페 20 TM PE = `/repair-parts/santafe-tm-pe.html`, 쏘렌토 20 MQ4 = `/repair-parts/sorento-mq4-20.html`)
 - 운전자 도우미 정적 페이지:
   - 계기판 경고등 도감 41종 (`/helper/warning-lights/`, 개별 `/helper/warning-lights/{id}.html`) — 빨강 9 · 노랑 25 · 초록 5 · 파랑 2
   - 교통 과태료·범칙금표 25개 항목 (`/helper/fines/`) — 승용차 기준, 도로교통법 시행령 별표 6·별표 8·시행규칙 별표 28
