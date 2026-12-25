@@ -2510,6 +2510,8 @@
 
   /* ══ 4. 차종 상세 — 46차종 순정 정비부품 ══════════════════ */
   var rpData = null, rpState = { code: '', group: '', q: '' }, rpLast = '';
+  /* 품번 비교용 정규화 — 공백·하이픈을 빼고 대문자로 (81310-S1000 == 81310S1000) */
+  function rpNormPn(no) { return String(no == null ? '' : no).replace(/[\s\-]/g, '').toUpperCase(); }
   function loadRp(cb) {
     if (rpData) { cb(); return; }
     fetch('data/repair-parts.json', { cache: 'no-store' })
@@ -2540,6 +2542,14 @@
           if (hit) hit.items = hit.items.concat(p.items);
           else merged.push({ key: p.key, label: p.label, group: p.group, items: p.items.slice() });
         });
+        /* 같은 품번이 모비스 가격 있는 줄과 '가격 예정' 줄로 두 번 나오면 가격 있는 1줄만 남긴다 (2026-12-25).
+           예: 그랜저 IG+IGPE 51750C1000·392103L110·81310G8000 / 싼타페 TM+TMPE 81310S1000·81320S1000 */
+        var rpPriced = {};
+        merged.forEach(function (p) { p.items.forEach(function (i) { if (i.price) rpPriced[rpNormPn(i.partno)] = 1; }); });
+        merged.forEach(function (p) {
+          p.items = p.items.filter(function (i) { return !!i.price || !rpPriced[rpNormPn(i.partno)]; });
+        });
+        merged = merged.filter(function (p) { return p.items.length > 0; });
         d = { maker: d.maker, name: d.name, label: d.label + ' · ' + sib.label, parts: merged };
       }
       if (rpState.code !== code) { rpState.group = ''; rpState.q = ''; rpState.code = code; }
