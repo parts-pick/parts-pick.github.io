@@ -4248,5 +4248,39 @@
   "height": null,
   "wheelbase": null,
   "seats": "5인승"
+ },
+ "kgm-rexton-phev": {
+  "segment": "중형 SUV",
+  "fuel": "플러그인 하이브리드",
+  "cc": "1,499cc",
+  "power": "시스템 종합 464마력(e-4TRONIC)",
+  "torque": null,
+  "efficiency": "15.0 km/L · 4.3 km/kWh (32.4kWh 2WD 5인승)",
+  "battery": "18.4 / 32.4 kWh LFP",
+  "range": "전기 141 km · 총 1,191 km (32.4kWh 2WD 5인승)",
+  "drive": "전륜(FF) · e-4TRONIC 4WD",
+  "trans": "자동 1단 DHT",
+  "length": "4,885",
+  "width": "1,930",
+  "height": "1,725",
+  "wheelbase": "2,820",
+  "seats": "5인승"
+ },
+ "kgm-rexton-phev-sl7": {
+  "segment": "중형 SUV",
+  "fuel": "플러그인 하이브리드",
+  "cc": "1,499cc",
+  "power": "시스템 종합 464마력(e-4TRONIC)",
+  "torque": null,
+  "efficiency": "14.9 km/L · 4.2 km/kWh (32.4kWh 2WD 7인승)",
+  "battery": "32.4 kWh LFP (e-4TRONIC 4WD)",
+  "range": "전기 135 km (32.4kWh 2WD 7인승)",
+  "drive": "전륜(FF) · e-4TRONIC 4WD",
+  "trans": "자동 1단 DHT",
+  "length": "4,885",
+  "width": "1,930",
+  "height": "1,725",
+  "wheelbase": "2,820",
+  "seats": "7인승"
  }
 }
