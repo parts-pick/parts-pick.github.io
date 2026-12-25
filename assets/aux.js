@@ -2508,7 +2508,7 @@
     return table[m[1]] || 0;
   }
 
-  /* ══ 4. 차종 상세 — 45차종 순정 정비부품 ══════════════════ */
+  /* ══ 4. 차종 상세 — 46차종 순정 정비부품 ══════════════════ */
   var rpData = null, rpState = { code: '', group: '', q: '' }, rpLast = '';
   function loadRp(cb) {
     if (rpData) { cb(); return; }
@@ -2529,8 +2529,9 @@
       if (err || !rpData || !rpData.models[code]) { box.hidden = true; return; }
       var d = rpData.models[code];
       /* cars.js 에 한 모델로 묶여 있는 같은 세대 페이스리프트 선등록분을 함께 보여준다.
-         (그랜저 IG 2016~2022 = IG 그랜저 17 + IG PE 그랜저 20 / G70 은 g70-2017·g70-2020 모델이 따로 있어 제외) */
-      var RP_SIBLING = { IG: 'IGPE' };
+         (그랜저 IG 2016~2022 = IG 그랜저 17 + IG PE 그랜저 20 / 싼타페 TM 2018~2023(더 뉴 TM 포함) = TM 싼타페 18 + TM PE 싼타페 20
+          / G70 은 g70-2017·g70-2020 모델이 따로 있어 제외) */
+      var RP_SIBLING = { IG: 'IGPE', TM: 'TMPE' };
       var sib = RP_SIBLING[code] && rpData.models[RP_SIBLING[code]];
       if (sib) {
         var merged = d.parts.map(function (p) { return { key: p.key, label: p.label, group: p.group, items: p.items.slice() }; });
