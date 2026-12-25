@@ -195,10 +195,12 @@ footer.foot p{margin:4px 0}
   .top-in{padding:6px 12px}
   .logo p{display:none}
   .top-home, .top-share{padding:0 10px; font-size:12px}
-  table.spec{font-size:12.5px}
-  table.spec th,table.spec td{padding:8px 8px}
-  table.spec tbody th{width:96px; font-size:12px}
-  table.spec td.ivcell{min-width:160px; width:auto}
+  table.spec{font-size:12.5px; table-layout:fixed}
+  table.spec th,table.spec td{padding:8px 7px}
+  table.spec thead th:first-child,table.spec tbody th{width:70px; font-size:11.5px}
+  table.spec thead th:last-child,table.spec td.ivcell{width:100px; min-width:0; font-size:11.5px}
+  table.spec .pn{flex-wrap:wrap; gap:3px}
+  table.spec .pn .k{flex:0 0 auto; white-space:nowrap}
   .xref{grid-template-columns:minmax(0,1fr)}
 }
 @media print{

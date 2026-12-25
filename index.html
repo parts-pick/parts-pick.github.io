@@ -2793,6 +2793,26 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
     ppGo('#gongim');
   });
 
+  /* ── /#search — 가이드·도우미 CTA가 남기는 해시: 검색창으로 부드럽게 내려가 입력칸에 포커스 ── */
+  let searchFocusT = 0, searchFocusWait = 0;
+  function focusSearchBox(){
+    const bar = $('.searchbar'), inp = $('#q');
+    if(!inp) return;
+    clearTimeout(searchFocusT); clearTimeout(searchFocusWait);
+    const run = function(){
+      clearTimeout(searchFocusWait);
+      try{ (bar || inp).scrollIntoView({behavior:'smooth', block:'start'}); }
+      catch(_){ window.scrollTo(0, 0); }
+      searchFocusT = setTimeout(function(){
+        try{ inp.focus({preventScroll:true}); }
+        catch(_){ try{ inp.focus(); }catch(__){} }
+      }, 260);
+    };
+    if(document.readyState === 'complete'){ run(); return; }
+    /* 첫 진입(로딩 중)에는 문서가 아직 짧아 scrollIntoView가 먹지 않는다 — load 뒤에 실행 */
+    window.addEventListener('load', run, {once:true});
+    searchFocusWait = setTimeout(run, 900);   /* load가 늦어질 때를 위한 대비 */
+  }
   /* ── 라우터 — 해시 하나로 화면을 정한다 ────────────────── */
   function syncRoute(force){
     setTimeout(function(){ if(window.PPSyncSticky) window.PPSyncSticky(); }, 0);
@@ -2847,10 +2867,11 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       }
       return;
     }
-    if(curModel){ const r = jumpTop ? false : undefined; jumpTop = false; closeModel(r); return; }
+    if(curModel){ const r = jumpTop ? false : undefined; jumpTop = false; closeModel(r); if(id === 'search') focusSearchBox(); return; }
     $('#detailSec').hidden = true; $('#listSec').hidden = false;
     renderList();
     if(id === '') window.scrollTo({top:0, behavior:'instant'});
+    if(id === 'search') focusSearchBox();
   }
 
   /* ── 시작 ── */
@@ -3235,7 +3256,7 @@ section{max-width:1180px;margin:0 auto;padding:0 14px}
       } catch (e) { return; }
       window.location.reload();
     });
-    navigator.serviceWorker.register('sw.js?v=20261224-cg1', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('sw.js?v=20261225-ux1', { updateViaCache: 'none' })
       .then(function(reg){ reg.update().catch(function(){}); })
       .catch(function(){});
   }
