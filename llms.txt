@@ -2,13 +2,13 @@
 
 > 국산·수입 25개 브랜드 495개 차종의 소모품 규격·순정 품번·제조사 공식 교환주기, 신차 가격표, 공임나라·서비스센터·검사소·세차장 찾기, 자동차 리콜·순정 정비부품, 계기판 경고등·교통 과태료·긴급출동·타이어 가이드, 자동차 관리·소모품 구매 가이드(/guide/)와 취등록세·자동차세·할부 계산기를 한 곳에 모은 무료 자동차 생활 정보 사이트.
 
-사이트: https://parts-pick.github.io/ · 언어: 한국어(ko-KR) · 갱신 기준일: 2026-12-26 · 전체 사이트맵: https://parts-pick.github.io/sitemap.xml (2,037 URL)
+사이트: https://parts-pick.github.io/ · 언어: 한국어(ko-KR) · 갱신 기준일: 2026-12-26 · 전체 사이트맵: https://parts-pick.github.io/sitemap.xml (2,041 URL)
 
 ## 공식 데이터 범위 (2026-12-26 기준)
 
 - 차종 소모품 도감: 25개 브랜드(국산 6 · 수입 19) · 495개 모델 · 트림별 와이퍼/엔진오일/오일필터/에어크리너/에어컨필터/배터리/타이어·공기압/점화플러그/브레이크/변속기·냉각수/구동벨트/연료필터 규격과 순정(OEM) 품번, 제조사 공식 취급설명서·정비 주기표 기준 교환주기
 - 차종별 정적 페이지: `/cars/{차종id}.html` 495장 (예: /cars/avante-cn7.html)
-- 신차 가격표·견적: 256개 모델 (`/newcar/`, `/newcar/{slug}/`) — 제조사 공식 견적의 차량 가격(부가세 포함, 세제혜택 반영 전)
+- 신차 가격표·견적: 259개 모델 (`/newcar/`, `/newcar/{slug}/`) — 제조사 공식 견적의 차량 가격(부가세 포함, 세제혜택 반영 전)
 - 공임나라: 전국 586개 지점 + 표준공임표 3종 448행 (`/gongim/`, `/gongim/labor/`)
 - 공식 서비스센터: 3,489곳 (`/service/`)
 - 자동차검사소: 2,039곳 (`/inspection/`)
@@ -20,7 +20,7 @@
   - 교통 과태료·범칙금표 25개 항목 (`/helper/fines/`) — 승용차 기준, 도로교통법 시행령 별표 6·별표 8·시행규칙 별표 28
   - 보험사 긴급출동·사고접수 번호 13곳 (`/helper/emergency/`) — 119·112·한국도로공사 포함
   - 타이어 DOT 제조년월·적정 공기압 가이드 (`/helper/tire/`) — 495개 모델 공기압 링크
-- 자동차 관리·소모품 구매 가이드 10장 (`/guide/`) — 겨울 한파 필수 용품(`/guide/winter-essentials.html`), 배터리 방전 긴급출동 vs 점프스타터(`/guide/jump-starter-vs-roadside.html`), 브레이크 패드·디스크 교체 시기·증상(`/guide/brake-pad-disc-guide.html`), 자동차 정기검사 불합격 항목·재검사 10일 기한·온라인 재검사·지연 과태료(`/guide/car-inspection-fail-guide.html`), 엔진오일 규격·교환주기(`/guide/engine-oil-spec.html`), 배터리 AGM·EFB(`/guide/car-battery-agm-efb.html`), 와이퍼·에어컨필터(`/guide/wiper-airfilter.html`), 셀프세차 입문 용품(`/guide/self-carwash-kit.html`), 블랙박스·고속충전기·거치대·공기압 주입기(`/guide/blackbox-charger.html`) · 차종 페이지 495장의 개별 쿠팡 단축링크 연결(`data/coupang-links.json` 6,509키)
+- 자동차 관리·소모품 구매 가이드 11장 (`/guide/`) — 겨울 한파 필수 용품(`/guide/winter-essentials.html`), 배터리 방전 긴급출동 vs 점프스타터(`/guide/jump-starter-vs-roadside.html`), 브레이크 패드·디스크 교체 시기·증상(`/guide/brake-pad-disc-guide.html`), 자동차 정기검사 불합격 항목·재검사 10일 기한·온라인 재검사·지연 과태료(`/guide/car-inspection-fail-guide.html`), 엔진오일 규격·교환주기(`/guide/engine-oil-spec.html`), 배터리 AGM·EFB(`/guide/car-battery-agm-efb.html`), 와이퍼·에어컨필터(`/guide/wiper-airfilter.html`), 자동차 에어컨·히터 냄새 원인·항균필터 vs 에바크리닝 비용(`/guide/ac-odor-evap-cleaning.html`), 셀프세차 입문 용품(`/guide/self-carwash-kit.html`), 블랙박스·고속충전기·거치대·공기압 주입기(`/guide/blackbox-charger.html`) · 차종 페이지 495장의 개별 쿠팡 단축링크 연결(`data/coupang-links.json` 6,514키)
 - 계산기 정적 페이지: `/calc/`, `/calc/acquisition-tax/`(취득세), `/calc/car-tax/`(자동차세), `/calc/installment/`(할부) — 2026년 현행 지방세법·지방세특례제한법 기준
 - 출시 예정 신차: `/` 첫 화면(매주 일요일 갱신) · 주행거리 정비 알리미·유류비·검사 기간 계산은 `/#helper`
 
@@ -51,6 +51,7 @@
   - 엔진오일 규격·교환주기: https://parts-pick.github.io/guide/engine-oil-spec.html
   - 자동차 배터리 AGM·EFB: https://parts-pick.github.io/guide/car-battery-agm-efb.html
   - 와이퍼 사이즈·에어컨필터: https://parts-pick.github.io/guide/wiper-airfilter.html
+  - 자동차 에어컨·히터 냄새 원인·에바크리닝: https://parts-pick.github.io/guide/ac-odor-evap-cleaning.html
   - 셀프세차 입문 용품 세트: https://parts-pick.github.io/guide/self-carwash-kit.html
   - 블랙박스·고속충전기·거치대·공기압 주입기: https://parts-pick.github.io/guide/blackbox-charger.html
 
@@ -73,6 +74,7 @@
 - 자동차 관리 가이드: 파츠픽 차종 데이터(`data/cars.json`·`data/intervals.json`)의 대표 트림 규격·공식 교환주기, 제조사 취급설명서·공개 제조사 승인 규격, 공개 안전·정비 자료, 쿠팡 파트너스 단축링크(`data/coupang-links.json` + 2026-12-25 발급·검증 15키)
 - 자동차 검사 가이드: 자동차관리법 시행규칙 제80조(부적합 항목)·제81조(재검사 기한·온라인 재검사), 자동차관리법 제84조·시행령 별표 2(검사 지연 과태료, 2026-06-02 개정), 한국교통안전공단(TS) 안내
 - 브레이크 가이드: 브렘보(Brembo)·정비 기준 공개 자료와 제조사 공개 정비 정보(마모 한계·교체 주기·로터 런아웃 기준), 차종별 취급설명서 — 개체별·운전 습관별 차이 있음
+- 에어컨 냄새 가이드: 현대자동차 취급설명서(공조 필터 12개월·에어컨 사용 후 약 5분 송풍 건조), 기아·KGM·르노코리아·쉐보레·수입차 정비 매뉴얼(`data/intervals.json` 공식 교환주기 집계), 공임나라 표준공임표(에어컨 캐빈 필터 교환), 공개 정비 비용 참고 자료(에바크리닝 비분해·분해 시장 참고 범위) — 차종·업체·연식별 상이
 
 ## 주의사항
 
