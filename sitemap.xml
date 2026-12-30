@@ -11737,6 +11737,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://parts-pick.github.io/repair-parts/mohave-master.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://parts-pick.github.io/repair-parts/tasman-tk1.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
