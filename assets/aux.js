@@ -2535,8 +2535,9 @@
           / 쏘렌토 MQ4 2020~ = MQ4 쏘렌토 23 + MQ420 쏘렌토 20 / K5 DL3 2019~ = DL3 K5 23 + DL320 K5 20
           / 모닝 JA 2017~ = JA 모닝 22 + JA20 모닝 20 / G80 RG3 2020~ = RG3 G80 23 + RG320 G80 20
           / GV80 JX1 2020~ = JX1 GV80 24 + JX120 GV80 20
+          / 아반떼 AD 2015~2020(더 뉴 아반떼 포함) = AD 아반떼 16 + AD PE 아반떼 19
           / G70 은 g70-2017·g70-2020 모델이 따로 있어 제외) */
-      var RP_SIBLING = { IG: 'IGPE', TM: 'TMPE', MQ4: 'MQ420', DL3: 'DL320', JA: 'JA20', RG3: 'RG320', JX1: 'JX120' };
+      var RP_SIBLING = { IG: 'IGPE', TM: 'TMPE', MQ4: 'MQ420', DL3: 'DL320', JA: 'JA20', RG3: 'RG320', JX1: 'JX120', AD: 'ADPE' };
       var sib = RP_SIBLING[code] && rpData.models[RP_SIBLING[code]];
       if (sib) {
         var merged = d.parts.map(function (p) { return { key: p.key, label: p.label, group: p.group, items: p.items.slice() }; });
