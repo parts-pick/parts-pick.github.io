@@ -14,7 +14,7 @@
 - 자동차검사소: 2,039곳 (`/inspection/`)
 - 세차장: 전국 19,383곳, 지역별 286개 SEO 페이지 (`/carwash/`)
 - 자동차 리콜: 190차종 · 724건 (`/recalls/`, 차종별 `/recalls/{차종id}.html`) — 한국교통안전공단 자동차결함 리콜현황 공공데이터(기준일 2025-12-31, 공개 기간 2025-01-02 ~ 2025-12-22)
-- 순정 정비부품: 현대모비스 A/S부품 간단검색 기준 53차종 · 569개 부품군 · 1,064개 항목 (`/repair-parts/`, 차종별 `/repair-parts/{차종id}.html`) — 이 중 284개 항목은 해외 카탈로그(SoloCatalog) 선등록으로 가격 예정(그랜저 20 IG PE = `/repair-parts/grandeur-ig-pe.html`, 싼타페 20 TM PE = `/repair-parts/santafe-tm-pe.html`, 쏘렌토 20 MQ4 = `/repair-parts/sorento-mq4-20.html`, K5 20 DL3 = `/repair-parts/k5-dl3-20.html`, G80 20 RG3 = `/repair-parts/g80-rg3-20.html`, GV80 20 JX1 = `/repair-parts/gv80-jx1-20.html`, 아반떼 19 AD PE = `/repair-parts/avante-ad-pe.html`)
+- 순정 정비부품: 현대모비스 A/S부품 간단검색 기준 53차종 · 569개 부품군 · 1,064개 항목 (`/repair-parts/`, 차종별 `/repair-parts/{차종id}.html`) — 이 중 263개 항목은 해외 카탈로그(SoloCatalog) 선등록으로 가격 예정(그랜저 20 IG PE = `/repair-parts/grandeur-ig-pe.html`, 싼타페 20 TM PE = `/repair-parts/santafe-tm-pe.html`, 쏘렌토 20 MQ4 = `/repair-parts/sorento-mq4-20.html`, K5 20 DL3 = `/repair-parts/k5-dl3-20.html`, G80 20 RG3 = `/repair-parts/g80-rg3-20.html`, GV80 20 JX1 = `/repair-parts/gv80-jx1-20.html`, 아반떼 19 AD PE = `/repair-parts/avante-ad-pe.html`)
 - 운전자 도우미 정적 페이지:
   - 계기판 경고등 도감 41종 (`/helper/warning-lights/`, 개별 `/helper/warning-lights/{id}.html`) — 빨강 9 · 노랑 25 · 초록 5 · 파랑 2
   - 교통 과태료·범칙금표 25개 항목 (`/helper/fines/`) — 승용차 기준, 도로교통법 시행령 별표 6·별표 8·시행규칙 별표 28
