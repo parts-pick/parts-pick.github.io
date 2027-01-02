@@ -8,7 +8,7 @@
 
 - 차종 소모품 도감: 25개 브랜드(국산 6 · 수입 19) · 495개 모델 · 트림별 와이퍼/엔진오일/오일필터/에어크리너/에어컨필터/배터리/타이어·공기압/점화플러그/브레이크/변속기·냉각수/구동벨트/연료필터 규격과 순정(OEM) 품번, 제조사 공식 취급설명서·정비 주기표 기준 교환주기
 - 차종별 정적 페이지: `/cars/{차종id}.html` 495장 (예: /cars/avante-cn7.html)
-- 신차 가격표·견적: 259개 모델 (`/newcar/`, `/newcar/{slug}/`) — 제조사 공식 견적의 차량 가격(부가세 포함, 세제혜택 반영 전)
+- 신차 가격표·견적: 258개 모델 (`/newcar/`, `/newcar/{slug}/`) — 제조사 공식 견적의 차량 가격(부가세 포함, 세제혜택 반영 전)
 - 공임나라: 전국 586개 지점 + 표준공임표 3종 448행 (`/gongim/`, `/gongim/labor/`)
 - 공식 서비스센터: 3,489곳 (`/service/`)
 - 자동차검사소: 2,039곳 (`/inspection/`)
@@ -20,7 +20,7 @@
   - 교통 과태료·범칙금표 25개 항목 (`/helper/fines/`) — 승용차 기준, 도로교통법 시행령 별표 6·별표 8·시행규칙 별표 28
   - 보험사 긴급출동·사고접수 번호 13곳 (`/helper/emergency/`) — 119·112·한국도로공사 포함
   - 타이어 DOT 제조년월·적정 공기압 가이드 (`/helper/tire/`) — 495개 모델 공기압 링크
-- 자동차 관리·소모품 구매 가이드 16장 (`/guide/`, 허브 포함 15편) — 겨울 한파 필수 용품(`/guide/winter-essentials.html`), 배터리 방전 긴급출동 vs 점프스타터(`/guide/jump-starter-vs-roadside.html`), 브레이크 패드·디스크 교체 시기·증상(`/guide/brake-pad-disc-guide.html`), 자동차 정기검사 불합격 항목·재검사 10일 기한·온라인 재검사·지연 과태료(`/guide/car-inspection-fail-guide.html`), 엔진오일 규격·교환주기(`/guide/engine-oil-spec.html`), 엔진오일 누유·감소 원인·미세누유 검사 기준·부위별 수리비(`/guide/engine-oil-leak-consumption.html`), 미션오일 교환 시기·무교환 논쟁·AT·CVT·DCT 주기·공임나라 표준공임·변속 충격 증상(`/guide/transmission-oil-guide.html`), 배터리 AGM·EFB(`/guide/car-battery-agm-efb.html`), 와이퍼·에어컨필터(`/guide/wiper-airfilter.html`), 자동차 에어컨·히터 냄새 원인·항균필터 vs 에바크리닝 비용(`/guide/ac-odor-evap-cleaning.html`), 셀프세차 입문 용품(`/guide/self-carwash-kit.html`), 블랙박스·고속충전기·거치대·공기압 주입기(`/guide/blackbox-charger.html`), 점화플러그·점화코일 교체 시기·증상·공임나라 4기통 35,000원 vs 42,000원·V6 90,000~160,000원·차종별 공식 교체주기·순정 품번(`/guide/spark-plug-coil-guide.html`), 타이어 편마모 원인·휠 얼라인먼트 vs 휠 밸런스 차이·공임나라 승용 50,000원 vs 1짝 10,000원·핸들 떨림·위치교환 주기·마모 한계 1.6mm(`/guide/tire-alignment-vs-balance.html`), 자동차 냉각수·부동액 교체 시기(최초 200,000km 또는 10년·이후 40,000km 또는 24개월)·색상 혼용 주의·겨울 동결(50%에서 -35~-37℃)·냉각수 온도 경고등 오버히트 대처 4단계·공임나라 부동액 40,000원·교환기 60,000원·수입차 80,000원(`/guide/coolant-antifreeze-guide.html`) · 차종 페이지 495장의 개별 쿠팡 단축링크 연결(`data/coupang-links.json` 6,631키)
+- 자동차 관리·소모품 구매 가이드 17장 (`/guide/`, 허브 포함 16편) — 겨울 한파 필수 용품(`/guide/winter-essentials.html`), 배터리 방전 긴급출동 vs 점프스타터(`/guide/jump-starter-vs-roadside.html`), 브레이크 패드·디스크 교체 시기·증상(`/guide/brake-pad-disc-guide.html`), 자동차 정기검사 불합격 항목·재검사 10일 기한·온라인 재검사·지연 과태료(`/guide/car-inspection-fail-guide.html`), 엔진오일 규격·교환주기(`/guide/engine-oil-spec.html`), 엔진오일 누유·감소 원인·미세누유 검사 기준·부위별 수리비(`/guide/engine-oil-leak-consumption.html`), 미션오일 교환 시기·무교환 논쟁·AT·CVT·DCT 주기·공임나라 표준공임·변속 충격 증상(`/guide/transmission-oil-guide.html`), 배터리 AGM·EFB(`/guide/car-battery-agm-efb.html`), 와이퍼·에어컨필터(`/guide/wiper-airfilter.html`), 자동차 에어컨·히터 냄새 원인·항균필터 vs 에바크리닝 비용(`/guide/ac-odor-evap-cleaning.html`), 셀프세차 입문 용품(`/guide/self-carwash-kit.html`), 블랙박스·고속충전기·거치대·공기압 주입기(`/guide/blackbox-charger.html`), 점화플러그·점화코일 교체 시기·증상·공임나라 4기통 35,000원 vs 42,000원·V6 90,000~160,000원·차종별 공식 교체주기·순정 품번(`/guide/spark-plug-coil-guide.html`), 타이어 편마모 원인·휠 얼라인먼트 vs 휠 밸런스 차이·공임나라 승용 50,000원 vs 1짝 10,000원·핸들 떨림·위치교환 주기·마모 한계 1.6mm(`/guide/tire-alignment-vs-balance.html`), 자동차 냉각수·부동액 교체 시기(최초 200,000km 또는 10년·이후 40,000km 또는 24개월)·색상 혼용 주의·겨울 동결(50%에서 -35~-37℃)·냉각수 온도 경고등 오버히트 대처 4단계·공임나라 부동액 40,000원·교환기 60,000원·수입차 80,000원(`/guide/coolant-antifreeze-guide.html`), 자동차 구동벨트·텐셔너 교환 시기(현대·기아·제네시스 최초 90,000km 또는 72개월 점검·이후 30,000km 또는 24개월·포드 240,000km 교환)·끼익 소리·균열 증상·타이밍벨트·타이밍체인 차이·공임나라 외부벨트 85,000~185,000원·타이밍벨트 130,000~310,000원·주행 중 벨트 끊어짐 대처(`/guide/drive-belt-tensioner-guide.html`) · 차종 페이지 495장의 개별 쿠팡 단축링크 연결(`data/coupang-links.json` 6,631키)
 - 계산기 정적 페이지: `/calc/`, `/calc/acquisition-tax/`(취득세), `/calc/car-tax/`(자동차세), `/calc/installment/`(할부) — 2026년 현행 지방세법·지방세특례제한법 기준
 - 출시 예정 신차: `/` 첫 화면(매주 일요일 갱신) · 주행거리 정비 알리미·유류비·검사 기간 계산은 `/#helper`
 
@@ -59,6 +59,7 @@
   - 점화플러그·점화코일 교체 시기·증상·공임나라 비용: https://parts-pick.github.io/guide/spark-plug-coil-guide.html
   - 타이어 편마모·얼라인먼트 vs 휠밸런스 차이·공임나라 50,000원 vs 10,000원: https://parts-pick.github.io/guide/tire-alignment-vs-balance.html
   - 자동차 냉각수·부동액 교체 시기·색상 혼용 주의·겨울 동결·오버히트 대처·공임나라 40,000원: https://parts-pick.github.io/guide/coolant-antifreeze-guide.html
+  - 자동차 구동벨트·텐셔너 교환 시기·끼익 소리·타이밍벨트 차이·공임나라 85,000원: https://parts-pick.github.io/guide/drive-belt-tensioner-guide.html
 
 ## 대표 차종 (소모품 규격 페이지)
 
@@ -86,6 +87,7 @@
 - 타이어 편마모·얼라인먼트·밸런스 가이드: 「자동차 및 자동차부품의 성능과 기준에 관한 규칙」 별표 1의2(트레드 깊이 1.6mm 이상)·「자동차관리법 시행규칙」 제80조 제2항 제2호(주행장치 타이어 마모 부적합), 공임나라 표준공임표(타이어 — 휠 얼라이먼트 승용 50,000원·RV/SUV·화물 60,000원·수입 75,000원, 위치교환 및 휠발란스, 휠 타이어 교환, 추가금, 펑크수리, `data/gongim.json`), 파츠픽 `data/cars.json`(차종별 순정 타이어 규격·권장 공기압), 타이어 제조사 공개 케어 가이드(위치교환 10,000km·6개월, 마모·계절 특성) — 차종·트림·연식·지점별 상이
 
 - 냉각수·부동액 가이드: 각 제조사 공식 취급설명서(통상 조건 교환주기·엔진 과열 조치·부동액 농도 기준 — 현대 쏘나타 DN8 2026·기아 타스만 TK1 2026), 파츠픽 차종별 데이터(`data/cars.json` 냉각수 규격·용량, `data/intervals.json` 냉각수 주기), 공임나라 표준공임표(국산·수입 부동액·외부벨트/워터펌프), 공개 부동액 호환성·동결점 자료(에틸렌글리콜 농도별 어는점)
+- 구동벨트·텐셔너 가이드: 각 제조사 공식 취급설명서(통상 조건 정기점검표 — 현대·기아·제네시스 90,000km·72개월 후 30,000km·24개월, KGM 80,000km·48개월 후 20,000km·12개월, 르노 80,000km, 쉐보레 240,000km·10년, 포드 240,000km 교환), 파츠픽 `data/cars.json`(트림별 구동벨트 구성 유형 815트림)·`data/intervals.json`(구동벨트 주기 395프로파일), 공임나라 표준공임표(국산차 외부벨트 38행·타이밍벨트 26행·추가금 체크사항, `data/gongim.json`) — 차종·트림·연식·지점별 상이
 ## 주의사항
 
 - 이 사이트의 모든 정보는 차주를 위한 참고 자료이며 제조사·정부·보험사의 공식 자료가 아닙니다.
